@@ -1,0 +1,49 @@
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getService, services } from "@/lib/services";
+import RequestForm from "@/components/RequestForm";
+import { Breadcrumbs } from "@/components/ui";
+
+type P = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() { return services.map((s) => ({ slug: s.slug })); }
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const s = getService((await params).slug);
+  return { title: s ? `Request: ${s.shortTitle}` : "Request", robots: { index: false, follow: false }, alternates: { canonical: s ? `/services/${s.slug}` : undefined } };
+}
+
+export default async function RequestPage({ params }: P) {
+  const s = getService((await params).slug);
+  if (!s) notFound();
+  return (
+    <>
+      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: s.shortTitle, href: `/services/${s.slug}` }, { name: "Request Assistance" }]} />
+      <div className="container-x section !pt-6">
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+          <aside className="lg:sticky lg:top-8">
+            <Image
+              src="/contact.png"
+              alt="Indian Army, Navy and Air Force personnel standing together beneath the Indian flag"
+              width={1600}
+              height={900}
+              priority
+              className="aspect-[4/3] w-full rounded-2xl object-cover shadow-card"
+            />
+            <div className="mt-5 rounded-2xl bg-brand-50 p-6">
+              <h2 className="text-xl">Support for veterans and families</h2>
+              <p className="mt-2 text-muted">Tell us what assistance you need. A helpline volunteer will contact you using your preferred method.</p>
+            </div>
+          </aside>
+          <div>
+            <h1>Request assistance: {s.shortTitle}</h1>
+            <h2 className="sr-only">Request {s.shortTitle} assistance from ESM Helpline</h2>
+            <p className="mt-3 text-lg text-muted">Fill in this short form and we will contact you. Read the <Link href={`/services/${s.slug}`} className="font-semibold underline">service guide</Link> first if you have not already.</p>
+            <div className="mt-5"><RequestForm serviceSlug={s.slug} serviceTitle={s.title} /></div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

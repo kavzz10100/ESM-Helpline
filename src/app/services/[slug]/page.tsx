@@ -1,0 +1,539 @@
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  HeartHandshake,
+  HelpCircle,
+  Info,
+  Phone,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { getService, services } from "@/lib/services";
+import { Breadcrumbs, JsonLd } from "@/components/ui";
+import ServiceCard from "@/components/ServiceCard";
+import ServiceDocumentChecklist from "@/components/ServiceDocumentChecklist";
+import RequestForm from "@/components/RequestForm";
+import { breadcrumbLd, faqLd, serviceLd, webPageLd } from "@/lib/jsonld";
+import { site } from "@/lib/site";
+
+type P = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const s = getService((await params).slug);
+  if (!s) return {};
+  const url = `/services/${s.slug}`;
+  return {
+    title: s.metaTitle,
+    description: s.metaDescription,
+    keywords: s.keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: s.metaTitle,
+      description: s.metaDescription,
+      images: [
+        {
+          url: s.image,
+          width: 1200,
+          height: 630,
+          alt: s.title,
+        },
+      ],
+    },
+  };
+}
+
+export default async function ServicePage({ params }: P) {
+  const s = getService((await params).slug);
+  if (!s) notFound();
+
+  const related = s.related
+    .map((r) => getService(r))
+    .filter(Boolean) as typeof services;
+
+  return (
+    <div className="bg-[#FAF8F5]">
+      {/* Breadcrumb Navigation */}
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Services", href: "/services" },
+          { name: s.shortTitle },
+        ]}
+      />
+
+      {/* A. Hero Section with Service-Specific Imagery */}
+      <header className="relative w-full overflow-hidden bg-[#142010] text-white">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={s.image}
+            alt={`${s.title} banner showing armed forces documentation`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-40 brightness-95"
+          />
+          {/* Gradients ensuring high text contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#142010] via-black/40 to-transparent pointer-events-none" />
+        </div>
+
+        <div className="container-x relative z-10 py-12 sm:py-16 lg:py-20">
+          <div className="max-w-3xl">
+            {/* Category and Verification pill */}
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="rounded-full bg-[#D49B28] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-black shadow-md">
+                {s.category} Assistance
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 backdrop-blur-md px-3.5 py-1 text-xs font-semibold text-white/95">
+                <Sparkles className="h-3 w-3 text-brass-300" />
+                100% Free Welfare Guidance
+              </span>
+            </div>
+
+            {/* H1 Heading */}
+            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-4xl lg:text-5xl">
+              {s.title}
+            </h1>
+
+            {/* Short Explanation */}
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-100 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+              {s.summary}
+            </p>
+
+            {/* Dual CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#request-assistance"
+                className="btn-glossy w-full sm:w-auto px-7 py-3 text-base font-bold shadow-xl text-center"
+              >
+                Request Assistance
+              </a>
+              <a
+                href="#process-steps"
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/40 bg-black/40 px-6 py-3 text-base font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white shadow-md no-underline text-center"
+              >
+                Learn About the Process
+              </a>
+            </div>
+
+            {/* Helpful Notice Pill */}
+            <div className="mt-6 flex items-center gap-2 text-xs sm:text-sm text-gray-200">
+              <Shield className="h-4 w-4 text-brass-300 shrink-0" />
+              <span>Independent veteran guidance • Official decisions rest with competent defence authorities</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Article */}
+      <article className="container-x py-10 sm:py-14 lg:py-16 space-y-12 sm:space-y-16">
+        
+        {/* B. Introduction & Purpose */}
+        <section aria-labelledby="intro-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
+          <div className="max-w-3xl">
+            <span className="chip">Overview &amp; Context</span>
+            <h2 id="intro-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              Understanding {s.shortTitle} for Defence Beneficiaries
+            </h2>
+            <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">
+              {s.introduction.map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* C. Eligibility / Who Needs This Service */}
+        <section aria-labelledby="eligibility-heading" className="space-y-6">
+          <div>
+            <span className="chip">Eligibility Criteria</span>
+            <h2 id="eligibility-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              Who Needs This Service &amp; Qualifying Beneficiaries
+            </h2>
+            <p className="mt-2 text-base text-muted max-w-2xl">
+              Check who is eligible to apply and the conditions under which this assistance is typically required.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Who This is For */}
+            <div className="rounded-2xl border border-brand-100 bg-white p-6 sm:p-7 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+                <h3 className="text-xl font-bold text-ink">Eligible Beneficiaries</h3>
+              </div>
+              <ul className="space-y-3">
+                {s.whoFor.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-base text-ink">
+                    <span className="h-2 w-2 rounded-full bg-brand-700 mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Qualifying Conditions */}
+            <div className="rounded-2xl border border-brand-100 bg-white p-6 sm:p-7 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brass-50 text-brass-700">
+                  <Info className="h-5 w-5" />
+                </div>
+                <h3 className="text-xl font-bold text-ink">Conditions &amp; Requirements</h3>
+              </div>
+              <ul className="space-y-3">
+                {s.eligibility.map((cond, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-base text-ink">
+                    <span className="h-2 w-2 rounded-full bg-brass-600 mt-2 shrink-0" />
+                    <span>{cond}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* D. Documents Required (Structured Checklist) */}
+        <section id="documents" aria-labelledby="documents-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
+          <div className="max-w-3xl mb-8">
+            <span className="chip">Documentation Guide</span>
+            <h2 id="documents-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              Structured Documents Checklist
+            </h2>
+            <p className="mt-2 text-base text-muted">
+              We have categorized all necessary documents into three distinct groups. Review what the official authorities require, additional documents for special cases, and what our helpline needs to guide you.
+            </p>
+          </div>
+
+          <ServiceDocumentChecklist documents={s.documents} serviceTitle={s.title} />
+
+          <p className="mt-6 text-xs sm:text-sm text-muted">
+            * Note: Requirements can vary slightly by military arm (Army, Navy, Air Force) and individual Record Office regulations. Confirm specific forms with the authority handling your case.
+          </p>
+        </section>
+
+        {/* E. Step-by-Step Process */}
+        <section id="process-steps" aria-labelledby="steps-heading" className="space-y-6">
+          <div>
+            <span className="chip">Application Workflow</span>
+            <h2 id="steps-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              Step-by-Step Process: From Preparation to Follow-Up
+            </h2>
+            <p className="mt-2 text-base text-muted max-w-2xl">
+              A transparent, sequential guide to navigating official portals, submitting verification, and following up on status.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {s.steps.map((st, i) => (
+              <div
+                key={st.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-brand-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-card"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-800 text-sm font-bold text-white">
+                      0{i + 1}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-brass-700 bg-brass-50 px-2.5 py-1 rounded-full">
+                      Step {i + 1}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-ink">{st.title}</h3>
+                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted">
+                    {st.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* F. Common Problems & Practical Solutions */}
+        {s.commonProblems && s.commonProblems.length > 0 && (
+          <section aria-labelledby="problems-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
+            <div className="max-w-3xl mb-8">
+              <span className="chip">Troubleshooting &amp; FAQs</span>
+              <h2 id="problems-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+                Common Difficulties &amp; How Our Assistance Helps
+              </h2>
+              <p className="mt-2 text-base text-muted">
+                Veterans and families frequently encounter technical and procedural roadblocks. Here is what typically causes delays and how to resolve them.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {s.commonProblems.map((prob, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-brand-100 bg-paper p-5 sm:p-6 space-y-3"
+                >
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="h-5 w-5 shrink-0 text-alert-700 mt-1" aria-hidden="true" />
+                    <h3 className="text-lg font-bold text-ink">{prob.issue}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted">
+                    <strong>The Difficulty:</strong> {prob.explanation}
+                  </p>
+                  <div className="rounded-xl border border-brand-200 bg-brand-50/70 p-3.5 text-sm leading-relaxed text-ink">
+                    <strong className="text-brand-900 block font-semibold mb-1">
+                      Recommended Next Step / Helpline Assistance:
+                    </strong>
+                    {prob.solution}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* G. How Our Helpline Helps */}
+        <section aria-labelledby="helpline-heading" className="rounded-3xl border border-brand-100 bg-brand-900 text-white p-6 sm:p-8 lg:p-10 shadow-lift">
+          <div className="max-w-3xl mb-6">
+            <span className="inline-block rounded-full bg-brass-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-black">
+              Volunteer Guidance
+            </span>
+            <h2 id="helpline-heading" className="mt-3 text-white font-serif text-2xl sm:text-3xl font-bold">
+              How ESM Helpline Supports You
+            </h2>
+            <p className="mt-2 text-base text-paper/85">
+              We provide free, compassionate, and step-by-step assistance to make official documentation accessible for all veterans and Veer Naris.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {s.helplineHelp.map((help, idx) => (
+              <div
+                key={idx}
+                className="flex items-start gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm"
+              >
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
+                <p className="text-sm sm:text-base text-paper/95 leading-relaxed font-medium">
+                  {help}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-white/20 bg-black/30 p-4 text-xs sm:text-sm text-paper/80">
+            <strong>Important Principle:</strong> ESM Helpline does not charge any fee. We do not approve, sanction, or expedite government cases. Official determinations are made solely by the authorized government portals and Record Offices.
+          </div>
+        </section>
+
+        {/* H. Official Resources & Portals */}
+        <section aria-labelledby="resources-heading" className="space-y-6">
+          <div>
+            <span className="chip">Verified Government Portals</span>
+            <h2 id="resources-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              Official Portals, Application Links &amp; References
+            </h2>
+            <p className="mt-2 text-base text-muted max-w-2xl">
+              Only rely on authentic, government-hosted websites. Here are the direct authorized portals for this service.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {s.officialLinks.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-brand-100 bg-white p-5 shadow-sm transition-all hover:border-brand-700 hover:shadow-card no-underline"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md">
+                      Official Portal
+                    </span>
+                    <ExternalLink className="h-4 w-4 text-muted group-hover:text-brand-800 transition-colors" />
+                  </div>
+                  <h3 className="text-base font-bold text-ink group-hover:text-brand-800 transition-colors">
+                    {link.label}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {link.note}
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-brand-100 text-xs font-semibold text-brand-800 flex items-center gap-1 group-hover:underline">
+                  Visit Official Website <ArrowRight className="h-3.5 w-3.5" />
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* I. Frequently Asked Questions (6–10 FAQs) */}
+        <section id="faqs" aria-labelledby="faqs-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
+          <div className="max-w-3xl mb-8">
+            <span className="chip">Search Intent &amp; Answers</span>
+            <h2 id="faqs-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              Frequently Asked Questions About {s.shortTitle}
+            </h2>
+            <p className="mt-2 text-base text-muted">
+              Clear, factual answers to the most common questions asked by defence pensioners, Veer Naris, and family members.
+            </p>
+          </div>
+
+          <div className="space-y-3.5">
+            {s.faqs.map((faq, idx) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl border border-brand-100 bg-paper p-5 open:bg-white open:shadow-sm sm:px-6 transition-all"
+              >
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base sm:text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-start gap-2.5">
+                    <HelpCircle className="h-5 w-5 shrink-0 text-brand-700 mt-1" aria-hidden="true" />
+                    <span>{faq.q}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl leading-none text-brass-700 transition-transform group-open:rotate-45 shrink-0"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="mt-3 pt-3 border-t border-brand-100/60 pl-7 text-sm sm:text-base leading-relaxed text-muted">
+                  {faq.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* J. Related Services */}
+        {related.length > 0 && (
+          <section aria-labelledby="related-heading" className="space-y-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="chip">Connected Welfare Services</span>
+                <h2 id="related-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+                  Related Welfare Services
+                </h2>
+                <p className="mt-1 text-base text-muted">
+                  Explore other related pension and record guides that frequently apply to your situation.
+                </p>
+              </div>
+              <Link href="/services" className="btn btn-outline btn-sm shrink-0">
+                View all services
+              </Link>
+            </div>
+
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((rel) => (
+                <ServiceCard key={rel.slug} s={rel} />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* K. Final CTA: Embedded Request Assistance Form */}
+        <section
+          id="request-assistance"
+          aria-labelledby="cta-heading"
+          className="rounded-3xl border-2 border-brand-700 bg-white p-6 sm:p-8 lg:p-12 shadow-lift"
+        >
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="chip">Direct Assistance</span>
+              <h2 id="cta-heading" className="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                Need Guidance with {s.shortTitle}?
+              </h2>
+              <p className="text-base leading-relaxed text-muted">
+                Complete this simple request form to connect with an experienced veteran volunteer. We will review your query and contact you with clear, step-by-step guidance.
+              </p>
+
+              <div className="rounded-2xl border border-brand-100 bg-brand-50/60 p-4 space-y-2.5 text-sm text-ink">
+                <div className="flex items-center gap-2 font-semibold text-brand-900">
+                  <ShieldCheck className="h-4 w-4 text-brand-700" />
+                  <span>Our Commitment to You</span>
+                </div>
+                <p className="text-xs text-muted leading-relaxed">
+                  • 100% Free Service — we never charge fees or commissions.<br />
+                  • We never ask for bank passwords, ATM PINs, or Aadhaar OTPs.<br />
+                  • Dedicated guidance for elderly pensioners and Veer Naris.
+                </p>
+              </div>
+
+              {site.contact.email && (
+                <div className="pt-2 text-sm text-muted">
+                  <span>Prefer email? Write directly to </span>
+                  <a href={`mailto:${site.contact.email}`} className="font-semibold text-brand-800 underline">
+                    {site.contact.email}
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-7 rounded-2xl border border-brand-100 bg-paper p-5 sm:p-7 shadow-sm">
+              <h3 className="text-lg font-bold text-ink mb-1">
+                Submit an Assistance Request for {s.shortTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted mb-5">
+                Fill out your details below. You will receive an official request ID to track progress.
+              </p>
+              <RequestForm serviceSlug={s.slug} serviceTitle={s.title} />
+            </div>
+          </div>
+        </section>
+
+        {/* Independent Disclaimer */}
+        <aside role="note" className="rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm leading-relaxed text-brand-900 sm:p-6">
+          <div className="flex items-start gap-3">
+            <ShieldAlert className="h-5 w-5 shrink-0 text-brand-700 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-bold text-base text-brand-900">
+                Independent Welfare Assistance Service — Not a Government Office
+              </p>
+              <p className="mt-1 text-muted text-xs sm:text-sm leading-relaxed">
+                ESM Helpline is an independent volunteer welfare initiative for Indian Ex-Servicemen and their families. We provide educational guidance, document review, and procedural clarity. We are not affiliated with the Ministry of Defence, Indian Armed Forces, PCDA, SPARSH, or ECHS. All administrative actions, sanctions, and final approvals are decided exclusively by the competent official authorities.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </article>
+
+      {/* Structured Data: Breadcrumb, Service, FAQ & WebPage */}
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: s.shortTitle, path: `/services/${s.slug}` },
+          ]),
+          faqLd(s.faqs),
+          serviceLd(s),
+          webPageLd({
+            name: s.title,
+            description: s.metaDescription,
+            path: `/services/${s.slug}`,
+            breadcrumbs: [
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+              { name: s.shortTitle, path: `/services/${s.slug}` },
+            ],
+          }),
+        ]}
+      />
+    </div>
+  );
+}

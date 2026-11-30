@@ -1,0 +1,78 @@
+import { NextResponse } from "next/server";
+import { loginUserWithPassword, loginUserWithOtp, createUserToken, USER_COOKIE_NAME } from "@/lib/userAuth";
+
+export const runtime = "nodejs";
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    const { identifier, password, otp, mode } = body;
+
+    if (!identifier) {
+      return NextResponse.json(
+        { success: false, error: "Please provide your email address or 10-digit mobile number." },
+        { status: 400 }
+      );
+    }
+
+    let result;
+    if (mode === "otp" || (!password && otp)) {
+      if (!otp) {
+        return NextResponse.json(
+          { success: false, error: "Please enter the 6-digit verification code." },
+          { status: 400 }
+        );
+      }
+      result = loginUserWithOtp(identifier, otp);
+    } else {
+      if (!password) {
+        return NextResponse.json(
+          { success: false, error: "Please enter your password." },
+          { status: 400 }
+        );
+      }
+      result = loginUserWithPassword(identifier, password);
+    }
+
+    if (!result.success || !result.user) {
+      return NextResponse.json(
+        { success: false, error: result.error || "Authentication failed. Please check your credentials." },
+        { status: 401 }
+      );
+    }
+
+    const token = createUserToken({
+      id: result.user.id,
+      name: result.user.name,
+      email: result.user.email,
+      mobile: result.user.mobile,
+    });
+
+    const res = NextResponse.json({
+      success: true,
+      user: {
+        id: result.user.id,
+        name: result.user.name,
+        email: result.user.email,
+        mobile: result.user.mobile,
+      },
+    });
+
+    res.cookies.set({
+      name: USER_COOKIE_NAME,
+      value: token,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 30 * 24 * 60 * 60,
+      path: "/",
+    });
+
+    return res;
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "An unexpected error occurred during login." },
+      { status: 500 }
+    );
+  }
+}

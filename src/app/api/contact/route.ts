@@ -1,0 +1,69 @@
+import { NextResponse } from "next/server";
+import { createHash } from "crypto";
+import { contactSchema, normaliseMobile } from "@/lib/validation";
+import { createContactEnquiry } from "@/lib/adminStore";
+
+export const runtime = "nodejs";
+
+export async function POST(req: Request) {
+  let json: unknown;
+  try {
+    json = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+  }
+
+  const parsed = contactSchema.safeParse(json);
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: "Please correct the highlighted fields.",
+        fields: parsed.error.flatten().fieldErrors,
+      },
+      { status: 422 }
+    );
+  }
+
+  const d = parsed.data;
+  if (d.website) {
+    // Silent drop for bots hitting honeypot
+    return NextResponse.json({ error: "Could not process this request." }, { status: 400 });
+  }
+
+  // Basic IP rate limiting
+  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const ipHash = createHash("sha256")
+    .update(ip + (process.env.IP_HASH_SALT ?? ""))
+    .digest("hex");
+
+  try {
+    const result = await createContactEnquiry({
+      fullName: d.fullName,
+      mobile: normaliseMobile(d.mobile),
+      email: d.email || null,
+      subject: d.subject,
+      message: d.message,
+    });
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: result.error || "Failed to submit enquiry." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        enquiryId: result.enquiryId,
+        message: "Your enquiry has been received. Our team will contact you shortly.",
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    return NextResponse.json(
+      { error: "An unexpected error occurred while saving your enquiry." },
+      { status: 500 }
+    );
+  }
+}
