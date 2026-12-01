@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   description:
     "Learn how ESM Helpline collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    url: "/privacy",
+    title: "Privacy Policy | ESM Helpline",
+    description:
+      "Learn how ESM Helpline collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Privacy Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | ESM Helpline",
+    description:
+      "Learn how ESM Helpline collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function Privacy() {

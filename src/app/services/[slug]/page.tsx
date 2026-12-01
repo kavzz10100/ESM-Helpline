@@ -5,12 +5,16 @@ import type { Metadata } from "next";
 import {
   AlertCircle,
   ArrowRight,
+  Calendar,
   CheckCircle2,
+  Clock,
   ExternalLink,
+  FileCheck,
   FileText,
   HeartHandshake,
   HelpCircle,
   Info,
+  MessageSquare,
   Phone,
   Shield,
   ShieldAlert,
@@ -131,6 +135,14 @@ export default async function ServicePage({ params }: P) {
               >
                 Learn About the Process
               </a>
+              {s.slug === "echs-card" && (
+                <Link
+                  href="/echs-locator"
+                  className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-brass-400/70 bg-brand-900/80 px-5 py-3 text-base font-semibold text-brass-200 backdrop-blur-md transition-all hover:bg-brand-800 shadow-md no-underline text-center"
+                >
+                  ECHS Polyclinic &amp; Hospital Locator
+                </Link>
+              )}
             </div>
 
             {/* Helpful Notice Pill */}
@@ -145,41 +157,52 @@ export default async function ServicePage({ params }: P) {
       {/* Main Content Article */}
       <article className="container-x py-10 sm:py-14 lg:py-16 space-y-12 sm:space-y-16">
         
-        {/* B. Introduction & Purpose */}
+        {/* B. What This Service Means */}
         <section aria-labelledby="intro-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
           <div className="max-w-3xl">
-            <span className="chip">Overview &amp; Context</span>
+            <span className="chip">Service Definition</span>
             <h2 id="intro-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
-              Understanding {s.shortTitle} for Defence Beneficiaries
+              What This Service Means for Defence Beneficiaries
             </h2>
             <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">
               {s.introduction.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
+            {s.overview && s.overview.length > 0 && (
+              <div className="mt-6 rounded-2xl border border-brand-100 bg-brand-50/50 p-5 text-sm sm:text-base text-ink space-y-2">
+                <div className="flex items-center gap-2 font-bold text-brand-900">
+                  <Info className="h-4 w-4 text-brand-700 shrink-0" />
+                  <span>Key Policy Context</span>
+                </div>
+                {s.overview.map((ov, i) => (
+                  <p key={i} className="text-muted leading-relaxed">{ov}</p>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
-        {/* C. Eligibility / Who Needs This Service */}
+        {/* C. Who May Need This Service & When It Is Required */}
         <section aria-labelledby="eligibility-heading" className="space-y-6">
           <div>
-            <span className="chip">Eligibility Criteria</span>
+            <span className="chip">Target Beneficiaries &amp; Timelines</span>
             <h2 id="eligibility-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
-              Who Needs This Service &amp; Qualifying Beneficiaries
+              Who Needs This Service &amp; When It Is Required
             </h2>
             <p className="mt-2 text-base text-muted max-w-2xl">
-              Check who is eligible to apply and the conditions under which this assistance is typically required.
+              Verify who qualifies for this welfare assistance and the specific life events or official deadlines when action is required.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* Who This is For */}
+          <div className="grid gap-6 lg:grid-cols-3">
+            {/* 1. Who May Need This */}
             <div className="rounded-2xl border border-brand-100 bg-white p-6 sm:p-7 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-bold text-ink">Eligible Beneficiaries</h3>
+                <h3 className="text-xl font-bold text-ink">Who May Need This</h3>
               </div>
               <ul className="space-y-3">
                 {s.whoFor.map((item, idx) => (
@@ -191,13 +214,35 @@ export default async function ServicePage({ params }: P) {
               </ul>
             </div>
 
-            {/* Qualifying Conditions */}
+            {/* 2. When This Service is Required */}
+            <div className="rounded-2xl border border-brand-100 bg-white p-6 sm:p-7 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-800">
+                  <Calendar className="h-5 w-5" />
+                </div>
+                <h3 className="text-xl font-bold text-ink">When It Is Required</h3>
+              </div>
+              <ul className="space-y-3">
+                {(s.whenRequired || [
+                  "Upon formal occurrence of the military or life milestone.",
+                  "When updating details on SPARSH, Record Office, or ECHS.",
+                  "To resolve delays or discrepancies in monthly pension or healthcare benefits.",
+                ]).map((timing, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-base text-ink">
+                    <span className="h-2 w-2 rounded-full bg-amber-600 mt-2 shrink-0" />
+                    <span>{timing}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 3. Official Qualifying Criteria */}
             <div className="rounded-2xl border border-brand-100 bg-white p-6 sm:p-7 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brass-50 text-brass-700">
                   <Info className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-bold text-ink">Conditions &amp; Requirements</h3>
+                <h3 className="text-xl font-bold text-ink">Official Eligibility</h3>
               </div>
               <ul className="space-y-3">
                 {s.eligibility.map((cond, idx) => (
@@ -211,16 +256,24 @@ export default async function ServicePage({ params }: P) {
           </div>
         </section>
 
-        {/* D. Documents Required (Structured Checklist) */}
+        {/* D. Documents Required (Separating Mandatory vs Conditional) */}
         <section id="documents" aria-labelledby="documents-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
-          <div className="max-w-3xl mb-8">
-            <span className="chip">Documentation Guide</span>
-            <h2 id="documents-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
-              Structured Documents Checklist
-            </h2>
-            <p className="mt-2 text-base text-muted">
-              We have categorized all necessary documents into three distinct groups. Review what the official authorities require, additional documents for special cases, and what our helpline needs to guide you.
-            </p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
+            <div className="max-w-2xl">
+              <span className="chip">Documentation Guide</span>
+              <h2 id="documents-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+                Documents Required: Mandatory &amp; Conditional Checklist
+              </h2>
+              <p className="mt-2 text-base text-muted">
+                Official authorities strictly separate mandatory core records from conditional documents that apply only in specific situations. Check off records as you assemble your dossier.
+              </p>
+            </div>
+            <Link
+              href={`/document-checklist?service=${s.slug}`}
+              className="btn-glossy btn-sm shrink-0 whitespace-nowrap"
+            >
+              Print / Download PDF Checklist
+            </Link>
           </div>
 
           <ServiceDocumentChecklist documents={s.documents} serviceTitle={s.title} />
@@ -511,6 +564,20 @@ export default async function ServicePage({ params }: P) {
         </aside>
 
       </article>
+
+      {/* Floating / Sticky Quick Enquiry Button throughout each service page */}
+      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+        <a
+          href="#request-assistance"
+          className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brass-600 via-brass-500 to-brass-600 px-5 py-3 text-sm font-bold text-ink shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-lift focus:outline-none focus:ring-2 focus:ring-brass-400 focus:ring-offset-2 border border-brass-400/60 no-underline"
+          aria-label="Quick enquiry: request assistance for this service"
+        >
+          <MessageSquare className="h-4 w-4 text-ink" aria-hidden="true" />
+          <span className="hidden sm:inline">Request Guidance on {s.shortTitle}</span>
+          <span className="sm:hidden">Request Help</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </a>
+      </div>
 
       {/* Structured Data: Breadcrumb, Service, FAQ & WebPage */}
       <JsonLd

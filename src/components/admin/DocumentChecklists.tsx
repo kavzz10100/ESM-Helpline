@@ -1,234 +1,440 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
   FileCheck2,
   ExternalLink,
-  Shield,
-  AlertTriangle,
-  ChevronRight,
   BookOpen,
-  CheckCircle,
+  Plus,
+  Trash2,
+  Save,
+  RotateCcw,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
-
-interface ServiceDocGuide {
-  slug: string;
-  title: string;
-  officialAuthority: string;
-  officialPortal: string;
-  portalUrl: string;
-  expectedTurnaround: string;
-  requiredDocuments: string[];
-  officerProtocol: string[];
-}
-
-const serviceDocGuides: ServiceDocGuide[] = [
-  {
-    slug: "life-certificate",
-    title: "1. Annual Identification / Life Certificate (SPARSH DLC)",
-    officialAuthority: "Principal Controller of Defence Accounts (Pensions), Prayagraj & SPARSH",
-    officialPortal: "SPARSH Portal & Jeevan Pramaan",
-    portalUrl: "https://sparsh.defencepension.gov.in/",
-    expectedTurnaround: "Instant confirmation; 24-48 hrs for SPARSH portal sync",
-    requiredDocuments: [
-      "Original PPO Number or SPARSH 12-digit PPO Number",
-      "Pensioner Aadhaar Card (linked with bank account)",
-      "Bank Account Number & IFSC code where pension is credited",
-      "Active Mobile number registered with Aadhaar (for OTP)",
-      "Aadhaar Face RD app / Iris scanner for biometric authentication",
-    ],
-    officerProtocol: [
-      "Verify if veteran has migrated from legacy bank disbursement to SPARSH.",
-      "If Face RD fails with biometric mismatch, check if pensioner has updated biometrics at Aadhaar Enrolment Centre in the past 10 years.",
-      "Confirm SPARSH Disbursing Agency details before submission to prevent mismatched Pramaan ID generation.",
-      "Check portal 'Track Identification Status' after 48 hours to confirm validity till Nov of next calendar year.",
-    ],
-  },
-  {
-    slug: "death-report",
-    title: "2. Defence Pensioner Death Intimation & PPO Stoppage",
-    officialAuthority: "CPPC (Centralised Pension Processing Centre) & SPARSH Record Office",
-    officialPortal: "SPARSH Portal - Intimate Death Service",
-    portalUrl: "https://sparsh.defencepension.gov.in/",
-    expectedTurnaround: "Immediate pension stoppage; avoids excess pension recovery notices",
-    requiredDocuments: [
-      "Official Death Certificate issued by Municipal Corporation / Registrar of Births & Deaths",
-      "Original Pension Payment Order (PPO / e-PPO / Corrigendum PPO)",
-      "Discharge Book / Service Book copy with surviving spouse / NOK endorsement",
-      "Bank Passbook / statement of single/joint pension account showing account details",
-      "Aadhaar & PAN card copy of the surviving spouse / reporting Next-of-Kin",
-    ],
-    officerProtocol: [
-      "URGENT: Advise NOK to notify the home bank branch in writing immediately with a copy of the death certificate to prevent excess credit.",
-      "Excess pension credited after death must be refunded to avoid audit recovery from future family pension arrears.",
-      "Obtain an official receipt/acknowledgement from the bank manager for the death intimation.",
-      "Proceed immediately to initiate Form 14 for Family Pension endorsement.",
-    ],
-  },
-  {
-    slug: "initiate-family-pension",
-    title: "3. Family Pension Initiation & SPARSH Claim Filing",
-    officialAuthority: "PCDA (P) Prayagraj / Record Office (Army / Navy / Air Force)",
-    officialPortal: "SPARSH PCDA Portal",
-    portalUrl: "https://pcdapension.nic.in/",
-    expectedTurnaround: "30 to 60 working days from date of verified Form 14 submission",
-    requiredDocuments: [
-      "Death Certificate of the deceased defence pensioner (original / notarised copy)",
-      "Form 14 duly completed & signed by surviving spouse with two witness attestations",
-      "Joint Bank Account passbook or individual account opened in spouse's name with SBI/PNB/Canara",
-      "Joint Photograph of deceased pensioner & spouse (certified by Gazetted Officer / Record Office)",
-      "Discharge Book with Joint Notification / endorsement sheet",
-      "Original PPO and Latest Pension Slip",
-      "Age proof of spouse (Aadhaar / Matriculation / Voter ID)",
-    ],
-    officerProtocol: [
-      "Verify whether the original PPO had Joint Notification for Family Pension. If yes, bank or SPARSH can initiate smoothly without fresh Record Office sanction.",
-      "If name of spouse in Aadhaar differs from Discharge Book, prepare an affidavit before filing Form 14 to avoid PCDA rejection.",
-      "Track submission on SPARSH under 'Track Status' using the token number generated.",
-    ],
-  },
-  {
-    slug: "name-dob-correction-nok",
-    title: "4. NOK Name / Date of Birth Correction in Service Records & PPO",
-    officialAuthority: "Respective Branch Record Office (e.g. ASC, AMC, Artillery, Signals, EME)",
-    officialPortal: "DESW & Service Record Offices",
-    portalUrl: "https://www.desw.gov.in/",
-    expectedTurnaround: "60 to 90 days for Part II Order promulgation & Corrigendum PPO",
-    requiredDocuments: [
-      "Ex-Serviceman Discharge Book (Original sheet showing Next-of-Kin column)",
-      "Class 10 / Matriculation certificate or Birth Certificate of spouse / children",
-      "Aadhaar Card, PAN Card, and Voter Identity Card of NOK",
-      "First Class Judicial Magistrate Affidavit in prescribed format declaring identity",
-      "Two leading newspaper publications (one English, one local vernacular) announcing name correction",
-      "Joint photographs signed by the veteran and spouse",
-    ],
-    officerProtocol: [
-      "Check whether name discrepancy is minor (spelling/initial) or major (complete name change).",
-      "Minor spelling mistakes require only an affidavit and school certificate.",
-      "Submit through the local Zila Sainik Welfare Office (ZSWO) or directly to the Officer-in-Charge, Records via registered post.",
-      "Ensure Part II Order is published by Record Office before applying for Corrigendum PPO to PCDA.",
-    ],
-  },
-  {
-    slug: "echs-card",
-    title: "5. New 64KB Smart Card Application for ECHS Medical Benefits",
-    officialAuthority: "Central Organisation ECHS (Ex-Servicemen Contributory Health Scheme), New Delhi",
-    officialPortal: "ECHS Online Smart Card Portal",
-    portalUrl: "https://echs.sourceinfosys.com/",
-    expectedTurnaround: "30 to 45 working days; temporary slip issued online immediately upon verification",
-    requiredDocuments: [
-      "Discharge Book / Service Certificate of Ex-Serviceman",
-      "Original Retirement PPO / SPARSH Pensioner PPO Copy",
-      "Military Receivable Order (MRO) challan / online payment receipt for 64KB card fee",
-      "Individual Aadhaar cards for Ex-Serviceman, spouse, and eligible dependents",
-      "Individual passport size photographs (white background) & digital signatures",
-      "Income Certificate for dependent parents / disabled children",
-    ],
-    officerProtocol: [
-      "Verify dependent eligibility: sons eligible up to age 26 or marriage/employment; daughters eligible until marriage.",
-      "Check whether veteran has 16KB/32KB legacy card needing replacement with 64KB chip card.",
-      "Once online application is approved by Station HQ, advise veteran to print the 'Temporary Slip' for immediate polyclinic & empanelled hospital treatment.",
-    ],
-  },
-];
+import type {
+  ChecklistDocumentItem,
+  ChecklistServiceKey,
+  ServiceChecklistConfig,
+} from "@/lib/checklistData";
 
 export function DocumentChecklists() {
-  const [selectedSlug, setSelectedSlug] = useState<string>("life-certificate");
-  const activeGuide = serviceDocGuides.find((g) => g.slug === selectedSlug) || serviceDocGuides[0];
+  const [checklists, setChecklists] = useState<ServiceChecklistConfig[]>([]);
+  const [selectedKey, setSelectedKey] = useState<ChecklistServiceKey>("life-certificate");
+  const [draft, setDraft] = useState<ServiceChecklistConfig | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const loadChecklists = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/checklists");
+      if (res.ok) {
+        const data = await res.json();
+        const list: ServiceChecklistConfig[] = data.checklists || [];
+        setChecklists(list);
+        const match = list.find((c) => c.key === selectedKey) || list[0];
+        if (match) setDraft(JSON.parse(JSON.stringify(match)));
+      }
+    } catch {
+      setStatusMsg({ type: "error", text: "Failed to load checklist configurations." });
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedKey]);
+
+  useEffect(() => {
+    loadChecklists();
+  }, [loadChecklists]);
+
+  const handleSelectService = (key: ChecklistServiceKey) => {
+    setSelectedKey(key);
+    setStatusMsg(null);
+    const match = checklists.find((c) => c.key === key);
+    if (match) setDraft(JSON.parse(JSON.stringify(match)));
+  };
+
+  const handleUpdateDoc = (
+    idx: number,
+    field: keyof ChecklistDocumentItem,
+    value: string
+  ) => {
+    if (!draft) return;
+    const nextDocs = [...draft.documents];
+    nextDocs[idx] = { ...nextDocs[idx], [field]: value };
+    setDraft({ ...draft, documents: nextDocs });
+  };
+
+  const handleAddDoc = () => {
+    if (!draft) return;
+    const newItem: ChecklistDocumentItem = {
+      id: `${draft.key}-${Date.now()}`,
+      name: "New Document Requirement",
+      description: "Brief explanation of what this document establishes.",
+      requirement: "conditional",
+      instructions: "Specify when and how the applicant should prepare this record.",
+      sourceLabel: draft.officialAuthority,
+      sourceUrl: draft.officialPortalUrl,
+    };
+    setDraft({ ...draft, documents: [...draft.documents, newItem] });
+  };
+
+  const handleDeleteDoc = (idx: number) => {
+    if (!draft) return;
+    setDraft({
+      ...draft,
+      documents: draft.documents.filter((_, i) => i !== idx),
+    });
+  };
+
+  const handleSave = async () => {
+    if (!draft) return;
+    setSaving(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/checklists", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          key: draft.key,
+          title: draft.title,
+          summary: draft.summary,
+          officialAuthority: draft.officialAuthority,
+          officialPortalLabel: draft.officialPortalLabel,
+          officialPortalUrl: draft.officialPortalUrl,
+          documents: draft.documents,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.checklist) {
+        setStatusMsg({
+          type: "success",
+          text: `Saved checklist changes for ${draft.shortTitle}. Live /document-checklist page updated.`,
+        });
+        setChecklists((prev) =>
+          prev.map((c) => (c.key === data.checklist.key ? data.checklist : c))
+        );
+        setDraft(JSON.parse(JSON.stringify(data.checklist)));
+      } else {
+        setStatusMsg({ type: "error", text: data.error || "Failed to save checklist." });
+      }
+    } catch {
+      setStatusMsg({ type: "error", text: "Network error while saving checklist." });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleReset = async () => {
+    if (!draft) return;
+    if (!confirm(`Reset "${draft.shortTitle}" checklist back to verified defaults?`)) {
+      return;
+    }
+    setSaving(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/checklists", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "reset", key: draft.key }),
+      });
+      const data = await res.json();
+      if (res.ok && data.checklist) {
+        setStatusMsg({
+          type: "success",
+          text: `Reset ${draft.shortTitle} checklist to default verified records.`,
+        });
+        setChecklists((prev) =>
+          prev.map((c) => (c.key === data.checklist.key ? data.checklist : c))
+        );
+        setDraft(JSON.parse(JSON.stringify(data.checklist)));
+      }
+    } catch {
+      setStatusMsg({ type: "error", text: "Failed to reset checklist." });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading && !draft) {
+    return (
+      <div className="p-8 rounded-xl bg-stone-900 border border-stone-800 text-center text-sm text-stone-400">
+        Loading data-driven document checklists...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="p-4 rounded-xl bg-stone-900 border border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-5 rounded-xl bg-stone-900 border border-stone-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-serif font-bold text-white flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-brass-400" />
-            <span>Service Document Verification & Compliance Manual</span>
+            <span>Dynamic Document Checklist Manager</span>
           </h2>
-          <p className="text-xs text-stone-300">
-            Standard operating procedures and required documentation for SPARSH, PCDA, and ECHS casework.
+          <p className="text-xs text-stone-300 mt-0.5">
+            Update document requirements, mandatory/conditional flags, instructions, and official source links without editing code.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] uppercase font-bold text-stone-400">Select Service:</span>
+        <div className="flex flex-wrap items-center gap-2.5">
           <select
-            value={selectedSlug}
-            onChange={(e) => setSelectedSlug(e.target.value)}
-            className="rounded-lg border border-stone-700 bg-stone-800 py-1.5 px-3 text-xs text-stone-100 focus:border-brass-500 focus:outline-none"
+            value={selectedKey}
+            onChange={(e) => handleSelectService(e.target.value as ChecklistServiceKey)}
+            aria-label="Select service checklist to manage"
+            className="rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs font-semibold text-stone-100 focus:border-brass-500 focus:outline-none"
           >
-            {serviceDocGuides.map((g) => (
-              <option key={g.slug} value={g.slug}>
-                {g.title}
+            {checklists.map((c) => (
+              <option key={c.key} value={c.key}>
+                {c.shortTitle} ({c.documents.length} items)
               </option>
             ))}
           </select>
+
+          <Link
+            href={`/document-checklist?service=${selectedKey}`}
+            target="_blank"
+            className="py-2 px-3 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1.5"
+          >
+            <span>Preview Live</span>
+            <ExternalLink className="h-3.5 w-3.5 text-brass-400" />
+          </Link>
         </div>
       </div>
 
-      {/* Guide Content Display */}
-      <div className="bg-stone-900 border border-stone-800 rounded-xl p-6 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-stone-800 pb-4">
-          <div>
-            <h3 className="text-lg font-serif font-bold text-white tracking-wide">
-              {activeGuide.title}
-            </h3>
-            <p className="text-xs text-brass-400 mt-1">
-              Sanctioning Authority: <strong className="text-stone-300">{activeGuide.officialAuthority}</strong>
-            </p>
-          </div>
-
-          <a
-            href={activeGuide.portalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-1.5 px-3.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-medium flex items-center gap-1.5 shrink-0 transition-colors"
+      {/* Feedback Banner */}
+      {statusMsg && (
+        <div
+          className={`flex items-center justify-between rounded-xl p-3.5 text-xs font-semibold border ${
+            statusMsg.type === "success"
+              ? "bg-emerald-950/70 border-emerald-700 text-emerald-200"
+              : "bg-red-950/70 border-red-700 text-red-200"
+          }`}
+        >
+          <span className="flex items-center gap-2">
+            {statusMsg.type === "success" ? (
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            ) : (
+              <AlertCircle className="h-4 w-4 text-red-400" />
+            )}
+            {statusMsg.text}
+          </span>
+          <button
+            type="button"
+            onClick={() => setStatusMsg(null)}
+            className="underline text-xs"
           >
-            <span>Open {activeGuide.officialPortal}</span>
-            <ExternalLink className="h-3.5 w-3.5 text-brass-400" />
-          </a>
+            Dismiss
+          </button>
         </div>
+      )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Required Documents */}
-          <div className="bg-stone-800/80 border border-stone-700 rounded-xl p-5 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-brass-400 flex items-center gap-1.5">
-              <FileCheck2 className="h-4 w-4" />
-              <span>Mandatory Documentation Checklist</span>
-            </h4>
-            <ul className="space-y-2 text-xs">
-              {activeGuide.requiredDocuments.map((doc, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-stone-200">
-                  <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{doc}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {draft && (
+        <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 sm:p-6 space-y-6">
+          {/* Metadata Fields */}
+          <div className="grid gap-4 sm:grid-cols-2 border-b border-stone-800 pb-5">
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+                Checklist Title
+              </label>
+              <input
+                type="text"
+                value={draft.title}
+                onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+              />
+            </div>
 
-          {/* Welfare Officer Protocols */}
-          <div className="bg-stone-800/80 border border-stone-700 rounded-xl p-5 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-brass-400 flex items-center gap-1.5">
-              <Shield className="h-4 w-4" />
-              <span>Helpline Coordinator Protocols</span>
-            </h4>
-            <ul className="space-y-2 text-xs">
-              {activeGuide.officerProtocol.map((proto, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-stone-200">
-                  <ChevronRight className="h-4 w-4 text-brass-400 shrink-0 mt-0.5" />
-                  <span>{proto}</span>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+                Applicable Official Authority
+              </label>
+              <input
+                type="text"
+                value={draft.officialAuthority}
+                onChange={(e) => setDraft({ ...draft, officialAuthority: e.target.value })}
+                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+              />
+            </div>
 
-            <div className="mt-4 pt-3 border-t border-stone-700/60 text-xs text-stone-400">
-              Expected Turnaround Time:{" "}
-              <strong className="text-stone-200">{activeGuide.expectedTurnaround}</strong>
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+                Official Portal Label
+              </label>
+              <input
+                type="text"
+                value={draft.officialPortalLabel}
+                onChange={(e) => setDraft({ ...draft, officialPortalLabel: e.target.value })}
+                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+                Official Portal URL
+              </label>
+              <input
+                type="url"
+                value={draft.officialPortalUrl}
+                onChange={(e) => setDraft({ ...draft, officialPortalUrl: e.target.value })}
+                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+                Summary Description
+              </label>
+              <textarea
+                rows={2}
+                value={draft.summary}
+                onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
+                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+              />
             </div>
           </div>
+
+          {/* Document Items Toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brass-400 flex items-center gap-2">
+              <FileCheck2 className="h-4 w-4" />
+              <span>Checklist Document Items ({draft.documents.length})</span>
+            </h3>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleAddDoc}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 px-3 py-1.5 text-xs font-bold text-stone-100"
+              >
+                <Plus className="h-3.5 w-3.5 text-brass-400" />
+                <span>Add Document Item</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800 px-3 py-1.5 text-xs font-bold text-red-200 disabled:opacity-50"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Reset Defaults</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-4 py-1.5 text-xs font-bold text-stone-950 disabled:opacity-50"
+              >
+                <Save className="h-3.5 w-3.5" />
+                <span>{saving ? "Saving..." : "Save Checklist"}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Editable Document Rows */}
+          <div className="space-y-4">
+            {draft.documents.map((doc, idx) => (
+              <div
+                key={doc.id}
+                className="rounded-xl border border-stone-700 bg-stone-800/70 p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-brass-400">
+                    Item #{idx + 1}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={doc.requirement}
+                      onChange={(e) => handleUpdateDoc(idx, "requirement", e.target.value)}
+                      className="rounded-lg border border-stone-600 bg-stone-900 px-2.5 py-1 text-xs font-bold text-white"
+                    >
+                      <option value="mandatory">Mandatory</option>
+                      <option value="conditional">Conditional</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteDoc(idx)}
+                      className="rounded-lg p-1.5 text-red-400 hover:bg-red-950/60"
+                      title="Remove document item"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                      Required Document Name
+                    </label>
+                    <input
+                      type="text"
+                      value={doc.name}
+                      onChange={(e) => handleUpdateDoc(idx, "name", e.target.value)}
+                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={doc.description}
+                      onChange={(e) => handleUpdateDoc(idx, "description", e.target.value)}
+                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                      Additional Instructions
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={doc.instructions}
+                      onChange={(e) => handleUpdateDoc(idx, "instructions", e.target.value)}
+                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                      Official Source Reference
+                    </label>
+                    <input
+                      type="text"
+                      value={doc.sourceLabel}
+                      onChange={(e) => handleUpdateDoc(idx, "sourceLabel", e.target.value)}
+                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                      Official Source URL
+                    </label>
+                    <input
+                      type="url"
+                      value={doc.sourceUrl}
+                      onChange={(e) => handleUpdateDoc(idx, "sourceUrl", e.target.value)}
+                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

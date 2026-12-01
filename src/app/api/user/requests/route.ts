@@ -38,7 +38,20 @@ export async function GET(req: Request) {
     serviceDistribution[serviceTitle] = (serviceDistribution[serviceTitle] || 0) + 1;
 
     return {
-      ...r,
+      id: r.id,
+      request_id: r.request_id,
+      service_slug: r.service_slug,
+      full_name: r.full_name,
+      relationship: r.relationship,
+      location: r.location,
+      preferred_contact: r.preferred_contact,
+      preferred_language: r.preferred_language,
+      message: r.message,
+      status: r.status,
+      public_note: r.public_note,
+      assigned_to: r.assigned_to ? "Assigned (Veteran Coordinator)" : null,
+      created_at: r.created_at,
+      updated_at: r.updated_at,
       serviceTitle,
       serviceCategory: svc?.category || "Welfare Support",
     };

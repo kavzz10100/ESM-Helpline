@@ -39,9 +39,10 @@ export default function ServicesPage() {
         />
         <div className="mt-12">{independentNotice}</div>
       </div>
-      <CtaBand title="Ready to get started?" text="Pick a service above, or send us a general request and we will point you to the right office.">
-        <Link href="/request" className="btn btn-brass">Request assistance</Link>
-        <Link href="/contact" className="btn btn-ghost">Contact us</Link>
+      <CtaBand title="Ready to get started?" text="Pick a service above, locate ECHS clinics & hospitals, generate a printable PDF document checklist, or send us a request for guidance.">
+        <Link href="/echs-locator" className="btn btn-brass">ECHS Polyclinic Locator</Link>
+        <Link href="/document-checklist" className="btn btn-ghost">Document Checklist</Link>
+        <Link href="/request" className="btn btn-ghost">Request assistance</Link>
       </CtaBand>
       <JsonLd
         data={[

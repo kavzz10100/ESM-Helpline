@@ -61,7 +61,7 @@ export default function ServicePageExperience({
         <div className="absolute inset-0 z-0 bg-[#1E2E14]">
           <Image
             src="/service.png"
-            alt="Hero background banner"
+            alt=""
             fill
             priority
             sizes="100vw"
@@ -131,12 +131,18 @@ export default function ServicePageExperience({
                   {stat.value}
                 </dd>
 
-                {/* Overlapping small round avatars for the first card */}
+                {/* Overlapping local service-branch emblems (avoids external unoptimized image requests) */}
                 {stat.showAvatars && (
-                  <div className="flex -space-x-2 overflow-hidden py-1">
-                    <img className="inline-block h-7 w-7 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces" alt="Veteran profile" />
-                    <img className="inline-block h-7 w-7 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces" alt="Veteran profile" />
-                    <img className="inline-block h-7 w-7 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=faces" alt="Veteran profile" />
+                  <div className="flex -space-x-2 overflow-hidden py-1" aria-hidden="true">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-800 text-[10px] font-bold text-brass-300 ring-2 ring-white">
+                      IA
+                    </span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brass-600 text-[10px] font-bold text-white ring-2 ring-white">
+                      IN
+                    </span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white ring-2 ring-white">
+                      IAF
+                    </span>
                   </div>
                 )}
               </div>

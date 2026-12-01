@@ -1,9 +1,19 @@
 import { NextResponse } from "next/server";
 import { loginUserWithPassword, loginUserWithOtp, createUserToken, USER_COOKIE_NAME } from "@/lib/userAuth";
+import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const clientIp = getClientIp(req);
+  const rl = checkRateLimit("user-login", clientIp, {
+    maxRequests: 15,
+    windowMs: 15 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return rateLimitExceededResponse(rl.retryAfterSeconds);
+  }
+
   try {
     const body = await req.json();
     const { identifier, password, otp, mode } = body;

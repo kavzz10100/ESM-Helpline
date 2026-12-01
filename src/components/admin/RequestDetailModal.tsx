@@ -73,12 +73,13 @@ const serviceChecklists: Record<string, string[]> = {
 };
 
 const statusLabels: Record<string, string> = {
-  received: "New Request",
-  in_review: "Under Review",
-  awaiting_documents: "Information / Documents Required",
-  in_progress: "In Progress (Processing)",
-  completed: "Completed",
-  closed: "Closed / Rejected",
+  received: "1. Request Received",
+  in_review: "2. Under Review",
+  volunteer_assigned: "3. Volunteer Assigned",
+  awaiting_documents: "4. Additional Information Required",
+  in_progress: "5. Guidance In Progress",
+  completed: "6. Guidance Provided",
+  closed: "7. Request Closed",
 };
 
 export function RequestDetailModal({
@@ -89,6 +90,11 @@ export function RequestDetailModal({
   onUpdated,
 }: RequestDetailModalProps) {
   const [status, setStatus] = useState<ServiceRequestRecord["status"]>(request.status);
+  const [priority, setPriority] = useState<NonNullable<ServiceRequestRecord["priority"]>>(
+    request.priority || "normal"
+  );
+  const [followUpDate, setFollowUpDate] = useState(request.follow_up_date || "");
+  const [followUpNote, setFollowUpNote] = useState(request.follow_up_note || "");
   const [publicNote, setPublicNote] = useState(request.public_note || "");
   const [internalNotes, setInternalNotes] = useState(request.internal_notes || "");
   const [assignedTo, setAssignedTo] = useState(request.assigned_to || "");
@@ -125,6 +131,9 @@ export function RequestDetailModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           status,
+          priority,
+          follow_up_date: followUpDate.trim() || null,
+          follow_up_note: followUpNote.trim() || null,
           public_note: publicNote.trim() || null,
           internal_notes: internalNotes.trim() || null,
           assigned_to: assignedTo.trim() || null,
@@ -356,42 +365,104 @@ export function RequestDetailModal({
               <span>Update Case Status & Official Notes</span>
             </h4>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label htmlFor="req-modal-status" className="block text-xs font-semibold text-stone-300 mb-1">
                   Workflow Status Stage
                 </label>
                 <select
+                  id="req-modal-status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ServiceRequestRecord["status"])}
                   className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2.5 px-3 text-sm text-stone-100 focus:border-brass-500 focus:outline-none"
                 >
-                  <option value="received">New Request (Received)</option>
-                  <option value="in_review">Under Review (Checking Documents)</option>
-                  <option value="awaiting_documents">Information / Documents Required</option>
-                  <option value="in_progress">In Progress (Record Office / SPARSH Action)</option>
-                  <option value="completed">Completed (Successfully Resolved)</option>
-                  <option value="closed">Closed / Ineligible</option>
+                  <option value="received">1. Request Received</option>
+                  <option value="in_review">2. Under Review</option>
+                  <option value="volunteer_assigned">3. Volunteer Assigned</option>
+                  <option value="awaiting_documents">4. Additional Information Required</option>
+                  <option value="in_progress">5. Guidance In Progress</option>
+                  <option value="completed">6. Guidance Provided</option>
+                  <option value="closed">7. Request Closed</option>
                 </select>
                 <p className="text-[11px] text-stone-400 mt-1">
-                  Changing status dispatches an automated notification email/log to the customer.
+                  Changing status notifies the veteran via configured channels.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
-                  Assigned Welfare Coordinator
+                <label htmlFor="req-modal-priority" className="block text-xs font-semibold text-stone-300 mb-1">
+                  Case Priority
+                </label>
+                <select
+                  id="req-modal-priority"
+                  value={priority}
+                  onChange={(e) =>
+                    setPriority(e.target.value as NonNullable<ServiceRequestRecord["priority"]>)
+                  }
+                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2.5 px-3 text-sm text-stone-100 focus:border-brass-500 focus:outline-none"
+                >
+                  <option value="low">Low Priority</option>
+                  <option value="normal">Normal Priority</option>
+                  <option value="high">High Priority (Senior / Veer Nari)</option>
+                  <option value="urgent">Urgent (Pension Stopped / Medical)</option>
+                </select>
+                <p className="text-[11px] text-stone-400 mt-1">
+                  Prioritize urgent pension stoppage or Veer Nari claims.
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="req-modal-assignee" className="block text-xs font-semibold text-stone-300 mb-1">
+                  Assigned Volunteer / Coordinator
                 </label>
                 <input
+                  id="req-modal-assignee"
                   type="text"
+                  list="volunteer-presets"
                   value={assignedTo}
                   onChange={(e) => setAssignedTo(e.target.value)}
                   placeholder="e.g. Welfare Support Officer"
                   className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2.5 px-3 text-sm text-stone-100 focus:border-brass-500 focus:outline-none"
                 />
+                <datalist id="volunteer-presets">
+                  <option value="Welfare Support Officer" />
+                  <option value="SPARSH Liaison Desk" />
+                  <option value="ECHS Polyclinic Coordinator" />
+                  <option value="ESM Helpline Administrator" />
+                </datalist>
                 <p className="text-[11px] text-stone-400 mt-1">
-                  Designate the primary case officer handling this application.
+                  Designate the volunteer or officer handling this case.
                 </p>
+              </div>
+            </div>
+
+            {/* Follow-up Reminder Controls */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-stone-700/60">
+              <div>
+                <label htmlFor="req-modal-followup-date" className="block text-xs font-semibold text-stone-300 mb-1">
+                  Follow-Up Reminder Date (Optional)
+                </label>
+                <input
+                  id="req-modal-followup-date"
+                  type="date"
+                  value={followUpDate}
+                  onChange={(e) => setFollowUpDate(e.target.value)}
+                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2 px-3 text-xs text-stone-100 focus:border-brass-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="req-modal-followup-note" className="block text-xs font-semibold text-stone-300 mb-1">
+                  Follow-Up Action Reminder Note
+                </label>
+                <input
+                  id="req-modal-followup-note"
+                  type="text"
+                  value={followUpNote}
+                  onChange={(e) => setFollowUpNote(e.target.value)}
+                  placeholder="e.g. Confirm Jeevan Pramaan SMS update on SPARSH"
+                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2 px-3 text-xs text-stone-100 focus:border-brass-500 focus:outline-none placeholder-stone-500"
+                />
               </div>
             </div>
 

@@ -1,8 +1,13 @@
 import "server-only";
 import { createHmac, pbkdf2Sync, randomBytes, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
 export type AdminRole = "super_admin" | "admin" | "officer";
+
+export const ALL_ADMIN_ROLES: AdminRole[] = ["super_admin", "admin", "officer"];
+export const CONTENT_MANAGER_ROLES: AdminRole[] = ["super_admin", "admin"];
+export const DESTRUCTIVE_ADMIN_ROLES: AdminRole[] = ["super_admin", "admin"];
 
 export interface AdminSessionPayload {
   username: string;
@@ -120,6 +125,35 @@ export async function getAdminSession(req?: Request): Promise<AdminSessionPayloa
   } catch {
     return null;
   }
+}
+
+/**
+ * Server-side Role-Based Access Control (RBAC) guard for API routes.
+ */
+export async function requireAdminRole(
+  req: Request,
+  allowedRoles: AdminRole[] = ALL_ADMIN_ROLES
+): Promise<
+  | { ok: true; session: AdminSessionPayload }
+  | { ok: false; response: NextResponse }
+> {
+  const session = await getAdminSession(req);
+  if (!session) {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Unauthorized access" }, { status: 401 }),
+    };
+  }
+  if (!allowedRoles.includes(session.role)) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "Forbidden: insufficient role permissions for this operation." },
+        { status: 403 }
+      ),
+    };
+  }
+  return { ok: true, session };
 }
 
 // Built-in configured credentials for staff access

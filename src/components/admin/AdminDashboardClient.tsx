@@ -8,6 +8,12 @@ import {
   FileCheck2,
   ShieldCheck,
   RefreshCw,
+  MapPin,
+  HeartPulse,
+  BellRing,
+  Briefcase,
+  BarChart3,
+  FileClock,
 } from "lucide-react";
 import { AdminNav } from "./AdminNav";
 import { AdminStatsOverview } from "./AdminStatsOverview";
@@ -16,6 +22,12 @@ import { EnquiriesManager } from "./EnquiriesManager";
 import { DocumentChecklists } from "./DocumentChecklists";
 import { ContentManager } from "./ContentManager";
 import { SecuritySettings } from "./SecuritySettings";
+import { WelfareDirectoryManager } from "./WelfareDirectoryManager";
+import { EchsLocatorManager } from "./EchsLocatorManager";
+import { UpdatesManager } from "./UpdatesManager";
+import { JobsManager } from "./JobsManager";
+import { ReportsPanel } from "./ReportsPanel";
+import { AuditLogsPanel } from "./AuditLogsPanel";
 import type {
   AdminStats,
   ServiceRequestRecord,
@@ -52,6 +64,8 @@ export function AdminDashboardClient({
   const [totalRequests, setTotalRequests] = useState(initialTotalRequests);
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [serviceFilter, setServiceFilter] = useState<string>("all");
+  const [priorityFilter, setPriorityFilter] = useState<string>("all");
+  const [assignedFilter, setAssignedFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [loadingRequests, setLoadingRequests] = useState(false);
@@ -84,6 +98,8 @@ export function AdminDashboardClient({
       const params = new URLSearchParams({
         status: selectedStatus,
         service: serviceFilter,
+        priority: priorityFilter,
+        assignedTo: assignedFilter,
         query: searchQuery,
         page: currentPage.toString(),
         limit: "15",
@@ -99,7 +115,7 @@ export function AdminDashboardClient({
     } finally {
       setLoadingRequests(false);
     }
-  }, [selectedStatus, serviceFilter, searchQuery, currentPage]);
+  }, [selectedStatus, serviceFilter, priorityFilter, assignedFilter, searchQuery, currentPage]);
 
   // Fetch enquiries
   const fetchEnquiries = useCallback(async () => {
@@ -156,14 +172,44 @@ export function AdminDashboardClient({
       badgeColor: stats.newEnquiries > 0 ? "bg-amber-500 text-stone-950 font-bold" : "bg-stone-800 text-stone-300",
     },
     {
+      id: "updates",
+      label: "Welfare Updates",
+      icon: BellRing,
+    },
+    {
+      id: "jobs",
+      label: "Veteran Jobs",
+      icon: Briefcase,
+    },
+    {
+      id: "welfare",
+      label: "Welfare Directory",
+      icon: MapPin,
+    },
+    {
+      id: "echs",
+      label: "ECHS Locator",
+      icon: HeartPulse,
+    },
+    {
       id: "documents",
       label: "Document Checklists",
       icon: FileCheck2,
     },
     {
       id: "content",
-      label: "Content & Directory",
+      label: "Blogs & FAQs",
       icon: BookOpen,
+    },
+    {
+      id: "reports",
+      label: "Reports",
+      icon: BarChart3,
+    },
+    {
+      id: "audit",
+      label: "Audit Logs",
+      icon: FileClock,
     },
     {
       id: "security",
@@ -239,6 +285,16 @@ export function AdminDashboardClient({
               setServiceFilter(svc);
               setCurrentPage(1);
             }}
+            priorityFilter={priorityFilter}
+            onPriorityFilterChange={(p) => {
+              setPriorityFilter(p);
+              setCurrentPage(1);
+            }}
+            assignedFilter={assignedFilter}
+            onAssignedFilterChange={(a) => {
+              setAssignedFilter(a);
+              setCurrentPage(1);
+            }}
             searchQuery={searchQuery}
             onSearchQueryChange={(q) => {
               setSearchQuery(q);
@@ -274,9 +330,21 @@ export function AdminDashboardClient({
           />
         )}
 
+        {activeTab === "updates" && <UpdatesManager />}
+
+        {activeTab === "jobs" && <JobsManager />}
+
+        {activeTab === "welfare" && <WelfareDirectoryManager />}
+
+        {activeTab === "echs" && <EchsLocatorManager />}
+
         {activeTab === "documents" && <DocumentChecklists />}
 
-        {activeTab === "content" && <ContentManager />}
+        {activeTab === "content" && <ContentManager onNavigateTab={setActiveTab} />}
+
+        {activeTab === "reports" && <ReportsPanel />}
+
+        {activeTab === "audit" && <AuditLogsPanel />}
 
         {activeTab === "security" && <SecuritySettings />}
       </main>

@@ -17,12 +17,15 @@ export default function ServiceDocumentChecklist({
     setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const authorityDocs = documents.filter(
-    (d) => d.category === "authority" || (!d.category && d.source === "official")
+  // Group explicitly into Mandatory official documents and Conditional / Case-dependent documents
+  const mandatoryDocs = documents.filter(
+    (d) => d.requirement === "mandatory" || (d.category === "authority" && d.requirement !== "conditional")
   );
-  const additionalDocs = documents.filter((d) => d.category === "additional");
+  const conditionalDocs = documents.filter(
+    (d) => d.requirement === "conditional" && d.source === "official"
+  );
   const helplineInfo = documents.filter(
-    (d) => d.category === "helpline" || (!d.category && d.source === "helpline")
+    (d) => d.source === "helpline" || d.category === "helpline"
   );
 
   const totalCount = documents.length;
@@ -41,7 +44,7 @@ export default function ServiceDocumentChecklist({
               Interactive Readiness Checklist
             </p>
             <p className="text-xs sm:text-sm text-muted">
-              Tap or click to tick off documents as you gather them.
+              Tick off documents as you gather them. Separated clearly into Mandatory and Conditional records.
             </p>
           </div>
         </div>
@@ -50,7 +53,7 @@ export default function ServiceDocumentChecklist({
             <span className="font-mono text-sm font-bold text-brand-900">
               {checkedCount} of {totalCount}
             </span>
-            <span className="block text-xs text-muted">Ready</span>
+            <span className="block text-xs text-muted">Gathered</span>
           </div>
           <div className="h-2 w-24 sm:w-32 rounded-full bg-brand-200 overflow-hidden">
             <div
@@ -63,23 +66,25 @@ export default function ServiceDocumentChecklist({
         </div>
       </div>
 
-      {/* 1. Authority Documents */}
-      {authorityDocs.length > 0 && (
+      {/* 1. Mandatory Official Documents */}
+      {mandatoryDocs.length > 0 && (
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-800 text-white text-xs font-bold">
               1
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-ink">
-              Documents Generally Required by the Official Authority
-            </h3>
+            <div>
+              <h3 className="text-lg sm:text-xl font-bold text-ink">
+                Mandatory Official Documents (Required for All Cases)
+              </h3>
+              <p className="text-xs sm:text-sm text-muted">
+                These core records are strictly required by the official authority (PCDA, Record Office, or ECHS) to process any submission.
+              </p>
+            </div>
           </div>
-          <p className="text-sm text-muted">
-            These records are routinely mandated by the pension sanctioning authority (PCDA), Record Office, or ECHS.
-          </p>
           <ul className="grid gap-3">
-            {authorityDocs.map((doc, idx) => {
-              const id = `auth-${idx}-${doc.name.replace(/\s+/g, "-")}`;
+            {mandatoryDocs.map((doc, idx) => {
+              const id = `mand-${idx}-${doc.name.replace(/\s+/g, "-")}`;
               const isChecked = Boolean(checked[id]);
               return (
                 <li
@@ -101,13 +106,18 @@ export default function ServiceDocumentChecklist({
                     {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                   </div>
                   <div className="flex-1">
-                    <span
-                      className={`block font-semibold text-base ${
-                        isChecked ? "text-brand-900 line-through opacity-85" : "text-ink"
-                      }`}
-                    >
-                      {doc.name}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`font-semibold text-base ${
+                          isChecked ? "text-brand-900 line-through opacity-85" : "text-ink"
+                        }`}
+                      >
+                        {doc.name}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded bg-red-100 px-2 py-0.5 text-xs font-bold text-red-800">
+                        Mandatory
+                      </span>
+                    </div>
                     {doc.note && (
                       <span className="mt-1 block text-sm leading-relaxed text-muted">
                         {doc.note}
@@ -115,7 +125,7 @@ export default function ServiceDocumentChecklist({
                     )}
                     <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-brand-700 bg-brand-100/60 px-2 py-0.5 rounded">
                       <ShieldCheck className="h-3 w-3" />
-                      Official requirement
+                      Statutory requirement
                     </span>
                   </div>
                 </li>
@@ -125,23 +135,25 @@ export default function ServiceDocumentChecklist({
         </div>
       )}
 
-      {/* 2. Additional Documents Depending on Case */}
-      {additionalDocs.length > 0 && (
+      {/* 2. Conditional Documents (Case-Dependent) */}
+      {conditionalDocs.length > 0 && (
         <div className="space-y-4 pt-4 border-t border-brand-100">
           <div className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brass-600 text-ink text-xs font-bold">
               2
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-ink">
-              Additional Documents (Case Dependent)
-            </h3>
+            <div>
+              <h3 className="text-lg sm:text-xl font-bold text-ink">
+                Conditional Documents (Case-Dependent / Situational)
+              </h3>
+              <p className="text-xs sm:text-sm text-muted">
+                These documents are required only under specific circumstances (e.g. name discrepancies, physical submission, replacement vs new card, or special dependency categories).
+              </p>
+            </div>
           </div>
-          <p className="text-sm text-muted">
-            These documents may be requested based on specific circumstances, such as discrepancies, special categories, or affidavits.
-          </p>
           <ul className="grid gap-3">
-            {additionalDocs.map((doc, idx) => {
-              const id = `add-${idx}-${doc.name.replace(/\s+/g, "-")}`;
+            {conditionalDocs.map((doc, idx) => {
+              const id = `cond-${idx}-${doc.name.replace(/\s+/g, "-")}`;
               const isChecked = Boolean(checked[id]);
               return (
                 <li
@@ -163,13 +175,18 @@ export default function ServiceDocumentChecklist({
                     {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                   </div>
                   <div className="flex-1">
-                    <span
-                      className={`block font-semibold text-base ${
-                        isChecked ? "text-brass-900 line-through opacity-85" : "text-ink"
-                      }`}
-                    >
-                      {doc.name}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`font-semibold text-base ${
+                          isChecked ? "text-brass-900 line-through opacity-85" : "text-ink"
+                        }`}
+                      >
+                        {doc.name}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
+                        Conditional
+                      </span>
+                    </div>
                     {doc.note && (
                       <span className="mt-1 block text-sm leading-relaxed text-muted">
                         {doc.note}
@@ -177,7 +194,7 @@ export default function ServiceDocumentChecklist({
                     )}
                     <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-brass-700 bg-brass-50 px-2 py-0.5 rounded">
                       <Sparkles className="h-3 w-3" />
-                      Conditional / specialized
+                      Applies if applicable to your specific case
                     </span>
                   </div>
                 </li>

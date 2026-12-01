@@ -50,39 +50,45 @@ const STATUS_CONFIG: Record<
   { label: string; badgeClass: string; step: number; color: string }
 > = {
   received: {
-    label: "Request Received",
+    label: "1. Request Received",
     badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
     step: 1,
     color: "#3B82F6",
   },
   in_review: {
-    label: "Under Officer Review",
+    label: "2. Under Review",
     badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
     step: 2,
     color: "#F59E0B",
   },
+  volunteer_assigned: {
+    label: "3. Volunteer Assigned",
+    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    step: 3,
+    color: "#6366F1",
+  },
   awaiting_documents: {
-    label: "Action Needed: Documents",
+    label: "4. Additional Info Required",
     badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
-    step: 2,
+    step: 4,
     color: "#EF4444",
   },
   in_progress: {
-    label: "Processing with Liaison Office",
+    label: "5. Guidance In Progress",
     badgeClass: "bg-purple-50 text-purple-700 border-purple-200",
-    step: 3,
+    step: 5,
     color: "#8B5CF6",
   },
   completed: {
-    label: "Resolved & Closed",
+    label: "6. Guidance Provided",
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    step: 4,
+    step: 6,
     color: "#10B981",
   },
   closed: {
-    label: "Completed",
+    label: "7. Request Closed",
     badgeClass: "bg-stone-100 text-stone-700 border-stone-200",
-    step: 4,
+    step: 7,
     color: "#6B7280",
   },
 };

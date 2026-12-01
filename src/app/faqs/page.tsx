@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/ui";
 import PageBanner from "@/components/PageBanner";
-import { faqs } from "@/lib/faqs";
+import { getManagedFaqs } from "@/lib/contentStore";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Ex-Servicemen Welfare FAQs | SPARSH Pension & ECHS Questions",
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function FAQsPage() {
+  const faqs = getManagedFaqs();
   return (
     <>
       <PageBanner

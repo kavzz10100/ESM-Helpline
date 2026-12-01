@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/adminAuth";
+import { ALL_ADMIN_ROLES, requireAdminRole } from "@/lib/adminAuth";
 import { updateContactEnquiry } from "@/lib/adminStore";
+import { recordAuditLog } from "@/lib/auditStore";
 
 export const runtime = "nodejs";
 
@@ -8,10 +9,8 @@ export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getAdminSession(req);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
-  }
+  const auth = await requireAdminRole(req, ALL_ADMIN_ROLES);
+  if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
 
@@ -35,6 +34,16 @@ export async function PATCH(
     if (!result.success) {
       return NextResponse.json({ error: result.error || "Update failed." }, { status: 400 });
     }
+
+    recordAuditLog({
+      category: "status_change",
+      action: "ENQUIRY_UPDATED",
+      actor: auth.session.name,
+      actorRole: auth.session.role,
+      targetType: "contact_enquiry",
+      targetId: id,
+      summary: `Updated contact enquiry ${id}${status ? ` (status: ${status})` : ""}.`,
+    });
 
     return NextResponse.json({ success: true, enquiry: result.enquiry });
   } catch (error) {

@@ -8,12 +8,15 @@ import { site } from "@/lib/site";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/state-wise-welfare", label: "Welfare Schemes" },
+  { href: "/welfare", label: "Welfare" },
+  { href: "/eligibility-checker", label: "Eligibility" },
+  { href: "/updates", label: "Updates" },
+  { href: "/veteran-jobs", label: "Veteran Jobs" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
-  { href: "/track", label: "Track Request" },
+  { href: "/track", label: "Track" },
 ];
 
 export default function Header() {
@@ -85,15 +88,15 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav aria-label="Main" className="hidden items-center justify-center gap-1 xl:gap-2 xl:flex">
           {nav.map((n) => {
-            const active = isActive(n.href);
+            const active = isActive(n.href)
             return (
               <Link
                 key={n.href}
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative px-2 py-2 rounded-xl text-sm font-semibold transition-all duration-150 no-underline xl:px-2.5 ${active
-                    ? "bg-[#162816]/8 text-[#142614] shadow-inner font-bold"
-                    : "text-[#2B3B2B] hover:text-[#122112] hover:bg-[#162816]/5"
+                className={`relative px-2 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-150 no-underline xl:px-2.5 ${active
+                  ? "bg-[#162816]/8 text-[#142614] shadow-inner font-bold"
+                  : "text-[#2B3B2B] hover:text-[#122112] hover:bg-[#162816]/5"
                   }`}
               >
                 {n.label}
@@ -205,8 +208,8 @@ export default function Header() {
                   tabIndex={open ? 0 : -1}
                   aria-current={active ? "page" : undefined}
                   className={`flex items-center rounded-xl px-4 py-3.5 text-base font-semibold transition-colors no-underline ${active
-                      ? "bg-[#162816] text-white shadow-sm"
-                      : "text-[#2B3B2B] hover:bg-[#162816]/6 hover:text-[#162816]"
+                    ? "bg-[#162816] text-white shadow-sm"
+                    : "text-[#2B3B2B] hover:bg-[#162816]/6 hover:text-[#162816]"
                     }`}
                 >
                   {n.label}

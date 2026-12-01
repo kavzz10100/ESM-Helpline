@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   ListOrdered,
 } from "lucide-react";
-import { articles, getArticle } from "@/lib/articles";
+import { getManagedArticleBySlug, getManagedArticles } from "@/lib/contentStore";
 import { getService } from "@/lib/services";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { articleLd, breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
@@ -28,15 +28,11 @@ import { site } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
-  const a = getArticle(slug);
+  const a = getManagedArticleBySlug(slug);
   if (!a) return {};
 
   const title = a.seoTitle ?? a.title;
@@ -71,9 +67,10 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: P) {
   const { slug } = await params;
-  const a = getArticle(slug);
+  const a = getManagedArticleBySlug(slug);
   if (!a) notFound();
 
+  const allManaged = getManagedArticles();
   const svc = a.relatedService ? getService(a.relatedService) : undefined;
 
   // Build table of contents items
@@ -93,14 +90,14 @@ export default async function ArticlePage({ params }: P) {
 
   // Resolve related articles
   const relatedList = (a.relatedArticles ?? [])
-    .map((s) => getArticle(s))
+    .map((s) => getManagedArticleBySlug(s))
     .filter((art): art is typeof a => art !== undefined);
 
   // If no specific related articles, find up to 3 from the same or other categories
   const fallbackRelated =
     relatedList.length > 0
       ? relatedList
-      : articles.filter((art) => art.slug !== a.slug).slice(0, 3);
+      : allManaged.filter((art) => art.slug !== a.slug).slice(0, 3);
 
   const articleFullUrl = `${site.url}/blog/${a.slug}`;
 

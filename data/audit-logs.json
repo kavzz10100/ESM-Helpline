@@ -1,0 +1,57 @@
+[
+  {
+    "category": "admin_action",
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "actor": "ESM Helpline Administrator",
+    "actorRole": "super_admin",
+    "targetType": "auth",
+    "targetId": "admin",
+    "summary": "Admin user \"admin\" (super_admin) signed in.",
+    "id": "aud-1796122245797-zvq1",
+    "createdAt": "2026-12-01T10:50:45.797Z"
+  },
+  {
+    "category": "admin_action",
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "actor": "ESM Helpline Administrator",
+    "actorRole": "super_admin",
+    "targetType": "auth",
+    "targetId": "admin",
+    "summary": "Admin user \"admin\" (super_admin) signed in.",
+    "id": "aud-1796120073495-nojg",
+    "createdAt": "2026-12-01T10:14:33.495Z"
+  },
+  {
+    "id": "aud-seed-1",
+    "category": "admin_action",
+    "action": "SYSTEM_BASELINE_INITIALIZED",
+    "actor": "system",
+    "actorRole": "system",
+    "targetType": "console",
+    "targetId": "esm-admin",
+    "summary": "Admin operations console and audit logging subsystem initialized.",
+    "createdAt": "2026-11-29T10:14:33.335Z"
+  },
+  {
+    "id": "aud-seed-2",
+    "category": "status_change",
+    "action": "REQUEST_STATUS_UPDATED",
+    "actor": "Welfare Support Officer",
+    "actorRole": "officer",
+    "targetType": "service_request",
+    "targetId": "HLP-5P8N3B2Q",
+    "summary": "Assigned case HLP-5P8N3B2Q and transitioned status to awaiting_documents.",
+    "createdAt": "2026-11-30T14:14:33.335Z"
+  },
+  {
+    "id": "aud-seed-3",
+    "category": "content_update",
+    "action": "WELFARE_UPDATES_VERIFIED",
+    "actor": "ESM Helpline Administrator",
+    "actorRole": "super_admin",
+    "targetType": "welfare_update",
+    "targetId": "upd-sparsh-dlc-submission",
+    "summary": "Verified SPARSH Annual Digital Life Certificate advisory against official portal.",
+    "createdAt": "2026-11-30T22:14:33.335Z"
+  }
+]

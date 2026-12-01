@@ -136,118 +136,129 @@ export default function HeroCarousel() {
         ))}
 
         {/* Readability Gradients */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/90 via-black/60 to-black/30 pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-32 z-20 bg-gradient-to-t from-[#12180C] via-black/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/95 via-black/80 to-black/55 pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-36 z-20 bg-gradient-to-t from-[#12180C] via-black/80 to-transparent pointer-events-none" />
       </div>
 
       {/* 2. Main Content Container */}
-      <div className="container-x relative z-30 pt-10 sm:pt-12 lg:pt-14 pb-8 w-full">
+      <div className="container-x relative z-30 pt-10 sm:pt-12 lg:pt-16 pb-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           {/* Left Column (8 cols): Title, Supporting Text, CTAs & Search */}
           <div className="lg:col-span-8 flex flex-col items-start justify-start text-left">
-            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-md bg-[#D49B28] text-black">
-              <span>{activeSlide.branch}</span>
+            <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider shadow-md bg-[#D49B28] text-black">
+              <span>ESM Helpline</span>
               <span className="text-black/50" aria-hidden="true">•</span>
-              <span className="font-semibold">{activeSlide.title}</span>
+              <span>We Support Our Veterans</span>
             </div>
 
-            <h1 className="mt-3 max-w-xl font-serif text-2xl font-bold leading-snug tracking-tight text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)] sm:text-3xl lg:text-[34px]">
+            <h1 className="mt-3.5 max-w-2xl font-serif text-2xl font-bold leading-snug tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[36px]">
               Ex-Servicemen Welfare &amp; Pension Assistance in India
             </h1>
 
-            <p className="mt-2.5 max-w-lg text-sm sm:text-base text-gray-200 font-normal leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
-              Welfare guidance for Army, Navy, Air Force &amp; Coast Guard veterans, pensioners, and Veer Naris—simplifying SPARSH pensions, Digital Life Certificates, and ECHS support.
+            <p className="mt-2 text-sm sm:text-base font-semibold text-brass-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              Your Welfare, Our Mission — Standing by Every Veteran, Veer Nari &amp; Defence Family
             </p>
-            {/* Clear Primary & Secondary CTAs */}
-            <div className="mt-5 flex flex-wrap items-center gap-3 w-full sm:w-auto">
-              <Link
-                href="/request"
-                className="btn-glossy w-full sm:w-auto min-h-[44px] px-6 py-2.5 text-sm sm:text-base font-semibold shadow-xl text-center"
-              >
-                Request Assistance
-              </Link>
+
+            <p className="mt-2 max-w-xl text-sm sm:text-base text-gray-200 font-normal leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+              Independent, dedicated guidance for Army, Navy, Air Force &amp; Coast Guard veterans, pensioners, and Veer Naris. Simplifying SPARSH pensions, Digital Life Certificates, ECHS healthcare entitlements, and government welfare schemes.
+            </p>
+
+            {/* Clear Primary, Secondary & Tracking CTAs */}
+            <div className="mt-6 flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <Link
                 href="/services"
-                className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/40 bg-black/45 px-6 py-2.5 text-sm sm:text-base font-medium text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white shadow-md no-underline text-center"
+                className="btn-glossy w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm sm:text-base font-bold shadow-xl text-center no-underline inline-flex items-center justify-center gap-2"
               >
-                Explore Services
+                <span>Explore Welfare Services</span>
               </Link>
-            </div>
-
-            {/* Integrated Service Search Bar */}
-            <form action="/services" method="get" role="search" className="mt-6 w-full max-w-lg">
-              <label htmlFor="hero-search" className="sr-only">Search welfare services or pension guidance</label>
-              <div className="flex flex-col gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-1.5 shadow-2xl sm:flex-row sm:items-center border border-white/40">
-                <div className="relative flex-1">
-                  <input
-                    id="hero-search"
-                    name="q"
-                    type="search"
-                    placeholder="Search: life certificate, ECHS, family pension, SPARSH…"
-                    className="w-full rounded-xl bg-transparent py-2 px-4 text-sm sm:text-base text-gray-900 placeholder:text-gray-500 font-medium focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="btn-glossy w-full px-6 py-2.5 text-sm font-bold sm:w-auto sm:text-base"
-                >
-                  Search
-                </button>
-              </div>
-            </form>
-
-
+              <Link
+                href="/request"
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/50 bg-black/60 px-6 py-3 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white shadow-md no-underline text-center"
+              >
+                <span>Request Assistance</span>
+              </Link>
+              <Link
+                href="/track"
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-brass-400/60 bg-[#C28E26]/20 px-5 py-3 text-sm sm:text-base font-semibold text-brass-300 backdrop-blur-md transition-all hover:bg-[#C28E26]/35 hover:text-white shadow-md no-underline text-center"
+              >
+                <span>Track Request</span>
+              </Link>
           </div>
 
-          {/* Right Column (4 cols): Sleeker Auto-scrolling Services */}
-          <div className="lg:col-span-4 w-full flex flex-col max-w-xs sm:max-w-sm lg:ml-auto">
-            <div className="flex items-center justify-between mb-2.5 px-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md shadow-md">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)] animate-pulse" />
-                <span className="text-sm font-bold uppercase tracking-wider text-white">
-                  Featured Services
-                </span>
+          {/* Integrated Service Search Bar */}
+          <form action="/services" method="get" role="search" className="mt-6 w-full max-w-lg">
+            <label htmlFor="hero-search" className="sr-only">Search welfare services or pension guidance</label>
+            <div className="flex flex-col gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-1.5 shadow-2xl sm:flex-row sm:items-center border border-white/40">
+              <div className="relative flex-1">
+                <input
+                  id="hero-search"
+                  name="q"
+                  type="search"
+                  placeholder="Search: life certificate, ECHS, family pension, SPARSH…"
+                  className="w-full rounded-xl bg-transparent py-2.5 px-4 text-sm sm:text-base text-gray-900 placeholder:text-gray-500 font-medium focus:outline-none"
+                />
               </div>
-              <span className="text-sm font-medium text-white/80 px-2 py-1 rounded bg-black/40">
-                Hover to pause
-              </span>
+              <button
+                type="submit"
+                className="btn-glossy w-full px-6 py-2.5 text-sm font-bold sm:w-auto sm:text-base"
+              >
+                Search
+              </button>
             </div>
+          </form>
 
-            <div className="relative h-[250px] sm:h-[280px] overflow-hidden rounded-xl bg-black/35 backdrop-blur-md border border-white/15 p-2 shadow-xl [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]">
-              <div className="animate-scroll-vertical flex flex-col gap-2">
-                {[...featuredServices, ...featuredServices].map((service, index) => (
-                  <Link
-                    key={`${service.title}-${index}`}
-                    href={service.href}
-                    className="group block p-2.5 rounded-lg bg-black/55 hover:bg-black/75 border border-white/15 hover:border-[#F5C253] transition-all duration-200 shadow-sm backdrop-blur-sm"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-8 h-8 rounded-md bg-[#C28E26]/25 border border-[#C28E26]/50 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
-                        {service.icon}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1.5">
-                          <span className="text-xs font-bold text-white group-hover:text-[#F5C253] transition-colors truncate">
-                            {service.title}
-                          </span>
-                          <span className="text-sm font-semibold px-1.5 py-0.5 rounded bg-black/60 text-[#F5C253] border border-[#F5C253]/30 shrink-0">
-                            {service.tag}
-                          </span>
-                        </div>
-                        <p className="text-sm text-gray-200 mt-0.5 line-clamp-2 leading-snug font-normal">
-                          {service.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
 
         </div>
+
+        {/* Right Column (4 cols): Sleeker Auto-scrolling Services */}
+        <div className="lg:col-span-4 w-full flex flex-col max-w-xs sm:max-w-sm lg:ml-auto">
+          <div className="flex items-center justify-between mb-2.5 px-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md shadow-md">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)] animate-pulse" />
+              <span className="text-sm font-bold uppercase tracking-wider text-white">
+                Featured Services
+              </span>
+            </div>
+            <span className="text-sm font-medium text-white/80 px-2 py-1 rounded bg-black/40">
+              Hover to pause
+            </span>
+          </div>
+
+          <div className="relative h-[250px] sm:h-[280px] overflow-hidden rounded-xl bg-black/35 backdrop-blur-md border border-white/15 p-2 shadow-xl [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]">
+            <div className="animate-scroll-vertical flex flex-col gap-2">
+              {[...featuredServices, ...featuredServices].map((service, index) => (
+                <Link
+                  key={`${service.title}-${index}`}
+                  href={service.href}
+                  className="group block p-2.5 rounded-lg bg-black/55 hover:bg-black/75 border border-white/15 hover:border-[#F5C253] transition-all duration-200 shadow-sm backdrop-blur-sm"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-md bg-[#C28E26]/25 border border-[#C28E26]/50 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
+                      {service.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justifxzkl;'-between gap-1.5">
+                        <span className="text-xs font-bold text-white group-hover:text-[#F5C253] transition-colors truncate">
+                          {service.title}
+                        </span>
+                        <span className="text-sm font-semibold px-1.5 py-0.5 rounded bg-black/60 text-[#F5C253] border border-[#F5C253]/30 shrink-0">
+                          {service.tag}
+                        </span>
+                      </div>
+                      <p className="text-sm text-gray-200 mt-0.5 line-clamp-2 leading-snug font-normal">
+                        {service.desc}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
+    </section >
   );
 }

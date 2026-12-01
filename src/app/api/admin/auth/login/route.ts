@@ -6,10 +6,21 @@ import {
   verifyPassword,
 } from "@/lib/adminAuth";
 import { getDb } from "@/lib/supabase";
+import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
+import { recordAuditLog } from "@/lib/auditStore";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const clientIp = getClientIp(req);
+  const rl = checkRateLimit("admin-login", clientIp, {
+    maxRequests: 10,
+    windowMs: 15 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return rateLimitExceededResponse(rl.retryAfterSeconds);
+  }
+
   try {
     const body = await req.json();
     const username = typeof body.username === "string" ? body.username.trim() : "";
@@ -77,6 +88,15 @@ export async function POST(req: Request) {
     }
 
     if (!authenticatedUser) {
+      recordAuditLog({
+        category: "security",
+        action: "ADMIN_LOGIN_FAILED",
+        actor: username,
+        actorRole: "unknown",
+        targetType: "auth",
+        targetId: username,
+        summary: `Failed admin login attempt for username "${username}".`,
+      });
       return NextResponse.json(
         { error: "Invalid username or password. Please check your credentials." },
         { status: 401 }
@@ -85,6 +105,16 @@ export async function POST(req: Request) {
 
     // Create signed session token
     const token = createAdminToken(authenticatedUser);
+
+    recordAuditLog({
+      category: "admin_action",
+      action: "ADMIN_LOGIN_SUCCESS",
+      actor: authenticatedUser.name,
+      actorRole: authenticatedUser.role,
+      targetType: "auth",
+      targetId: authenticatedUser.username,
+      summary: `Admin user "${authenticatedUser.username}" (${authenticatedUser.role}) signed in.`,
+    });
 
     const res = NextResponse.json({
       success: true,

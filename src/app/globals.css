@@ -95,6 +95,80 @@
   .text-xs { @apply text-sm leading-5; }
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 24, 15, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* Native <progress> styling per modern web standards */
+progress.checklist-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  border-radius: 1e5px;
+  background: #eae4d6;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+  height: 0.75rem;
+  width: 100%;
+}
+
+progress.checklist-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.checklist-progress::-webkit-progress-value {
+  background: #1B3B2B;
+  border-radius: 1e5px;
+  transition: inline-size 0.25s ease;
+}
+
+progress.checklist-progress::-moz-progress-bar {
+  background: #1B3B2B;
+  border-radius: 1e5px;
+  transition: inline-size 0.25s ease;
+}
+
+.checklist-checkbox {
+  accent-color: #1B3B2B;
+}
+
+@supports not (accent-color: #1B3B2B) {
+  .checklist-checkbox-wrap input[type="checkbox"].visually-hidden-fallback {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-container {
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+    padding: 0 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }

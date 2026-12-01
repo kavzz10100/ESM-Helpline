@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Send, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
 
 export function ContactEnquiryForm() {
@@ -10,6 +10,42 @@ export function ContactEnquiryForm() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const scheme = params.get("scheme");
+    const state = params.get("state");
+    const district = params.get("district");
+    const applicant = params.get("applicant");
+    const branch = params.get("branch");
+    const pension = params.get("pension");
+
+    if (scheme || state || district) {
+      const stateLabel = state
+        ? state.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+        : "";
+      if (scheme && !subject) {
+        setSubject(`Assistance for ${scheme}${stateLabel ? ` (${stateLabel})` : ""}`);
+      } else if (stateLabel && !subject) {
+        setSubject(`Welfare Assistance in ${stateLabel}${district ? ` - ${district}` : ""}`);
+      }
+
+      const details: string[] = [];
+      if (scheme) details.push(`Scheme / Topic: ${scheme}`);
+      if (applicant) details.push(`Applicant Category: ${applicant}`);
+      if (branch) details.push(`Service Branch: ${branch}`);
+      if (stateLabel) details.push(`State / UT: ${stateLabel}`);
+      if (district) details.push(`District: ${district}`);
+      if (pension) details.push(`Pension Status: ${pension}`);
+
+      if (details.length > 0 && !message) {
+        setMessage(
+          `Hello ESM Helpline, I would like guidance regarding:\n${details.join("\n")}\n\nPlease advise on eligibility and required documents.`
+        );
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -23,6 +23,10 @@ interface RequestsManagerProps {
   onStatusChange: (status: string) => void;
   serviceFilter: string;
   onServiceFilterChange: (service: string) => void;
+  priorityFilter: string;
+  onPriorityFilterChange: (priority: string) => void;
+  assignedFilter: string;
+  onAssignedFilterChange: (assigned: string) => void;
   searchQuery: string;
   onSearchQueryChange: (q: string) => void;
   currentPage: number;
@@ -32,9 +36,17 @@ interface RequestsManagerProps {
   loading: boolean;
 }
 
+const priorityBadgeStyles: Record<string, string> = {
+  urgent: "bg-red-950 text-red-200 border-red-700",
+  high: "bg-amber-950 text-amber-200 border-amber-700",
+  normal: "bg-stone-800 text-stone-300 border-stone-700",
+  low: "bg-stone-900 text-stone-400 border-stone-800",
+};
+
 const statusBadgeStyles: Record<string, string> = {
   received: "bg-blue-900/60 text-blue-200 border-blue-600/40",
   in_review: "bg-amber-900/60 text-amber-200 border-amber-600/40",
+  volunteer_assigned: "bg-cyan-900/60 text-cyan-200 border-cyan-600/40",
   awaiting_documents: "bg-purple-900/60 text-purple-200 border-purple-600/40",
   in_progress: "bg-indigo-900/60 text-indigo-200 border-indigo-600/40",
   completed: "bg-emerald-900/60 text-emerald-200 border-emerald-600/40",
@@ -42,12 +54,13 @@ const statusBadgeStyles: Record<string, string> = {
 };
 
 const statusLabels: Record<string, string> = {
-  received: "New Request",
-  in_review: "Under Review",
-  awaiting_documents: "Awaiting Info",
-  in_progress: "In Progress",
-  completed: "Completed",
-  closed: "Closed",
+  received: "1. Request Received",
+  in_review: "2. Under Review",
+  volunteer_assigned: "3. Volunteer Assigned",
+  awaiting_documents: "4. Additional Info Required",
+  in_progress: "5. Guidance In Progress",
+  completed: "6. Guidance Provided",
+  closed: "7. Request Closed",
 };
 
 const serviceNames: Record<string, string> = {
@@ -65,6 +78,10 @@ export function RequestsManager({
   onStatusChange,
   serviceFilter,
   onServiceFilterChange,
+  priorityFilter,
+  onPriorityFilterChange,
+  assignedFilter,
+  onAssignedFilterChange,
   searchQuery,
   onSearchQueryChange,
   currentPage,
@@ -101,10 +118,17 @@ export function RequestsManager({
   const clearFilters = () => {
     onStatusChange("all");
     onServiceFilterChange("all");
+    onPriorityFilterChange("all");
+    onAssignedFilterChange("all");
     onSearchQueryChange("");
   };
 
-  const hasActiveFilters = selectedStatus !== "all" || serviceFilter !== "all" || searchQuery !== "";
+  const hasActiveFilters =
+    selectedStatus !== "all" ||
+    serviceFilter !== "all" ||
+    priorityFilter !== "all" ||
+    assignedFilter !== "all" ||
+    searchQuery !== "";
 
   return (
     <div className="space-y-4">
@@ -112,7 +136,7 @@ export function RequestsManager({
       <div className="bg-stone-900 border border-stone-800 rounded-xl p-4 shadow-sm space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           {/* Search Input */}
-          <div className="md:col-span-5 relative">
+          <div className="md:col-span-4 relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
               <Search className="h-4 w-4" />
             </div>
@@ -120,7 +144,7 @@ export function RequestsManager({
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
-              placeholder="Search by ID, applicant name, mobile, email..."
+              placeholder="Search ID, name, mobile, district..."
               className="w-full rounded-lg border border-stone-700 bg-stone-800 pl-10 pr-3.5 py-2 text-xs text-stone-100 placeholder-stone-400 focus:border-brass-500 focus:outline-none"
             />
             {searchQuery && (
@@ -135,25 +159,29 @@ export function RequestsManager({
           </div>
 
           {/* Status Dropdown */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <select
+              aria-label="Filter by status"
               value={selectedStatus}
               onChange={(e) => onStatusChange(e.target.value)}
               className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
             >
               <option value="all">All Statuses ({total})</option>
-              <option value="received">New Requests</option>
-              <option value="in_review">Under Review</option>
-              <option value="awaiting_documents">Awaiting Information</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="closed">Closed / Rejected</option>
+              <option value="received">1. Request Received</option>
+              <option value="pending">Pending (Review/Assigned/Info)</option>
+              <option value="in_review">2. Under Review</option>
+              <option value="volunteer_assigned">3. Volunteer Assigned</option>
+              <option value="awaiting_documents">4. Additional Info Required</option>
+              <option value="in_progress">5. Guidance In Progress</option>
+              <option value="completed">6. Guidance Provided</option>
+              <option value="closed">7. Request Closed</option>
             </select>
           </div>
 
           {/* Service Dropdown */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <select
+              aria-label="Filter by service"
               value={serviceFilter}
               onChange={(e) => onServiceFilterChange(e.target.value)}
               className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
@@ -167,14 +195,42 @@ export function RequestsManager({
             </select>
           </div>
 
-          {/* Actions */}
-          <div className="md:col-span-1 flex items-center justify-end">
+          {/* Priority Dropdown */}
+          <div className="md:col-span-2">
+            <select
+              aria-label="Filter by priority"
+              value={priorityFilter}
+              onChange={(e) => onPriorityFilterChange(e.target.value)}
+              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+            >
+              <option value="all">All Priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          {/* Volunteer Assignment Filter */}
+          <div className="md:col-span-2 flex items-center gap-1.5">
+            <select
+              aria-label="Filter by volunteer assignment"
+              value={assignedFilter}
+              onChange={(e) => onAssignedFilterChange(e.target.value)}
+              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+            >
+              <option value="all">All Volunteers</option>
+              <option value="unassigned">Unassigned Only</option>
+              <option value="Welfare Support Officer">Welfare Support Officer</option>
+              <option value="SPARSH">SPARSH Liaison Desk</option>
+              <option value="ECHS">ECHS Coordinator</option>
+            </select>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={clearFilters}
                 title="Clear all filters"
-                className="p-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors border border-stone-700"
+                className="p-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors border border-stone-700 shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -305,15 +361,34 @@ export function RequestsManager({
                         </div>
                       </td>
 
-                      {/* Status */}
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <span
-                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-                            statusBadgeStyles[req.status] || "bg-stone-800 text-stone-300"
-                          }`}
-                        >
-                          {statusLabels[req.status] || req.status}
-                        </span>
+                      {/* Status & Priority */}
+                      <td className="px-4 py-3 whitespace-nowrap space-y-1">
+                        <div>
+                          <span
+                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                              statusBadgeStyles[req.status] || "bg-stone-800 text-stone-300"
+                            }`}
+                          >
+                            {statusLabels[req.status] || req.status}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase border ${
+                              priorityBadgeStyles[req.priority || "normal"]
+                            }`}
+                          >
+                            {req.priority || "normal"}
+                          </span>
+                          {req.follow_up_date && (
+                            <span
+                              title={req.follow_up_note || "Scheduled follow-up"}
+                              className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-stone-800 text-brass-300 border border-stone-700"
+                            >
+                              Follow-up: {req.follow_up_date}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       {/* Assigned Officer */}

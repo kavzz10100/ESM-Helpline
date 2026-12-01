@@ -1,8 +1,22 @@
 import "server-only";
+import fs from "fs";
+import path from "path";
 import { randomInt } from "crypto";
 import { getDb } from "./supabase";
 import { getService } from "./services";
 import { sendCustomerNotification } from "./notifications";
+import { recordAuditLog } from "./auditStore";
+
+export type RequestPriority = "low" | "normal" | "high" | "urgent";
+
+export type RequestStatus =
+  | "received"
+  | "in_review"
+  | "volunteer_assigned"
+  | "awaiting_documents"
+  | "in_progress"
+  | "completed"
+  | "closed";
 
 export interface ServiceRequestRecord {
   id: string;
@@ -16,14 +30,64 @@ export interface ServiceRequestRecord {
   preferred_contact: string;
   preferred_language: string | null;
   message: string;
-  status: "received" | "in_review" | "awaiting_documents" | "in_progress" | "completed" | "closed";
+  status: RequestStatus;
+  priority?: RequestPriority;
   assigned_to: string | null;
+  follow_up_date?: string | null;
+  follow_up_note?: string | null;
   public_note: string | null;
   internal_notes: string | null;
   consent_at: string;
   consent_version: string;
   created_at: string;
   updated_at: string;
+}
+
+interface RequestMetaOverlay {
+  priority?: RequestPriority;
+  follow_up_date?: string | null;
+  follow_up_note?: string | null;
+}
+
+const REQUEST_META_FILE = path.join(process.cwd(), "data", "request-meta-overrides.json");
+let requestMetaCache: Record<string, RequestMetaOverlay> | null = null;
+
+function loadRequestMeta(): Record<string, RequestMetaOverlay> {
+  if (requestMetaCache !== null) return requestMetaCache;
+  try {
+    if (fs.existsSync(REQUEST_META_FILE)) {
+      const raw = fs.readFileSync(REQUEST_META_FILE, "utf8");
+      requestMetaCache = JSON.parse(raw) || {};
+      return requestMetaCache!;
+    }
+  } catch (err) {
+    console.error("Failed to load request meta overrides:", err);
+  }
+  requestMetaCache = {};
+  return requestMetaCache;
+}
+
+function saveRequestMeta(data: Record<string, RequestMetaOverlay>) {
+  requestMetaCache = data;
+  try {
+    const dir = path.dirname(REQUEST_META_FILE);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(REQUEST_META_FILE, JSON.stringify(data, null, 2), "utf8");
+  } catch (err) {
+    console.error("Failed to save request meta overrides:", err);
+  }
+}
+
+function applyRequestMeta(req: ServiceRequestRecord): ServiceRequestRecord {
+  const meta = loadRequestMeta()[req.request_id];
+  return {
+    ...req,
+    priority: meta?.priority ?? req.priority ?? "normal",
+    follow_up_date: meta?.follow_up_date !== undefined ? meta.follow_up_date : req.follow_up_date ?? null,
+    follow_up_note: meta?.follow_up_note !== undefined ? meta.follow_up_note : req.follow_up_note ?? null,
+  };
 }
 
 export interface RequestHistoryRecord {
@@ -54,6 +118,7 @@ export interface AdminStats {
   totalRequests: number;
   received: number;
   in_review: number;
+  volunteer_assigned: number;
   awaiting_documents: number;
   in_progress: number;
   completed: number;
@@ -276,6 +341,7 @@ export async function getAdminStats(): Promise<AdminStats> {
         totalRequests: reqList.length,
         received: reqList.filter((r) => r.status === "received").length,
         in_review: reqList.filter((r) => r.status === "in_review").length,
+        volunteer_assigned: reqList.filter((r) => r.status === "volunteer_assigned").length,
         awaiting_documents: reqList.filter((r) => r.status === "awaiting_documents").length,
         in_progress: reqList.filter((r) => r.status === "in_progress").length,
         completed: reqList.filter((r) => r.status === "completed").length,
@@ -293,6 +359,7 @@ export async function getAdminStats(): Promise<AdminStats> {
     totalRequests: memoryRequests.length,
     received: memoryRequests.filter((r) => r.status === "received").length,
     in_review: memoryRequests.filter((r) => r.status === "in_review").length,
+    volunteer_assigned: memoryRequests.filter((r) => r.status === "volunteer_assigned").length,
     awaiting_documents: memoryRequests.filter((r) => r.status === "awaiting_documents").length,
     in_progress: memoryRequests.filter((r) => r.status === "in_progress").length,
     completed: memoryRequests.filter((r) => r.status === "completed").length,
@@ -308,6 +375,8 @@ export async function getAdminStats(): Promise<AdminStats> {
 export async function getServiceRequests(options: {
   status?: string;
   service?: string;
+  priority?: string;
+  assignedTo?: string;
   query?: string;
   page?: number;
   limit?: number;
@@ -316,30 +385,51 @@ export async function getServiceRequests(options: {
   const limit = Math.max(1, Math.min(100, options.limit || 15));
   const q = options.query?.trim().toLowerCase();
 
+  const applyMetaFilters = (list: ServiceRequestRecord[]) => {
+    let items = list.map(applyRequestMeta);
+    if (options.priority && options.priority !== "all") {
+      items = items.filter((r) => (r.priority || "normal") === options.priority);
+    }
+    if (options.assignedTo && options.assignedTo !== "all") {
+      if (options.assignedTo === "unassigned") {
+        items = items.filter((r) => !r.assigned_to);
+      } else {
+        const a = options.assignedTo.toLowerCase();
+        items = items.filter((r) => (r.assigned_to || "").toLowerCase().includes(a));
+      }
+    }
+    return items;
+  };
+
   const db = getDb();
   if (db) {
     try {
       let query = db.from("service_requests").select("*", { count: "exact" });
       if (options.status && options.status !== "all") {
-        query = query.eq("status", options.status);
+        if (options.status === "pending") {
+          query = query.in("status", ["in_review", "volunteer_assigned", "awaiting_documents"]);
+        } else {
+          query = query.eq("status", options.status);
+        }
       }
       if (options.service && options.service !== "all") {
         query = query.eq("service_slug", options.service);
       }
       if (q) {
-        query = query.or(`request_id.ilike.%${q}%,full_name.ilike.%${q}%,mobile.ilike.%${q}%,email.ilike.%${q}%`);
+        query = query.or(`request_id.ilike.%${q}%,full_name.ilike.%${q}%,mobile.ilike.%${q}%,email.ilike.%${q}%,location.ilike.%${q}%`);
       }
 
-      const from = (page - 1) * limit;
-      const to = from + limit - 1;
-      const { data, count, error } = await query.order("created_at", { ascending: false }).range(from, to);
+      const { data, error } = await query.order("created_at", { ascending: false });
 
       if (!error && data) {
+        const filtered = applyMetaFilters(data as ServiceRequestRecord[]);
+        const total = filtered.length;
+        const start = (page - 1) * limit;
         return {
-          requests: data as ServiceRequestRecord[],
-          total: count ?? data.length,
+          requests: filtered.slice(start, start + limit),
+          total,
           page,
-          totalPages: Math.ceil((count ?? data.length) / limit),
+          totalPages: Math.max(1, Math.ceil(total / limit)),
         };
       }
     } catch {
@@ -350,7 +440,13 @@ export async function getServiceRequests(options: {
   // Memory fallback
   let filtered = [...memoryRequests];
   if (options.status && options.status !== "all") {
-    filtered = filtered.filter((r) => r.status === options.status);
+    if (options.status === "pending") {
+      filtered = filtered.filter((r) =>
+        ["in_review", "volunteer_assigned", "awaiting_documents"].includes(r.status)
+      );
+    } else {
+      filtered = filtered.filter((r) => r.status === options.status);
+    }
   }
   if (options.service && options.service !== "all") {
     filtered = filtered.filter((r) => r.service_slug === options.service);
@@ -361,10 +457,12 @@ export async function getServiceRequests(options: {
         r.request_id.toLowerCase().includes(q) ||
         r.full_name.toLowerCase().includes(q) ||
         r.mobile.includes(q) ||
+        (r.location && r.location.toLowerCase().includes(q)) ||
         (r.email && r.email.toLowerCase().includes(q))
     );
   }
 
+  filtered = applyMetaFilters(filtered);
   filtered.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
   const total = filtered.length;
@@ -402,7 +500,7 @@ export async function getServiceRequestById(requestId: string): Promise<{
 
         const service = getService(request.service_slug);
         return {
-          request: request as ServiceRequestRecord,
+          request: applyRequestMeta(request as ServiceRequestRecord),
           history: (history ?? []) as RequestHistoryRecord[],
           serviceTitle: service?.title ?? request.service_slug,
         };
@@ -419,7 +517,7 @@ export async function getServiceRequestById(requestId: string): Promise<{
   const svc = req ? getService(req.service_slug) : undefined;
 
   return {
-    request: req,
+    request: req ? applyRequestMeta(req) : null,
     history: hist,
     serviceTitle: svc?.title ?? (req?.service_slug || "Service"),
   };
@@ -429,18 +527,37 @@ export async function updateServiceRequest(
   requestId: string,
   updates: {
     status?: ServiceRequestRecord["status"];
+    priority?: RequestPriority;
+    follow_up_date?: string | null;
+    follow_up_note?: string | null;
     public_note?: string | null;
     internal_notes?: string | null;
     assigned_to?: string | null;
   },
-  adminUser: { username: string; name: string }
+  adminUser: { username: string; name: string; role?: string }
 ): Promise<{ success: boolean; request: ServiceRequestRecord | null; error?: string }> {
   const now = new Date().toISOString();
   const db = getDb();
 
+  // Persist priority and follow-up reminders safely in metadata store
+  if (
+    updates.priority !== undefined ||
+    updates.follow_up_date !== undefined ||
+    updates.follow_up_note !== undefined
+  ) {
+    const allMeta = loadRequestMeta();
+    const prevMeta = allMeta[requestId] || {};
+    allMeta[requestId] = {
+      ...prevMeta,
+      ...(updates.priority !== undefined ? { priority: updates.priority } : {}),
+      ...(updates.follow_up_date !== undefined ? { follow_up_date: updates.follow_up_date } : {}),
+      ...(updates.follow_up_note !== undefined ? { follow_up_note: updates.follow_up_note } : {}),
+    };
+    saveRequestMeta(allMeta);
+  }
+
   if (db) {
     try {
-      // Get current request
       const { data: current } = await db
         .from("service_requests")
         .select("*")
@@ -466,7 +583,6 @@ export async function updateServiceRequest(
 
       if (error) return { success: false, request: null, error: error.message };
 
-      // Record history
       if (statusChanged || updates.public_note) {
         await db.from("request_status_history").insert({
           request_id: requestId,
@@ -478,7 +594,20 @@ export async function updateServiceRequest(
         });
       }
 
-      // Customer notification
+      recordAuditLog({
+        category: "status_change",
+        action: statusChanged ? "REQUEST_STATUS_UPDATED" : "REQUEST_CASE_UPDATED",
+        actor: adminUser.name || adminUser.username,
+        actorRole: adminUser.role || "admin",
+        targetType: "service_request",
+        targetId: requestId,
+        summary: `Updated request ${requestId}: status=${updates.status || current.status}${
+          updates.priority ? `, priority=${updates.priority}` : ""
+        }${updates.assigned_to ? `, assigned=${updates.assigned_to}` : ""}${
+          updates.follow_up_date ? `, followUp=${updates.follow_up_date}` : ""
+        }`,
+      });
+
       if (statusChanged) {
         const svc = getService(updated.service_slug);
         await sendCustomerNotification({
@@ -493,7 +622,7 @@ export async function updateServiceRequest(
         });
       }
 
-      return { success: true, request: updated as ServiceRequestRecord };
+      return { success: true, request: applyRequestMeta(updated as ServiceRequestRecord) };
     } catch (e) {
       return { success: false, request: null, error: e instanceof Error ? e.message : "Update failed" };
     }
@@ -530,7 +659,20 @@ export async function updateServiceRequest(
     memoryHistory.unshift(historyItem);
   }
 
-  // Customer notification
+  recordAuditLog({
+    category: "status_change",
+    action: statusChanged ? "REQUEST_STATUS_UPDATED" : "REQUEST_CASE_UPDATED",
+    actor: adminUser.name || adminUser.username,
+    actorRole: adminUser.role || "admin",
+    targetType: "service_request",
+    targetId: requestId,
+    summary: `Updated request ${requestId}: status=${updates.status || current.status}${
+      updates.priority ? `, priority=${updates.priority}` : ""
+    }${updates.assigned_to ? `, assigned=${updates.assigned_to}` : ""}${
+      updates.follow_up_date ? `, followUp=${updates.follow_up_date}` : ""
+    }`,
+  });
+
   if (statusChanged) {
     const svc = getService(updated.service_slug);
     await sendCustomerNotification({
@@ -545,7 +687,7 @@ export async function updateServiceRequest(
     });
   }
 
-  return { success: true, request: updated };
+  return { success: true, request: applyRequestMeta(updated) };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -894,7 +1036,7 @@ export async function getUserRequestsByAccount(filter: {
     }
   }
 
-  // Fallback to memory requests
+  // Fallback to memory requests — strictly return ONLY this user's matched requests
   const matched = memoryRequests.filter((r) => {
     const rMobile = r.mobile.replace(/\D/g, "").slice(-10);
     const rEmail = (r.email || "").toLowerCase();
@@ -903,8 +1045,157 @@ export async function getUserRequestsByAccount(filter: {
     return false;
   });
 
-  if (matched.length > 0) return matched;
+  return matched.map(applyRequestMeta);
+}
 
-  // If no exact match (e.g. freshly registered veteran), return demo requests so the user dashboard is rich and demonstrable
-  return memoryRequests.slice(0, 5);
+/* -------------------------------------------------------------------------- */
+/*                       ADMIN REPORTS & ANALYTICS                            */
+/* -------------------------------------------------------------------------- */
+export interface AdminReportsData {
+  monthlyStats: {
+    month: string;
+    total: number;
+    completed: number;
+    inProgress: number;
+    pending: number;
+    completionRate: number;
+  }[];
+  serviceCounts: {
+    serviceSlug: string;
+    serviceTitle: string;
+    total: number;
+    completed: number;
+    active: number;
+  }[];
+  locationBreakdown: {
+    location: string;
+    requests: number;
+    enquiries: number;
+    total: number;
+  }[];
+  completionSummary: {
+    totalRequests: number;
+    completedRequests: number;
+    closedRequests: number;
+    activeRequests: number;
+    completionRate: number;
+    urgentOrHighCount: number;
+    overdueFollowUps: number;
+  };
+}
+
+export async function getAdminReportsData(): Promise<AdminReportsData> {
+  let allReqs: ServiceRequestRecord[] = [];
+  let allEnqs: ContactEnquiryRecord[] = [];
+
+  const db = getDb();
+  if (db) {
+    try {
+      const [{ data: reqData }, { data: enqData }] = await Promise.all([
+        db.from("service_requests").select("*"),
+        db.from("contact_enquiries").select("*"),
+      ]);
+      if (reqData) allReqs = (reqData as ServiceRequestRecord[]).map(applyRequestMeta);
+      if (enqData) allEnqs = enqData as ContactEnquiryRecord[];
+    } catch {
+      // Fallback below
+    }
+  }
+
+  if (allReqs.length === 0) allReqs = memoryRequests.map(applyRequestMeta);
+  if (allEnqs.length === 0) allEnqs = [...memoryEnquiries];
+
+  const monthMap = new Map<
+    string,
+    { total: number; completed: number; inProgress: number; pending: number }
+  >();
+  const serviceMap = new Map<string, { total: number; completed: number; active: number }>();
+  const locationMap = new Map<string, { requests: number; enquiries: number }>();
+
+  const todayIso = new Date().toISOString().slice(0, 10);
+  let urgentOrHighCount = 0;
+  let overdueFollowUps = 0;
+
+  for (const r of allReqs) {
+    const month = (r.created_at || "").slice(0, 7) || "Unknown";
+    const mEntry = monthMap.get(month) || { total: 0, completed: 0, inProgress: 0, pending: 0 };
+    mEntry.total++;
+    if (r.status === "completed") mEntry.completed++;
+    else if (r.status === "in_progress") mEntry.inProgress++;
+    else if (["received", "in_review", "volunteer_assigned", "awaiting_documents"].includes(r.status)) {
+      mEntry.pending++;
+    }
+    monthMap.set(month, mEntry);
+
+    const sEntry = serviceMap.get(r.service_slug) || { total: 0, completed: 0, active: 0 };
+    sEntry.total++;
+    if (r.status === "completed") sEntry.completed++;
+    else if (r.status !== "closed") sEntry.active++;
+    serviceMap.set(r.service_slug, sEntry);
+
+    const loc = (r.location || "Unspecified").trim();
+    const lEntry = locationMap.get(loc) || { requests: 0, enquiries: 0 };
+    lEntry.requests++;
+    locationMap.set(loc, lEntry);
+
+    if (r.priority === "urgent" || r.priority === "high") urgentOrHighCount++;
+    if (r.follow_up_date && r.follow_up_date < todayIso && r.status !== "completed" && r.status !== "closed") {
+      overdueFollowUps++;
+    }
+  }
+
+  for (const e of allEnqs) {
+    const loc = "General Contact Enquiry";
+    const lEntry = locationMap.get(loc) || { requests: 0, enquiries: 0 };
+    lEntry.enquiries++;
+    locationMap.set(loc, lEntry);
+  }
+
+  const monthlyStats = Array.from(monthMap.entries())
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([month, v]) => ({
+      month,
+      ...v,
+      completionRate: v.total > 0 ? Math.round((v.completed / v.total) * 100) : 0,
+    }));
+
+  const serviceCounts = Array.from(serviceMap.entries())
+    .map(([serviceSlug, v]) => {
+      const svc = getService(serviceSlug);
+      return {
+        serviceSlug,
+        serviceTitle: svc?.title || serviceSlug,
+        ...v,
+      };
+    })
+    .sort((a, b) => b.total - a.total);
+
+  const locationBreakdown = Array.from(locationMap.entries())
+    .map(([location, v]) => ({
+      location,
+      ...v,
+      total: v.requests + v.enquiries,
+    }))
+    .sort((a, b) => b.total - a.total);
+
+  const totalRequests = allReqs.length;
+  const completedRequests = allReqs.filter((r) => r.status === "completed").length;
+  const closedRequests = allReqs.filter((r) => r.status === "closed").length;
+  const activeRequests = totalRequests - completedRequests - closedRequests;
+
+  return {
+    monthlyStats,
+    serviceCounts,
+    locationBreakdown,
+    completionSummary: {
+      totalRequests,
+      completedRequests,
+      closedRequests,
+      activeRequests,
+      completionRate:
+        totalRequests > 0 ? Math.round((completedRequests / totalRequests) * 100) : 0,
+      urgentOrHighCount,
+      overdueFollowUps,
+    },
+  };
 }

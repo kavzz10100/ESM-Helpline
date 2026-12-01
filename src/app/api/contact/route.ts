@@ -2,10 +2,20 @@ import { NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { contactSchema, normaliseMobile } from "@/lib/validation";
 import { createContactEnquiry } from "@/lib/adminStore";
+import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const clientIp = getClientIp(req);
+  const rl = checkRateLimit("contact-enquiry", clientIp, {
+    maxRequests: 6,
+    windowMs: 15 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return rateLimitExceededResponse(rl.retryAfterSeconds);
+  }
+
   let json: unknown;
   try {
     json = await req.json();
@@ -43,6 +53,7 @@ export async function POST(req: Request) {
       email: d.email || null,
       subject: d.subject,
       message: d.message,
+      ipHash,
     });
 
     if (!result.success) {

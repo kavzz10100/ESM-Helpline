@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { articles } from "@/lib/articles";
+import { getManagedArticles } from "@/lib/contentStore";
 import PageBanner from "@/components/PageBanner";
 import BlogListing from "@/components/BlogListing";
 import PageFAQs from "@/components/PageFAQs";
 import { CtaBand, JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Welfare Guides & Articles",
@@ -42,6 +44,7 @@ const blogFaqs = [
 ];
 
 export default function Blog() {
+  const articles = getManagedArticles();
   const crumbs = [{ name: "Home", href: "/" }, { name: "Blog" }];
 
   return (

@@ -193,7 +193,7 @@ export function sendUserOtp(
   return {
     success: true,
     message: `Verification code sent to ${identifier}.`,
-    debugOtp: otp, // surfaced for immediate seamless testing
+    ...(process.env.NODE_ENV !== "production" ? { debugOtp: otp } : {}),
   };
 }
 
@@ -206,8 +206,12 @@ export function verifyUserOtp(
   const cleanKey = identifier.trim().toLowerCase();
   const entry = otpsMap.get(`${cleanKey}:${purpose}`);
 
-  // Also support master test OTP 123456 for robust verification
-  if (otp.trim() === "123456") {
+  // Optional non-production test OTP only when explicitly enabled
+  if (
+    process.env.NODE_ENV !== "production" &&
+    process.env.ALLOW_DEV_OTP === "true" &&
+    otp.trim() === "123456"
+  ) {
     otpsMap.delete(`${cleanKey}:${purpose}`);
     return true;
   }

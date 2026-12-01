@@ -9,6 +9,21 @@ export const metadata: Metadata = {
   description:
     "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline, an independent welfare guidance initiative for Indian ex-servicemen.",
   alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    url: "/terms",
+    title: "Terms of Service | ESM Helpline",
+    description:
+      "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Terms of Service" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | ESM Helpline",
+    description:
+      "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function TermsPage() {

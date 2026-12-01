@@ -3,6 +3,7 @@ import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AnalyticsScripts from "@/components/AnalyticsScripts";
 import { JsonLd } from "@/components/ui";
 import { orgLd, websiteLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={[orgLd, websiteLd]} />
+        <AnalyticsScripts />
       </body>
     </html>
   );

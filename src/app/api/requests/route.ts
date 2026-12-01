@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { requestSchema, normaliseMobile, CONSENT_VERSION } from "@/lib/validation";
 import { createServiceRequest } from "@/lib/adminStore";
+import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -21,6 +22,15 @@ async function turnstileOk(token: string | undefined, ip: string) {
 }
 
 export async function POST(req: Request) {
+  const clientIp = getClientIp(req);
+  const rl = checkRateLimit("submit-request", clientIp, {
+    maxRequests: 8,
+    windowMs: 15 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return rateLimitExceededResponse(rl.retryAfterSeconds);
+  }
+
   let json: unknown;
   try {
     json = await req.json();

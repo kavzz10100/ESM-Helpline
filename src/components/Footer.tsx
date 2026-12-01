@@ -18,7 +18,12 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "All Services" },
-  { href: "/state-wise-welfare", label: "Welfare Schemes" },
+  { href: "/echs-locator", label: "ECHS Polyclinic Locator" },
+  { href: "/document-checklist", label: "Document Checklist" },
+  { href: "/welfare", label: "State Welfare Directory" },
+  { href: "/updates", label: "Welfare Updates & Circulars" },
+  { href: "/veteran-jobs", label: "Veteran Jobs & Resettlement" },
+  { href: "/eligibility-checker", label: "Eligibility Checker" },
   { href: "/blog", label: "Blog & Guides" },
   { href: "/faqs", label: "FAQs" },
   { href: "/track", label: "Track Request" },
@@ -67,6 +72,9 @@ export default function Footer() {
               </p>
               <p className="text-xs font-semibold tracking-wide text-brass-300 mt-1">
                 We Support Our Veterans
+              </p>
+              <p className="text-[11px] font-medium text-brass-200/90 mt-0.5">
+                Your Welfare, Our Mission
               </p>
             </div>
           </Link>
