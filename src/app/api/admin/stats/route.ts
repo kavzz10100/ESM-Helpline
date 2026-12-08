@@ -10,6 +10,11 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
   }
 
-  const stats = await getAdminStats();
-  return NextResponse.json({ stats });
+  try {
+    const stats = await getAdminStats();
+    return NextResponse.json({ stats });
+  } catch (error) {
+    console.error("Admin statistics query failed:", error);
+    return NextResponse.json({ error: "Dashboard statistics are temporarily unavailable." }, { status: 503 });
+  }
 }

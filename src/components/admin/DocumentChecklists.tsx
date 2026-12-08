@@ -160,7 +160,7 @@ export function DocumentChecklists() {
 
   if (loading && !draft) {
     return (
-      <div className="p-8 rounded-xl bg-stone-900 border border-stone-800 text-center text-sm text-stone-400">
+      <div className="p-8 rounded-xl bg-white border border-[#E5E7EB] text-center text-sm text-[#64748B]">
         Loading data-driven document checklists...
       </div>
     );
@@ -169,13 +169,13 @@ export function DocumentChecklists() {
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="p-5 rounded-xl bg-stone-900 border border-stone-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 rounded-xl bg-white border border-[#E5E7EB] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-serif font-bold text-white flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-brass-400" />
+          <h2 className="text-base font-sans font-bold text-[#202938] flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-[#946A20]" />
             <span>Dynamic Document Checklist Manager</span>
           </h2>
-          <p className="text-xs text-stone-300 mt-0.5">
+          <p className="text-xs text-[#64748B] mt-0.5">
             Update document requirements, mandatory/conditional flags, instructions, and official source links without editing code.
           </p>
         </div>
@@ -185,7 +185,7 @@ export function DocumentChecklists() {
             value={selectedKey}
             onChange={(e) => handleSelectService(e.target.value as ChecklistServiceKey)}
             aria-label="Select service checklist to manage"
-            className="rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs font-semibold text-stone-100 focus:border-brass-500 focus:outline-none"
+            className="rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs font-semibold text-[#202938] focus:border-brass-500 focus:outline-none"
           >
             {checklists.map((c) => (
               <option key={c.key} value={c.key}>
@@ -197,10 +197,10 @@ export function DocumentChecklists() {
           <Link
             href={`/document-checklist?service=${selectedKey}`}
             target="_blank"
-            className="py-2 px-3 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1.5"
+            className="py-2 px-3 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#202938] text-xs font-semibold flex items-center gap-1.5"
           >
             <span>Preview Live</span>
-            <ExternalLink className="h-3.5 w-3.5 text-brass-400" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#946A20]" />
           </Link>
         </div>
       </div>
@@ -210,15 +210,15 @@ export function DocumentChecklists() {
         <div
           className={`flex items-center justify-between rounded-xl p-3.5 text-xs font-semibold border ${
             statusMsg.type === "success"
-              ? "bg-emerald-950/70 border-emerald-700 text-emerald-200"
-              : "bg-red-950/70 border-red-700 text-red-200"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-red-50 border-red-200 text-red-800"
           }`}
         >
           <span className="flex items-center gap-2">
             {statusMsg.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-700" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-red-400" />
+              <AlertCircle className="h-4 w-4 text-red-600" />
             )}
             {statusMsg.text}
           </span>
@@ -233,73 +233,73 @@ export function DocumentChecklists() {
       )}
 
       {draft && (
-        <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 sm:p-6 space-y-6">
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-6 space-y-6">
           {/* Metadata Fields */}
-          <div className="grid gap-4 sm:grid-cols-2 border-b border-stone-800 pb-5">
+          <div className="grid gap-4 sm:grid-cols-2 border-b border-[#E5E7EB] pb-5">
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#64748B] mb-1">
                 Checklist Title
               </label>
               <input
                 type="text"
                 value={draft.title}
                 onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#64748B] mb-1">
                 Applicable Official Authority
               </label>
               <input
                 type="text"
                 value={draft.officialAuthority}
                 onChange={(e) => setDraft({ ...draft, officialAuthority: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#64748B] mb-1">
                 Official Portal Label
               </label>
               <input
                 type="text"
                 value={draft.officialPortalLabel}
                 onChange={(e) => setDraft({ ...draft, officialPortalLabel: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#64748B] mb-1">
                 Official Portal URL
               </label>
               <input
                 type="url"
                 value={draft.officialPortalUrl}
                 onChange={(e) => setDraft({ ...draft, officialPortalUrl: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[11px] font-bold uppercase text-[#64748B] mb-1">
                 Summary Description
               </label>
               <textarea
                 rows={2}
                 value={draft.summary}
                 onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white focus:border-brass-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Document Items Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brass-400 flex items-center gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#946A20] flex items-center gap-2">
               <FileCheck2 className="h-4 w-4" />
               <span>Checklist Document Items ({draft.documents.length})</span>
             </h3>
@@ -308,9 +308,9 @@ export function DocumentChecklists() {
               <button
                 type="button"
                 onClick={handleAddDoc}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 px-3 py-1.5 text-xs font-bold text-stone-100"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] border border-[#E5E7EB] px-3 py-1.5 text-xs font-bold text-[#202938]"
               >
-                <Plus className="h-3.5 w-3.5 text-brass-400" />
+                <Plus className="h-3.5 w-3.5 text-[#946A20]" />
                 <span>Add Document Item</span>
               </button>
 
@@ -318,7 +318,7 @@ export function DocumentChecklists() {
                 type="button"
                 onClick={handleReset}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800 px-3 py-1.5 text-xs font-bold text-red-200 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 text-xs font-bold text-red-800 disabled:opacity-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset Defaults</span>
@@ -328,7 +328,7 @@ export function DocumentChecklists() {
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-4 py-1.5 text-xs font-bold text-stone-950 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-4 py-1.5 text-xs font-bold text-[#202938] disabled:opacity-50"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>{saving ? "Saving..." : "Save Checklist"}</span>
@@ -341,10 +341,10 @@ export function DocumentChecklists() {
             {draft.documents.map((doc, idx) => (
               <div
                 key={doc.id}
-                className="rounded-xl border border-stone-700 bg-stone-800/70 p-4 space-y-3"
+                className="rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] p-4 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-brass-400">
+                  <span className="text-xs font-bold text-[#946A20]">
                     Item #{idx + 1}
                   </span>
 
@@ -352,7 +352,7 @@ export function DocumentChecklists() {
                     <select
                       value={doc.requirement}
                       onChange={(e) => handleUpdateDoc(idx, "requirement", e.target.value)}
-                      className="rounded-lg border border-stone-600 bg-stone-900 px-2.5 py-1 text-xs font-bold text-white"
+                      className="rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-bold text-[#202938]"
                     >
                       <option value="mandatory">Mandatory</option>
                       <option value="conditional">Conditional</option>
@@ -361,7 +361,7 @@ export function DocumentChecklists() {
                     <button
                       type="button"
                       onClick={() => handleDeleteDoc(idx)}
-                      className="rounded-lg p-1.5 text-red-400 hover:bg-red-950/60"
+                      className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
                       title="Remove document item"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -371,62 +371,62 @@ export function DocumentChecklists() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                    <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                       Required Document Name
                     </label>
                     <input
                       type="text"
                       value={doc.name}
                       onChange={(e) => handleUpdateDoc(idx, "name", e.target.value)}
-                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#202938]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                    <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                       Description
                     </label>
                     <textarea
                       rows={2}
                       value={doc.description}
                       onChange={(e) => handleUpdateDoc(idx, "description", e.target.value)}
-                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#202938]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                    <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                       Additional Instructions
                     </label>
                     <textarea
                       rows={2}
                       value={doc.instructions}
                       onChange={(e) => handleUpdateDoc(idx, "instructions", e.target.value)}
-                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#202938]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                    <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                       Official Source Reference
                     </label>
                     <input
                       type="text"
                       value={doc.sourceLabel}
                       onChange={(e) => handleUpdateDoc(idx, "sourceLabel", e.target.value)}
-                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#202938]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+                    <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                       Official Source URL
                     </label>
                     <input
                       type="url"
                       value={doc.sourceUrl}
                       onChange={(e) => handleUpdateDoc(idx, "sourceUrl", e.target.value)}
-                      className="w-full rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs text-stone-200"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#202938]"
                     />
                   </div>
                 </div>

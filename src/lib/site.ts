@@ -10,18 +10,17 @@ export const site = {
   contact: {
     phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),
     whatsapp: env(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP),
-    email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "exarmyhelplineplr@gmail.com",
+    email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     address: env(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
     hours: env(process.env.NEXT_PUBLIC_OFFICE_HOURS),
   },
   social: {
     Facebook: env(process.env.NEXT_PUBLIC_FACEBOOK_URL),
     YouTube: env(process.env.NEXT_PUBLIC_YOUTUBE_URL),
-    Instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ?? "https://www.instagram.com/exarmyhelplineplr?igsh=MXhkeDE1eGJkZjE0bQ%3D%3D",
-    "WhatsApp Group": env(process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL) ?? "https://chat.whatsapp.com/ElVS9NdgzH7ICcDN0qOUGA",
+    Instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    "WhatsApp Group": env(process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL),
   } as Record<string, string | undefined>,
   googleVerification: env(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION),
-  founded: 2022, // from the existing website's "History" slide; owner to confirm
 };
 
 export const abs = (path: string) => `${site.url}${path}`;

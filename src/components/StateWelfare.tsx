@@ -841,7 +841,7 @@ export default function StateWelfare({ initialSlug = "tamil-nadu" }: { initialSl
               icon: Building2,
             },
             {
-              title: "Free Veteran Support",
+              title: "Independent Veteran Support",
               desc: "Independent assistance for veterans & Veer Naris",
               icon: HeartPulse,
             },

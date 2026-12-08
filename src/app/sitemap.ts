@@ -5,12 +5,12 @@ import { indianStatesAndUTs } from "@/lib/statesData";
 import { getManagedArticles } from "@/lib/contentStore";
 import { getAllWelfareUpdates } from "@/lib/updatesStore";
 import { getAllVeteranJobs } from "@/lib/jobsStore";
+import { isJobExpired } from "@/lib/jobsData";
+import { testimonials } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date().toISOString().split("T")[0];
-
   const staticPages: {
     path: string;
     priority: number;
@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
     { path: "/faqs", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/success-stories", priority: 0.6, changeFrequency: "monthly" },
     { path: "/terms", priority: 0.5, changeFrequency: "yearly" },
     { path: "/privacy", priority: 0.5, changeFrequency: "yearly" },
   ];
@@ -38,13 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages.map((p) => ({
       url: `${site.url}${p.path}`,
-      lastModified: currentDate,
       changeFrequency: p.changeFrequency,
       priority: p.priority,
     })),
     ...services.map((s) => ({
       url: `${site.url}/services/${s.slug}`,
-      lastModified: currentDate,
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
@@ -58,7 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       return {
         url: `${site.url}/welfare/${slug}`,
-        lastModified: currentDate,
         changeFrequency: "weekly" as const,
         priority: 0.8,
       };
@@ -69,11 +65,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    ...getAllVeteranJobs().map((j) => ({
+    ...getAllVeteranJobs().filter((j) => !isJobExpired(j)).map((j) => ({
       url: `${site.url}/veteran-jobs/${j.slug}`,
       lastModified: j.lastVerifiedDate,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
+    ...(testimonials.length > 0
+      ? [{
+          url: `${site.url}/success-stories`,
+          changeFrequency: "monthly" as const,
+          priority: 0.6,
+        }]
+      : []),
   ];
 }

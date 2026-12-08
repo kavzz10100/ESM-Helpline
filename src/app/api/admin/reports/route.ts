@@ -8,6 +8,11 @@ export async function GET(req: Request) {
   const auth = await requireAdminRole(req, ALL_ADMIN_ROLES);
   if (!auth.ok) return auth.response;
 
-  const reports = await getAdminReportsData();
-  return NextResponse.json({ reports });
+  try {
+    const reports = await getAdminReportsData();
+    return NextResponse.json({ reports });
+  } catch (error) {
+    console.error("Admin report query failed:", error);
+    return NextResponse.json({ error: "Reports are temporarily unavailable." }, { status: 503 });
+  }
 }

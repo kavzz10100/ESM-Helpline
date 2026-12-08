@@ -244,13 +244,13 @@ export function EchsLocatorManager() {
   return (
     <div className="space-y-4">
       {/* Header Bar */}
-      <div className="p-5 rounded-xl bg-stone-900 border border-stone-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 rounded-xl bg-white border border-[#E5E7EB] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-serif font-bold text-white flex items-center gap-2">
-            <HeartPulse className="h-4 w-4 text-brass-400" />
+          <h2 className="text-base font-sans font-bold text-[#202938] flex items-center gap-2">
+            <HeartPulse className="h-4 w-4 text-[#946A20]" />
             <span>ECHS Polyclinic &amp; Empanelled Hospital Manager</span>
           </h2>
-          <p className="text-xs text-stone-300 mt-0.5">
+          <p className="text-xs text-[#64748B] mt-0.5">
             Add, edit, or verify ECHS Polyclinics, Empanelled Hospitals, and Regional Centres without editing code.
           </p>
         </div>
@@ -259,16 +259,16 @@ export function EchsLocatorManager() {
           <Link
             href="/echs-locator"
             target="_blank"
-            className="py-2 px-3 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1.5"
+            className="py-2 px-3 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#202938] text-xs font-semibold flex items-center gap-1.5"
           >
             <span>Open Public Locator</span>
-            <ExternalLink className="h-3.5 w-3.5 text-brass-400" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#946A20]" />
           </Link>
 
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800 px-3 py-2 text-xs font-bold text-red-200"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-2 text-xs font-bold text-red-800"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset Defaults</span>
@@ -277,7 +277,7 @@ export function EchsLocatorManager() {
           <button
             type="button"
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-4 py-2 text-xs font-bold text-stone-950"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-4 py-2 text-xs font-bold text-[#202938]"
           >
             <Plus className="h-4 w-4" />
             <span>Add ECHS Facility</span>
@@ -290,15 +290,15 @@ export function EchsLocatorManager() {
         <div
           className={`flex items-center justify-between rounded-xl p-3.5 text-xs font-semibold border ${
             statusMsg.type === "success"
-              ? "bg-emerald-950/70 border-emerald-700 text-emerald-200"
-              : "bg-red-950/70 border-red-700 text-red-200"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-red-50 border-red-200 text-red-800"
           }`}
         >
           <span className="flex items-center gap-2">
             {statusMsg.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-700" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-red-400" />
+              <AlertCircle className="h-4 w-4 text-red-600" />
             )}
             {statusMsg.text}
           </span>
@@ -316,16 +316,16 @@ export function EchsLocatorManager() {
       {showEditor && (
         <form
           onSubmit={handleSubmitForm}
-          className="rounded-xl border border-brass-500/40 bg-stone-900 p-5 sm:p-6 space-y-4"
+          className="rounded-xl border border-brass-500/40 bg-white p-5 sm:p-6 space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="font-serif text-base font-bold text-white">
+          <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+            <h3 className="font-sans text-base font-bold text-[#202938]">
               {isEditing ? "Edit Facility Record" : "Add New ECHS Facility"}
             </h3>
             <button
               type="button"
               onClick={() => setShowEditor(false)}
-              className="text-stone-400 hover:text-white"
+              className="text-[#64748B] hover:text-[#202938]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -333,7 +333,7 @@ export function EchsLocatorManager() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Facility Name *
               </label>
               <input
@@ -342,12 +342,12 @@ export function EchsLocatorManager() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Pune ECHS Polyclinic / Command Hospital"
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Facility Category *
               </label>
               <select
@@ -360,7 +360,7 @@ export function EchsLocatorManager() {
                     referralRequired: val === "empanelled-hospital",
                   });
                 }}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs font-bold text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs font-bold text-[#202938]"
               >
                 <option value="polyclinic">ECHS Polyclinic</option>
                 <option value="empanelled-hospital">Empanelled Hospital</option>
@@ -371,7 +371,7 @@ export function EchsLocatorManager() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Sub-Type / Tier
               </label>
               <input
@@ -379,12 +379,12 @@ export function EchsLocatorManager() {
                 value={form.subType}
                 onChange={(e) => setForm({ ...form, subType: e.target.value })}
                 placeholder="e.g. Type B Polyclinic, Multi-Specialty"
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 State / UT *
               </label>
               <select
@@ -392,7 +392,7 @@ export function EchsLocatorManager() {
                 onChange={(e) =>
                   setForm({ ...form, stateSlug: e.target.value })
                 }
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               >
                 {states.map((s) => (
                   <option key={s.slug} value={s.slug}>
@@ -403,7 +403,7 @@ export function EchsLocatorManager() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 District *
               </label>
               <input
@@ -411,24 +411,24 @@ export function EchsLocatorManager() {
                 required
                 value={form.district}
                 onChange={(e) => setForm({ ...form, district: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 City
               </label>
               <input
                 type="text"
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Official Address *
               </label>
               <input
@@ -436,48 +436,48 @@ export function EchsLocatorManager() {
                 required
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Landline Phone
               </label>
               <input
                 type="text"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Mobile Number
               </label>
               <input
                 type="text"
                 value={form.mobile}
                 onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Official Email
               </label>
               <input
                 type="text"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Officer In-Charge (OIC)
               </label>
               <input
@@ -486,12 +486,12 @@ export function EchsLocatorManager() {
                 onChange={(e) =>
                   setForm({ ...form, officerInCharge: e.target.value })
                 }
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Officially Published Specialties (comma-separated)
               </label>
               <input
@@ -501,12 +501,12 @@ export function EchsLocatorManager() {
                   setForm({ ...form, specialtiesText: e.target.value })
                 }
                 placeholder="e.g. Cardiology, Orthopedics, General Medicine"
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Specialty / Empanelment Note
               </label>
               <input
@@ -515,12 +515,12 @@ export function EchsLocatorManager() {
                 onChange={(e) =>
                   setForm({ ...form, specialtiesNote: e.target.value })
                 }
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Last Verified Date *
               </label>
               <input
@@ -530,12 +530,12 @@ export function EchsLocatorManager() {
                 onChange={(e) =>
                   setForm({ ...form, lastVerifiedDate: e.target.value })
                 }
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Official Source Title
               </label>
               <input
@@ -544,12 +544,12 @@ export function EchsLocatorManager() {
                 onChange={(e) =>
                   setForm({ ...form, sourceTitle: e.target.value })
                 }
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-stone-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase text-[#64748B] mb-1">
                 Official Source URL
               </label>
               <input
@@ -558,7 +558,7 @@ export function EchsLocatorManager() {
                 onChange={(e) =>
                   setForm({ ...form, sourceUrl: e.target.value })
                 }
-                className="w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-xs text-[#202938]"
               />
             </div>
 
@@ -574,25 +574,25 @@ export function EchsLocatorManager() {
               />
               <label
                 htmlFor="admin-echs-referral"
-                className="text-xs font-semibold text-stone-200"
+                className="text-xs font-semibold text-[#202938]"
               >
                 Prior Polyclinic Referral Required
               </label>
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-stone-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#E5E7EB]">
             <button
               type="button"
               onClick={() => setShowEditor(false)}
-              className="rounded-lg border border-stone-700 px-4 py-2 text-xs font-semibold text-stone-300 hover:bg-stone-800"
+              className="rounded-lg border border-[#E5E7EB] px-4 py-2 text-xs font-semibold text-[#64748B] hover:bg-[#F7F8FA]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-5 py-2 text-xs font-bold text-stone-950 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brass-600 hover:bg-brass-500 px-5 py-2 text-xs font-bold text-[#202938] disabled:opacity-50"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saving ? "Saving..." : isEditing ? "Update Facility" : "Save New Facility"}</span>
@@ -602,22 +602,22 @@ export function EchsLocatorManager() {
       )}
 
       {/* Search & Filter Row */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900 p-4 flex flex-wrap gap-3 items-center justify-between">
+      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 flex flex-wrap gap-3 items-center justify-between">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by facility name, district, or city..."
-            className="w-full rounded-lg border border-stone-700 bg-stone-800 py-1.5 pl-9 pr-3 text-xs text-white placeholder-stone-400"
+            className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-1.5 pl-9 pr-3 text-xs text-[#202938] placeholder-[#64748B]"
           />
         </div>
 
         <select
           value={stateFilter}
           onChange={(e) => setStateFilter(e.target.value)}
-          className="rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs text-stone-200"
+          className="rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-1.5 text-xs text-[#202938]"
         >
           <option value="all">All States</option>
           {states.map((s) => (
@@ -630,7 +630,7 @@ export function EchsLocatorManager() {
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs text-stone-200"
+          className="rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-1.5 text-xs text-[#202938]"
         >
           <option value="all">All Types</option>
           <option value="polyclinic">ECHS Polyclinic</option>
@@ -640,13 +640,13 @@ export function EchsLocatorManager() {
       </div>
 
       {/* Facilities Table */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900 overflow-hidden">
+      <div className="rounded-xl border border-[#E5E7EB] bg-white overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-xs text-stone-400">
+          <div className="p-8 text-center text-xs text-[#64748B]">
             Loading ECHS facilities...
           </div>
         ) : (
-          <div className="divide-y divide-stone-800 max-h-[540px] overflow-y-auto">
+          <div className="divide-y divide-[#E5E7EB] max-h-[540px] overflow-y-auto">
             {filteredFacilities.map((f) => {
               const Icon =
                 f.facilityCategory === "polyclinic"
@@ -658,15 +658,15 @@ export function EchsLocatorManager() {
               return (
                 <div
                   key={f.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-800/40"
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F8FA]"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Icon className="h-4 w-4 text-brass-400" />
-                      <span className="font-serif text-sm font-bold text-white">
+                      <Icon className="h-4 w-4 text-[#946A20]" />
+                      <span className="font-sans text-sm font-bold text-[#202938]">
                         {f.name}
                       </span>
-                      <span className="rounded-full bg-stone-800 border border-stone-700 px-2 py-0.5 text-[10px] font-bold text-stone-300">
+                      <span className="rounded-full bg-[#F7F8FA] border border-[#E5E7EB] px-2 py-0.5 text-[10px] font-bold text-[#64748B]">
                         {f.facilityCategory === "polyclinic"
                           ? "Polyclinic"
                           : f.facilityCategory === "empanelled-hospital"
@@ -674,10 +674,10 @@ export function EchsLocatorManager() {
                           : "Regional / Station HQ"}
                       </span>
                     </div>
-                    <p className="text-xs text-stone-400">
+                    <p className="text-xs text-[#64748B]">
                       {f.district}, {f.stateName} &bull; {f.address}
                     </p>
-                    <p className="text-[11px] text-stone-500">
+                    <p className="text-[11px] text-[#64748B]">
                       Phone: {f.phone || "N/A"} | Verified: {f.lastVerifiedDate}
                     </p>
                   </div>
@@ -686,15 +686,15 @@ export function EchsLocatorManager() {
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(f)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs font-semibold text-stone-200 hover:bg-stone-700"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-1.5 text-xs font-semibold text-[#202938] hover:bg-[#E5E7EB]"
                     >
-                      <Edit3 className="h-3.5 w-3.5 text-brass-400" />
+                      <Edit3 className="h-3.5 w-3.5 text-[#946A20]" />
                       <span>Edit</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(f)}
-                      className="rounded-lg border border-red-900/60 bg-red-950/40 p-1.5 text-red-400 hover:bg-red-900/50"
+                      className="rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-600 hover:bg-red-100"
                       title="Delete facility"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -704,7 +704,7 @@ export function EchsLocatorManager() {
               );
             })}
             {filteredFacilities.length === 0 && (
-              <div className="p-8 text-center text-xs text-stone-400">
+              <div className="p-8 text-center text-xs text-[#64748B]">
                 No facilities matched your filter.
               </div>
             )}

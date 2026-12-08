@@ -277,6 +277,7 @@ export function JobsManager() {
   };
 
   const handleDelete = async (job: VeteranJobRecord) => {
+    if (!window.confirm(`Delete "${job.jobTitle}" from the veteran jobs list?`)) return;
     try {
       const res = await fetch(`/api/admin/jobs?id=${encodeURIComponent(job.id)}`, {
         method: "DELETE",
@@ -293,13 +294,13 @@ export function JobsManager() {
   return (
     <div className="space-y-4">
       {/* Header Toolbar */}
-      <div className="p-4 rounded-xl bg-stone-900 border border-stone-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-serif font-bold text-white flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-brass-400" aria-hidden="true" />
+          <h2 className="text-base font-sans font-bold text-[#202938] flex items-center gap-2">
+            <Briefcase className="h-4 w-4 text-[#946A20]" aria-hidden="true" />
             <span>Veteran Employment &amp; Resettlement Portal CMS</span>
           </h2>
-          <p className="text-xs text-stone-300">
+          <p className="text-xs text-[#64748B]">
             Publish, update, mark expired, or archive verified official &amp; employer resettlement
             opportunities. Never invent vacancies, salaries, or deadlines.
           </p>
@@ -309,7 +310,7 @@ export function JobsManager() {
           <Link
             href="/veteran-jobs"
             target="_blank"
-            className="px-3 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs font-medium text-stone-200 inline-flex items-center gap-1.5"
+            className="px-3 py-2 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-xs font-medium text-[#202938] inline-flex items-center gap-1.5"
           >
             <span>View Public /veteran-jobs</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -317,7 +318,7 @@ export function JobsManager() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="px-3.5 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-stone-950 text-xs font-bold inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-[#202938] text-xs font-bold inline-flex items-center gap-1.5"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Verified Opportunity</span>
@@ -331,15 +332,15 @@ export function JobsManager() {
           aria-live="polite"
           className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${
             statusMsg.type === "success"
-              ? "bg-emerald-950/60 border-emerald-700/60 text-emerald-200"
-              : "bg-red-950/60 border-red-700/60 text-red-200"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-red-50 border-red-200 text-red-800"
           }`}
         >
           <span className="flex items-center gap-2">
             {statusMsg.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-red-400" aria-hidden="true" />
+              <AlertCircle className="h-4 w-4 text-red-600" aria-hidden="true" />
             )}
             {statusMsg.text}
           </span>
@@ -347,7 +348,7 @@ export function JobsManager() {
             type="button"
             onClick={() => setStatusMsg(null)}
             aria-label="Dismiss notification"
-            className="text-stone-400 hover:text-white"
+            className="text-[#64748B] hover:text-[#202938]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -355,33 +356,33 @@ export function JobsManager() {
       )}
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-xl bg-stone-900 border border-stone-800 grid gap-3 sm:grid-cols-3">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] grid gap-3 sm:grid-cols-3">
         <div>
-          <label htmlFor="admin-job-search" className="block text-[11px] font-semibold text-stone-400 mb-1">
+          <label htmlFor="admin-job-search" className="block text-[11px] font-semibold text-[#64748B] mb-1">
             Search opportunities
           </label>
           <div className="relative">
-            <Search className="h-3.5 w-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <Search className="h-3.5 w-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               id="admin-job-search"
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Title, org, state..."
-              className="w-full pl-8 pr-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-xs text-stone-100"
+              className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-xs text-[#202938]"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="admin-job-cat" className="block text-[11px] font-semibold text-stone-400 mb-1">
+          <label htmlFor="admin-job-cat" className="block text-[11px] font-semibold text-[#64748B] mb-1">
             Category
           </label>
           <select
             id="admin-job-cat"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-xs text-stone-100"
+            className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-xs text-[#202938]"
           >
             <option value="all">All Categories</option>
             {JOB_CATEGORIES.map((c) => (
@@ -393,14 +394,14 @@ export function JobsManager() {
         </div>
 
         <div>
-          <label htmlFor="admin-job-status" className="block text-[11px] font-semibold text-stone-400 mb-1">
+          <label htmlFor="admin-job-status" className="block text-[11px] font-semibold text-[#64748B] mb-1">
             Publication Status
           </label>
           <select
             id="admin-job-status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as JobStatus | "all")}
-            className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-xs text-stone-100"
+            className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-xs text-[#202938]"
           >
             <option value="all">All Statuses</option>
             <option value="published">Published</option>
@@ -411,11 +412,11 @@ export function JobsManager() {
       </div>
 
       {/* Jobs Table */}
-      <div className="bg-stone-900 border border-stone-800 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <caption className="sr-only">Veteran Jobs and Resettlement Opportunities</caption>
-            <thead className="bg-stone-950 text-stone-400 uppercase tracking-wider border-b border-stone-800 text-[11px]">
+            <thead className="bg-[#F7F8FA] text-[#64748B] uppercase tracking-wider border-b border-[#E5E7EB] text-[11px]">
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold">Job Title &amp; Organization</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Category &amp; State</th>
@@ -424,16 +425,16 @@ export function JobsManager() {
                 <th scope="col" className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80 text-stone-200">
+            <tbody className="divide-y divide-[#E5E7EB]/80 text-[#202938]">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-stone-400">
+                  <td colSpan={5} className="px-4 py-8 text-center text-[#64748B]">
                     Loading opportunities...
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-stone-400">
+                  <td colSpan={5} className="px-4 py-8 text-center text-[#64748B]">
                     No opportunities match your filters.
                   </td>
                 </tr>
@@ -441,25 +442,25 @@ export function JobsManager() {
                 filtered.map((job) => {
                   const expired = isJobExpired(job);
                   return (
-                    <tr key={job.id} className="hover:bg-stone-800/50 transition-colors">
+                    <tr key={job.id} className="hover:bg-[#F7F8FA] transition-colors">
                       <td className="px-4 py-3 max-w-md">
-                        <p className="font-semibold text-white line-clamp-1">{job.jobTitle}</p>
-                        <p className="text-[11px] text-stone-400 line-clamp-1">
+                        <p className="font-semibold text-[#202938] line-clamp-1">{job.jobTitle}</p>
+                        <p className="text-[11px] text-[#64748B] line-clamp-1">
                           {job.organization}
                         </p>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <div className="text-[11px] font-medium text-stone-200">{job.category}</div>
-                        <div className="text-[10px] text-stone-400">{job.state}</div>
+                        <div className="text-[11px] font-medium text-[#202938]">{job.category}</div>
+                        <div className="text-[10px] text-[#64748B]">{job.state}</div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-[11px]">
-                        <div className={expired ? "text-red-400 font-semibold" : "text-stone-300"}>
+                        <div className={expired ? "text-red-600 font-semibold" : "text-[#64748B]"}>
                           {job.lastDateToApply
                             ? formatCalendarDate(job.lastDateToApply)
                             : "Ongoing / Portal"}
                           {expired && " (Expired)"}
                         </div>
-                        <div className="text-emerald-400">
+                        <div className="text-emerald-700">
                           Ver: {formatCalendarDate(job.lastVerifiedDate)}
                         </div>
                       </td>
@@ -467,17 +468,17 @@ export function JobsManager() {
                         <span
                           className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                             job.status === "published"
-                              ? "bg-emerald-900/60 text-emerald-300 border border-emerald-700/60"
+                              ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
                               : job.status === "draft"
-                              ? "bg-amber-900/60 text-amber-300 border border-amber-700/60"
-                              : "bg-stone-800 text-stone-400 border border-stone-700"
+                              ? "bg-amber-100 text-amber-700 border border-amber-200"
+                              : "bg-[#F7F8FA] text-[#64748B] border border-[#E5E7EB]"
                           }`}
                         >
                           {job.status}
                         </span>
                         {expired && (
                           <div>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-950 text-red-300 border border-red-700/70">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-50 text-red-700 border border-red-200">
                               <AlertTriangle className="h-2.5 w-2.5" aria-hidden="true" />
                               Expired
                             </span>
@@ -491,7 +492,7 @@ export function JobsManager() {
                               href={`/veteran-jobs/${job.slug}`}
                               target="_blank"
                               aria-label={`Preview ${job.jobTitle}`}
-                              className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700"
+                              className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#202938] border border-[#E5E7EB]"
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                             </Link>
@@ -500,7 +501,7 @@ export function JobsManager() {
                             type="button"
                             onClick={() => openEditModal(job)}
                             aria-label={`Edit ${job.jobTitle}`}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-brass-300 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#946A20] border border-[#E5E7EB]"
                           >
                             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -523,8 +524,8 @@ export function JobsManager() {
                             }
                             className={`p-1.5 rounded-lg border ${
                               job.manuallyMarkedExpired
-                                ? "bg-red-950/70 border-red-700 text-red-300"
-                                : "bg-stone-800 hover:bg-stone-700 border-stone-700 text-amber-300"
+                                ? "bg-red-50 border-red-200 text-red-700"
+                                : "bg-[#F7F8FA] hover:bg-[#E5E7EB] border-[#E5E7EB] text-amber-700"
                             }`}
                           >
                             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -541,7 +542,7 @@ export function JobsManager() {
                               }
                               title="Publish opportunity"
                               aria-label={`Publish ${job.jobTitle}`}
-                              className="p-1.5 rounded-lg bg-emerald-900/50 hover:bg-emerald-800 text-emerald-200 border border-emerald-700/60"
+                              className="p-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-200"
                             >
                               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -557,7 +558,7 @@ export function JobsManager() {
                               }
                               title="Archive opportunity"
                               aria-label={`Archive ${job.jobTitle}`}
-                              className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700"
+                              className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B] border border-[#E5E7EB]"
                             >
                               <Archive className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -567,7 +568,7 @@ export function JobsManager() {
                             onClick={() => handleDelete(job)}
                             title="Delete opportunity"
                             aria-label={`Delete ${job.jobTitle}`}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-red-900/60 text-red-300 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-red-100 text-red-700 border border-[#E5E7EB]"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -588,17 +589,17 @@ export function JobsManager() {
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="job-modal-title"
         onClose={() => setModalOpen(false)}
-        className="w-[95vw] max-w-3xl rounded-2xl bg-stone-900 text-stone-100 border border-stone-700 p-0 shadow-2xl m-auto"
+        className="w-[95vw] max-w-3xl rounded-2xl bg-white text-[#202938] border border-[#E5E7EB] p-0 shadow-2xl m-auto"
       >
-        <div className="flex items-center justify-between border-b border-stone-800 px-6 py-4">
-          <h1 id="job-modal-title" className="text-lg font-serif font-bold text-white">
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
+          <h1 id="job-modal-title" className="text-lg font-sans font-bold text-[#202938]">
             {isEditing ? "Edit Veteran Opportunity" : "Publish Verified Veteran Opportunity"}
           </h1>
           <button
             type="button"
             onClick={() => setModalOpen(false)}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300"
+            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -608,7 +609,7 @@ export function JobsManager() {
           {formError && (
             <div
               role="alert"
-              className="rounded-lg bg-red-950/70 border border-red-700 px-3.5 py-2.5 text-red-200"
+              className="rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-red-800"
             >
               {formError}
             </div>
@@ -616,7 +617,7 @@ export function JobsManager() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label htmlFor="job-title-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-title-input" className="block font-semibold text-[#64748B] mb-1">
                 Job Title / Programme Name *
               </label>
               <input
@@ -627,12 +628,12 @@ export function JobsManager() {
                 autoFocus
                 value={form.jobTitle}
                 onChange={(e) => setForm({ ...form, jobTitle: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-cat-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-cat-input" className="block font-semibold text-[#64748B] mb-1">
                 Job Category *
               </label>
               <select
@@ -641,7 +642,7 @@ export function JobsManager() {
                 required
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value as JobCategory })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               >
                 {JOB_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -652,7 +653,7 @@ export function JobsManager() {
             </div>
 
             <div>
-              <label htmlFor="job-status-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-status-input" className="block font-semibold text-[#64748B] mb-1">
                 Status *
               </label>
               <select
@@ -660,7 +661,7 @@ export function JobsManager() {
                 name="status"
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value as JobStatus })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               >
                 <option value="published">Published</option>
                 <option value="draft">Draft</option>
@@ -669,7 +670,7 @@ export function JobsManager() {
             </div>
 
             <div>
-              <label htmlFor="job-org-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-org-input" className="block font-semibold text-[#64748B] mb-1">
                 Organization *
               </label>
               <input
@@ -679,12 +680,12 @@ export function JobsManager() {
                 required
                 value={form.organization}
                 onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-type-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-type-input" className="block font-semibold text-[#64748B] mb-1">
                 Job Type *
               </label>
               <input
@@ -695,12 +696,12 @@ export function JobsManager() {
                 value={form.jobType}
                 onChange={(e) => setForm({ ...form, jobType: e.target.value })}
                 placeholder="e.g. Government Recruitment / Contract / Training"
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-location-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-location-input" className="block font-semibold text-[#64748B] mb-1">
                 Location *
               </label>
               <input
@@ -711,12 +712,12 @@ export function JobsManager() {
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
                 placeholder="e.g. Chennai, Tamil Nadu or Pan-India"
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-state-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-state-input" className="block font-semibold text-[#64748B] mb-1">
                 State (for Filter) *
               </label>
               <input
@@ -727,12 +728,12 @@ export function JobsManager() {
                 value={form.state}
                 onChange={(e) => setForm({ ...form, state: e.target.value })}
                 placeholder="e.g. All India or Tamil Nadu"
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-qual-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-qual-input" className="block font-semibold text-[#64748B] mb-1">
                 Qualification Details *
               </label>
               <input
@@ -742,12 +743,12 @@ export function JobsManager() {
                 required
                 value={form.qualification}
                 onChange={(e) => setForm({ ...form, qualification: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-qual-bucket" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-qual-bucket" className="block font-semibold text-[#64748B] mb-1">
                 Qualification Filter Group *
               </label>
               <select
@@ -760,7 +761,7 @@ export function JobsManager() {
                     qualificationBucket: e.target.value as QualificationBucket,
                   })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               >
                 {QUALIFICATION_BUCKETS.map((q) => (
                   <option key={q} value={q}>
@@ -771,7 +772,7 @@ export function JobsManager() {
             </div>
 
             <div>
-              <label htmlFor="job-exp-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-exp-input" className="block font-semibold text-[#64748B] mb-1">
                 Experience Details *
               </label>
               <input
@@ -781,12 +782,12 @@ export function JobsManager() {
                 required
                 value={form.experience}
                 onChange={(e) => setForm({ ...form, experience: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-exp-bucket" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-exp-bucket" className="block font-semibold text-[#64748B] mb-1">
                 Experience Filter Group *
               </label>
               <select
@@ -799,7 +800,7 @@ export function JobsManager() {
                     experienceBucket: e.target.value as ExperienceBucket,
                   })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               >
                 {EXPERIENCE_BUCKETS.map((exp) => (
                   <option key={exp} value={exp}>
@@ -810,7 +811,7 @@ export function JobsManager() {
             </div>
 
             <div>
-              <label htmlFor="job-deadline-input" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-deadline-input" className="block font-semibold text-[#64748B] mb-1">
                 Last Date to Apply (Leave blank if rolling/ongoing)
               </label>
               <input
@@ -819,12 +820,12 @@ export function JobsManager() {
                 type="date"
                 value={form.lastDateToApply}
                 onChange={(e) => setForm({ ...form, lastDateToApply: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-deadline-note" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-deadline-note" className="block font-semibold text-[#64748B] mb-1">
                 Deadline Note (Optional)
               </label>
               <input
@@ -834,12 +835,12 @@ export function JobsManager() {
                 value={form.deadlineNote}
                 onChange={(e) => setForm({ ...form, deadlineNote: e.target.value })}
                 placeholder="e.g. Rolling registration / Batch-wise"
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-apply-link" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-apply-link" className="block font-semibold text-[#64748B] mb-1">
                 Official Application Link *
               </label>
               <input
@@ -852,12 +853,12 @@ export function JobsManager() {
                   setForm({ ...form, officialApplicationLink: e.target.value })
                 }
                 placeholder="https://..."
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-verified-date" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-verified-date" className="block font-semibold text-[#64748B] mb-1">
                 Last Verified Date *
               </label>
               <input
@@ -867,12 +868,12 @@ export function JobsManager() {
                 required
                 value={form.lastVerifiedDate}
                 onChange={(e) => setForm({ ...form, lastVerifiedDate: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-source-name" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-source-name" className="block font-semibold text-[#64748B] mb-1">
                 Official Source Name *
               </label>
               <input
@@ -882,12 +883,12 @@ export function JobsManager() {
                 required
                 value={form.sourceName}
                 onChange={(e) => setForm({ ...form, sourceName: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-source-url" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-source-url" className="block font-semibold text-[#64748B] mb-1">
                 Official Source URL *
               </label>
               <input
@@ -898,12 +899,12 @@ export function JobsManager() {
                 value={form.sourceUrl}
                 onChange={(e) => setForm({ ...form, sourceUrl: e.target.value })}
                 placeholder="https://..."
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="job-eligibility" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-eligibility" className="block font-semibold text-[#64748B] mb-1">
                 Eligibility Conditions *
               </label>
               <textarea
@@ -915,12 +916,12 @@ export function JobsManager() {
                 onChange={(e) =>
                   setForm({ ...form, eligibilityConditions: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="job-overview" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-overview" className="block font-semibold text-[#64748B] mb-1">
                 Resettlement Overview &amp; Verified Details *
               </label>
               <textarea
@@ -930,12 +931,12 @@ export function JobsManager() {
                 required
                 value={form.overview}
                 onChange={(e) => setForm({ ...form, overview: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="job-steps" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="job-steps" className="block font-semibold text-[#64748B] mb-1">
                 Application Steps (One per line, optional)
               </label>
               <textarea
@@ -946,7 +947,7 @@ export function JobsManager() {
                 onChange={(e) =>
                   setForm({ ...form, applicationStepsText: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               />
             </div>
 
@@ -961,24 +962,24 @@ export function JobsManager() {
                 }
                 className="h-4 w-4 accent-red-500"
               />
-              <label htmlFor="job-expired-flag" className="text-stone-200 font-medium">
+              <label htmlFor="job-expired-flag" className="text-[#202938] font-medium">
                 Explicitly mark as Expired Opportunity (automatically triggered if deadline passes)
               </label>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-stone-800 pt-4">
+          <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] pt-4">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#202938] font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-stone-950 font-bold inline-flex items-center gap-1.5 disabled:opacity-60"
+              className="px-4 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-[#202938] font-bold inline-flex items-center gap-1.5 disabled:opacity-60"
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>{saving ? "Saving..." : isEditing ? "Save Changes" : "Publish Opportunity"}</span>

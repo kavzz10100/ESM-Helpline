@@ -3,12 +3,15 @@ import { createHash } from "crypto";
 import { requestSchema, normaliseMobile, CONSENT_VERSION } from "@/lib/validation";
 import { createServiceRequest } from "@/lib/adminStore";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
 async function turnstileOk(token: string | undefined, ip: string) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true; // not configured (local dev); README says to configure before launch
+  if (!secret || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+    return process.env.NODE_ENV === "production" ? null : true;
+  }
   if (!token) return false;
   try {
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -48,12 +51,34 @@ export async function POST(req: Request) {
   const d = parsed.data;
   if (d.website) return NextResponse.json({ error: "Could not process this request." }, { status: 400 }); // honeypot
 
-  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
-  if (!(await turnstileOk(d.turnstileToken, ip))) {
+  const ip = clientIp;
+  const turnstileResult = await turnstileOk(d.turnstileToken, ip);
+  if (turnstileResult === null) {
+    return NextResponse.json(
+      { error: "Request submission is temporarily unavailable because spam protection is not configured." },
+      { status: 503 }
+    );
+  }
+  if (!turnstileResult) {
     return NextResponse.json({ error: "Spam check failed. Please refresh the page and try again." }, { status: 400 });
   }
 
-  const ipHash = createHash("sha256").update(ip + (process.env.IP_HASH_SALT ?? "")).digest("hex");
+  const ipHashSalt = process.env.IP_HASH_SALT;
+  if (process.env.NODE_ENV === "production" && (!ipHashSalt || ipHashSalt.length < 32)) {
+    return NextResponse.json(
+      { error: "Request submission is temporarily unavailable because server security settings are incomplete." },
+      { status: 503 }
+    );
+  }
+
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: "Request submission is temporarily unavailable. Your request was NOT submitted." },
+      { status: 503 }
+    );
+  }
+
+  const ipHash = createHash("sha256").update(ip + (ipHashSalt ?? "")).digest("hex");
 
   const result = await createServiceRequest({
     serviceSlug: d.serviceSlug,
@@ -72,7 +97,7 @@ export async function POST(req: Request) {
   if (!result.success) {
     return NextResponse.json(
       { error: result.error || "We could not save your request. It was NOT submitted. Please try again." },
-      { status: 500 }
+      { status: 503 }
     );
   }
 

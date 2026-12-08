@@ -27,8 +27,6 @@ const quickLinks = [
   { href: "/blog", label: "Blog & Guides" },
   { href: "/faqs", label: "FAQs" },
   { href: "/track", label: "Track Request" },
-  { href: "/dashboard", label: "Veteran Dashboard" },
-  { href: "/admin/login", label: "Staff Portal" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -39,7 +37,7 @@ export default function Footer() {
   ][];
 
   const link =
-    "inline-flex py-1 text-sm text-paper/90 hover:text-brass-300 no-underline hover:no-underline transition-colors";
+    "inline-flex py-1 text-sm leading-snug text-[#FAF8F5]/90 hover:text-[#C59B27] no-underline hover:no-underline transition-colors duration-200";
 
   const SocialIcon = ({ name }: { name: string }) => {
     if (name === "Instagram")
@@ -54,8 +52,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-brand-800 text-paper border-t border-brand-700 [&_a]:no-underline [&_a:hover]:no-underline">
-      <div className="container-x grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-14">
+    <footer className="bg-[#1F351E] text-[#FAF8F5] border-t border-[#C59B27]/30 [&_a]:no-underline [&_a:hover]:no-underline">
+      <div className="container-x grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.05fr_0.9fr_1.25fr_0.9fr] lg:gap-10 lg:py-14">
         {/* Col 1: Organisation Introduction */}
         <div className="space-y-4 sm:col-span-2 lg:col-span-1">
           <Link href="/" className="inline-flex items-center gap-3 no-underline hover:no-underline">
@@ -79,10 +77,10 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-sm leading-relaxed text-paper/85">
-            A dedicated, independent welfare assistance initiative for Indian
-            Ex-Servicemen, Veer Naris, and their families. Providing free,
-            step-by-step guidance on SPARSH defence pensions, Life Certificates,
-            ECHS healthcare, and record corrections.
+            An independent, non-governmental assistance initiative for Indian
+            Ex-Servicemen, Veer Naris, and their families, with information about
+            SPARSH defence pensions, life certificates, ECHS healthcare, and
+            record corrections.
           </p>
           {socials.length > 0 && (
             <div>
@@ -127,10 +125,10 @@ export default function Footer() {
 
         {/* Col 3: Quick Navigation */}
         <div>
-          <p className="font-serif text-lg font-bold text-white border-b border-white/15 pb-2">
+          <p className="font-serif text-lg font-bold text-[#FAF8F5] border-b border-[#C59B27]/30 pb-2">
             Quick Links
           </p>
-          <ul className="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 sm:grid-cols-1">
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
             {quickLinks.map((q) => (
               <li key={q.href}>
                 <Link href={q.href} className={link}>
@@ -151,7 +149,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Mail className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-paper/70 font-semibold">Official Email</span>
+                  <span className="block text-xs text-paper/70 font-semibold">Email</span>
                   <a
                     href={`mailto:${site.contact.email}`}
                     className="text-paper hover:text-brass-300 no-underline hover:no-underline transition-colors"
@@ -161,13 +159,15 @@ export default function Footer() {
                 </div>
               </li>
             )}
-            <li className="flex items-start gap-2.5">
-              <MapPin className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
-              <div>
-                <span className="block text-xs text-paper/70 font-semibold">Helpline Base</span>
-                <span>Polur, Tiruvannamalai, Tamil Nadu, India</span>
-              </div>
-            </li>
+            {site.contact.address && (
+              <li className="flex items-start gap-2.5">
+                <MapPin className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
+                <div>
+                  <span className="block text-xs text-paper/70 font-semibold">Address</span>
+                  <span>{site.contact.address}</span>
+                </div>
+              </li>
+            )}
             {site.contact.phone && (
               <li className="flex items-start gap-2.5">
                 <Phone className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
@@ -182,13 +182,15 @@ export default function Footer() {
                 </div>
               </li>
             )}
-            <li className="flex items-start gap-2.5">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
-              <div>
-                <span className="block text-xs text-paper/70 font-semibold">Help Desk Hours</span>
-                <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
-              </div>
-            </li>
+            {site.contact.hours && (
+              <li className="flex items-start gap-2.5">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
+                <div>
+                  <span className="block text-xs text-paper/70 font-semibold">Contact hours</span>
+                  <span>{site.contact.hours}</span>
+                </div>
+              </li>
+            )}
           </ul>
           <div className="pt-2">
             <Link

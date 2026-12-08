@@ -1,14 +1,14 @@
 /**
- * Verified ECHS Polyclinics, Station Headquarters / Regional Centres,
- * and Published Empanelled Hospitals Dataset.
+ * Published ECHS Polyclinics, Station Headquarters / Regional Centres,
+ * and empanelled hospital records.
  *
  * DATA ACCURACY POLICY:
  * - Polyclinics and Station HQs in Tamil Nadu are sourced directly from the
  *   officially published ECHS directory records in `tamilNaduWelfareData.ts`
- *   (https://www.echs.gov.in/regional.html).
- * - Regional Centres are sourced from published ECHS directories.
- * - Empanelled Hospitals include only verified published hospital records and
- *   explicitly instruct beneficiaries to confirm active MoA validity, approved
+ *   (https://www.echs.gov.in/regional_centres.php).
+ * - Regional Centres are sourced from published ECHS directories and marked
+ *   for current-status confirmation.
+ * - Empanelled Hospital records explicitly instruct beneficiaries to confirm active MoA validity, approved
  *   specialties, and referral requirements on https://www.echs.gov.in/ or
  *   with their Parent ECHS Polyclinic prior to non-emergency admission.
  * - No fictional facilities or assumed universal specialties are fabricated.
@@ -69,21 +69,15 @@ const tnPolyclinics: EchsLocatorFacility[] = tamilNaduEchsFacilities.map((f) => 
   mobile: f.mobile,
   email: f.email,
   officerInCharge: f.officer ?? null,
-  publishedSpecialties: f.clinicType
-    ? [
-        `Primary OPD & Consultation (${f.clinicType})`,
-        "Essential Medicines Dispensary",
-        "Referral Issue to Empanelled Hospitals",
-      ]
-    : ["Primary OPD Consultation", "ECHS Polyclinic Services"],
+  publishedSpecialties: [],
   specialtiesNote:
-    "ECHS Polyclinics provide primary outpatient care, routine medicines, and specialist referrals. Clinic tier/type is listed as published in the ECHS regional directory.",
+    "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
   referralRequired: false,
   mapsUrl: buildMapsUrl(f.name, f.address ?? "", f.district),
   sourceTitle: f.source.title,
   sourceUrl: f.source.url,
   lastVerifiedDate: f.source.checkedOn,
-  verificationStatus: "Verified Official Record",
+  verificationStatus: "Published Record — Confirm Current Status",
 }));
 
 // 2. Convert 5 officially published Tamil Nadu Station Headquarters
@@ -101,21 +95,18 @@ const tnStationHqs: EchsLocatorFacility[] = tamilNaduEchsStationHeadquarters.map
   mobile: f.mobile,
   email: f.email,
   officerInCharge: f.officer ?? null,
-  publishedSpecialties: [
-    "64-KB Smart Card Issuance & Verification",
-    "Attached Polyclinics Administration",
-  ],
+  publishedSpecialties: [],
   specialtiesNote:
-    "Administrative Station HQ ECHS Cell overseeing smart card distribution and attached polyclinic coordination.",
+    "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
   referralRequired: false,
   mapsUrl: buildMapsUrl(f.name, f.address ?? "", f.district),
   sourceTitle: f.source.title,
   sourceUrl: f.source.url,
   lastVerifiedDate: f.source.checkedOn,
-  verificationStatus: "Verified Official Record",
+  verificationStatus: "Published Record — Confirm Current Status",
 }));
 
-// 3. Verified ECHS Regional Centres across major states
+// 3. Published ECHS Regional Centre records across major states
 const verifiedRegionalCentres: EchsLocatorFacility[] = [
   {
     id: "rc-delhi-central-org",
@@ -132,18 +123,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: null,
     officerInCharge: null,
-    publishedSpecialties: [
-      "National ECHS Policy & Grievances",
-      "Empanelment & Smart Card Oversight",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "National apex headquarters for ECHS policy, toll-free beneficiary helpline, and hospital empanelment oversight.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Central Organisation ECHS", "Thimayya Marg Delhi Cantt", "New Delhi"),
     sourceTitle: "Central Organisation ECHS Official Portal",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-delhi-1",
@@ -159,17 +147,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcdelhi@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Delhi-I Polyclinics & Empanelled Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Confirm attached polyclinic and empanelled hospital rosters via the Regional Centres directory on echs.gov.in.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Delhi-I", "Delhi Cantt", "New Delhi"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-delhi-2",
@@ -185,17 +171,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcdelhi2@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Delhi-II / NCR Polyclinics & Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Confirm attached polyclinic and empanelled hospital rosters via the Regional Centres directory on echs.gov.in.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Delhi-II", "Maude Lines Delhi Cantt", "New Delhi"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-chennai",
@@ -212,17 +196,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcchenai@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Tamil Nadu & Puducherry Polyclinics & Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Manages attached ECHS Polyclinics and empanelled hospitals under Chennai Regional Centre jurisdiction.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Chennai", "Fort Saint George", "Chennai"),
     sourceTitle: "ECHS Regional Centres Directory",
-    sourceUrl: "https://www.echs.gov.in/regional.html",
+    sourceUrl: "https://www.echs.gov.in/regional_centres.php",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-bengaluru",
@@ -238,17 +220,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcbnga@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Karnataka Polyclinics & Empanelled Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Oversees ECHS Polyclinics and network hospitals across Karnataka.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Bengaluru", "Jalahalli West", "Bengaluru"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-kochi",
@@ -264,17 +244,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrckochi@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Kerala Polyclinics & Empanelled Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Oversees attached ECHS Polyclinics across Kerala districts.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Kochi", "Naval Base Kochi", "Kochi"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-chandimandir",
@@ -290,17 +268,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcchandim@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Western Command / Chandigarh / Haryana / Punjab Nodes)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Handles Western Command ECHS Regional Centre operations.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Chandimandir", "HQ Western Command", "Panchkula"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-pune",
@@ -316,17 +292,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcpune@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Pune Zone Polyclinics & Empanelled Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Verify attached polyclinics and active empanelled hospitals via echs.gov.in.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Pune", "HQ Southern Command", "Pune"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-mumbai",
@@ -342,17 +316,15 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcmumbai@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Mumbai Zone Polyclinics & Empanelled Hospitals)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Verify attached polyclinics and active empanelled hospitals via echs.gov.in.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Mumbai", "Shahid Bhagat Singh Road", "Mumbai"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
   {
     id: "rc-nagpur",
@@ -368,27 +340,25 @@ const verifiedRegionalCentres: EchsLocatorFacility[] = [
     mobile: null,
     email: "dirrcnagpur@echs.gov.in",
     officerInCharge: null,
-    publishedSpecialties: [
-      "Regional Oversight (Nagpur / Vidarbha Zone Polyclinics)",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Verify attached polyclinics and active empanelled hospitals via echs.gov.in.",
+      "Service details are not compiled in this local directory. Check current information with the official ECHS source.",
     referralRequired: false,
     mapsUrl: buildMapsUrl("Regional Centre ECHS Nagpur", "Vayu Sena Nagar", "Nagpur"),
     sourceTitle: "ECHS Regional Centres Directory",
     sourceUrl: "https://www.echs.gov.in/",
     lastVerifiedDate: "2026-12-01",
-    verificationStatus: "Verified Official Record",
+    verificationStatus: "Published Record — Confirm Current Status",
   },
 ];
 
-// 4. Published Empanelled Hospital entries (strictly verified scope + confirm MoA warning)
+// 4. Published Empanelled Hospital entries requiring current-status confirmation
 const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
   {
     id: "hosp-apollo-greams-chennai",
     name: "Apollo Main Hospital, Greams Road",
     facilityCategory: "empanelled-hospital",
-    subType: "Multi-Specialty Empanelled Hospital",
+    subType: "Published hospital record",
     stateSlug: "tamil-nadu",
     stateName: "Tamil Nadu",
     district: "Chennai",
@@ -398,17 +368,10 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     mobile: null,
     email: null,
     officerInCharge: null,
-    publishedSpecialties: [
-      "Cardiology & Cardiothoracic Surgery",
-      "Neurology & Neurosurgery",
-      "Oncology",
-      "Nephrology & Urology",
-      "Orthopedics",
-      "Critical Care",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Listed specialty scope is subject to active MoA under ECHS/CGHS package rules. Not all procedures may be cashless without prior polyclinic referral.",
-    referralRequired: true,
+      "Current empanelment, specialty scope, and coverage are not confirmed in this local directory. Check with ECHS before planned treatment.",
+    referralRequired: false,
     mapsUrl: buildMapsUrl("Apollo Hospital Greams Road", "Greams Road", "Chennai"),
     sourceTitle: "ECHS Empanelled Hospitals Directory Reference",
     sourceUrl: "https://www.echs.gov.in/",
@@ -419,7 +382,7 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     id: "hosp-hindu-mission-tambaram",
     name: "Hindu Mission Hospital, Tambaram West",
     facilityCategory: "empanelled-hospital",
-    subType: "Multi-Specialty Empanelled Hospital",
+    subType: "Published hospital record",
     stateSlug: "tamil-nadu",
     stateName: "Tamil Nadu",
     district: "Chengalpattu",
@@ -429,17 +392,10 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     mobile: null,
     email: "hmhcorporate@gmail.com",
     officerInCharge: null,
-    publishedSpecialties: [
-      "General Medicine",
-      "General Surgery",
-      "Orthopedics",
-      "ENT",
-      "Ophthalmology",
-      "Obstetrics & Gynaecology",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Published specialties are subject to active ECHS empanelment agreement. Confirm valid referral slip and covered departments with Tambaram ECHS Polyclinic.",
-    referralRequired: true,
+      "Current empanelment, specialty scope, and coverage are not confirmed in this local directory. Check with ECHS before planned treatment.",
+    referralRequired: false,
     mapsUrl: buildMapsUrl("Hindu Mission Hospital", "103 GST Road Tambaram West", "Chennai"),
     sourceTitle: "ECHS Empanelled Hospitals Directory Reference",
     sourceUrl: "https://www.echs.gov.in/",
@@ -450,7 +406,7 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     id: "hosp-gem-coimbatore",
     name: "GEM Hospital & Research Centre, Coimbatore",
     facilityCategory: "empanelled-hospital",
-    subType: "Specialty Empanelled Hospital",
+    subType: "Published hospital record",
     stateSlug: "tamil-nadu",
     stateName: "Tamil Nadu",
     district: "Coimbatore",
@@ -460,14 +416,10 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     mobile: null,
     email: null,
     officerInCharge: null,
-    publishedSpecialties: [
-      "Gastroenterology",
-      "GI & Laparoscopic Surgery",
-      "General Surgery",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Empanelled primarily for Gastroenterology and surgical specialties. Confirm specific procedure coverage with Coimbatore ECHS Polyclinic.",
-    referralRequired: true,
+      "Current empanelment, specialty scope, and coverage are not confirmed in this local directory. Check with ECHS before planned treatment.",
+    referralRequired: false,
     mapsUrl: buildMapsUrl("GEM Hospital Coimbatore", "45 Pankaja Mill Road", "Coimbatore"),
     sourceTitle: "ECHS Empanelled Hospitals Directory Reference",
     sourceUrl: "https://www.echs.gov.in/",
@@ -478,7 +430,7 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     id: "hosp-vadamalayan-madurai",
     name: "Vadamalayan Hospitals, Madurai",
     facilityCategory: "empanelled-hospital",
-    subType: "Multi-Specialty Empanelled Hospital",
+    subType: "Published hospital record",
     stateSlug: "tamil-nadu",
     stateName: "Tamil Nadu",
     district: "Madurai",
@@ -488,16 +440,10 @@ const publishedEmpanelledHospitals: EchsLocatorFacility[] = [
     mobile: null,
     email: null,
     officerInCharge: null,
-    publishedSpecialties: [
-      "General Medicine",
-      "General Surgery",
-      "Orthopedics",
-      "Urology",
-      "Paediatrics",
-    ],
+    publishedSpecialties: [],
     specialtiesNote:
-      "Confirm current MoA validity and covered treatment packages at Madurai ECHS Polyclinic prior to non-emergency referral.",
-    referralRequired: true,
+      "Current empanelment, specialty scope, and coverage are not confirmed in this local directory. Check with ECHS before planned treatment.",
+    referralRequired: false,
     mapsUrl: buildMapsUrl("Vadamalayan Hospitals", "Chokkikulam", "Madurai"),
     sourceTitle: "ECHS Empanelled Hospitals Directory Reference",
     sourceUrl: "https://www.echs.gov.in/",

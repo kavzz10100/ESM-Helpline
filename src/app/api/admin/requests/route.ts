@@ -17,15 +17,19 @@ export async function GET(req: Request) {
   const page = parseInt(searchParams.get("page") || "1", 10);
   const limit = parseInt(searchParams.get("limit") || "15", 10);
 
-  const result = await getServiceRequests({
-    status,
-    service,
-    priority,
-    assignedTo,
-    query,
-    page,
-    limit,
-  });
-
-  return NextResponse.json(result);
+  try {
+    const result = await getServiceRequests({
+      status,
+      service,
+      priority,
+      assignedTo,
+      query,
+      page,
+      limit,
+    });
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error("Admin service request query failed:", error);
+    return NextResponse.json({ error: "Service requests are temporarily unavailable." }, { status: 503 });
+  }
 }

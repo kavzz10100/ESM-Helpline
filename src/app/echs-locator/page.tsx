@@ -10,32 +10,32 @@ import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "ECHS Polyclinic & Empanelled Hospital Locator | ESM Helpline",
+  title: "ECHS Facility Locator | ESM Helpline",
   description:
-    "Locate verified ECHS Polyclinics, Station Headquarters, Regional Centres, and published Empanelled Hospitals by State, District, City, and Facility Type.",
+    "Search published ECHS Polyclinic, Station Headquarters, Regional Centre, and empanelled hospital records by State, District, City, and Facility Type.",
   alternates: { canonical: "/echs-locator" },
   openGraph: {
     type: "website",
     url: "/echs-locator",
-    title: "ECHS Polyclinic & Empanelled Hospital Locator | ESM Helpline",
+    title: "ECHS Facility Locator | ESM Helpline",
     description:
-      "Search verified ECHS Polyclinics and published empanelled hospitals with addresses, contact numbers, published specialty scope, directions, and official sources.",
-    images: [{ url: "/ECHS.png", width: 1200, height: 630, alt: "ECHS Polyclinic and Hospital Locator" }],
+      "Search published ECHS facility records with location details, available contacts, source links, and review dates.",
+    images: [{ url: "/banners/echs-locator.jpg", width: 1280, height: 720, alt: "ECHS Polyclinic and Hospital Locator" }],
   },
 };
 
 const echsLocatorFaqs = [
   {
     q: "What is the difference between an ECHS Polyclinic and an Empanelled Hospital?",
-    a: "An ECHS Polyclinic is a dedicated primary healthcare clinic operated under the Ex-Servicemen Contributory Health Scheme for outpatient consultations (OPD), routine medicines, and issuing referrals. An Empanelled Hospital is a private or trust hospital contracted under a formal MoA to provide secondary or tertiary specialty care—usually requiring a prior Polyclinic referral except in medical emergencies.",
+    a: "An ECHS Polyclinic is a facility in the scheme's care network. An empanelled hospital is listed separately under ECHS empanelment. Check the current official ECHS directory and confirm the facility's status and applicable referral requirements with your Parent Polyclinic.",
   },
   {
     q: "Does every empanelled hospital cover every medical treatment under ECHS?",
-    a: "No. Hospitals are empanelled only for specific approved clinical specialties and package rates governed by their active Memorandum of Agreement (MoA). Always confirm covered specialties and pre-authorisation rules with your Parent Polyclinic or on echs.gov.in before scheduled admission.",
+    a: "Coverage, empanelment status, and applicable referral or pre-authorisation requirements may vary. Confirm current details with your Parent Polyclinic or the official ECHS directory before planned treatment.",
   },
   {
     q: "What should I do in a life-threatening medical emergency?",
-    a: "In a genuine emergency, an ECHS beneficiary with a valid 64-KB Smart Card or Temporary Slip can visit an empanelled hospital directly without a prior referral. However, the nearest ECHS Polyclinic must be informed within 48 hours of emergency admission as per ECHS guidelines.",
+    a: "Emergency care follows separate ECHS rules. Contact the nearest ECHS Polyclinic and consult current official ECHS guidance for applicable notification, referral, and authorization requirements.",
   },
   {
     q: "Where can I verify facilities for states not yet fully compiled here?",
@@ -59,7 +59,9 @@ export default function EchsLocatorPage() {
   return (
     <>
       <PageBanner
-        banner="services"
+        banner="echsLocator"
+        layout="split"
+        eyebrow="ECHS Healthcare Network"
         title="ECHS Polyclinic & Empanelled Hospital Locator"
         lead="Search officially published ECHS Polyclinics, Station Headquarters, Regional Centres, and empanelled hospital records by State, District, City, and Facility Type."
         crumbs={crumbs}
@@ -88,7 +90,7 @@ export default function EchsLocatorPage() {
           webPageLd({
             name: "ECHS Polyclinic & Empanelled Hospital Locator | ESM Helpline",
             description:
-              "Search verified ECHS Polyclinics, Regional Centres, and published empanelled hospitals across India.",
+                    "Search published ECHS Polyclinic, Regional Centre, and empanelled hospital records by location.",
             path: "/echs-locator",
             breadcrumbs: [
               { name: "Home", path: "/" },

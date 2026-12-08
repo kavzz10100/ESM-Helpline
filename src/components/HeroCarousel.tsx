@@ -152,7 +152,7 @@ export default function HeroCarousel() {
               <span>We Support Our Veterans</span>
             </div>
 
-            <h1 className="mt-3.5 max-w-2xl font-serif text-2xl font-bold leading-snug tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[36px]">
+            <h1 className="hero-title mt-3.5 max-w-2xl text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Ex-Servicemen Welfare &amp; Pension Assistance in India
             </h1>
 
@@ -238,7 +238,7 @@ export default function HeroCarousel() {
                       {service.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justifxzkl;'-between gap-1.5">
+                      <div className="flex items-center justify-between gap-1.5">
                         <span className="text-xs font-bold text-white group-hover:text-[#F5C253] transition-colors truncate">
                           {service.title}
                         </span>

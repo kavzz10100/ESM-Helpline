@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
-import { registerUser, createUserToken, USER_COOKIE_NAME } from "@/lib/userAuth";
+import { registerUser, createUserToken, hasUserSessionSecret, USER_COOKIE_NAME } from "@/lib/userAuth";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  if (!hasUserSessionSecret()) {
+    return NextResponse.json(
+      { success: false, error: "Account registration is unavailable until USER_SESSION_SECRET is configured." },
+      { status: 503 }
+    );
+  }
+
   const clientIp = getClientIp(req);
   const rl = checkRateLimit("user-register", clientIp, {
     maxRequests: 8,

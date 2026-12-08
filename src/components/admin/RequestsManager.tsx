@@ -37,20 +37,20 @@ interface RequestsManagerProps {
 }
 
 const priorityBadgeStyles: Record<string, string> = {
-  urgent: "bg-red-950 text-red-200 border-red-700",
-  high: "bg-amber-950 text-amber-200 border-amber-700",
-  normal: "bg-stone-800 text-stone-300 border-stone-700",
-  low: "bg-stone-900 text-stone-400 border-stone-800",
+  urgent: "bg-red-50 text-red-800 border-red-200",
+  high: "bg-amber-50 text-amber-800 border-amber-200",
+  normal: "bg-[#F7F8FA] text-[#64748B] border-[#E5E7EB]",
+  low: "bg-white text-[#64748B] border-[#E5E7EB]",
 };
 
 const statusBadgeStyles: Record<string, string> = {
-  received: "bg-blue-900/60 text-blue-200 border-blue-600/40",
-  in_review: "bg-amber-900/60 text-amber-200 border-amber-600/40",
+  received: "bg-blue-100 text-blue-800 border-blue-200",
+  in_review: "bg-amber-100 text-amber-800 border-amber-200",
   volunteer_assigned: "bg-cyan-900/60 text-cyan-200 border-cyan-600/40",
-  awaiting_documents: "bg-purple-900/60 text-purple-200 border-purple-600/40",
-  in_progress: "bg-indigo-900/60 text-indigo-200 border-indigo-600/40",
-  completed: "bg-emerald-900/60 text-emerald-200 border-emerald-600/40",
-  closed: "bg-stone-800 text-stone-300 border-stone-600/40",
+  awaiting_documents: "bg-purple-100 text-purple-800 border-purple-200",
+  in_progress: "bg-indigo-100 text-indigo-800 border-indigo-200",
+  completed: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  closed: "bg-[#F7F8FA] text-[#64748B] border-[#E5E7EB]",
 };
 
 const statusLabels: Record<string, string> = {
@@ -133,11 +133,11 @@ export function RequestsManager({
   return (
     <div className="space-y-4">
       {/* Search & Filter Toolbar */}
-      <div className="bg-stone-900 border border-stone-800 rounded-xl p-4 shadow-sm space-y-3">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl p-4 shadow-sm space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           {/* Search Input */}
           <div className="md:col-span-4 relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
               <Search className="h-4 w-4" />
             </div>
             <input
@@ -145,13 +145,13 @@ export function RequestsManager({
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="Search ID, name, mobile, district..."
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 pl-10 pr-3.5 py-2 text-xs text-stone-100 placeholder-stone-400 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] pl-10 pr-3.5 py-2 text-xs text-[#202938] placeholder-[#64748B] focus:border-brass-500 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchQueryChange("")}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-white"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#64748B] hover:text-[#202938]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -164,7 +164,7 @@ export function RequestsManager({
               aria-label="Filter by status"
               value={selectedStatus}
               onChange={(e) => onStatusChange(e.target.value)}
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
             >
               <option value="all">All Statuses ({total})</option>
               <option value="received">1. Request Received</option>
@@ -184,7 +184,7 @@ export function RequestsManager({
               aria-label="Filter by service"
               value={serviceFilter}
               onChange={(e) => onServiceFilterChange(e.target.value)}
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
             >
               <option value="all">All Services</option>
               <option value="life-certificate">1. Life Certificate / DLC</option>
@@ -201,7 +201,7 @@ export function RequestsManager({
               aria-label="Filter by priority"
               value={priorityFilter}
               onChange={(e) => onPriorityFilterChange(e.target.value)}
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
             >
               <option value="all">All Priorities</option>
               <option value="urgent">Urgent</option>
@@ -217,7 +217,7 @@ export function RequestsManager({
               aria-label="Filter by volunteer assignment"
               value={assignedFilter}
               onChange={(e) => onAssignedFilterChange(e.target.value)}
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
             >
               <option value="all">All Volunteers</option>
               <option value="unassigned">Unassigned Only</option>
@@ -230,7 +230,7 @@ export function RequestsManager({
                 type="button"
                 onClick={clearFilters}
                 title="Clear all filters"
-                className="p-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors border border-stone-700 shrink-0"
+                className="p-2 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B] hover:text-[#202938] transition-colors border border-[#E5E7EB] shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -240,7 +240,7 @@ export function RequestsManager({
 
         {/* Quick Filter Badges */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-          <span className="text-stone-400 text-[11px] uppercase tracking-wider font-semibold mr-1">
+          <span className="text-[#64748B] text-[11px] uppercase tracking-wider font-semibold mr-1">
             Status:
           </span>
           {["all", "received", "in_review", "awaiting_documents", "in_progress", "completed", "closed"].map(
@@ -251,8 +251,8 @@ export function RequestsManager({
                 onClick={() => onStatusChange(s)}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap ${
                   selectedStatus === s
-                    ? "bg-brass-500 text-stone-950 font-bold"
-                    : "bg-stone-800 hover:bg-stone-700 text-stone-300"
+                    ? "bg-brass-500 text-[#202938] font-bold"
+                    : "bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B]"
                 }`}
               >
                 {s === "all" ? "All Requests" : statusLabels[s] || s}
@@ -263,10 +263,10 @@ export function RequestsManager({
       </div>
 
       {/* Requests Table */}
-      <div className="bg-stone-900 border border-stone-800 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-stone-950 text-stone-400 uppercase tracking-wider border-b border-stone-800 text-[11px]">
+            <thead className="bg-[#F7F8FA] text-[#64748B] uppercase tracking-wider border-b border-[#E5E7EB] text-[11px]">
               <tr>
                 <th className="px-4 py-3 font-semibold">Request ID</th>
                 <th className="px-4 py-3 font-semibold">Applicant / Veteran</th>
@@ -278,27 +278,27 @@ export function RequestsManager({
                 <th className="px-4 py-3 text-right font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80 text-stone-200">
+            <tbody className="divide-y divide-[#E5E7EB]/80 text-[#202938]">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-stone-400">
-                    <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-brass-400" />
+                  <td colSpan={8} className="px-4 py-12 text-center text-[#64748B]">
+                    <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-[#946A20]" />
                     <span>Loading cases...</span>
                   </td>
                 </tr>
               ) : initialRequests.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-stone-400">
-                    <FileCheck className="h-8 w-8 mx-auto mb-2 text-stone-600" />
-                    <p className="font-semibold text-stone-300 text-sm">No requests match your filter.</p>
-                    <p className="text-xs text-stone-500 mt-1">
+                  <td colSpan={8} className="px-4 py-12 text-center text-[#64748B]">
+                    <FileCheck className="h-8 w-8 mx-auto mb-2 text-[#64748B]" />
+                    <p className="font-semibold text-[#64748B] text-sm">No requests match your filter.</p>
+                    <p className="text-xs text-[#64748B] mt-1">
                       Try clearing or broadening your search parameters.
                     </p>
                     {hasActiveFilters && (
                       <button
                         type="button"
                         onClick={clearFilters}
-                        className="mt-3 px-3 py-1.5 rounded-lg bg-stone-800 text-brass-400 hover:bg-stone-700 text-xs font-medium"
+                        className="mt-3 px-3 py-1.5 rounded-lg bg-[#F7F8FA] text-[#946A20] hover:bg-[#E5E7EB] text-xs font-medium"
                       >
                         Reset All Filters
                       </button>
@@ -313,13 +313,13 @@ export function RequestsManager({
                   return (
                     <tr
                       key={req.id}
-                      className={`hover:bg-stone-800/60 transition-colors ${
-                        isReceived ? "bg-blue-950/20" : ""
+                      className={`hover:bg-[#F7F8FA] transition-colors ${
+                        isReceived ? "bg-blue-50" : ""
                       }`}
                     >
                       {/* Request ID */}
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <div className="font-mono font-bold text-brass-400 flex items-center gap-1.5">
+                        <div className="font-mono font-bold text-[#946A20] flex items-center gap-1.5">
                           {req.request_id}
                           {isReceived && (
                             <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" title="New" />
@@ -329,15 +329,15 @@ export function RequestsManager({
 
                       {/* Applicant & Relationship */}
                       <td className="px-4 py-3">
-                        <div className="font-semibold text-white">{req.full_name}</div>
-                        <div className="text-[11px] text-stone-400 capitalize">
+                        <div className="font-semibold text-[#202938]">{req.full_name}</div>
+                        <div className="text-[11px] text-[#64748B] capitalize">
                           Relation: {req.relationship}
                         </div>
                       </td>
 
                       {/* Service Category */}
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <div className="text-stone-300 font-medium">
+                        <div className="text-[#64748B] font-medium">
                           {serviceNames[req.service_slug] || req.service_slug}
                         </div>
                       </td>
@@ -345,7 +345,7 @@ export function RequestsManager({
                       {/* Contact & District */}
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-stone-300">+91 {cleanMobile}</span>
+                          <span className="font-mono text-[#64748B]">+91 {cleanMobile}</span>
                           <a
                             href={`https://wa.me/91${cleanMobile}`}
                             target="_blank"
@@ -356,7 +356,7 @@ export function RequestsManager({
                             <MessageCircle className="h-3.5 w-3.5" />
                           </a>
                         </div>
-                        <div className="text-[11px] text-stone-400 truncate max-w-[120px]">
+                        <div className="text-[11px] text-[#64748B] truncate max-w-[120px]">
                           {req.location || "Tamil Nadu"}
                         </div>
                       </td>
@@ -366,7 +366,7 @@ export function RequestsManager({
                         <div>
                           <span
                             className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-                              statusBadgeStyles[req.status] || "bg-stone-800 text-stone-300"
+                              statusBadgeStyles[req.status] || "bg-[#F7F8FA] text-[#64748B]"
                             }`}
                           >
                             {statusLabels[req.status] || req.status}
@@ -383,7 +383,7 @@ export function RequestsManager({
                           {req.follow_up_date && (
                             <span
                               title={req.follow_up_note || "Scheduled follow-up"}
-                              className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-stone-800 text-brass-300 border border-stone-700"
+                              className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-[#F7F8FA] text-[#946A20] border border-[#E5E7EB]"
                             >
                               Follow-up: {req.follow_up_date}
                             </span>
@@ -392,14 +392,14 @@ export function RequestsManager({
                       </td>
 
                       {/* Assigned Officer */}
-                      <td className="px-4 py-3 whitespace-nowrap text-stone-400 text-[11px]">
+                      <td className="px-4 py-3 whitespace-nowrap text-[#64748B] text-[11px]">
                         {req.assigned_to || (
-                          <span className="text-stone-600 italic">Unassigned</span>
+                          <span className="text-[#64748B] italic">Unassigned</span>
                         )}
                       </td>
 
                       {/* Submitted Date */}
-                      <td className="px-4 py-3 whitespace-nowrap text-stone-400 text-[11px]">
+                      <td className="px-4 py-3 whitespace-nowrap text-[#64748B] text-[11px]">
                         {new Date(req.created_at).toLocaleDateString("en-IN", {
                           day: "numeric",
                           month: "short",
@@ -411,7 +411,7 @@ export function RequestsManager({
                         <button
                           type="button"
                           onClick={() => openDetails(req)}
-                          className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-brass-600 hover:text-stone-950 text-stone-200 transition-colors border border-stone-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-sm"
+                          className="px-3 py-1.5 rounded-lg bg-[#F7F8FA] hover:bg-brass-600 hover:text-[#202938] text-[#202938] transition-colors border border-[#E5E7EB] text-xs font-medium inline-flex items-center gap-1.5 shadow-sm"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>Manage</span>
@@ -426,16 +426,16 @@ export function RequestsManager({
         </div>
 
         {/* Pagination Bar */}
-        <div className="px-4 py-3 bg-stone-950 border-t border-stone-800 flex items-center justify-between text-xs text-stone-400">
+        <div className="px-4 py-3 bg-[#F7F8FA] border-t border-[#E5E7EB] flex items-center justify-between text-xs text-[#64748B]">
           <div>
-            Showing <strong className="text-stone-200">{initialRequests.length}</strong> of{" "}
-            <strong className="text-stone-200">{total}</strong> total requests
+            Showing <strong className="text-[#202938]">{initialRequests.length}</strong> of{" "}
+            <strong className="text-[#202938]">{total}</strong> total requests
           </div>
 
           <div className="flex items-center gap-2">
             <span>
-              Page <strong className="text-stone-200">{currentPage}</strong> of{" "}
-              <strong className="text-stone-200">{totalPages}</strong>
+              Page <strong className="text-[#202938]">{currentPage}</strong> of{" "}
+              <strong className="text-[#202938]">{totalPages}</strong>
             </span>
 
             <div className="flex items-center gap-1">
@@ -443,7 +443,7 @@ export function RequestsManager({
                 type="button"
                 disabled={currentPage <= 1 || loading}
                 onClick={() => onPageChange(currentPage - 1)}
-                className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed text-stone-200"
+                className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] disabled:opacity-40 disabled:cursor-not-allowed text-[#202938]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -451,7 +451,7 @@ export function RequestsManager({
                 type="button"
                 disabled={currentPage >= totalPages || loading}
                 onClick={() => onPageChange(currentPage + 1)}
-                className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed text-stone-200"
+                className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] disabled:opacity-40 disabled:cursor-not-allowed text-[#202938]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

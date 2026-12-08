@@ -21,11 +21,12 @@ import {
 } from "lucide-react";
 import {
   EXPERIENCE_BUCKETS,
+  getJobCategoryGroups,
   isJobExpired,
-  JOB_CATEGORIES,
+  JOB_CATEGORY_GROUPS,
   QUALIFICATION_BUCKETS,
   type ExperienceBucket,
-  type JobCategory,
+  type JobCategoryGroup,
   type QualificationBucket,
   type VeteranJobRecord,
 } from "@/lib/jobsData";
@@ -52,7 +53,7 @@ export default function VeteranJobsPortal({
   initialJobs,
 }: VeteranJobsPortalProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<JobCategory | "All">("All");
+  const [selectedCategory, setSelectedCategory] = useState<JobCategoryGroup | "All">("All");
   const [selectedState, setSelectedState] = useState<string>("All");
   const [selectedQualification, setSelectedQualification] = useState<
     QualificationBucket | "All"
@@ -60,7 +61,7 @@ export default function VeteranJobsPortal({
   const [selectedExperience, setSelectedExperience] = useState<
     ExperienceBucket | "All"
   >("All");
-  const [deadlineFilter, setDeadlineFilter] = useState<DeadlineFilter>("all");
+  const [deadlineFilter, setDeadlineFilter] = useState<DeadlineFilter>("active");
 
   const todayIso = useMemo(() => getTodayIsoDate(), []);
 
@@ -75,8 +76,8 @@ export default function VeteranJobsPortal({
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { All: initialJobs.length };
-    for (const cat of JOB_CATEGORIES) {
-      counts[cat] = initialJobs.filter((j) => j.category === cat).length;
+    for (const cat of JOB_CATEGORY_GROUPS) {
+      counts[cat] = initialJobs.filter((j) => getJobCategoryGroups(j.category).includes(cat)).length;
     }
     return counts;
   }, [initialJobs]);
@@ -93,7 +94,7 @@ export default function VeteranJobsPortal({
     return initialJobs.filter((job) => {
       const expired = isJobExpired(job);
 
-      if (selectedCategory !== "All" && job.category !== selectedCategory) {
+      if (selectedCategory !== "All" && !getJobCategoryGroups(job.category).includes(selectedCategory)) {
         return false;
       }
       if (selectedState !== "All") {
@@ -157,7 +158,7 @@ export default function VeteranJobsPortal({
     selectedState !== "All" ||
     selectedQualification !== "All" ||
     selectedExperience !== "All" ||
-    deadlineFilter !== "all";
+    deadlineFilter !== "active";
 
   const handleReset = () => {
     setSearchQuery("");
@@ -165,7 +166,7 @@ export default function VeteranJobsPortal({
     setSelectedState("All");
     setSelectedQualification("All");
     setSelectedExperience("All");
-    setDeadlineFilter("all");
+    setDeadlineFilter("active");
   };
 
   return (
@@ -178,11 +179,12 @@ export default function VeteranJobsPortal({
         <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-brand-800" aria-hidden="true" />
         <div className="space-y-1.5 text-sm leading-relaxed text-ink sm:text-base">
           <p className="font-bold text-brand-900">
-            Verified Official &amp; Employer Resettlement Sources Only
+            Official-source-linked Employment &amp; Resettlement Information
           </p>
           <p>
-            ESM Helpline lists only genuine government recruitment portals, DGR/AWPO channels,
-            statutory ESM reservation rules, skill programmes, and verified employer notices.{" "}
+            This directory combines job notices with standing recruitment channels, policy references,
+            and training information. Review eligibility, location, and deadlines on the linked official
+            application source before acting.{" "}
             <strong className="font-semibold">
               Never pay placement fees or bribes.
             </strong>{" "}
@@ -195,7 +197,7 @@ export default function VeteranJobsPortal({
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-brand-100 bg-white p-5 shadow-card">
           <p className="text-xs font-bold uppercase tracking-wider text-muted">
-            Active &amp; Standing Opportunities
+            Current Records Without a Closed Deadline
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-brand-800">
             {activeCount}
@@ -203,15 +205,15 @@ export default function VeteranJobsPortal({
         </div>
         <div className="rounded-2xl border border-brand-100 bg-white p-5 shadow-card">
           <p className="text-xs font-bold uppercase tracking-wider text-muted">
-            Resettlement Categories
+            Job &amp; Resettlement Categories
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-brass-700">
-            {JOB_CATEGORIES.length}
+            {JOB_CATEGORY_GROUPS.length}
           </p>
         </div>
         <div className="rounded-2xl border border-brand-100 bg-white p-5 shadow-card">
           <p className="text-xs font-bold uppercase tracking-wider text-muted">
-            Marked Expired (Reference)
+            Archived / Expired Records
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-alert-700">
             {expiredCount}
@@ -348,11 +350,11 @@ export default function VeteranJobsPortal({
                 onChange={(e) => setDeadlineFilter(e.target.value as DeadlineFilter)}
                 className="input"
               >
-                <option value="all">All (Incl. Expired)</option>
+                <option value="all">All Current &amp; Archived</option>
                 <option value="active">Active &amp; Open Only</option>
                 <option value="closing-30">Closing Within 30 Days</option>
                 <option value="ongoing">Ongoing / Rolling</option>
-                <option value="expired">Expired Only</option>
+                <option value="expired">Archived / Expired Only</option>
               </select>
             </div>
           </form>
@@ -376,7 +378,7 @@ export default function VeteranJobsPortal({
               >
                 All Categories ({categoryCounts.All})
               </button>
-              {JOB_CATEGORIES.map((cat) => {
+              {JOB_CATEGORY_GROUPS.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
                   <button
@@ -452,7 +454,9 @@ export default function VeteranJobsPortal({
                   <div className="flex-1 space-y-3">
                     {/* Badges Row */}
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="chip text-xs">{job.category}</span>
+                      {getJobCategoryGroups(job.category).map((category) => (
+                        <span className="chip text-xs" key={category}>{category}</span>
+                      ))}
                       <span className="inline-flex items-center gap-1 rounded-full bg-brass-50 px-3 py-1 text-xs font-semibold text-brass-700 border border-brass-100">
                         <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                         {job.jobType}
@@ -460,7 +464,7 @@ export default function VeteranJobsPortal({
                       {expired ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-alert-700 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                           <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                          Expired Opportunity
+                          Archived — deadline passed
                         </span>
                       ) : daysRemaining !== null && daysRemaining <= 14 ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 border border-amber-300">
@@ -470,7 +474,7 @@ export default function VeteranJobsPortal({
                       ) : (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          {job.lastDateToApply ? "Open" : "Active / Standing"}
+                          {job.lastDateToApply ? "Deadline not passed" : "Check current cycle"}
                         </span>
                       )}
                     </div>
@@ -532,7 +536,7 @@ export default function VeteranJobsPortal({
                         >
                           {job.lastDateToApply
                             ? formatCalendarDate(job.lastDateToApply)
-                            : job.deadlineNote || "Ongoing / Official Portal"}
+                            : job.deadlineNote || "No individual closing date listed; confirm on the official source"}
                           {expired && " (Closed)"}
                         </dd>
                       </div>
@@ -549,7 +553,7 @@ export default function VeteranJobsPortal({
                     {/* Source & Verification */}
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
                       <span>
-                        <strong className="font-semibold text-ink">Source:</strong>{" "}
+                        <strong className="font-semibold text-ink">Official source:</strong>{" "}
                         <a
                           href={job.sourceUrl}
                           target="_blank"
@@ -561,7 +565,7 @@ export default function VeteranJobsPortal({
                       </span>
                       <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
                         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Verified: {formatCalendarDate(job.lastVerifiedDate)}
+                        Source checked: {formatCalendarDate(job.lastVerifiedDate)}
                       </span>
                     </div>
                   </div>

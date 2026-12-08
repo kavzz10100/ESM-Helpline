@@ -23,9 +23,14 @@ export default function ServicesPage() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Services" }];
   return (
     <>
-      <PageBanner banner="services" overlap title="Services for Ex‑Servicemen and Families"
+      <PageBanner
+        banner="services"
+        overlap
+        fullScreen
+        title="Services for Ex‑Servicemen and Families"
         lead="Comprehensive, step-by-step guides for defence pensions, life certificates, family pension claims, and health cards. Each guide includes document checklists and official portal links."
-        crumbs={crumbs} />
+        crumbs={crumbs}
+      />
       <div className="container-x pb-12 sm:pb-16 lg:pb-20">
         <h2 className="mb-5 font-serif text-2xl font-bold text-[#162816] sm:text-3xl">Ex-Servicemen Welfare Services and Application Guides</h2>
         <ServiceFinder />

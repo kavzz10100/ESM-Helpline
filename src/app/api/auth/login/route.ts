@@ -1,10 +1,23 @@
 import { NextResponse } from "next/server";
-import { loginUserWithPassword, loginUserWithOtp, createUserToken, USER_COOKIE_NAME } from "@/lib/userAuth";
+import {
+  loginUserWithPassword,
+  loginUserWithOtp,
+  createUserToken,
+  hasUserSessionSecret,
+  USER_COOKIE_NAME,
+} from "@/lib/userAuth";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  if (!hasUserSessionSecret()) {
+    return NextResponse.json(
+      { success: false, error: "Account sign-in is unavailable until USER_SESSION_SECRET is configured." },
+      { status: 503 }
+    );
+  }
+
   const clientIp = getClientIp(req);
   const rl = checkRateLimit("user-login", clientIp, {
     maxRequests: 15,

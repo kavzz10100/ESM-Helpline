@@ -7,7 +7,7 @@ export default function PageFAQs({ title, items }: { title: string; items: FAQ[]
   if (!items.length) return null;
   return (
     <section className="mt-12" aria-labelledby="page-faq-heading">
-      <h2 id="page-faq-heading" className="font-serif text-2xl font-bold text-[#162816] sm:text-3xl">{title}</h2>
+      <h2 id="page-faq-heading" className="section-title text-[#162816]">{title}</h2>
       <div className="mt-5 grid gap-3">
         {items.map((item) => (
           <details key={item.q} className="group rounded-2xl border border-brand-100 bg-white p-5 open:shadow-card">

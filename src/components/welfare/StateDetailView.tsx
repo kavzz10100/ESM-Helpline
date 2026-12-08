@@ -108,6 +108,10 @@ export function StateDetailView({
 
   const stateSchemesList = filteredSchemes.filter((s) => s.scope === "State");
   const centralSchemesList = filteredSchemes.filter((s) => s.scope === "Central");
+  const rsbVerified = state.rsb.status === "Verified";
+  const verifiedDistrictCount = state.districts.filter(
+    (district) => district.status === "Verified"
+  ).length;
 
   const whatsappInquiryUrl = encodeURIComponent(
     `Hello ESM Helpline, I need assistance regarding Ex-Servicemen Welfare Schemes and District Sainik Welfare Office in ${state.name}. Please guide me.`
@@ -135,10 +139,17 @@ export function StateDetailView({
                 )}
               </div>
 
-              {/* Verified Badge */}
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                <span>Verified Official Directory</span>
+              <div className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
+                rsbVerified
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : "border-stone-200 bg-stone-100 text-stone-700"
+              }`}>
+                {rsbVerified ? (
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                ) : (
+                  <HelpCircle className="h-4 w-4 text-stone-500" />
+                )}
+                <span>{rsbVerified ? "RSB details verified" : "RSB details need verification"}</span>
               </div>
             </div>
 
@@ -172,11 +183,16 @@ export function StateDetailView({
               <div className="mt-3 space-y-2 text-xs text-brand-900">
                 <div className="flex items-start gap-2">
                   <MapPin className="h-3.5 w-3.5 text-brass-700 shrink-0 mt-0.5" />
-                  <span><strong>Address:</strong> {state.rsb.address}</span>
+                  <span>
+                    <strong>Address:</strong>{" "}
+                    {rsbVerified && state.rsb.address !== "Information not yet verified"
+                      ? state.rsb.address
+                      : "Not yet verified from the cited official source"}
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap gap-4 pt-1">
-                  {state.rsb.phone && state.rsb.phone !== "Information not yet verified" ? (
+                  {rsbVerified && state.rsb.phone && state.rsb.phone !== "Information not yet verified" ? (
                     <a
                       href={`tel:${state.rsb.phone}`}
                       className="inline-flex items-center gap-1.5 font-bold text-brand-900 hover:text-brass-700 hover:underline"
@@ -191,7 +207,7 @@ export function StateDetailView({
                     </span>
                   )}
 
-                  {state.rsb.email && state.rsb.email !== "Information not yet verified" ? (
+                  {rsbVerified && state.rsb.email && state.rsb.email !== "Information not yet verified" ? (
                     <a
                       href={`mailto:${state.rsb.email}`}
                       className="inline-flex items-center gap-1.5 font-bold text-brand-900 hover:text-brass-700 hover:underline"
@@ -220,7 +236,7 @@ export function StateDetailView({
                 </a>
 
                 <span className="text-[11px] text-muted">
-                  Source: {state.rsb.sourceUrl ? "Official Department Records" : "KSB New Delhi"} &bull; Last reviewed: {state.rsb.lastUpdatedDate}
+                  Source status: {state.rsb.status} &bull; Last checked: {state.rsb.verifiedDate}
                 </span>
               </div>
             </div>
@@ -255,10 +271,10 @@ export function StateDetailView({
                     Jurisdictional Coverage
                   </span>
                   <p className="mt-1 font-serif text-2xl font-bold text-brand-950">
-                    {state.districts.length} Districts
+                    {state.districts.length} Districts Listed
                   </p>
                   <p className="mt-0.5 text-xs text-muted">
-                    Zila Sainik Welfare Offices (ZSWOs) mapped
+                    {verifiedDistrictCount} with verified office details
                   </p>
                 </div>
 
@@ -267,7 +283,7 @@ export function StateDetailView({
                     Welfare Benefits Catalog
                   </span>
                   <p className="mt-1 font-serif text-2xl font-bold text-brass-800">
-                    {state.schemes.length} State Schemes
+                    {state.schemes.length} State Records
                   </p>
                   <p className="mt-0.5 text-xs text-muted">
                     + 5 Universal Central KSB/MoD Programs
@@ -382,10 +398,10 @@ export function StateDetailView({
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-brand-200 pb-2">
               <h3 className="font-serif text-xl font-bold text-brand-950">
-                {state.name} State Government Welfare Schemes ({stateSchemesList.length})
+                {state.name} State Welfare Records ({stateSchemesList.length})
               </h3>
               <span className="text-xs font-semibold text-muted">
-                Administered by {state.rsb.boardName}
+                Official portal: {state.rsb.boardName}
               </span>
             </div>
 
@@ -413,12 +429,16 @@ export function StateDetailView({
                       </h4>
 
                       <p className="mt-2 text-xs leading-relaxed text-muted line-clamp-3">
-                        {scheme.summary}
+                        {scheme.status === "Verified"
+                          ? scheme.summary
+                          : "Scheme details have not been verified against a current official notification. Use the source link to confirm current terms."}
                       </p>
 
                       <div className="mt-4 rounded-xl bg-brand-50/70 p-3 text-xs">
                         <span className="font-bold text-brand-900">Grant / Benefit: </span>
-                        <span className="font-semibold text-brass-800">{scheme.amount}</span>
+                        <span className="font-semibold text-brass-800">
+                          {scheme.status === "Verified" ? scheme.amount : "Information not yet verified"}
+                        </span>
                       </div>
                     </div>
 
@@ -440,7 +460,7 @@ export function StateDetailView({
           <div className="space-y-4 pt-4">
             <div className="flex items-center justify-between border-b border-brand-200 pb-2">
               <h3 className="font-serif text-xl font-bold text-brand-950">
-                Universal Central Schemes Applicable in {state.name} ({centralSchemesList.length})
+                Central Scheme Records for {state.name} ({centralSchemesList.length})
               </h3>
               <span className="text-xs font-semibold text-muted">
                 Administered by Kendriya Sainik Board (KSB), Ministry of Defence
@@ -500,36 +520,57 @@ export function StateDetailView({
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-brand-100 pb-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brass-800">
-                Official Government Offices
+                District Office Directory
               </span>
               <h2 id="district-directory-heading" className="mt-1 font-serif text-2xl font-bold text-brand-950 sm:text-3xl">
-                District-wise Zila Sainik Welfare Offices ({state.districts.length})
+                District Office Records ({state.districts.length} districts listed)
               </h2>
               <p className="mt-1 text-xs text-muted">
-                Locate your jurisdictional Zila Sainik Welfare Officer (ZSWO) for registration, verification, and grant submission.
+                Search or select a district. Office contacts are displayed only when the record is marked verified; check the cited official source before visiting.
               </p>
             </div>
 
-            {/* District Search Filter */}
-            <div className="relative w-full md:max-w-xs">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <input
-                type="text"
-                value={districtFilter}
+            <div className="w-full space-y-2 md:max-w-sm">
+              <label className="sr-only" htmlFor="district-search">
+                Search districts
+              </label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <input
+                  id="district-search"
+                  type="search"
+                  value={districtFilter}
+                  onChange={(e) => setDistrictFilter(e.target.value)}
+                  placeholder="Search district name..."
+                  className="w-full rounded-2xl border border-brand-200 bg-brand-50/50 py-2.5 pl-10 pr-9 text-xs font-semibold text-brand-950 placeholder:text-muted focus:border-brand-600 focus:bg-white focus:outline-none"
+                />
+                {districtFilter && (
+                  <button
+                    type="button"
+                    onClick={() => setDistrictFilter("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-brand-950"
+                    aria-label="Clear district search"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+              <label className="sr-only" htmlFor="district-select">
+                Select a district
+              </label>
+              <select
+                id="district-select"
+                value={state.districts.some((district) => district.district === districtFilter) ? districtFilter : ""}
                 onChange={(e) => setDistrictFilter(e.target.value)}
-                placeholder="Search district name..."
-                className="w-full rounded-2xl border border-brand-200 bg-brand-50/50 py-2.5 pl-10 pr-9 text-xs font-semibold text-brand-950 placeholder:text-muted focus:border-brand-600 focus:bg-white focus:outline-none"
-              />
-              {districtFilter && (
-                <button
-                  type="button"
-                  onClick={() => setDistrictFilter("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-brand-950"
-                  aria-label="Clear district search"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+                className="w-full rounded-2xl border border-brand-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-brand-950 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="">All districts</option>
+                {state.districts.map((district) => (
+                  <option key={district.id} value={district.district}>
+                    {district.district}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
@@ -560,14 +601,23 @@ export function StateDetailView({
                       )}
                     </div>
 
-                    <p className="mt-1 text-xs font-semibold text-brass-800">
-                      {d.officeDesignation}
-                    </p>
-
-                    <p className="mt-1 text-xs leading-relaxed text-muted">
-                      <MapPin className="inline h-3 w-3 mr-1 text-brass-700" />
-                      {d.address || "District Administrative Complex, " + d.district}
-                    </p>
+                    {isVerified ? (
+                      <>
+                        <p className="mt-1 text-xs font-semibold text-brass-800">
+                          {d.officeDesignation}
+                        </p>
+                        {d.address && d.address !== "Information not yet verified" && (
+                          <p className="mt-1 text-xs leading-relaxed text-muted">
+                            <MapPin className="inline h-3 w-3 mr-1 text-brass-700" />
+                            {d.address}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <p className="mt-1 text-xs leading-relaxed text-muted">
+                        District office designation and contact details have not been verified from a current official source.
+                      </p>
+                    )}
 
                     {/* Verification Note */}
                     {d.verificationNote && (
@@ -575,11 +625,22 @@ export function StateDetailView({
                         Note: {d.verificationNote}
                       </p>
                     )}
+                    <a
+                      href={d.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-800 hover:underline"
+                    >
+                      Official source <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <span className="ml-3 text-[11px] text-muted">
+                      Last checked: {d.verifiedDate}
+                    </span>
                   </div>
 
                   {/* Contact Channels */}
                   <div className="flex flex-col sm:items-end gap-2 shrink-0">
-                    {d.phone && d.phone !== "Information not yet verified" ? (
+                    {isVerified && d.phone && d.phone !== "Information not yet verified" ? (
                       <a
                         href={`tel:${d.phone}`}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-white px-3 py-1.5 text-xs font-bold text-brand-900 hover:border-brass-600 hover:text-brass-800 shadow-2xs"
@@ -593,7 +654,7 @@ export function StateDetailView({
                       </span>
                     )}
 
-                    {d.email && d.email !== "Information not yet verified" ? (
+                    {isVerified && d.email && d.email !== "Information not yet verified" ? (
                       <a
                         href={`mailto:${d.email}`}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 hover:text-brass-700 hover:underline"
@@ -724,7 +785,7 @@ export function StateDetailView({
             Need Guidance Applying for Welfare in {state.name}?
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-            Navigating state government rules, eligibility certificates, and local Zila Sainik Board paperwork can be overwhelming. ESM Helpline provides free, independent guidance for veterans, Veer Naris, and their families.
+            Navigating state government rules, eligibility certificates, and local Zila Sainik Board paperwork can be overwhelming. ESM Helpline provides independent procedural information for veterans, Veer Naris, and their families.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -787,7 +848,9 @@ export function StateDetailView({
             </h3>
 
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              {activeModalScheme.summary}
+              {activeModalScheme.status === "Verified"
+                ? activeModalScheme.summary
+                : "This scheme record has not been verified against a current official notification. Use the source link to confirm the scheme details before relying on them."}
             </p>
 
             {/* Entitlement Highlight */}
@@ -796,7 +859,9 @@ export function StateDetailView({
                 Grant / Benefit Amount
               </span>
               <p className="mt-1 font-serif text-xl font-bold text-brass-800">
-                {activeModalScheme.amount}
+                {activeModalScheme.status === "Verified"
+                  ? activeModalScheme.amount
+                  : "Information not yet verified"}
               </p>
             </div>
 
@@ -806,16 +871,20 @@ export function StateDetailView({
                 Who is Eligible to Apply?
               </h4>
               <p className="text-xs leading-relaxed text-muted">
-                {activeModalScheme.whoCanApply}
+                {activeModalScheme.status === "Verified"
+                  ? activeModalScheme.whoCanApply
+                  : "Eligibility criteria have not been verified. Check the current official notification."}
               </p>
-              <ul className="mt-2 space-y-1.5 text-xs text-ink/90">
-                {activeModalScheme.eligibility.map((el, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                    <span>{el}</span>
-                  </li>
-                ))}
-              </ul>
+              {activeModalScheme.status === "Verified" && (
+                <ul className="mt-2 space-y-1.5 text-xs text-ink/90">
+                  {activeModalScheme.eligibility.map((el, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                      <span>{el}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             {/* Mandatory Documents */}
@@ -823,16 +892,22 @@ export function StateDetailView({
               <h4 className="font-serif text-sm font-bold text-brand-950">
                 Required Documents Checklist
               </h4>
-              <ul className="space-y-1.5 text-xs text-ink/90">
-                {activeModalScheme.documents.map((doc, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[10px] font-bold text-brand-800">
-                      {idx + 1}
-                    </span>
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
+              {activeModalScheme.status === "Verified" ? (
+                <ul className="space-y-1.5 text-xs text-ink/90">
+                  {activeModalScheme.documents.map((doc, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[10px] font-bold text-brand-800">
+                        {idx + 1}
+                      </span>
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xs leading-relaxed text-muted">
+                  Required documents have not been verified for this record. Confirm the current official checklist before applying.
+                </p>
+              )}
             </div>
 
             {/* Official Procedure */}
@@ -841,14 +916,17 @@ export function StateDetailView({
                 Official Application Procedure
               </h4>
               <p className="text-xs leading-relaxed text-muted">
-                {activeModalScheme.procedure}
+                {activeModalScheme.status === "Verified"
+                  ? activeModalScheme.procedure
+                  : "Application steps have not been verified for this record. Follow the current instructions on the official portal."}
               </p>
             </div>
 
             {/* Verification Metadata */}
             <div className="mt-5 rounded-xl bg-stone-50 p-3 text-[11px] text-muted space-y-1">
               <div><strong>Publisher:</strong> {activeModalScheme.sourcePublisher}</div>
-              <div><strong>Verification Status:</strong> {activeModalScheme.status} ({activeModalScheme.verifiedDate})</div>
+              <div><strong>Verification Status:</strong> {activeModalScheme.status}</div>
+              <div><strong>Last checked:</strong> {activeModalScheme.verifiedDate}</div>
               {activeModalScheme.note && <div><strong>Note:</strong> {activeModalScheme.note}</div>}
             </div>
 
@@ -861,6 +939,15 @@ export function StateDetailView({
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brass-800 hover:underline"
               >
                 <span>Visit Official Scheme Portal</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={activeModalScheme.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-800 hover:underline"
+              >
+                <span>View Source</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
 

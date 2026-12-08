@@ -27,8 +27,8 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "received",
     label: "Request Received",
     shortLabel: "Received",
-    description: "Your assistance request has been securely recorded in our system and queued for welfare desk intake.",
-    nextAction: "Initial intake assessment by our veteran welfare desk within 24 hours.",
+    description: "Your assistance request has been recorded and is awaiting review.",
+    nextAction: "Review the request status for updates. Response times are not guaranteed.",
     badgeStyle: "bg-blue-100 text-blue-900 border-blue-300",
   },
   in_review: {
@@ -36,8 +36,8 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "in_review",
     label: "Under Review",
     shortLabel: "In Review",
-    description: "A welfare officer is reviewing your military service details, category entitlement, and reported issue.",
-    nextAction: "Verification of SPARSH / PPO / service branch requirements.",
+    description: "Your request is being reviewed based on the assistance requested and information submitted.",
+    nextAction: "Check the status for any update or request for further information.",
     badgeStyle: "bg-amber-100 text-amber-900 border-amber-300",
   },
   volunteer_assigned: {
@@ -45,8 +45,8 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "volunteer_assigned",
     label: "Volunteer Assigned",
     shortLabel: "Volunteer Assigned",
-    description: "An experienced veteran coordinator has been assigned to personally guide you through your case.",
-    nextAction: "Assigned volunteer will connect with you via your preferred communication method.",
+    description: "An ESM Helpline team member has been assigned to assist with your request. ESM Helpline is independent and is not a government department.",
+    nextAction: "Response timing may vary. Official authorities make all application decisions.",
     badgeStyle: "bg-indigo-100 text-indigo-900 border-indigo-300",
   },
   awaiting_documents: {
@@ -63,8 +63,8 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "in_progress",
     label: "Guidance In Progress",
     shortLabel: "In Progress",
-    description: "We are actively preparing your dossier, drafting affidavits, or guiding online portal submission.",
-    nextAction: "Step-by-step portal filing, biometric capture, or Record Office postal submission.",
+    description: "Assistance for your request is in progress. Official authorities determine application outcomes.",
+    nextAction: "Check the status for updates or any further information requested.",
     badgeStyle: "bg-cyan-100 text-cyan-900 border-cyan-300",
   },
   completed: {
@@ -72,8 +72,8 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "completed",
     label: "Guidance Provided",
     shortLabel: "Guidance Provided",
-    description: "All procedural guidance, document preparation, and official portal steps have been completed.",
-    nextAction: "Track confirmation directly on official portals (SPARSH, Jeevan Pramaan, or ECHS).",
+    description: "The assistance recorded for this request has been marked complete. This does not indicate an official application decision.",
+    nextAction: "For application decisions or processing status, check the relevant official portal.",
     badgeStyle: "bg-emerald-100 text-emerald-900 border-emerald-300",
   },
   closed: {
@@ -81,8 +81,8 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "closed",
     label: "Request Closed",
     shortLabel: "Closed",
-    description: "This request has concluded. If you need further help in the future, you are welcome to submit a new request.",
-    nextAction: "No pending action required. Reach our helpline if you need help with a new matter.",
+    description: "This request has concluded. You can submit a new request if you need assistance with another matter.",
+    nextAction: "No further action is recorded for this request.",
     badgeStyle: "bg-stone-200 text-stone-800 border-stone-300",
   },
 };
@@ -107,7 +107,7 @@ export function getStageDetails(status: string): StageDefinition {
     label: status.replace(/_/g, " ").toUpperCase(),
     shortLabel: status,
     description: "Request status updated.",
-    nextAction: "Helpline volunteer will update on next action.",
+    nextAction: "Check the request status for updates or contact us if you need clarification.",
     badgeStyle: "bg-stone-100 text-stone-800 border-stone-300",
   };
 }

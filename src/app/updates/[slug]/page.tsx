@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Building2,
   Calendar,
-  CheckCircle2,
   ExternalLink,
   FileDown,
   FileText,
@@ -89,9 +88,9 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
           <div className="mt-6 max-w-4xl space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="chip">{item.category}</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Last Verified: {formatCalendarDate(item.lastVerifiedDate)}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-50 px-3 py-1 text-xs font-semibold text-muted border border-stone-200">
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                Source last reviewed: {formatCalendarDate(item.lastVerifiedDate)}
               </span>
             </div>
 
@@ -123,7 +122,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Primary Content Column */}
           <div className="space-y-8 lg:col-span-8">
-            {/* Block 1: Official Issuing Authority Record */}
+            {/* Block 1: Official Source Reference */}
             <section
               aria-labelledby="official-record-heading"
               className="rounded-3xl border-2 border-brand-200 bg-white p-6 shadow-card sm:p-8"
@@ -132,7 +131,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                 <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-brand-800">
                   <ShieldCheck className="h-5 w-5 text-brand-700" aria-hidden="true" />
                   <h2 id="official-record-heading" className="font-sans text-sm font-bold text-brand-900">
-                    Official Issuing Authority Record
+                    Official Source Reference
                   </h2>
                 </div>
                 {item.circularReference && (
@@ -151,10 +150,10 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                 </div>
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-wider text-muted">
-                    Publishing &amp; Verification Dates
+                    Publishing &amp; Source Review Dates
                   </dt>
                   <dd className="mt-1 text-ink">
-                    Published {formatCalendarDate(item.publishedDate)} &bull; Verified{" "}
+                    Published {formatCalendarDate(item.publishedDate)} &bull; Source last reviewed{" "}
                     {formatCalendarDate(item.lastVerifiedDate)}
                   </dd>
                 </div>
@@ -162,7 +161,10 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
 
               <div className="mt-5 rounded-2xl bg-paper p-5 border border-brand-100">
                 <p className="text-xs font-bold uppercase tracking-wider text-brand-800">
-                  Official Circular Scope &amp; Provisions
+                  ESM Helpline Source Summary
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  This is a plain-language summary, not verbatim government circular text. Consult the linked official source for current notices and rules.
                 </p>
                 <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-ink">
                   {item.officialCircularText}
@@ -176,7 +178,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="btn-glossy text-sm"
                 >
-                  <span>Visit Official Source Portal</span>
+                  <span>Open Official Source</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -188,7 +190,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                     className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-brand-600/70 bg-white px-5 py-3 text-sm font-bold text-brand-900 no-underline transition-colors hover:bg-brand-50"
                   >
                     <FileDown className="h-4 w-4 text-brass-700" aria-hidden="true" />
-                    <span>Open Original PDF / Document</span>
+                    <span>Open Related Document</span>
                   </a>
                 )}
               </div>
@@ -234,7 +236,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                 className="inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:text-brass-700"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Back to All Welfare Updates &amp; Circulars</span>
+                <span>Back to All Welfare Updates</span>
               </Link>
             </div>
           </div>
@@ -249,8 +251,8 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                 <span>Need Procedural Support?</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                ESM Helpline is an independent volunteer initiative. If you need help checking your
-                eligibility or preparing documents for this update, submit a free request.
+                ESM Helpline is an independent assistance initiative. If you need help finding
+                information about this update, submit a request. Response times are not guaranteed.
               </p>
               <Link href="/request" className="btn-glossy mt-4 w-full text-sm">
                 Request Veteran Assistance
@@ -285,7 +287,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
                   href="/updates"
                   className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-800 hover:text-brass-700"
                 >
-                  <span>Browse all circulars</span>
+                  <span>Browse all updates</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -295,7 +297,7 @@ export default async function WelfareUpdateDetailPage({ params }: Props) {
       </div>
 
       <CtaBand
-        title="Stay Informed With Verified Veteran Guidance"
+        title="Stay Informed With Source-linked Veteran Guidance"
         text="Explore our step-by-step checklists and state-wise Sainik Welfare directories."
       >
         <Link href="/welfare" className="btn-glossy">

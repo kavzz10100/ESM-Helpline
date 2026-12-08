@@ -7,16 +7,16 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "State & District Ex-Servicemen Welfare Directory | All 36 States & UTs | ESM Helpline",
+  title: "State-wise Ex-Servicemen Welfare Directory | ESM Helpline",
   description:
-    "Comprehensive directory covering all 28 Indian States and 8 Union Territories. Explore Rajya Sainik Board addresses, verified Zila Sainik Welfare Offices (ZSWOs), state grants, marriage assistance, and public job quotas.",
+    "Search welfare resources across all 28 Indian States and 8 Union Territories. Review official portals, district office records, scheme information, and verification notes.",
   alternates: { canonical: "/welfare" },
   openGraph: {
     type: "website",
     url: "/welfare",
-    title: "State & District Ex-Servicemen Welfare Directory | All 36 States & UTs",
+    title: "State-wise Ex-Servicemen Welfare Directory",
     description:
-      "Explore official Rajya Sainik Board contacts, Zila Sainik Welfare Offices, state welfare grants, education stipends, and horizontal civil job quotas across India.",
+      "Explore state and district welfare resources with official source links and verification notes.",
     images: [{ url: "/map.png", width: 1983, height: 793, alt: "State-wise Ex-Servicemen Welfare Directory Map" }],
   },
 };
@@ -24,23 +24,23 @@ export const metadata: Metadata = {
 const directoryFaqs = [
   {
     q: "How do state welfare schemes differ from central defence schemes?",
-    a: "Central schemes (such as SPARSH pension disbursal, ECHS cashless healthcare, and KSB Prime Minister's Scholarship Scheme) apply uniformly nationwide under the Ministry of Defence. In contrast, state schemes are funded and administered individually by state governments and their Rajya Sainik Boards, offering local benefits like daughter marriage grants, WW-II pensions, land concessions, and state civil job reservations.",
+    a: "Central and state welfare programmes are administered by different authorities. Scheme availability, eligibility, benefits, documents, and application steps can change. Use the linked official source for the current rules that apply to your case.",
   },
   {
-    q: "Who is eligible to apply for state-level Ex-Servicemen grants?",
-    a: "Eligibility typically requires permanent domicile in that state or union territory, an official Ex-Servicemen Identity Card issued by the jurisdictional Zila Sainik Board, and compliance with the specific scheme's rank, income, or category criteria published in the official state gazette.",
+    q: "Are eligibility criteria and grant amounts the same across states?",
+    a: "No single rule or amount is assumed in this directory. State and Union Territory rules are scheme-specific; check the cited government notification or contact the relevant Sainik Welfare Directorate before applying.",
   },
   {
-    q: "Are non-pensioner Ex-Servicemen and widows eligible for state financial aid?",
-    a: "Yes. Many states (such as Punjab, Haryana, Rajasthan, Tamil Nadu, Himachal Pradesh, and Kerala) provide dedicated monthly financial aid or penury relief specifically to elderly non-pensioners, World War II veterans, and Veer Naris who do not receive military service pensions.",
+    q: "How do I find district welfare office details?",
+    a: "Select a state or Union Territory, then search or select a district. Contact details are shown only when marked as verified; otherwise, use the linked official state portal to confirm the current office and contact information.",
   },
   {
-    q: "How do I find and contact my jurisdictional Zila Sainik Board (ZSB)?",
-    a: "Each district has an assigned Zila Sainik Welfare Office headed by a Zila Sainik Welfare Officer (ZSWO). You can locate your office via our directory for verified contact details, addresses, and official administrative links.",
+    q: "What does “Information not yet verified” mean?",
+    a: "We have not confirmed that record against a current, specific official source. Do not rely on an unverified address, contact, scheme amount, or eligibility detail; follow the linked official portal instead.",
   },
   {
     q: "Does ESM Helpline charge any fees for welfare guidance?",
-    a: "No. ESM Helpline is a dedicated veteran welfare support initiative. All guidance regarding state schemes, checklist preparation, and ZSB liaising is provided completely free of charge.",
+    a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government charges with the relevant official provider.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function WelfareDirectoryPage() {
       <PageBanner
         banner="state"
         title="State & District Ex-Servicemen Welfare Directory"
-        lead="Explore verified Rajya Sainik Board contacts, jurisdictional Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support across all 28 Indian States and 8 Union Territories."
+        lead="Search welfare resources across all 28 Indian States and 8 Union Territories. Official portals, district records, and scheme details include source and verification notes; unconfirmed information is clearly identified."
         crumbs={crumbs}
       />
 

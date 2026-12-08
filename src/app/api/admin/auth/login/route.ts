@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createAdminToken,
-  defaultAdminUsers,
+  hasAdminSessionSecret,
   verifyPassword,
 } from "@/lib/adminAuth";
 import { getDb } from "@/lib/supabase";
@@ -33,56 +33,49 @@ export async function POST(req: Request) {
       );
     }
 
+    const db = getDb();
+    if (!db || !hasAdminSessionSecret()) {
+      return NextResponse.json(
+        { error: "Admin sign-in is unavailable until Supabase and the admin session secret are configured." },
+        { status: 503 }
+      );
+    }
+
     let authenticatedUser: {
       username: string;
       name: string;
       role: "super_admin" | "admin" | "officer";
     } | null = null;
 
-    // 1. Try Supabase admin_users table first if configured
-    const db = getDb();
-    if (db) {
-      try {
-        const { data: user, error } = await db
-          .from("admin_users")
-          .select("username, full_name, password_hash, password_salt, role, is_active")
-          .eq("username", username)
-          .maybeSingle();
+    const { data: user, error: lookupError } = await db
+      .from("admin_users")
+      .select("username, full_name, password_hash, salt, role, active")
+      .eq("username", username)
+      .maybeSingle();
 
-        if (!error && user && user.is_active) {
-          const isValid = verifyPassword(password, user.password_hash, user.password_salt);
-          if (isValid) {
-            authenticatedUser = {
-              username: user.username,
-              name: user.full_name,
-              role: user.role,
-            };
-
-            // Update last_login timestamp
-            await db
-              .from("admin_users")
-              .update({ last_login: new Date().toISOString() })
-              .eq("username", username);
-          }
-        }
-      } catch {
-        // Fallback to configured defaults below
-      }
+    if (lookupError) {
+      console.error("Admin account lookup failed:", lookupError.message);
+      return NextResponse.json(
+        { error: "Admin authentication could not reach its account store." },
+        { status: 503 }
+      );
     }
 
-    // 2. Check built-in configured admin accounts (fallback for dev/production baseline)
-    if (!authenticatedUser) {
-      const defaultUser = defaultAdminUsers.find(
-        (u) => u.username.toLowerCase() === username.toLowerCase()
-      );
-      if (defaultUser) {
-        const isValid = verifyPassword(password, defaultUser.hash, defaultUser.salt);
-        if (isValid) {
-          authenticatedUser = {
-            username: defaultUser.username,
-            name: defaultUser.name,
-            role: defaultUser.role,
-          };
+    if (user?.active) {
+      const isValid = verifyPassword(password, user.password_hash, user.salt);
+      if (isValid) {
+        authenticatedUser = {
+          username: user.username,
+          name: user.full_name,
+          role: user.role,
+        };
+
+        const { error: lastLoginError } = await db
+          .from("admin_users")
+          .update({ last_login: new Date().toISOString() })
+          .eq("username", username);
+        if (lastLoginError) {
+          console.error("Admin last-login update failed:", lastLoginError.message);
         }
       }
     }

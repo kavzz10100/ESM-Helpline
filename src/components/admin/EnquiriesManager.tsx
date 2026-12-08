@@ -32,10 +32,10 @@ interface EnquiriesManagerProps {
 }
 
 const statusBadgeStyles: Record<string, string> = {
-  new: "bg-blue-900/60 text-blue-200 border-blue-600/40",
-  contacted: "bg-amber-900/60 text-amber-200 border-amber-600/40",
-  resolved: "bg-emerald-900/60 text-emerald-200 border-emerald-600/40",
-  closed: "bg-stone-800 text-stone-300 border-stone-600/40",
+  new: "bg-blue-100 text-blue-800 border-blue-200",
+  contacted: "bg-amber-100 text-amber-800 border-amber-200",
+  resolved: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  closed: "bg-[#F7F8FA] text-[#64748B] border-[#E5E7EB]",
 };
 
 const statusLabels: Record<string, string> = {
@@ -115,10 +115,10 @@ export function EnquiriesManager({
   return (
     <div className="space-y-4">
       {/* Search & Filter Toolbar */}
-      <div className="bg-stone-900 border border-stone-800 rounded-xl p-4 shadow-sm space-y-3">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl p-4 shadow-sm space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-8 relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
               <Search className="h-4 w-4" />
             </div>
             <input
@@ -126,7 +126,7 @@ export function EnquiriesManager({
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="Search enquiries by name, subject, mobile, or email..."
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 pl-10 pr-3.5 py-2 text-xs text-stone-100 placeholder-stone-400 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] pl-10 pr-3.5 py-2 text-xs text-[#202938] placeholder-[#64748B] focus:border-brass-500 focus:outline-none"
             />
           </div>
 
@@ -134,7 +134,7 @@ export function EnquiriesManager({
             <select
               value={selectedStatus}
               onChange={(e) => onStatusChange(e.target.value)}
-              className="w-full rounded-lg border border-stone-700 bg-stone-800 py-2 px-3 text-xs text-stone-200 focus:border-brass-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
             >
               <option value="all">All Enquiries ({total})</option>
               <option value="new">New Enquiries</option>
@@ -147,7 +147,7 @@ export function EnquiriesManager({
 
         {/* Status badges */}
         <div className="flex items-center gap-1.5 overflow-x-auto text-xs">
-          <span className="text-stone-400 text-[11px] uppercase tracking-wider font-semibold mr-1">
+          <span className="text-[#64748B] text-[11px] uppercase tracking-wider font-semibold mr-1">
             Status:
           </span>
           {["all", "new", "contacted", "resolved", "closed"].map((s) => (
@@ -157,8 +157,8 @@ export function EnquiriesManager({
               onClick={() => onStatusChange(s)}
               className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap ${
                 selectedStatus === s
-                  ? "bg-brass-500 text-stone-950 font-bold"
-                  : "bg-stone-800 hover:bg-stone-700 text-stone-300"
+                  ? "bg-brass-500 text-[#202938] font-bold"
+                  : "bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B]"
               }`}
             >
               {s === "all" ? "All Enquiries" : statusLabels[s] || s}
@@ -168,10 +168,10 @@ export function EnquiriesManager({
       </div>
 
       {/* Enquiries Table */}
-      <div className="bg-stone-900 border border-stone-800 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-stone-950 text-stone-400 uppercase tracking-wider border-b border-stone-800 text-[11px]">
+            <thead className="bg-[#F7F8FA] text-[#64748B] uppercase tracking-wider border-b border-[#E5E7EB] text-[11px]">
               <tr>
                 <th className="px-4 py-3 font-semibold">Enquiry ID</th>
                 <th className="px-4 py-3 font-semibold">Sender Name</th>
@@ -182,19 +182,19 @@ export function EnquiriesManager({
                 <th className="px-4 py-3 text-right font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/80 text-stone-200">
+            <tbody className="divide-y divide-[#E5E7EB]/80 text-[#202938]">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-stone-400">
-                    <Clock className="h-6 w-6 animate-spin mx-auto mb-2 text-brass-400" />
+                  <td colSpan={7} className="px-4 py-12 text-center text-[#64748B]">
+                    <Clock className="h-6 w-6 animate-spin mx-auto mb-2 text-[#946A20]" />
                     <span>Loading enquiries...</span>
                   </td>
                 </tr>
               ) : initialEnquiries.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-stone-400">
-                    <MessageSquare className="h-8 w-8 mx-auto mb-2 text-stone-600" />
-                    <p className="font-semibold text-stone-300 text-sm">No enquiries found.</p>
+                  <td colSpan={7} className="px-4 py-12 text-center text-[#64748B]">
+                    <MessageSquare className="h-8 w-8 mx-auto mb-2 text-[#64748B]" />
+                    <p className="font-semibold text-[#64748B] text-sm">No enquiries found.</p>
                   </td>
                 </tr>
               ) : (
@@ -205,24 +205,24 @@ export function EnquiriesManager({
                   return (
                     <tr
                       key={enq.id}
-                      className={`hover:bg-stone-800/60 transition-colors ${
-                        isNew ? "bg-blue-950/20" : ""
+                      className={`hover:bg-[#F7F8FA] transition-colors ${
+                        isNew ? "bg-blue-50" : ""
                       }`}
                     >
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="font-mono font-bold text-brass-400 flex items-center gap-1.5">
+                        <span className="font-mono font-bold text-[#946A20] flex items-center gap-1.5">
                           {enq.enquiry_id}
                           {isNew && <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />}
                         </span>
                       </td>
 
-                      <td className="px-4 py-3 font-semibold text-white whitespace-nowrap">
+                      <td className="px-4 py-3 font-semibold text-[#202938] whitespace-nowrap">
                         {enq.full_name}
                       </td>
 
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-stone-300">+91 {cleanMobile}</span>
+                          <span className="font-mono text-[#64748B]">+91 {cleanMobile}</span>
                           <a
                             href={`https://wa.me/91${cleanMobile}`}
                             target="_blank"
@@ -234,28 +234,28 @@ export function EnquiriesManager({
                           </a>
                         </div>
                         {enq.email && (
-                          <div className="text-[11px] text-stone-400 truncate max-w-[140px]">
+                          <div className="text-[11px] text-[#64748B] truncate max-w-[140px]">
                             {enq.email}
                           </div>
                         )}
                       </td>
 
                       <td className="px-4 py-3">
-                        <div className="font-medium text-stone-200 line-clamp-1">{enq.subject}</div>
-                        <div className="text-[11px] text-stone-400 line-clamp-1">{enq.message}</div>
+                        <div className="font-medium text-[#202938] line-clamp-1">{enq.subject}</div>
+                        <div className="text-[11px] text-[#64748B] line-clamp-1">{enq.message}</div>
                       </td>
 
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-                            statusBadgeStyles[enq.status] || "bg-stone-800 text-stone-300"
+                            statusBadgeStyles[enq.status] || "bg-[#F7F8FA] text-[#64748B]"
                           }`}
                         >
                           {statusLabels[enq.status] || enq.status}
                         </span>
                       </td>
 
-                      <td className="px-4 py-3 whitespace-nowrap text-stone-400 text-[11px]">
+                      <td className="px-4 py-3 whitespace-nowrap text-[#64748B] text-[11px]">
                         {new Date(enq.created_at).toLocaleDateString("en-IN", {
                           day: "numeric",
                           month: "short",
@@ -266,7 +266,7 @@ export function EnquiriesManager({
                         <button
                           type="button"
                           onClick={() => openEnquiry(enq)}
-                          className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-brass-600 hover:text-stone-950 text-stone-200 transition-colors border border-stone-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-sm"
+                          className="px-3 py-1.5 rounded-lg bg-[#F7F8FA] hover:bg-brass-600 hover:text-[#202938] text-[#202938] transition-colors border border-[#E5E7EB] text-xs font-medium inline-flex items-center gap-1.5 shadow-sm"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View</span>
@@ -284,24 +284,24 @@ export function EnquiriesManager({
       {/* Enquiry Detail Modal */}
       {activeEnquiry && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex justify-center p-4 md:p-6 animate-in fade-in">
-          <div className="relative w-full max-w-2xl bg-stone-900 text-stone-100 rounded-2xl border border-stone-700 shadow-2xl p-6 space-y-5 my-auto">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+          <div className="relative w-full max-w-2xl bg-white text-[#202938] rounded-2xl border border-[#E5E7EB] shadow-2xl p-6 space-y-5 my-auto">
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-serif font-bold text-white">
+                <h3 className="text-lg font-sans font-bold text-[#202938]">
                   Enquiry: {activeEnquiry.enquiry_id}
                 </h3>
                 <button
                   type="button"
                   onClick={() => copyId(activeEnquiry.enquiry_id)}
-                  className="p-1 text-stone-400 hover:text-stone-200"
+                  className="p-1 text-[#64748B] hover:text-[#202938]"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveEnquiry(null)}
-                className="p-1.5 text-stone-400 hover:text-white rounded-lg hover:bg-stone-800"
+                className="p-1.5 text-[#64748B] hover:text-[#202938] rounded-lg hover:bg-[#F7F8FA]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -311,35 +311,35 @@ export function EnquiriesManager({
               <div
                 className={`p-3 rounded-lg border text-xs flex items-center gap-2 ${
                   feedback.type === "success"
-                    ? "bg-emerald-950/80 border-emerald-700 text-emerald-200"
-                    : "bg-red-950/80 border-red-700 text-red-200"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                    : "bg-red-50 border-red-200 text-red-800"
                 }`}
               >
                 {feedback.type === "success" ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+                  <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
                 )}
                 <span>{feedback.text}</span>
               </div>
             )}
 
-            <div className="space-y-3 text-xs bg-stone-800/80 p-4 rounded-xl border border-stone-700/60">
+            <div className="space-y-3 text-xs bg-[#F7F8FA] p-4 rounded-xl border border-[#E5E7EB]">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-stone-400 block text-[11px]">From</span>
-                  <strong className="text-white text-sm">{activeEnquiry.full_name}</strong>
+                  <span className="text-[#64748B] block text-[11px]">From</span>
+                  <strong className="text-[#202938] text-sm">{activeEnquiry.full_name}</strong>
                 </div>
                 <div className="text-right">
-                  <span className="text-stone-400 block text-[11px]">Date</span>
-                  <span className="text-stone-300">
+                  <span className="text-[#64748B] block text-[11px]">Date</span>
+                  <span className="text-[#64748B]">
                     {new Date(activeEnquiry.created_at).toLocaleString("en-IN")}
                   </span>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2 pt-2 border-t border-stone-700/60">
+              <div className="flex items-center gap-2 pt-2 border-t border-[#E5E7EB]">
                 <a
                   href={`tel:+91${activeEnquiry.mobile.replace(/\D/g, "").slice(-10)}`}
                   className="flex-1 py-1.5 px-3 rounded-lg bg-emerald-700/80 hover:bg-emerald-600 text-white text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
@@ -363,21 +363,21 @@ export function EnquiriesManager({
                     href={`mailto:${activeEnquiry.email}?subject=${encodeURIComponent(
                       `Re: ${activeEnquiry.subject} - Ex-Army Helpline`
                     )}`}
-                    className="py-1.5 px-3 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-200 text-xs flex items-center justify-center transition-colors"
+                    className="py-1.5 px-3 rounded-lg bg-[#E5E7EB] hover:bg-[#E5E7EB] text-[#202938] text-xs flex items-center justify-center transition-colors"
                   >
                     <Mail className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
 
-              <div className="pt-2 border-t border-stone-700/60">
-                <span className="text-stone-400 block text-[11px] mb-0.5">Subject</span>
-                <p className="text-white font-semibold text-sm">{activeEnquiry.subject}</p>
+              <div className="pt-2 border-t border-[#E5E7EB]">
+                <span className="text-[#64748B] block text-[11px] mb-0.5">Subject</span>
+                <p className="text-[#202938] font-semibold text-sm">{activeEnquiry.subject}</p>
               </div>
 
-              <div className="pt-2 border-t border-stone-700/60">
-                <span className="text-stone-400 block text-[11px] mb-1">Message Content</span>
-                <div className="p-3 rounded-lg bg-stone-900 border border-stone-700 text-stone-200 leading-relaxed whitespace-pre-wrap">
+              <div className="pt-2 border-t border-[#E5E7EB]">
+                <span className="text-[#64748B] block text-[11px] mb-1">Message Content</span>
+                <div className="p-3 rounded-lg bg-white border border-[#E5E7EB] text-[#202938] leading-relaxed whitespace-pre-wrap">
                   {activeEnquiry.message}
                 </div>
               </div>
@@ -386,13 +386,13 @@ export function EnquiriesManager({
             {/* Status & Resolution Form */}
             <form onSubmit={handleSave} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-[#64748B] mb-1">
                   Enquiry Status
                 </label>
                 <select
                   value={modalStatus}
                   onChange={(e) => setModalStatus(e.target.value as ContactEnquiryRecord["status"])}
-                  className="w-full rounded-lg border border-stone-600 bg-stone-800 py-2 px-3 text-xs text-stone-100 focus:border-brass-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
                 >
                   <option value="new">New Enquiry</option>
                   <option value="contacted">Contacted Applicant</option>
@@ -402,7 +402,7 @@ export function EnquiriesManager({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-[#64748B] mb-1">
                   Internal Officer Notes
                 </label>
                 <textarea
@@ -410,7 +410,7 @@ export function EnquiriesManager({
                   value={modalNotes}
                   onChange={(e) => setModalNotes(e.target.value)}
                   placeholder="Record resolution notes (e.g. Called veteran, guided on SPARSH portal migration)..."
-                  className="w-full rounded-lg border border-stone-600 bg-stone-800 p-2.5 text-xs text-stone-100 focus:border-brass-500 focus:outline-none placeholder-stone-500"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] p-2.5 text-xs text-[#202938] focus:border-brass-500 focus:outline-none placeholder-[#64748B]"
                 />
               </div>
 
@@ -418,14 +418,14 @@ export function EnquiriesManager({
                 <button
                   type="button"
                   onClick={() => setActiveEnquiry(null)}
-                  className="py-2 px-4 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium"
+                  className="py-2 px-4 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B] text-xs font-medium"
                 >
                   Close
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="py-2 px-5 rounded-lg bg-brass-600 hover:bg-brass-500 text-stone-950 font-semibold text-xs transition-colors"
+                  className="py-2 px-5 rounded-lg bg-brass-600 hover:bg-brass-500 text-[#202938] font-semibold text-xs transition-colors"
                 >
                   {saving ? "Saving..." : "Save Status"}
                 </button>

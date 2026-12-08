@@ -37,6 +37,15 @@ export async function POST(req: NextRequest) {
 
     if (body.action === "reset") {
       const facilities = resetEchsStore();
+      recordAuditLog({
+        category: "content_update",
+        action: "ECHS_DIRECTORY_RESET",
+        actor: auth.session.name,
+        actorRole: auth.session.role,
+        targetType: "echs_directory",
+        targetId: "all",
+        summary: "Reset ECHS locator records to the verified default dataset.",
+      });
       return NextResponse.json({
         success: true,
         message: "Reset ECHS directory to verified defaults.",

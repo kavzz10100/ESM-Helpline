@@ -119,7 +119,7 @@ export const articles: Article[] = [
           {
             h3: "3. SPARSH Portal Online Submission & Manual Life Certificate",
             p: [
-              "Pensioners unable to authenticate biometrically due to age, worn fingerprints, or cataracts may download a physical Life Certificate from SPARSH, have it attested by an authorised signatory (Gazetted Officer, Bank Manager, or Magistrate), and upload the signed form to SPARSH.",
+              "If biometric authentication is not possible, check the current SPARSH and pension disbursing authority instructions for accepted alternatives. The available forms, authorised signatories, and submission methods can vary; confirm them with the relevant official authority before submitting a paper certificate.",
             ],
           },
         ],
@@ -128,12 +128,12 @@ export const articles: Article[] = [
         id: "common-pitfalls",
         h: "Common Mistakes and How to Avoid Them",
         p: [
-          "Thousands of defence pensioners experience delayed pension disbursements every year due to minor clerical mistakes during DLC submission:",
+          "A digital life certificate submission may be delayed or fail to update if details are entered incorrectly. Common checks include:",
         ],
         list: [
-          "Selecting Wrong Disbursing Agency: Migrated pensioners who select their old bank CPPC instead of 'SPARSH PCDA(P) Prayagraj' find that PCDA receives no record of their identification.",
-          "Mismatch in 12-Digit SPARSH PPO Number: Entering an incorrect legacy PPO or service number instead of the 12-digit SPARSH PPO number prevents system reconciliation.",
-          "Assuming Submission Equals Immediate Acceptance: A generated Pramaan ID confirms transmission; pensioners must verify after 48 to 72 hours that the SPARSH dashboard reflects the updated due date.",
+          "Choosing a pension agency: Select the authority shown in the current official instructions for your pension. Options may depend on your pension profile; do not rely on an old bank or agency selection without confirming it.",
+          "Entering pension details: Use the identifier and details requested by the current official workflow, matching your pension records.",
+          "Assuming submission equals acceptance: Keep the acknowledgement and check the official portal for the certificate status. Processing and status updates may take time; no fixed update period is confirmed here.",
           "Mobile OTP Inactivity: Ensure your Aadhaar-linked mobile is active to receive the one-time authentication passcode.",
         ],
       },
@@ -141,35 +141,35 @@ export const articles: Article[] = [
         id: "helpline-vs-government",
         h: "ESM Helpline Assistance vs. Official Processing",
         p: [
-          "ESM Helpline is an independent voluntary welfare initiative. We guide veterans and families on smartphone app installation, document checklist auditing, and SPARSH status tracking completely free of cost.",
+          "ESM Helpline is an independent assistance initiative. We provide information about smartphone app installation, document checklists, and SPARSH status tracking.",
           "We do not approve, sanction, or update life certificates on official government databases. All approvals and pension releases are executed solely by PCDA (P) Prayagraj, Record Offices, and authorised banks.",
         ],
       },
     ],
     documents: [
       {
-        name: "12-Digit SPARSH PPO Number or Legacy e-PPO",
-        note: "Required to link identification to your military pension profile.",
+        name: "Pension PPO or Profile Details",
+        note: "The identifier requested can depend on the pension profile and current official workflow. Confirm the exact requirement through SPARSH or the relevant pension authority.",
         source: "official",
       },
       {
         name: "Aadhaar Card Number",
-        note: "Must be seeded with SPARSH and UIDAI database for biometric authentication.",
+        note: "Only provide identity details through an official submission route when required by its current instructions. Do not send Aadhaar details to ESM Helpline.",
         source: "official",
       },
       {
         name: "Active Registered Mobile Number",
-        note: "To receive one-time SMS passcodes and final Pramaan ID acknowledgement.",
+        note: "The official workflow may require a registered mobile number for authentication or acknowledgement; confirm current requirements before starting.",
         source: "official",
       },
       {
         name: "Pension Bank Account Number & IFSC",
-        note: "Used to cross-verify the receiving bank branch during Jeevan Pramaan submission.",
+        note: "Do not assume bank details are required for every submission method. Provide them only if requested by the official workflow.",
         source: "official",
       },
       {
         name: "Non-Re-employment / Non-Remarriage Declaration",
-        note: "Mandatory for family pensioners and re-employed ex-servicemen.",
+        note: "Declarations vary by pension type and individual circumstances. Follow the prompts and instructions applicable to your official pension profile.",
         source: "official",
       },
     ],
@@ -186,23 +186,23 @@ export const articles: Article[] = [
       },
       {
         step: "3",
-        title: "Input Disbursing Agency Correctly",
-        desc: "Select Category: 'Defence', Sanctioning Authority: 'PCDA(P) Prayagraj', Disbursing Agency: 'SPARSH PCDA(P)'.",
+        title: "Follow the Current Agency Instructions",
+        desc: "Use the pension category, sanctioning authority, and disbursing agency specified for your profile by the current official instructions.",
       },
       {
         step: "4",
-        title: "Complete Facial or Biometric Scan",
-        desc: "Align your face with the camera or place your thumb/iris on the scanner under adequate lighting.",
+        title: "Complete the Available Authentication",
+        desc: "Follow the authentication method offered by the official app or service point and its current instructions.",
       },
       {
         step: "5",
-        title: "Preserve Pramaan ID & SMS",
-        desc: "Save the 10-digit Pramaan ID confirmation SMS. Download the digital certificate copy from jeevanpramaan.gov.in.",
+        title: "Keep the Official Acknowledgement",
+        desc: "Save the acknowledgement or Pramaan ID provided by the official service and avoid sharing it publicly.",
       },
       {
         step: "6",
         title: "Verify Status on SPARSH",
-        desc: "After 48 to 72 hours, check your SPARSH dashboard under 'Identification' to confirm the due date has advanced by 1 year.",
+        desc: "Check the certificate or identification status through the official portal. A submitted request does not by itself confirm acceptance or a pension decision.",
       },
     ],
     sources: [
@@ -214,23 +214,23 @@ export const articles: Article[] = [
     faqs: [
       {
         q: "What should I select as Disbursing Agency if my pension migrated to SPARSH?",
-        a: "If your pension has migrated to SPARSH, always select 'SPARSH PCDA (P) Prayagraj' (or Allahabad) as both Sanctioning Authority and Disbursing Agency. Selecting your old bank will prevent SPARSH from recording your identification.",
+        a: "Use the sanctioning authority and disbursing agency shown in the current Jeevan Pramaan instructions for your pension profile. Selection labels and requirements may change; confirm them with the official portal or pension authority rather than relying on a generic answer.",
       },
       {
         q: "What if biometric fingerprint verification repeatedly fails for senior citizens?",
-        a: "Use the Jeevan Pramaan Face RD mobile app which requires only a smartphone camera, visit an iris-scanner centre, or submit an attested physical manual life certificate countersigned by a bank manager or gazetted officer.",
+        a: "Check the current Jeevan Pramaan and SPARSH instructions for available authentication alternatives and approved service points. If using a paper certificate, confirm the accepted form, signatory, and submission method with the pension disbursing authority first.",
       },
       {
         q: "Can a family pensioner submit life certificate through the Face App?",
-        a: "Yes. Surviving spouses and family pensioners can use the Jeevan Pramaan Face RD app. You will need the Family Pension PPO number and must answer the re-marriage declaration prompts accurately.",
+        a: "Eligibility and required details depend on the current official instructions and the pension profile. Check the Jeevan Pramaan or SPARSH guidance for family pensioners and answer any declarations truthfully.",
       },
       {
         q: "How many days does SPARSH take to update the life certificate status?",
-        a: "SPARSH typically reconciles batch records with the central Jeevan Pramaan server within 48 to 96 hours. Keep your Pramaan ID receipt safe until the next due date updates.",
+        a: "A fixed update period could not be verified. Keep the official acknowledgement and check the certificate status on SPARSH. If it remains pending, follow the current official support instructions.",
       },
       {
         q: "Does ESM Helpline charge any fees for life certificate assistance?",
-        a: "No. ESM Helpline provides 100% free welfare guidance. We never ask for payments, banking passwords, or Aadhaar OTPs.",
+        a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and never share banking passwords, PINs, or Aadhaar OTPs.",
       },
     ],
   },
@@ -1068,20 +1068,20 @@ export const articles: Article[] = [
         id: "level-2-cpgrams",
         h: "Level 2: Escalation to CPGRAMS (pgportal.gov.in)",
         p: [
-          "If a SPARSH grievance remains unaddressed or unresolved after 30 days, pensioners can escalate to CPGRAMS, monitored by the Department of Administrative Reforms and Public Grievances (DARPG):",
+          "If a SPARSH grievance remains unresolved, check the current CPGRAMS instructions to determine whether and how to escalate it to the relevant government authority:",
         ],
         list: [
           "Visit pgportal.gov.in and select 'Lodge Public Grievance'.",
           "Select Ministry: 'Defence', Department: 'Department of Ex-Servicemen Welfare' or 'Defence (Finance / CGDA)'.",
           "Explain the grievance clearly, mention your 12-digit SPARSH PPO, and upload previous complaint tokens.",
-          "Grievances on CPGRAMS must be resolved by competent nodal officers within prescribed statutory timelines.",
+          "Track the grievance through CPGRAMS and follow the current instructions and response timeframe shown for your case.",
         ],
       },
       {
         id: "toll-free-helplines",
-        h: "Official Government PCDA Helplines",
+        h: "PCDA(P) Contact Information",
         p: [
-          "In addition to online portals, PCDA (P) Prayagraj operates official toll-free pensioner support numbers: 1800-180-5325. Always record the date, time, and agent executive ID when calling.",
+          "For current contact channels, use the PCDA (P) Prayagraj website. Contact details can change; confirm them on the official source before calling.",
         ],
       },
     ],
@@ -1116,7 +1116,7 @@ export const articles: Article[] = [
       {
         step: "3",
         title: "Allow 30 Days for Resolution",
-        desc: "Monitor status. Most routine SPARSH discrepancies are resolved within 15 to 30 working days.",
+        desc: "Monitor the grievance status and follow the response timeframe shown by the portal.",
       },
       {
         step: "4",
@@ -1132,12 +1132,12 @@ export const articles: Article[] = [
     sources: [
       { label: "CPGRAMS Official Grievance Portal", url: "https://pgportal.gov.in/", note: "Centralized Public Grievance Portal" },
       { label: "SPARSH Grievance Redressal", url: "https://sparsh.defencepension.gov.in/", note: "Direct SPARSH grievance submission" },
-      { label: "PCDA (P) Prayagraj Pensioner Helpline", url: "https://pcdapension.nic.in/", note: "Official toll-free contacts: 1800-180-5325" },
+      { label: "PCDA (P) Prayagraj", url: "https://pcdapension.nic.in/", note: "Check the official website for current contact details" },
     ],
     faqs: [
       {
         q: "How long does PCDA or SPARSH take to resolve a grievance?",
-        a: "Under Department of Administrative Reforms guidelines, routine grievances should be addressed within 30 to 45 working days. Complex cases involving Record Office Sheet Roll verification may take longer.",
+        a: "Response times vary by grievance and authority. Track the reference through SPARSH or CPGRAMS and follow the current instructions for your case.",
       },
       {
         q: "What is the difference between SPARSH Grievance and CPGRAMS?",

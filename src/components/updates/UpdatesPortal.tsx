@@ -7,7 +7,6 @@ import {
   BellRing,
   Building2,
   Calendar,
-  CheckCircle2,
   ExternalLink,
   FileDown,
   Filter,
@@ -122,15 +121,13 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
         <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-brand-800" aria-hidden="true" />
         <div className="space-y-1.5 text-sm leading-relaxed text-ink sm:text-base">
           <p className="font-bold text-brand-900">
-            Verified Circulars &amp; Clear Source Attribution
+            Welfare Updates &amp; Official Source Links
           </p>
           <p>
-            Every circular listed here is manually verified against official portals (PCDA, SPARSH,
-            ECHS, KSB, DGR, and State Sainik Boards) with its{" "}
-            <strong className="font-semibold">Issuing Authority</strong>,{" "}
-            <strong className="font-semibold">Official Source URL</strong>, and{" "}
-            <strong className="font-semibold">Last Verified Date</strong>. Plain-language{" "}
-            <em>ESM Helpline Summaries</em> are clearly separated from official authority text.
+            Entries are ESM Helpline summaries linked to official portals. The linked authority page
+            is the source of truth for current rules and notices; summaries on this site are not
+            verbatim circular text. Each entry shows its publishing date, source link, and last source
+            review date.
           </p>
         </div>
       </aside>
@@ -142,14 +139,14 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-brass-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brass-700 border border-brass-100">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Latest Verified Updates</span>
+                <span>                Latest Source-linked Updates</span>
               </div>
               <h2 id="latest-updates-heading" className="mt-2">
                 Recent Welfare Notifications &amp; Circulars
               </h2>
             </div>
             <p className="text-sm text-muted">
-              Showing the {latestUpdates.length} most recently published official updates
+              Showing the {latestUpdates.length} most recently dated entries
             </p>
           </div>
 
@@ -195,9 +192,9 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-800">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Verified {formatCalendarDate(item.lastVerifiedDate)}
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      Source reviewed: {formatCalendarDate(item.lastVerifiedDate)}
                     </span>
                     <Link
                       href={`/updates/${item.slug}`}
@@ -220,11 +217,10 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 id="all-circulars-heading" className="text-xl sm:text-2xl">
-                Search &amp; Filter Official Circulars
+                Search &amp; Filter Welfare Updates
               </h2>
               <p className="mt-1 text-sm text-muted">
-                Browse {initialUpdates.length} verified welfare circulars across 8 official defence
-                welfare categories
+                Browse {initialUpdates.length} source-linked entries across welfare categories
               </p>
             </div>
             {hasActiveFilters && (
@@ -391,7 +387,7 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
         >
           <p>
             Showing <strong className="text-ink">{filteredUpdates.length}</strong>{" "}
-            {filteredUpdates.length === 1 ? "official update" : "official updates"}
+            {filteredUpdates.length === 1 ? "welfare update" : "welfare updates"}
             {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}
           </p>
         </div>
@@ -401,11 +397,11 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
           <div className="rounded-3xl border border-brand-100 bg-white p-10 text-center shadow-card">
             <Info className="mx-auto h-10 w-10 text-brand-600" aria-hidden="true" />
             <h3 className="mt-3 text-lg font-bold text-ink">
-              No matching circulars found
+              No matching welfare updates found
             </h3>
             <p className="mx-auto mt-1 max-w-md text-sm text-muted">
               Try adjusting your search keywords, date range, or category filter to view all
-              verified welfare circulars.
+              source-linked welfare updates.
             </p>
             <button
               type="button"
@@ -481,9 +477,9 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
                 {/* Metadata Links & Actions */}
                 <div className="mt-5 space-y-4 border-t border-brand-100 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      Last Verified: {formatCalendarDate(item.lastVerifiedDate)}
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-muted">
+                      <Calendar className="h-4 w-4" aria-hidden="true" />
+                      Source last reviewed: {formatCalendarDate(item.lastVerifiedDate)}
                     </span>
 
                     <div className="flex flex-wrap items-center gap-3">

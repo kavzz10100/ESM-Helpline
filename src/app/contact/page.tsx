@@ -29,13 +29,13 @@ export default function Contact() {
       tag: "Direct Call",
       label: "Helpline Line",
       value: c.phone,
-      sub: "Mon - Sat, 9:00 AM to 6:00 PM",
+      sub: "Telephone enquiries",
       href: `tel:${c.phone}`,
       actionLabel: "Call Desk",
     },
     c.whatsapp && {
       tag: "Quick Support",
-      label: "Official WhatsApp",
+      label: "WhatsApp",
       value: c.whatsapp,
       sub: "Text assistance & document guidance",
       href: `https://wa.me/${c.whatsapp.replace(/\D/g, "")}`,
@@ -43,16 +43,16 @@ export default function Contact() {
     },
     c.email && {
       tag: "Inquiries",
-      label: "Official Email",
+      label: "Email",
       value: c.email,
-      sub: "For written queries & formal escalation",
+      sub: "For written enquiries",
       href: `mailto:${c.email}`,
       actionLabel: "Send Email",
     },
     site.social?.Instagram && {
       tag: "Community",
       label: "Instagram Updates",
-      value: "@exarmyhelplineplr",
+      value: "ESM Helpline on Instagram",
       sub: "Public circulars & awareness posts",
       href: site.social.Instagram,
       actionLabel: "Follow",
@@ -98,7 +98,7 @@ export default function Contact() {
                   Contact ESM Helpline
                 </h2>
                 <p className="mt-1 text-sm text-muted">
-                  Select your preferred channel below. We ensure inquiries are addressed by volunteers familiar with armed forces pension records.
+                  Select a contact method when available, or send an enquiry through the form. Response times are not guaranteed.
                 </p>
               </div>
 
@@ -156,7 +156,7 @@ export default function Contact() {
               ) : (
                 <div className="mt-6 rounded-2xl border border-dashed border-[#D5CDC0] bg-[#FAF8F5] p-8 text-center">
                   <p className="text-base text-muted">
-                    Official phone and messaging desks are being consolidated. Please initiate a digital request for prioritized callback.
+                    No confirmed phone, messaging, or email contact is currently listed. You can submit an online assistance request; response times are not guaranteed.
                   </p>
                 </div>
               )}
@@ -199,7 +199,7 @@ export default function Contact() {
           <aside aria-labelledby="callback-heading" className="min-w-0 space-y-6">
             <div className="rounded-3xl bg-[#162816] p-7 text-white shadow-xl sm:p-8">
               <span className="inline-block rounded-full bg-[#C28E26] px-3 py-1 text-sm font-bold uppercase tracking-wide text-[#162816]">
-                Priority Support
+              Assistance
               </span>
 
               <h2 id="callback-heading" className="mt-4 font-serif text-2xl font-bold text-white sm:text-3xl">
@@ -207,7 +207,7 @@ export default function Contact() {
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-[#E1EAD8]">
-                If your pension is delayed, life certificate rejected, or ECHS smart card needs immediate documentation check, skip dialing and submit an online request.
+              Submit a request for guidance on a pension, life certificate, ECHS card, or other welfare procedure. Response times and outcomes are not guaranteed.
               </p>
 
               <div className="my-6 border-t border-white/15" />
@@ -228,21 +228,12 @@ export default function Contact() {
                 </Link>
               </div>
 
-              <div className="mt-6 rounded-xl bg-white/5 p-4 border border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-xs font-semibold text-[#D1DFCA]">Average Response Time</span>
-                </div>
-                <p className="mt-1 text-xs text-white/70">
-                  Volunteers review inquiries within 24–48 working hours.
-                </p>
-              </div>
             </div>
 
             <div className="rounded-3xl border border-[#E5DEC7] bg-[#FAF8F5] p-6 shadow-sm">
               <h3 className="font-serif text-lg font-bold text-[#162816]">Important Notice</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                ESM Helpline is an independent veteran support organization. We do not charge fees for advice or assistance forms. Official sanctions are processed strictly by defense record offices and PCDA/SPARSH.
+                ESM Helpline is independent and is not a government department. Official applications and decisions are handled by the relevant authorities. Confirm any applicable charges with the responsible provider.
               </p>
             </div>
           </aside>
@@ -251,7 +242,7 @@ export default function Contact() {
         <PageFAQs
           title="FAQs about contacting ESM Helpline"
           items={[
-            { q: "How can I contact ESM Helpline?", a: "Use the email, Instagram or WhatsApp group links listed above, or submit an assistance request through the website." },
+            { q: "How can I contact ESM Helpline?", a: "Use a contact method listed above when available, or submit an assistance request through the website." },
             { q: "Can I request help with an ex-servicemen welfare service?", a: "Yes. Select the relevant service on the Request Assistance page and provide your contact details so we can respond." },
             { q: "Does ESM Helpline provide emergency response?", a: "No. For emergencies, contact local emergency services. This helpline provides guidance on the welfare services listed on this website." },
           ]}

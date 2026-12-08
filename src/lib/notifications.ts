@@ -2,8 +2,10 @@ import "server-only";
 
 export type NotificationType =
   | "request_submitted"
+  | "request_assigned"
   | "status_updated"
   | "info_required"
+  | "follow_up_required"
   | "request_completed"
   | "enquiry_received";
 
@@ -13,88 +15,129 @@ export interface CustomerNotificationPayload {
   customerName: string;
   recipientEmail?: string | null;
   recipientMobile: string;
+  preferredContact?: string;
   serviceTitle: string;
   status: string;
   publicNote?: string | null;
 }
 
 export interface NotificationResult {
-  sent: boolean;
-  channel: "email" | "sms" | "logged";
+  deliveredTo: Array<"applicant" | "admin">;
+  channel: "email" | "not_configured" | "failed";
   timestamp: string;
-  summary: string;
 }
 
-/**
- * Dispatches or records customer notifications across request lifecycle.
- * In production, connects via standard environment variables (e.g. RESEND_API_KEY or SMTP).
- * When unconfigured in dev/preview, logs clean audit trails without breaking request flows.
- */
+function getEmailContent(payload: CustomerNotificationPayload) {
+  const service = payload.serviceTitle;
+  const trackingUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "https://exarmyhelpline.vercel.app"}/track`;
+  const note = payload.publicNote;
+
+  switch (payload.type) {
+    case "request_submitted":
+      return {
+        subject: `Request received: ${payload.requestId}`,
+        text: `Dear ${payload.customerName},\n\nWe have received your request for ${service}.\nRequest ID: ${payload.requestId}\nStatus: Received\n\nYou can check its progress at ${trackingUrl} using your Request ID and registered mobile number.\n\nESM Helpline`,
+      };
+    case "request_assigned":
+      return {
+        subject: `Coordinator assigned: ${payload.requestId}`,
+        text: `Dear ${payload.customerName},\n\nA coordinator has been assigned to your ${service} request (${payload.requestId}).\nStatus: ${payload.status}\n\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+      };
+    case "info_required":
+    case "follow_up_required":
+      return {
+        subject: `Follow-up required: ${payload.requestId}`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) needs follow-up.\n${note ? `Guidance: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+      };
+    case "request_completed":
+      return {
+        subject: `Request completed: ${payload.requestId}`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been marked complete.\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+      };
+    case "enquiry_received":
+      return {
+        subject: `Enquiry received: ${payload.requestId}`,
+        text: `Dear ${payload.customerName},\n\nWe have received your enquiry (${payload.requestId}). Our team will review it.\n\nESM Helpline`,
+      };
+    case "status_updated":
+      return {
+        subject: `Request update: ${payload.requestId}`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been updated.\nStatus: ${payload.status}\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+      };
+  }
+}
+
+async function sendEmail(
+  to: string,
+  content: { subject: string; text: string },
+  payload: CustomerNotificationPayload
+): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+  if (!apiKey || !from) return false;
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ from, to: [to], ...content }),
+    });
+    if (!response.ok) {
+      console.error("Email notification provider rejected a message:", {
+        requestId: payload.requestId,
+        type: payload.type,
+        status: response.status,
+      });
+    }
+    return response.ok;
+  } catch {
+    console.error("Email notification provider could not be reached:", {
+      requestId: payload.requestId,
+      type: payload.type,
+    });
+    return false;
+  }
+}
+
 export async function sendCustomerNotification(
   payload: CustomerNotificationPayload
 ): Promise<NotificationResult> {
   const timestamp = new Date().toISOString();
-  let summary = "";
+  const content = getEmailContent(payload);
+  const deliveredTo: NotificationResult["deliveredTo"] = [];
+  const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
+  const hasEmailProvider = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL);
 
-  switch (payload.type) {
-    case "request_submitted":
-      summary = `Submission confirmation for request ${payload.requestId} (${payload.serviceTitle}) sent to ${payload.customerName} (${payload.recipientMobile}).`;
-      break;
-    case "status_updated":
-      summary = `Status update notification [Status: ${payload.status}] for request ${payload.requestId} sent to ${payload.customerName}. Note: ${payload.publicNote || "None"}`;
-      break;
-    case "info_required":
-      summary = `Urgent request for additional documents sent for ${payload.requestId} to ${payload.recipientMobile}. Note: ${payload.publicNote || "Please submit pending documents"}`;
-      break;
-    case "request_completed":
-      summary = `Completion intimation sent for request ${payload.requestId} (${payload.serviceTitle}) to ${payload.customerName}.`;
-      break;
-    case "enquiry_received":
-      summary = `New contact enquiry notification acknowledged for ${payload.customerName} (${payload.recipientMobile}).`;
-      break;
-  }
-
-  // Check if Resend / SMTP is configured in environment
-  const resendApiKey = process.env.RESEND_API_KEY;
-  if (resendApiKey && payload.recipientEmail) {
-    try {
-      const emailSubject = `ESM Helpline Update: ${payload.serviceTitle} (${payload.requestId})`;
-      const emailBody = `Dear ${payload.customerName},\n\nYour request ${payload.requestId} for ${payload.serviceTitle} has been updated.\nCurrent Status: ${payload.status}\n\nNote: ${payload.publicNote || "Our team is reviewing your documents."}\n\nYou can track progress at: ${process.env.NEXT_PUBLIC_SITE_URL || "https://exarmyhelpline.vercel.app"}/track\n\nJai Hind,\nESM Helpline Team`;
-
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: "ESM Helpline <notifications@exarmyhelpline.com>",
-          to: [payload.recipientEmail],
-          subject: emailSubject,
-          text: emailBody,
-        }),
-      });
-
-      if (response.ok) {
-        return {
-          sent: true,
-          channel: "email",
-          timestamp,
-          summary: `${summary} (Dispatched via Resend)`,
-        };
-      }
-    } catch {
-      // Graceful fallback to logged notification
+  if (
+    payload.recipientEmail &&
+    payload.preferredContact === "email" &&
+    hasEmailProvider
+  ) {
+    if (await sendEmail(payload.recipientEmail, content, payload)) {
+      deliveredTo.push("applicant");
     }
   }
 
-  // Audit log for admin record
-  console.log(`[ESM NOTIFICATION LOG] ${timestamp} | Type: ${payload.type} | ID: ${payload.requestId} | Customer: ${payload.customerName} | Status: ${payload.status}`);
+  if (
+    (payload.type === "request_submitted" || payload.type === "enquiry_received") &&
+    adminEmail &&
+    hasEmailProvider
+  ) {
+    const staffContent = {
+      subject: `New ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"}: ${payload.requestId}`,
+      text: `A new ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"} was received.\nReference: ${payload.requestId}\nService: ${payload.serviceTitle}\n\nReview it in the ESM Helpline admin console.`,
+    };
+    if (await sendEmail(adminEmail, staffContent, payload)) {
+      deliveredTo.push("admin");
+    }
+  }
 
   return {
-    sent: true,
-    channel: "logged",
+    deliveredTo,
+    channel: deliveredTo.length > 0 ? "email" : hasEmailProvider ? "failed" : "not_configured",
     timestamp,
-    summary,
   };
 }

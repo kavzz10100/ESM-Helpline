@@ -50,57 +50,48 @@ export default function AdminLoginPage() {
     }
   };
 
-  const fillQuick = (u: string, p: string) => {
-    setUsername(u);
-    setPassword(p);
-    setError(null);
-  };
-
   return (
-    <div className="min-h-screen bg-stone-900 text-stone-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      {/* Background motif */}
-      <div className="absolute inset-0 bg-[radial-gradient(#2B3A1C_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
-
-      <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#202938] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <div className="h-16 w-16 rounded-2xl bg-brand-800 border-2 border-brass-500/50 flex items-center justify-center shadow-lg shadow-black/40">
+          <div className="h-16 w-16 rounded-2xl bg-[#F6EBD1] border border-[#E5E7EB] flex items-center justify-center shadow-sm">
             <Shield className="h-9 w-9 text-brass-400" />
           </div>
         </div>
-        <h1 className="mt-4 text-center font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white">
+        <h1 className="mt-4 text-center font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#202938]">
           Ex-Army Helpline
         </h1>
-        <p className="mt-1 text-center text-sm font-semibold tracking-wider uppercase text-brass-400">
+        <p className="mt-1 text-center text-sm font-semibold tracking-wider uppercase text-[#B8892D]">
           Admin & Welfare Operations Portal
         </p>
-        <p className="mt-2 text-center text-xs text-stone-400">
+        <p className="mt-2 text-center text-xs text-[#64748B]">
           Restricted access for authorized defence liaison officers & helpline personnel
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="bg-stone-800/90 backdrop-blur border border-stone-700/80 rounded-2xl py-8 px-6 sm:px-10 shadow-2xl">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white border border-[#E5E7EB] rounded-2xl py-8 px-6 sm:px-10 shadow-sm">
           {error && (
-            <div className="mb-6 rounded-lg bg-red-950/80 border border-red-700/70 p-3.5 flex items-start gap-3 text-red-200 text-sm animate-in fade-in">
-              <AlertCircle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
+            <div className="mb-6 rounded-lg bg-red-50 border border-red-200 p-3.5 flex items-start gap-3 text-red-800 text-sm">
+              <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 rounded-lg bg-emerald-950/80 border border-emerald-700/70 p-3.5 flex items-start gap-3 text-emerald-200 text-sm">
-              <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="mb-6 rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-3 text-emerald-800 text-sm">
+              <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" />
               <span>Authentication verified. Redirecting to operations console...</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="username" className="block text-xs font-semibold uppercase tracking-wider text-stone-300">
+              <label htmlFor="username" className="block text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                 Staff ID / Username
               </label>
               <div className="mt-1.5 relative rounded-lg shadow-sm">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
                   <User className="h-4 w-4" />
                 </div>
                 <input
@@ -111,18 +102,18 @@ export default function AdminLoginPage() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. admin or officer"
-                  className="block w-full rounded-lg border border-stone-600 bg-stone-900/90 pl-10 pr-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-brass-500 focus:outline-none focus:ring-1 focus:ring-brass-500"
+                  placeholder="Enter your staff username"
+                  className="block w-full rounded-lg border border-[#E5E7EB] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#202938] placeholder-[#64748B] focus:border-[#B8892D] focus:outline-none focus:ring-1 focus:ring-[#B8892D]"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-xs font-semibold uppercase tracking-wider text-stone-300">
+              <label htmlFor="password" className="block text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                 Security Password
               </label>
               <div className="mt-1.5 relative rounded-lg shadow-sm">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -134,12 +125,12 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="block w-full rounded-lg border border-stone-600 bg-stone-900/90 pl-10 pr-10 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-brass-500 focus:outline-none focus:ring-1 focus:ring-brass-500"
+                  className="block w-full rounded-lg border border-[#E5E7EB] bg-white pl-10 pr-10 py-2.5 text-sm text-[#202938] placeholder-[#64748B] focus:border-[#B8892D] focus:outline-none focus:ring-1 focus:ring-[#B8892D]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-200"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#64748B] hover:text-[#202938]"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -150,7 +141,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading || success}
-              className="w-full mt-2 flex items-center justify-center gap-2 rounded-lg bg-brass-600 hover:bg-brass-500 active:bg-brass-700 py-2.5 px-4 text-sm font-semibold text-stone-950 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#B8892D] hover:bg-[#A77925] active:bg-[#946A20] py-2.5 px-4 text-sm font-semibold text-[#202938] transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <span>Authenticating credentials...</span>
@@ -163,51 +154,18 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Authorized Credentials Prompt */}
-          <div className="mt-6 pt-5 border-t border-stone-700/80">
-            <p className="text-xs font-semibold text-stone-400 mb-2 uppercase tracking-wider">
-              Quick Staff Access Credentials:
-            </p>
-            <div className="space-y-1.5 text-xs text-stone-300 font-mono">
-              <button
-                type="button"
-                onClick={() => fillQuick("admin", "Admin@ESM2026!")}
-                className="w-full text-left p-2 rounded bg-stone-900/80 hover:bg-stone-900 border border-stone-700/60 hover:border-brass-500/50 flex items-center justify-between transition-colors"
-              >
-                <span>
-                  <strong className="text-brass-300">admin</strong> / Admin@ESM2026!
-                </span>
-                <span className="text-[10px] uppercase font-sans font-bold bg-brand-800 text-brand-100 px-1.5 py-0.5 rounded">
-                  Super Admin
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fillQuick("officer", "Officer@ESM2026!")}
-                className="w-full text-left p-2 rounded bg-stone-900/80 hover:bg-stone-900 border border-stone-700/60 hover:border-brass-500/50 flex items-center justify-between transition-colors"
-              >
-                <span>
-                  <strong className="text-brass-300">officer</strong> / Officer@ESM2026!
-                </span>
-                <span className="text-[10px] uppercase font-sans font-bold bg-stone-700 text-stone-200 px-1.5 py-0.5 rounded">
-                  Support Officer
-                </span>
-              </button>
-            </div>
-          </div>
         </div>
 
         <div className="mt-6 flex flex-col items-center gap-2 text-center">
           <Link
             href="/login"
-            className="text-xs font-semibold text-brass-400 hover:text-brass-300 transition-colors inline-flex items-center gap-1"
+            className="text-xs font-semibold text-[#B8892D] hover:text-[#946A20] transition-colors inline-flex items-center gap-1"
           >
             Looking for Veteran / Pensioner Portal? Sign in here →
           </Link>
           <Link
             href="/"
-            className="text-xs text-stone-400 hover:text-brass-400 transition-colors inline-flex items-center gap-1"
+            className="text-xs text-[#64748B] hover:text-[#B8892D] transition-colors inline-flex items-center gap-1"
           >
             ← Return to Ex-Army Helpline Public Website
           </Link>

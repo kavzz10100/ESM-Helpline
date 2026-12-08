@@ -2,20 +2,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getService, services } from "@/lib/services";
+import { getRequestStaticParams, getServiceForRequestSlug } from "@/lib/services";
 import RequestForm from "@/components/RequestForm";
 import { Breadcrumbs } from "@/components/ui";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export function generateStaticParams() { return services.map((s) => ({ slug: s.slug })); }
+export function generateStaticParams() { return getRequestStaticParams(); }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const s = getService((await params).slug);
+  const s = getServiceForRequestSlug((await params).slug);
   return { title: s ? `Request: ${s.shortTitle}` : "Request", robots: { index: false, follow: false }, alternates: { canonical: s ? `/services/${s.slug}` : undefined } };
 }
 
 export default async function RequestPage({ params }: P) {
-  const s = getService((await params).slug);
+  const s = getServiceForRequestSlug((await params).slug);
   if (!s) notFound();
   return (
     <>
@@ -33,13 +33,13 @@ export default async function RequestPage({ params }: P) {
             />
             <div className="mt-5 rounded-2xl bg-brand-50 p-6">
               <h2 className="text-xl">Support for veterans and families</h2>
-              <p className="mt-2 text-muted">Tell us what assistance you need. A helpline volunteer will contact you using your preferred method.</p>
+              <p className="mt-2 text-muted">Tell us what assistance you need. Response times are not guaranteed.</p>
             </div>
           </aside>
           <div>
             <h1>Request assistance: {s.shortTitle}</h1>
             <h2 className="sr-only">Request {s.shortTitle} assistance from ESM Helpline</h2>
-            <p className="mt-3 text-lg text-muted">Fill in this short form and we will contact you. Read the <Link href={`/services/${s.slug}`} className="font-semibold underline">service guide</Link> first if you have not already.</p>
+            <p className="mt-3 text-lg text-muted">Describe the guidance you need in the form. Response times are not guaranteed. Read the <Link href={`/services/${s.slug}`} className="font-semibold underline">service guide</Link> first if you have not already.</p>
             <div className="mt-5"><RequestForm serviceSlug={s.slug} serviceTitle={s.title} /></div>
           </div>
         </div>

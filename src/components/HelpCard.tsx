@@ -21,7 +21,7 @@ export default function HelpCard() {
           Not sure where to start?
         </h3>
         <p className="mt-2 flex-1 text-sm sm:text-base leading-relaxed text-gray-600">
-          Tell us what you need and a helpline volunteer will point you to the right service and office.
+          Tell us what guidance you need. Response times are not guaranteed, and official authorities make all application decisions.
         </p>
         <div className="mt-6 border-t border-brass-300/70 pt-5">
           <Link href="/contact" className="btn btn-brass btn-sm inline-block">

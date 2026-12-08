@@ -33,7 +33,7 @@ export function AdminStatsOverview({
       count: stats.totalRequests,
       subtext: `${stats.closed} closed / archived`,
       icon: Users,
-      color: "border-stone-200 bg-white text-stone-900",
+      color: "border-stone-200 bg-white text-[#202938]",
       iconColor: "text-brand-700 bg-brand-50",
       activeRing: "ring-2 ring-brand-700",
     },
@@ -89,12 +89,12 @@ export function AdminStatsOverview({
   return (
     <div className="space-y-4">
       {/* Top Banner with Enquiries summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-gradient-to-r from-stone-900 to-brand-900 text-stone-100 shadow-md border border-stone-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-white text-[#202938] shadow-sm border border-[#E5E7EB]">
         <div>
-          <h2 className="text-base sm:text-lg font-serif font-bold text-white flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-sans font-semibold text-[#202938] flex items-center gap-2">
             <span>Operations &amp; Case Inflow Overview</span>
           </h2>
-          <p className="text-xs text-stone-300">
+          <p className="text-xs text-[#64748B]">
             Real-time status of veteran pension assistance cases, ECHS cards, and contact enquiries.
           </p>
         </div>
@@ -104,13 +104,13 @@ export function AdminStatsOverview({
           onClick={() => onSelectTab("enquiries")}
           className={`flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-medium transition-all ${
             activeTab === "enquiries"
-              ? "bg-brass-500 text-stone-950 shadow-md font-semibold"
-              : "bg-stone-800/90 text-stone-200 hover:bg-stone-800 border border-stone-700"
+              ? "bg-brass-500 text-[#202938] shadow-md font-semibold"
+              : "bg-[#F7F8FA] text-[#202938] hover:bg-[#F7F8FA] border border-[#E5E7EB]"
           }`}
         >
-          <MessageSquare className="h-4 w-4 text-brass-400" aria-hidden="true" />
+          <MessageSquare className="h-4 w-4 text-[#946A20]" aria-hidden="true" />
           <span>General Enquiries:</span>
-          <span className="px-2 py-0.5 rounded-full bg-stone-950/60 text-white font-mono font-bold text-xs">
+          <span className="px-2 py-0.5 rounded-full bg-[#F7F8FA] text-[#202938] font-mono font-bold text-xs">
             {stats.totalEnquiries} ({stats.newEnquiries} new)
           </span>
         </button>
@@ -141,7 +141,7 @@ export function AdminStatsOverview({
                 <span className="font-mono text-2xl font-bold tracking-tight">{c.count}</span>
               </div>
               <h3 className="mt-3 text-xs font-bold leading-tight">{c.label}</h3>
-              <p className="mt-1 text-[11px] text-stone-600 truncate" title={c.subtext}>
+              <p className="mt-1 text-[11px] text-[#64748B] truncate" title={c.subtext}>
                 {c.subtext}
               </p>
             </button>
@@ -151,7 +151,7 @@ export function AdminStatsOverview({
 
       {/* Granular Stage Quick Filters */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
           Detailed Stages:
         </span>
         {subStagePills.map((p) => {
@@ -166,8 +166,8 @@ export function AdminStatsOverview({
               }}
               className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors ${
                 isSelected
-                  ? "bg-brass-500 text-stone-950 border-brass-400 font-bold"
-                  : "bg-stone-900 border-stone-700 text-stone-300 hover:bg-stone-800"
+                  ? "bg-brass-500 text-[#202938] border-brass-400 font-bold"
+                  : "bg-white border-[#E5E7EB] text-[#64748B] hover:bg-[#F7F8FA]"
               }`}
             >
               {p.label} ({p.count})

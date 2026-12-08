@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Veteran Welfare Eligibility Checker | ESM Helpline",
     description:
       "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and military families across all 36 States & UTs.",
-    images: [{ url: "/map.png", width: 1983, height: 793, alt: "Veteran Welfare Eligibility Checker" }],
+    images: [{ url: "/banners/eligibility-checker.jpg", width: 1280, height: 720, alt: "Veteran Welfare Eligibility Checker" }],
   },
 };
 
@@ -36,7 +36,7 @@ const checkerFaqs = [
   },
   {
     q: "What if I am unsure about my pension or SPARSH status?",
-    a: "Choose 'Not sure' in Step 4. The checker will surface both pension-linked options (with guidance on how to confirm your PPO status) and non-pensioner assistance paths, plus connect you with ESM Helpline volunteers if you need help verifying your records.",
+    a: "Choose 'Not sure' in Step 4. The checker will surface options marked for verification. Confirm your PPO status and all eligibility details with the relevant official authority; you can also submit a request to ESM Helpline, though response times are not guaranteed.",
   },
 ];
 
@@ -52,7 +52,9 @@ export default function EligibilityCheckerPage() {
   return (
     <>
       <PageBanner
-        banner="state"
+        banner="eligibilityChecker"
+        layout="split"
+        eyebrow="5-Step Scheme Discovery"
         title="Veteran Welfare Eligibility Checker"
         lead="Discover potentially relevant Central and State Ex-Servicemen welfare schemes, required document checklists, and official application links in five simple steps."
         crumbs={crumbs}

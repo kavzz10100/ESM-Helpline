@@ -34,8 +34,6 @@ export default function TermsPage() {
       />
       <div className="container-x narrow section !pt-6 space-y-6">
         <h1>Terms of Service</h1>
-        <p className="text-base text-muted">Last updated: November 2026</p>
-
         <Notice title="Independent Welfare Assistance Initiative">
           ESM Helpline is an independent, non-governmental volunteer initiative
           dedicated to providing educational guidance, procedural clarity, and
@@ -47,10 +45,12 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2>1. Scope of Assistance</h2>
           <p className="text-base leading-relaxed text-ink">
-            Our volunteers provide informational support, document checklists, and
+            ESM Helpline provides informational resources, document checklists, and
             procedural directions to help ex-servicemen and their next-of-kin navigate
             official defence portals. All advice is provided in good faith based on
-            publicly available circulars, regulations, and collective experience.
+            publicly available circulars and regulations where available. Information
+            can become outdated; check the linked source and the relevant authority
+            before acting.
           </p>
         </section>
 
@@ -67,11 +67,13 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2>3. Free Service and No Commercial Charges</h2>
+          <h2>3. Fees and Official Charges</h2>
           <p className="text-base leading-relaxed text-ink">
-            Guidance provided by the helpline is strictly free of cost. We never
-            charge fees for advice, assistance, or guidance. Beneficiaries must never
-            pay anyone claiming to represent ESM Helpline for expedited approvals.
+            The fee arrangements for assistance from ESM Helpline have not been
+            independently confirmed. Ask for clarification before proceeding.
+            Government or third-party charges, if any, are set by the relevant
+            provider; verify them through its official source. Do not pay anyone
+            claiming to guarantee or expedite an official decision.
           </p>
         </section>
 

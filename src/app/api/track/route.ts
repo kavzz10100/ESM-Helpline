@@ -4,6 +4,7 @@ import { getRequestByIdAndMobile } from "@/lib/adminStore";
 import { getService } from "@/lib/services";
 import { getStageDetails, ORDERED_STAGES } from "@/lib/requestStages";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 const NOT_FOUND = {
@@ -37,10 +38,26 @@ export async function POST(req: Request) {
     );
   }
 
-  const record = await getRequestByIdAndMobile(
-    parsed.data.requestId,
-    normaliseMobile(parsed.data.mobile)
-  );
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: "Request tracking is temporarily unavailable. Please try again later." },
+      { status: 503 }
+    );
+  }
+
+  let record;
+  try {
+    record = await getRequestByIdAndMobile(
+      parsed.data.requestId,
+      normaliseMobile(parsed.data.mobile)
+    );
+  } catch (error) {
+    console.error("Request tracking lookup failed:", error);
+    return NextResponse.json(
+      { error: "Request tracking is temporarily unavailable. Please try again later." },
+      { status: 503 }
+    );
+  }
 
   if (!record) {
     return NextResponse.json(NOT_FOUND, { status: 404 });

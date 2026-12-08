@@ -52,7 +52,7 @@ export function SectionHeading({ title, lead, action, id }: { title: string; lea
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
-        <h2 id={id}>{title}</h2>
+        <h2 id={id} className="section-title">{title}</h2>
         {lead && <p className="mt-3 text-lg text-muted">{lead}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

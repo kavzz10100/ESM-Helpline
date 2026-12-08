@@ -176,7 +176,7 @@ export const defaultWelfareUpdates: WelfareUpdateRecord[] = [
     officialCircularText:
       "Ex-Servicemen seeking employment assistance, DGR-sponsored security guard/supervisor placements in PSUs, corporate job referrals, or resettlement training programmes must register online on the official DGR portal (dgrindia.gov.in) using their Service Number, Discharge Book details, and ZSB ESM registration particulars.",
     esmHelplineSummary:
-      "Registration with DGR is completely free through official government portals. Beware of unauthorised private agents charging placement fees in the name of DGR sponsorship.",
+      "Use the official DGR portal for registration instructions and current schemes. Avoid third parties promising guaranteed jobs or approvals, and verify any charges with DGR before proceeding.",
     actionSteps: [
       "Keep your Discharge Book, PPO, and ZSB ESM ID Card ready.",
       "Register on dgrindia.gov.in under the ESM Registration / Employment section.",

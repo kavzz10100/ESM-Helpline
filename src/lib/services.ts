@@ -172,7 +172,7 @@ export const services: Service[] = [
       },
       {
         title: "6. Check Status Confirmation on SPARSH",
-        text: "Log in to your SPARSH portal account after 48 to 72 hours to verify that your 'Next Identification Due Date' has been updated by 12 months.",
+        text: "Check the Identification section of your SPARSH profile for the updated next due date. If it has not changed, retain your Pramaan ID and follow the current SPARSH support instructions.",
       },
     ],
     commonProblems: [
@@ -200,9 +200,9 @@ export const services: Service[] = [
       {
         issue: "Identification Done but SPARSH Portal Not Updated",
         explanation:
-          "SPARSH periodically synchronizes with the National Jeevan Pramaan server in batch cycles, which can take 48 to 96 hours.",
+          "The SPARSH profile may not immediately reflect the DLC status.",
         solution:
-          "Keep your Pramaan ID receipt safe. If identification is not updated after 5 working days, lodge a grievance on SPARSH with your Pramaan ID.",
+          "Keep your Pramaan ID receipt and check the current SPARSH status. If it remains unchanged, use the SPARSH grievance channel and include the acknowledgement details.",
       },
     ],
     helplineHelp: [
@@ -255,11 +255,11 @@ export const services: Service[] = [
       },
       {
         q: "How can I verify that my digital certificate was accepted by SPARSH?",
-        a: "Log in to your SPARSH profile at sparsh.defencepension.gov.in, navigate to 'Identification', and verify that the 'Next Due Date' reflects the next calendar year. This update typically appears within 2 to 4 working days of DLC submission.",
+        a: "Log in to your SPARSH profile at sparsh.defencepension.gov.in and check the 'Identification' section for the current status and next due date. If the status is unclear, follow the current SPARSH support instructions and retain your Jeevan Pramaan acknowledgement.",
       },
       {
         q: "Does ESM Helpline charge any fee for life certificate assistance?",
-        a: "No. ESM Helpline provides 100% free guidance. We do not charge fees, take payments, or ask for private banking credentials or OTPs. All government services are free or charged only as per official CSC rates.",
+        a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government service charges with the relevant official provider. Never share passwords, PINs, or OTPs.",
       },
     ],
     related: ["initiate-family-pension", "echs-card", "death-report"],
@@ -405,7 +405,7 @@ export const services: Service[] = [
         explanation:
           "If the demise is not intimated before the monthly pension cut-off date, the bank or SPARSH continues crediting pension. The authorities will recover this entire amount from subsequent family pension arrears.",
         solution:
-          "Notify the bank and submit death intimation on SPARSH within 7 to 10 days of demise to freeze excess pension credits.",
+          "Notify the bank and submit death intimation through the applicable official channel promptly. Ask the bank or SPARSH for case-specific instructions about any credits made after the date of death.",
       },
       {
         issue: "Spelling Discrepancy on Death Certificate",
@@ -701,7 +701,7 @@ export const services: Service[] = [
       },
       {
         q: "How long does it take for a Family PPO to be issued?",
-        a: "If the spouse was already endorsed in the original PPO, SPARSH can sanction family pension in 3 to 6 weeks. If non-endorsed, Record Office verification and Part II order publication may take 2 to 4 months.",
+        a: "Processing depends on the claimant's records and the checks required by the competent authority. ESM Helpline cannot estimate an issue date; check the current status with SPARSH or the relevant Record Office.",
       },
       {
         q: "Does the family pensioner also get ECHS healthcare cards?",
@@ -923,11 +923,11 @@ export const services: Service[] = [
       },
       {
         q: "How long does the entire correction process typically take?",
-        a: "From document submission to Record Office Part II order publication and Corrigendum PPO generation by PCDA, the process typically takes between 2 and 5 months depending on the completeness of documents.",
+        a: "The time depends on the documents and verification required by the relevant Record Office and PCDA. ESM Helpline cannot estimate an issue date; follow up with the authority handling the correction.",
       },
       {
         q: "How can ESM Helpline assist me with my NOK correction?",
-        a: "We audit your paperwork, draft compliant affidavit templates, identify the correct Record Office channels, and explain follow-up procedures — entirely free of charge.",
+        a: "The website provides information about documents and Record Office channels. Confirm the current procedure with the relevant Record Office; ESM Helpline's fee arrangements have not been independently confirmed.",
       },
     ],
     related: ["initiate-family-pension", "echs-card", "death-report"],
@@ -952,223 +952,92 @@ export const services: Service[] = [
       "ECHS online temporary slip",
     ],
     introduction: [
-      "The Ex-Servicemen Contributory Health Scheme (ECHS) is a flagship welfare program of the Ministry of Defence that provides comprehensive, cashless healthcare to retired Armed Forces personnel and their eligible dependents through a nationwide network of service polyclinics, military hospitals, and empanelled private hospitals.",
-      "To access outpatient treatment, cashless specialist consultations, diagnostic tests, and hospitalization, eligible beneficiaries must possess a valid 64KB ECHS Smart Card embedded with biometric authentication and verified family details.",
-      "Applying for a fresh 64KB smart card or upgrading from older legacy cards (16KB/32KB) requires navigating the official online portal, formatting digital photographs and signatures, uploading service documents, and remitting applicable contribution fees. ESM Helpline guides veterans through every stage.",
+      "The official ECHS website describes the scheme as healthcare for Armed Forces veterans and eligible dependents, delivered through ECHS polyclinics, service hospitals, and empanelled facilities.",
+      "Card eligibility, dependent rules, application documents, and fees can change. Confirm the current instructions on the official ECHS website and smart-card portal before applying.",
     ],
     overview: [
-      "Fresh applications are submitted exclusively online through the authorized ECHS portal (echs.sourceinfosys.com).",
-      "While the physical 64KB smart card is printed and dispatched to your chosen Station Headquarters, an online Temporary Slip can be downloaded immediately upon initial verification to access urgent medical care.",
+      "The official ECHS website links to the 64-KB smart-card application portal at echs.sourceinfosys.com.",
+      "ECHS circular B/49711/AG/ECHS/Policy/2026/04, dated 16 October 2026, lists smart-card printing rates. These are separate from any applicable membership contribution; check the current circular before payment.",
     ],
     whoFor: [
-      "Ex-servicemen drawing pension from defence estimates (Army, Navy, Air Force, Coast Guard)",
-      "Veer Naris and family pensioners receiving ordinary or special family pension",
-      "Legally married spouses, dependent sons (up to 25 years or employment), and unmarried/widowed daughters",
-      "Wholly dependent parents whose combined monthly income does not exceed the prescribed ceiling",
-      "Permanently disabled children entitled to life-long medical cover",
+      "Armed Forces veterans and dependents who meet the current ECHS eligibility rules.",
     ],
     whenRequired: [
-      "New Enrolment: Immediately upon retirement from Armed Forces or release with pension.",
-      "Card Upgrade / Renewal: Migrating from older legacy 16KB or 32KB smart cards to the mandatory 64KB card.",
-      "Card Replacement: In case of loss, theft, chip damage, or wear-and-tear of an active 64KB card.",
-      "Card Data Correction: When updating dependent status, name spelling, DOB, or changing category to Veer Nari.",
+      "When applying for a new ECHS smart card or seeking a replacement or correction, confirm the applicable process in the official portal.",
     ],
     eligibility: [
-      "You are a defence pensioner drawing service, disability, or family pension. Ex-servicemen discharged without pension are not eligible under statutory rules.",
-      "There is no age ceiling or restriction based on pre-existing medical conditions when joining.",
-      "You cannot hold concurrent membership in any other Government or PSU medical scheme (e.g. CGHS, Railways, CSMA); any existing scheme must be formally surrendered.",
-      "War widows, battle casualties, and gallantry award recipients are entitled to ECHS membership with 100% exemption from contribution fees.",
+      "Current beneficiary categories, dependent conditions, exclusions, and contributions are set by ECHS policy and have not been independently confirmed here.",
+      "Check the latest ECHS circulars and smart-card portal before deciding eligibility or paying a fee.",
     ],
-    documents: [
-      {
-        name: "Pension Payment Order (PPO) / e-PPO Copy",
-        note: "Crucial proof of defence pensioner status showing qualifying service and rank.",
-        category: "authority",
-        requirement: "mandatory",
-        source: "official",
-      },
-      {
-        name: "Discharge Book (Sena Seva Pustika) / Service Extract",
-        note: "Must include all pages showing service particulars, exemplary character, and endorsed family composition.",
-        category: "authority",
-        requirement: "mandatory",
-        source: "official",
-      },
-      {
-        name: "Ex-Servicemen Identity Card (ESM I-Card)",
-        note: "Issued by the concerned Zila Sainik Board (ZSB) / Rajya Sainik Board.",
-        category: "authority",
-        requirement: "mandatory",
-        source: "official",
-      },
-      {
-        name: "Aadhaar Card & PAN Card for Pensioner and All Dependents",
-        note: "Required for digital KYC and identity verification during online application.",
-        category: "authority",
-        requirement: "mandatory",
-        source: "official",
-      },
-      {
-        name: "Passport-Size Digital Photographs (White Background)",
-        note: "Clear, recent colour photographs of the veteran and each dependent (JPEG format, under 500KB).",
-        category: "authority",
-        requirement: "mandatory",
-        source: "official",
-      },
-      {
-        name: "Digital Signature / Thumb Impression",
-        note: "Scanned signatures or thumb prints on white paper for the pensioner and adult beneficiaries.",
-        category: "authority",
-        requirement: "mandatory",
-        source: "official",
-      },
-      {
-        name: "Blood Group Certificate / Medical Report for Each Member",
-        note: "Conditional: Required to encode blood group data onto the 64KB smart card chip.",
-        category: "additional",
-        requirement: "conditional",
-        source: "official",
-      },
-      {
-        name: "Disability Medical Certificate (if Applicable)",
-        note: "Conditional: Mandatory for dependent children with permanent physical/mental disability claiming lifelong ECHS.",
-        category: "additional",
-        requirement: "conditional",
-        source: "official",
-      },
-      {
-        name: "Police FIR / Loss Report & Lost Card Affidavit",
-        note: "Conditional: Required specifically for Card Replacement cases due to loss or theft.",
-        category: "additional",
-        requirement: "conditional",
-        source: "official",
-      },
-      {
-        name: "Old 16KB / 32KB Smart Card Surrender Proof",
-        note: "Conditional: Required for Card Renewal / Upgrade cases transitioning to the 64KB system.",
-        category: "additional",
-        requirement: "conditional",
-        source: "official",
-      },
-      {
-        name: "Preferred Parent ECHS Polyclinic Name & Location",
-        note: "Helps helpline volunteers guide you on selecting the most convenient polyclinic and referral network.",
-        category: "helpline",
-        requirement: "conditional",
-        source: "helpline",
-      },
-    ],
+    documents: [],
     steps: [
       {
-        title: "1. Confirm Scheme Eligibility & Gather Credentials",
-        text: "Ensure you draw a qualifying defence pension and surrender any non-military government health schemes. Assemble PPO, discharge book, and identity cards.",
+        title: "1. Check current ECHS instructions",
+        text: "Review current eligibility, dependent rules, required documents, and fees on the official ECHS website and card portal.",
       },
       {
-        title: "2. Register on the Official ECHS Portal",
-        text: "Visit echs.sourceinfosys.com. Register with your mobile number, select applicant category (Ex-Serviceman / Family Pensioner), and verify mobile OTP.",
+        title: "2. Apply through the official card portal",
+        text: "Use the ECHS-linked 64-KB smart-card portal and follow its current instructions. Do not send sensitive documents to ESM Helpline.",
       },
       {
-        title: "3. Complete Online Application & Add Beneficiaries",
-        text: "Input service particulars, PPO number, and permanent address. Add individual profiles for your spouse and eligible dependent children/parents.",
-      },
-      {
-        title: "4. Upload Documents, Photos & Signatures",
-        text: "Upload scanned copies of PPO, discharge book, Aadhaar cards, passport photos, signatures, and blood group reports in prescribed file sizes.",
-      },
-      {
-        title: "5. Remit One-Time Contribution (If Applicable)",
-        text: "Pay the prescribed one-time contribution fee online based on your retirement rank/pension band. War widows and gallantry winners receive 100% fee exemption.",
-      },
-      {
-        title: "6. Download Temporary Slip & Collect 64KB Smart Card",
-        text: "Download the online temporary slip to begin medical treatment immediately. When notified by SMS, collect your printed 64KB card in person from your chosen Station HQ.",
+        title: "3. Follow up with ECHS",
+        text: "Use the portal or contact the relevant ECHS authority for application status, card collection, and any interim treatment instructions.",
       },
     ],
-    commonProblems: [
-      {
-        issue: "Upload Failures Due to Non-Compliant Photo/File Sizes",
-        explanation:
-          "The ECHS portal strictly restricts document uploads to specific JPEG/PDF limits. Files exceeding 500KB or unclear scans cause repeated rejection.",
-        solution:
-          "Compress photographs and scanned documents using standard image utilities before uploading, ensuring white backgrounds for photographs.",
-      },
-      {
-        issue: "Dependant Name Mismatch with PPO Records",
-        explanation:
-          "If a dependent's Aadhaar spelling does not match the family composition endorsed in the discharge book/PPO, the portal rejects the profile.",
-        solution:
-          "Ensure civil identity documents align with military service records before initiating the application, or apply for Record Office endorsement first.",
-      },
-      {
-        issue: "Delay in Collecting Physical Card from Station HQ",
-        explanation:
-          "Cards are dispatched to Station Headquarters. Pensioners often miss SMS intimations and their cards remain uncollected at depot branches.",
-        solution:
-          "Track card production status regularly on the ECHS portal using your login, and visit the Station HQ once the status indicates 'Card Received'.",
-      },
-      {
-        issue: "Emergency Treatment Without Physical Smart Card",
-        explanation:
-          "Pensioners awaiting card delivery mistakenly believe they cannot access polyclinic or empanelled hospital treatment.",
-        solution:
-          "Download and print the official Temporary Slip from the portal. When countersigned by the OIC Polyclinic, it provides full treatment cover.",
-      },
-    ],
+    commonProblems: [],
     helplineHelp: [
-      "Review your document readiness and confirm eligible family members before starting.",
-      "Assist with photo/signature compression and document formatting to meet portal specifications.",
-      "Walk you through the online application screens on echs.sourceinfosys.com line by line.",
-      "Guide you on downloading and utilizing the Temporary Slip for immediate cashless healthcare.",
+      "Help locate and understand current ECHS instructions and source links.",
+      "Explain that application decisions, eligibility, and card processing remain with ECHS.",
     ],
     officialLinks: [
       {
         label: "Official ECHS Smart Card Portal",
         url: "https://echs.sourceinfosys.com/",
-        note: "Official portal for fresh 64KB card application, tracking status, and temporary slip download",
+        note: "Linked from the official ECHS website for 64-KB smart-card applications",
       },
       {
-        label: "Central Organisation ECHS Website",
-        url: "https://echs.gov.in/",
-        note: "List of empanelled hospitals, polyclinics, grievance portals, and policy circulars",
+        label: "ECHS Official Circulars",
+        url: "https://www.echs.gov.in/circulars.php",
+        note: "Includes the smart-card printing and processing rate circular dated 16 October 2026",
       },
       {
-        label: "Department of Ex-Servicemen Welfare (DESW)",
-        url: "https://desw.gov.in/",
-        note: "Ministry of Defence welfare policies, contribution slabs, and statutory notifications",
+        label: "ECHS Regional Centres Directory",
+        url: "https://www.echs.gov.in/regional_centres.php",
+        note: "Official directory for regional centres, Station Headquarters, and attached polyclinics",
       },
     ],
     faqs: [
       {
         q: "Who is eligible to apply for the 64KB ECHS Smart Card?",
-        a: "All ex-servicemen drawing pension or disability pension from defence estimates, along with their legally recognized spouses, dependent children (sons up to 25/employed, unmarried/widowed daughters), wholly dependent parents, and Veer Naris are eligible.",
+        a: "ECHS eligibility and dependent rules are set by current official policy. Check the ECHS website and card portal for the rules that apply to your case.",
       },
       {
         q: "Can ex-servicemen who retired without pension join ECHS?",
-        a: "Under statutory Ministry of Defence regulations, ECHS is strictly an entitlement for defence pensioners. Non-pensioner ex-servicemen are currently not eligible for ECHS membership.",
+        a: "Confirm current eligibility with ECHS; do not rely on an unverified summary for a membership decision.",
       },
       {
-        q: "What is the contribution fee for obtaining a new ECHS card?",
-        a: "The one-time contribution fee is determined by rank and retirement year as prescribed by the Ministry of Defence. War widows, battle casualties, and gallantry award winners are 100% exempt from paying contribution fees.",
+        q: "What are the current ECHS smart-card printing rates?",
+        a: "The ECHS circular dated 16 October 2026 lists ₹172.50 for a fresh card, ₹129.38 in lieu of an old card, and ₹51.75 for loss/damage. These are printing/processing rates, not necessarily the separate membership contribution. Verify current rates in the official ECHS circulars.",
       },
       {
         q: "How can I get medical treatment while waiting for the physical smart card?",
-        a: "You can download the official 'Temporary Slip' directly from the ECHS application portal once your application is verified. When countersigned by the Officer-in-Charge (OIC) of your parent polyclinic, it provides full cashless treatment privileges.",
+        a: "Check the current card portal and ECHS instructions for temporary-slip availability and acceptance. Treatment decisions are made by ECHS and the treating facility.",
       },
       {
         q: "Are married daughters eligible for ECHS medical cover?",
-        a: "No. Under ECHS rules, daughters cease to be eligible upon marriage. However, widowed or divorced daughters who are wholly dependent on the pensioner and meet prescribed income criteria can be included.",
+        a: "Dependent eligibility can depend on current ECHS rules and personal circumstances. Confirm the current criteria with ECHS.",
       },
       {
         q: "Can dependent parents be included in the veteran's ECHS card?",
-        a: "Yes. Dependent father and mother can be included provided their combined monthly income from all sources does not exceed the prescribed limit (currently ₹9,000 + DA per month) and they reside with the pensioner.",
+        a: "Check current ECHS rules for eligible dependents and any income limits; those details can change.",
       },
       {
         q: "What is the validity of the 64KB ECHS Smart Card?",
-        a: "The primary 64KB smart card for the pensioner and spouse is valid for life. Dependent children's cards are valid up to age 25 or until marriage/employment, and are renewed based on annual eligibility declarations.",
+        a: "Check the current ECHS card portal and policy circulars for validity and renewal requirements for each beneficiary category.",
       },
       {
         q: "Does ESM Helpline charge any fees for helping with ECHS applications?",
-        a: "No. ESM Helpline provides 100% free welfare guidance. We assist veterans in understanding procedures and formatting files without charging any service fee.",
+        a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify current ECHS requirements with the official authority.",
       },
     ],
     related: ["life-certificate", "initiate-family-pension", "death-report"],
@@ -1176,3 +1045,29 @@ export const services: Service[] = [
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+const requestSlugByServiceSlug: Record<string, string> = {
+  "life-certificate": "life-certificate",
+  "death-report": "death-report",
+  "initiate-family-pension": "family-pension",
+  "name-dob-correction-nok": "nok-correction",
+  "echs-card": "echs-card",
+};
+
+export function getServiceRequestPath(serviceSlug: string): string {
+  return `/request/${requestSlugByServiceSlug[serviceSlug] ?? serviceSlug}`;
+}
+
+export function getServiceForRequestSlug(requestSlug: string): Service | undefined {
+  const serviceSlug = Object.entries(requestSlugByServiceSlug).find(
+    ([, slug]) => slug === requestSlug
+  )?.[0];
+  return getService(serviceSlug ?? requestSlug);
+}
+
+export function getRequestStaticParams(): { slug: string }[] {
+  return Array.from(new Set([
+    ...services.map((service) => service.slug),
+    ...Object.values(requestSlugByServiceSlug),
+  ])).map((slug) => ({ slug }));
+}

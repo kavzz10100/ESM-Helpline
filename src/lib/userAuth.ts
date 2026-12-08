@@ -49,12 +49,15 @@ const usersMap = globalUsers.__esm_users__;
 const otpsMap = globalUsers.__esm_otps__;
 
 function getSigningSecret(): string {
-  return (
-    process.env.USER_SESSION_SECRET ||
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.IP_HASH_SALT ||
-    "esm-helpline-user-session-secret-key-2026"
-  );
+  const secret = process.env.USER_SESSION_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error("USER_SESSION_SECRET must be configured with at least 32 characters.");
+  }
+  return secret;
+}
+
+export function hasUserSessionSecret(): boolean {
+  return Boolean(process.env.USER_SESSION_SECRET && process.env.USER_SESSION_SECRET.length >= 32);
 }
 
 export function hashPassword(password: string, existingSalt?: string): { hash: string; salt: string } {
@@ -74,26 +77,6 @@ export function verifyPassword(password: string, hash: string, salt: string): bo
     return false;
   }
 }
-
-// Pre-seed demo user if not present
-function ensureSeedUser() {
-  if (usersMap.size === 0) {
-    const { hash, salt } = hashPassword("Veteran@2026", "esm-user-fixed-salt-2026");
-    const seedUser: UserRecord = {
-      id: "usr-veteran-01",
-      name: "Subedar Major R. Ramasamy",
-      email: "veteran@esmhelpline.in",
-      mobile: "9840123456",
-      passwordHash: hash,
-      salt: salt,
-      verified: true,
-      createdAt: new Date().toISOString(),
-    };
-    usersMap.set(seedUser.id, seedUser);
-  }
-}
-
-ensureSeedUser();
 
 export function createUserToken(user: { id: string; name: string; email?: string | null; mobile: string }): string {
   const now = Math.floor(Date.now() / 1000);
@@ -167,7 +150,6 @@ function cleanMobile(mobile: string): string {
 
 // Find user by email or mobile
 export function findUserByIdentifier(identifier: string): UserRecord | null {
-  ensureSeedUser();
   const cleanId = identifier.trim().toLowerCase();
   const mobileClean = cleanMobile(cleanId);
 
@@ -237,7 +219,6 @@ export function registerUser(input: {
   mobile: string;
   password?: string;
 }): { success: boolean; user?: UserRecord; error?: string } {
-  ensureSeedUser();
   const cleanEmail = input.email.trim().toLowerCase();
   const cleanMob = cleanMobile(input.mobile);
 
@@ -274,7 +255,6 @@ export function loginUserWithPassword(
   identifier: string,
   password: string
 ): { success: boolean; user?: UserRecord; error?: string } {
-  ensureSeedUser();
   const user = findUserByIdentifier(identifier);
   if (!user) {
     return { success: false, error: "No account found matching this email or mobile number." };
@@ -293,7 +273,6 @@ export function loginUserWithOtp(
   identifier: string,
   otp: string
 ): { success: boolean; user?: UserRecord; error?: string } {
-  ensureSeedUser();
   const validOtp = verifyUserOtp(identifier, otp, "login");
   if (!validOtp) {
     return { success: false, error: "Invalid or expired OTP. Please try again." };
@@ -324,7 +303,6 @@ export function resetUserPassword(
   otp: string,
   newPassword: string
 ): { success: boolean; error?: string } {
-  ensureSeedUser();
   const validOtp = verifyUserOtp(identifier, otp, "reset_password");
   if (!validOtp) {
     return { success: false, error: "Invalid or expired verification code." };

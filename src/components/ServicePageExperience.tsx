@@ -77,7 +77,7 @@ export default function ServicePageExperience({
             <h1 className="mt-2 text-white drop-shadow-md">{service.title}</h1>
             <p className="mt-3 max-w-3xl text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-sm">{service.summary}</p>
             <p className="mt-4 inline-flex rounded-full border border-white/30 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white backdrop-blur-md bg-black/30 shadow-md">
-              Turnaround: Initial response within 24 hours. Final resolution turnaround varies by case and official authority.
+              Response times are not guaranteed. Official authorities make all application decisions.
             </p>
           </div>
         </div>

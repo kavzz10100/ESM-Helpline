@@ -12,6 +12,38 @@ export const JOB_CATEGORIES = [
 
 export type JobCategory = (typeof JOB_CATEGORIES)[number];
 
+export const JOB_CATEGORY_GROUPS = [
+  "Government",
+  "Private",
+  "Security",
+  "Administrative",
+  "Training",
+  "Self-employment",
+  "DGR & Resettlement",
+  "Reservation Information",
+] as const;
+
+export type JobCategoryGroup = (typeof JOB_CATEGORY_GROUPS)[number];
+
+export function getJobCategoryGroups(category: JobCategory): JobCategoryGroup[] {
+  switch (category) {
+    case "Government job opportunities":
+      return ["Government"];
+    case "Ex-servicemen reservation information":
+      return ["Government", "Reservation Information"];
+    case "DGR employment opportunities":
+      return ["DGR & Resettlement"];
+    case "Private-sector employment":
+      return ["Private"];
+    case "Security and administrative jobs":
+      return ["Security", "Administrative"];
+    case "Skill development programmes":
+      return ["Training"];
+    case "Training and self-employment schemes":
+      return ["Training", "Self-employment"];
+  }
+}
+
 export const QUALIFICATION_BUCKETS = [
   "10th / Matric",
   "12th / Diploma",

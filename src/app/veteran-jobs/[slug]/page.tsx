@@ -253,7 +253,7 @@ export default async function VeteranJobDetailPage({ params }: Props) {
                     </a>
                   </p>
                   <p className="mt-0.5 text-emerald-800 font-semibold">
-                    Last Verified: {formatCalendarDate(job.lastVerifiedDate)}
+                    Source last reviewed: {formatCalendarDate(job.lastVerifiedDate)}
                   </p>
                 </div>
               </div>

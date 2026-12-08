@@ -516,7 +516,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
           <strong>{selectedStateName}</strong>
         </p>
         <a
-          href="https://www.echs.gov.in/regional.html"
+          href="https://www.echs.gov.in/regional_centres.php"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-brass-800 hover:underline"
@@ -544,7 +544,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                   className="flex flex-col justify-between rounded-3xl border border-brand-200 bg-white p-6 shadow-card transition-shadow hover:shadow-lift"
                 >
                   <div>
-                    {/* Category Badge & Verified Date */}
+                    {/* Category Badge & Source Review Date */}
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${meta.badgeClasses}`}
@@ -563,9 +563,12 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                           className="h-3.5 w-3.5 text-brass-700"
                           aria-hidden="true"
                         />
-                        Verified: {facility.lastVerifiedDate}
+                        Source reviewed: {facility.lastVerifiedDate}
                       </span>
                     </div>
+                    <p className="mt-2 text-[11px] text-muted">
+                      {facility.verificationStatus}
+                    </p>
 
                     {/* Title & Location */}
                     <h3 className="mt-3.5 font-serif text-xl font-bold text-brand-950">
@@ -639,9 +642,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                     {facility.publishedSpecialties.length > 0 && (
                       <div className="mt-4 border-t border-brand-100 pt-3">
                         <span className="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">
-                          {facility.facilityCategory === "empanelled-hospital"
-                            ? "Published Empanelled Specialties:"
-                            : "Published Service Scope:"}
+                          Published details:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {facility.publishedSpecialties.map((spec) => (
@@ -733,7 +734,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
               <svg
                 viewBox="0 20 650 650"
                 role="group"
-                aria-label="Interactive Map of India showing states with verified ECHS records"
+                aria-label="Interactive Map of India showing states with published ECHS records"
                 className="h-full max-h-[460px] w-full overflow-visible select-none"
               >
                 {indiaStatePaths.map((st) => {
@@ -841,9 +842,12 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                     {categoryMeta[activeMapFacility.facilityCategory].label}
                   </span>
                   <span className="text-xs font-semibold text-muted">
-                    Verified: {activeMapFacility.lastVerifiedDate}
+                    Source reviewed: {activeMapFacility.lastVerifiedDate}
                   </span>
                 </div>
+                <p className="text-xs text-muted">
+                  {activeMapFacility.verificationStatus}
+                </p>
 
                 <h3 className="font-serif text-xl font-bold text-brand-950">
                   {activeMapFacility.name}
@@ -954,7 +958,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
               Official Directory Disclaimer &amp; National Search
             </p>
             <p className="mt-1">
-              Local records compiled in this directory reflect officially published Regional Centre, Station HQ, and Tamil Nadu ECHS Polyclinic directories plus verified empanelled hospital examples. Empanelment validity, OIC assignments, and covered clinical specialties are updated periodically by Central Organisation ECHS. Always confirm active empanelment and referral requirements on{" "}
+              This is a limited directory of published ECHS records, not a complete or live national facility list. Contact details, empanelment, and covered specialties can change. Confirm the current record and applicable referral requirements on{" "}
               <a
                 href="https://www.echs.gov.in/"
                 target="_blank"
@@ -1072,7 +1076,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                 </h2>
                 {activeDialogFacility.referralRequired && (
                   <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950">
-                    Prior referral from your Parent ECHS Polyclinic is mandatory for scheduled cashless treatment (emergency admissions must be intimated to the nearest Polyclinic within 48 hours).
+                    Referral or pre-authorisation requirements depend on the treatment and current ECHS rules. Confirm requirements with your Parent Polyclinic before planned care; emergency rules differ.
                   </p>
                 )}
                 {activeDialogFacility.publishedSpecialties.length > 0 ? (
@@ -1089,7 +1093,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                   </ul>
                 ) : (
                   <p className="text-xs text-muted">
-                    Published specialty scope is not compiled in the local directory. Verify current specialties on echs.gov.in.
+                    Specialty and service details are not fully compiled in this local directory. Verify current information with the official ECHS source.
                   </p>
                 )}
                 <p className="text-xs text-muted leading-relaxed">
@@ -1100,11 +1104,11 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
               {/* Source & Verification Metadata */}
               <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs text-muted space-y-1">
                 <div>
-                  <strong>Verification Status:</strong>{" "}
+                  <strong>Source Status:</strong>{" "}
                   {activeDialogFacility.verificationStatus}
                 </div>
                 <div>
-                  <strong>Last Verified Date:</strong>{" "}
+                  <strong>Source Review Date:</strong>{" "}
                   {activeDialogFacility.lastVerifiedDate}
                 </div>
                 <div>

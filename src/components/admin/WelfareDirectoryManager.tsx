@@ -46,7 +46,11 @@ interface StateOverviewItem {
   lastUpdatedDate: string;
 }
 
-export function WelfareDirectoryManager() {
+export function WelfareDirectoryManager({
+  initialSubTab = "rsb",
+}: {
+  initialSubTab?: "rsb" | "districts" | "schemes";
+}) {
   const [statesList, setStatesList] = useState<StateOverviewItem[]>([]);
   const [selectedSlug, setSelectedSlug] = useState<string>("tamil-nadu");
   const [loadingList, setLoadingList] = useState(true);
@@ -54,7 +58,7 @@ export function WelfareDirectoryManager() {
   const [currentState, setCurrentState] = useState<StateWelfareRecord | null>(null);
 
   // Active section inside state editor
-  const [activeSubTab, setActiveSubTab] = useState<"rsb" | "districts" | "schemes">("rsb");
+  const [activeSubTab, setActiveSubTab] = useState<"rsb" | "districts" | "schemes">(initialSubTab);
 
   // Form states
   const [rsbForm, setRsbForm] = useState<any>(null);
@@ -210,6 +214,8 @@ export function WelfareDirectoryManager() {
   };
 
   const handleDeleteDistrict = (idx: number) => {
+    const district = districtsList[idx];
+    if (!district || !window.confirm(`Remove ${district.district} from this state directory?`)) return;
     setDistrictsList((prev) => prev.filter((_, i) => i !== idx));
   };
 
@@ -246,6 +252,8 @@ export function WelfareDirectoryManager() {
   };
 
   const handleDeleteScheme = (idx: number) => {
+    const scheme = schemesList[idx];
+    if (!scheme || !window.confirm(`Remove the "${scheme.name}" scheme from this state directory?`)) return;
     setSchemesList((prev) => prev.filter((_, i) => i !== idx));
   };
 
@@ -261,7 +269,7 @@ export function WelfareDirectoryManager() {
           <span className="text-xs font-bold uppercase tracking-wider text-brass-700">
             Admin Welfare Directory Control
           </span>
-          <h2 className="mt-1 font-serif text-2xl font-bold text-brand-950">
+          <h2 className="mt-1 font-sans text-2xl font-bold text-brand-950">
             State &amp; District Welfare Management
           </h2>
           <p className="mt-1 text-xs text-muted">
@@ -339,7 +347,7 @@ export function WelfareDirectoryManager() {
                     onClick={() => setActiveSubTab(tab.id as any)}
                     className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold transition-all ${
                       active
-                        ? "bg-brand-900 text-white shadow-2xs"
+                        ? "bg-[#F6EBD1] text-[#202938] shadow-2xs"
                         : "border border-brand-200 bg-brand-50/50 text-brand-800 hover:bg-white"
                     }`}
                   >
@@ -366,7 +374,7 @@ export function WelfareDirectoryManager() {
                 type="button"
                 onClick={handleSaveChanges}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-brand-900 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-brand-800 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#B8892D] px-5 py-2 text-xs font-bold text-[#202938] shadow-xs hover:bg-[#A77925] transition-colors disabled:opacity-50"
               >
                 <Save className="h-4 w-4" />
                 <span>{saving ? "Saving Changes..." : "Save All Changes"}</span>
@@ -378,7 +386,7 @@ export function WelfareDirectoryManager() {
           {activeSubTab === "rsb" && (
             <div className="space-y-6">
               <div className="border-b border-brand-100 pb-3">
-                <h3 className="font-serif text-lg font-bold text-brand-950">
+                <h3 className="font-sans text-lg font-bold text-brand-950">
                   Rajya Sainik Board Headquarters Profile &mdash; {currentState.name}
                 </h3>
                 <p className="text-xs text-muted">
@@ -483,7 +491,7 @@ export function WelfareDirectoryManager() {
             <div className="space-y-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-brand-100 pb-3">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-brand-950">
+                  <h3 className="font-sans text-lg font-bold text-brand-950">
                     District Sainik Welfare Offices in {currentState.name}
                   </h3>
                   <p className="text-xs text-muted">
@@ -506,7 +514,7 @@ export function WelfareDirectoryManager() {
                   <button
                     type="button"
                     onClick={handleAddDistrict}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-brass-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-brass-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-brass-700 px-3.5 py-1.5 text-xs font-bold text-[#202938] shadow-2xs hover:bg-brass-800 transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add District</span>
@@ -527,7 +535,7 @@ export function WelfareDirectoryManager() {
                           type="text"
                           value={dist.district}
                           onChange={(e) => handleUpdateDistrictField(idx, "district", e.target.value)}
-                          className="font-serif text-base font-bold text-brand-950 border-b border-transparent hover:border-brand-300 focus:border-brand-600 focus:outline-none bg-transparent"
+                          className="font-sans text-base font-bold text-brand-950 border-b border-transparent hover:border-brand-300 focus:border-brand-600 focus:outline-none bg-transparent"
                         />
                       </div>
 
@@ -594,7 +602,7 @@ export function WelfareDirectoryManager() {
             <div className="space-y-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-brand-100 pb-3">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-brand-950">
+                  <h3 className="font-sans text-lg font-bold text-brand-950">
                     State Welfare Schemes &mdash; {currentState.name}
                   </h3>
                   <p className="text-xs text-muted">
@@ -605,7 +613,7 @@ export function WelfareDirectoryManager() {
                 <button
                   type="button"
                   onClick={handleAddScheme}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brass-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-brass-800 transition-colors self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-brass-700 px-3.5 py-1.5 text-xs font-bold text-[#202938] shadow-2xs hover:bg-brass-800 transition-colors self-start sm:self-auto"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add State Scheme</span>
@@ -626,7 +634,7 @@ export function WelfareDirectoryManager() {
                           type="text"
                           value={scheme.name}
                           onChange={(e) => handleUpdateSchemeField(idx, "name", e.target.value)}
-                          className="w-full font-serif text-base font-bold text-brand-950 bg-white border border-brand-200 rounded-lg p-2"
+                          className="w-full font-sans text-base font-bold text-brand-950 bg-white border border-brand-200 rounded-lg p-2"
                         />
                       </div>
 

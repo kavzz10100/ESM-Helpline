@@ -17,6 +17,14 @@ export const requestSchema = z.object({
   consent: z.boolean().refine((v) => v === true, { message: "Consent is needed so we can contact you" }),
   website: z.string().max(0).optional(), // honeypot: must stay empty
   turnstileToken: z.string().optional(),
+}).superRefine((data, ctx) => {
+  if (data.preferredContact === "email" && !data.email) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["email"],
+      message: "Enter an email address to use email as your preferred contact method.",
+    });
+  }
 });
 export type RequestInput = z.infer<typeof requestSchema>;
 

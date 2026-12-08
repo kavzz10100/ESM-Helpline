@@ -240,7 +240,7 @@ export default function SchemeDetailModal({
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  Verified: {scheme.verifiedDate}
+                  Source last reviewed: {scheme.verifiedDate}
                 </span>
                 <span>&bull;</span>
                 <span
@@ -280,7 +280,7 @@ export default function SchemeDetailModal({
                   Need Help Applying for this Scheme?
                 </h4>
                 <p className="mt-1 text-xs leading-relaxed text-white/80 sm:text-sm">
-                  Our volunteers provide free assistance checking eligibility, preparing documents, and submitting applications.
+                  ESM Helpline can provide procedural information. Confirm eligibility and application requirements with the relevant official authority.
                 </p>
               </div>
 

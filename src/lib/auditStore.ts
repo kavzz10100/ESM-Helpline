@@ -24,42 +24,6 @@ export interface AuditLogRecord {
 const AUDIT_LOG_FILE = path.join(process.cwd(), "data", "audit-logs.json");
 const MAX_AUDIT_LOGS = 1000;
 
-const defaultSeedLogs: AuditLogRecord[] = [
-  {
-    id: "aud-seed-1",
-    category: "admin_action",
-    action: "SYSTEM_BASELINE_INITIALIZED",
-    actor: "system",
-    actorRole: "system",
-    targetType: "console",
-    targetId: "esm-admin",
-    summary: "Admin operations console and audit logging subsystem initialized.",
-    createdAt: new Date(Date.now() - 48 * 3600 * 1000).toISOString(),
-  },
-  {
-    id: "aud-seed-2",
-    category: "status_change",
-    action: "REQUEST_STATUS_UPDATED",
-    actor: "Welfare Support Officer",
-    actorRole: "officer",
-    targetType: "service_request",
-    targetId: "HLP-5P8N3B2Q",
-    summary: "Assigned case HLP-5P8N3B2Q and transitioned status to awaiting_documents.",
-    createdAt: new Date(Date.now() - 20 * 3600 * 1000).toISOString(),
-  },
-  {
-    id: "aud-seed-3",
-    category: "content_update",
-    action: "WELFARE_UPDATES_VERIFIED",
-    actor: "ESM Helpline Administrator",
-    actorRole: "super_admin",
-    targetType: "welfare_update",
-    targetId: "upd-sparsh-dlc-submission",
-    summary: "Verified SPARSH Annual Digital Life Certificate advisory against official portal.",
-    createdAt: new Date(Date.now() - 12 * 3600 * 1000).toISOString(),
-  },
-];
-
 let cache: AuditLogRecord[] | null = null;
 
 function loadLogs(): AuditLogRecord[] {
@@ -76,7 +40,7 @@ function loadLogs(): AuditLogRecord[] {
   } catch (err) {
     console.error("Failed to load audit logs:", err);
   }
-  cache = [...defaultSeedLogs];
+  cache = [];
   return cache;
 }
 

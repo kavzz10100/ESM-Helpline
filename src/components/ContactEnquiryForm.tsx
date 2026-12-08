@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Send, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
+import { contactSchema } from "@/lib/validation";
 
 export function ContactEnquiryForm() {
   const [fullName, setFullName] = useState("");
@@ -16,9 +17,6 @@ export function ContactEnquiryForm() {
     const scheme = params.get("scheme");
     const state = params.get("state");
     const district = params.get("district");
-    const applicant = params.get("applicant");
-    const branch = params.get("branch");
-    const pension = params.get("pension");
 
     if (scheme || state || district) {
       const stateLabel = state
@@ -32,11 +30,8 @@ export function ContactEnquiryForm() {
 
       const details: string[] = [];
       if (scheme) details.push(`Scheme / Topic: ${scheme}`);
-      if (applicant) details.push(`Applicant Category: ${applicant}`);
-      if (branch) details.push(`Service Branch: ${branch}`);
       if (stateLabel) details.push(`State / UT: ${stateLabel}`);
       if (district) details.push(`District: ${district}`);
-      if (pension) details.push(`Pension Status: ${pension}`);
 
       if (details.length > 0 && !message) {
         setMessage(
@@ -57,8 +52,16 @@ export function ContactEnquiryForm() {
 
     if (honeypot) return; // bot
 
-    if (!fullName.trim() || !mobile.trim() || !subject.trim() || !message.trim()) {
-      setError("Please fill in all required fields (Name, Mobile, Subject, and Message).");
+    const parsed = contactSchema.safeParse({
+      fullName,
+      mobile,
+      email,
+      subject,
+      message,
+      website: honeypot,
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || "Please check your enquiry details.");
       return;
     }
 
@@ -68,14 +71,7 @@ export function ContactEnquiryForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          mobile: mobile.trim(),
-          email: email.trim() || undefined,
-          subject: subject.trim(),
-          message: message.trim(),
-          website: honeypot || undefined,
-        }),
+        body: JSON.stringify(parsed.data),
       });
 
       const data = await res.json();
@@ -101,13 +97,13 @@ export function ContactEnquiryForm() {
         </div>
         <h3 className="font-serif text-xl font-bold text-emerald-900">Enquiry Received</h3>
         <p className="text-sm leading-relaxed text-emerald-800">
-          Thank you. Your message has been routed to our volunteer liaison desk under Reference ID:
+          Thank you. Your message has been received and assigned Reference ID:
         </p>
         <div className="inline-block px-4 py-1.5 rounded-lg bg-emerald-200/80 font-mono font-bold text-base text-emerald-950">
           {submittedId}
         </div>
         <p className="text-xs text-emerald-700">
-          Our team will review your query and contact you via WhatsApp or phone call within 24 to 48 hours.
+          Response times are not guaranteed. Keep this reference ID if you contact us about your enquiry.
         </p>
         <button
           type="button"

@@ -3,6 +3,7 @@ import { createHash } from "crypto";
 import { contactSchema, normaliseMobile } from "@/lib/validation";
 import { createContactEnquiry } from "@/lib/adminStore";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -40,10 +41,25 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Could not process this request." }, { status: 400 });
   }
 
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: "Contact submission is temporarily unavailable. Your enquiry was NOT submitted." },
+      { status: 503 }
+    );
+  }
+
+  const ipHashSalt = process.env.IP_HASH_SALT;
+  if (process.env.NODE_ENV === "production" && (!ipHashSalt || ipHashSalt.length < 32)) {
+    return NextResponse.json(
+      { error: "Contact submission is temporarily unavailable because server security settings are incomplete." },
+      { status: 503 }
+    );
+  }
+
   // Basic IP rate limiting
-  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const ip = clientIp;
   const ipHash = createHash("sha256")
-    .update(ip + (process.env.IP_HASH_SALT ?? ""))
+    .update(ip + (ipHashSalt ?? ""))
     .digest("hex");
 
   try {
@@ -59,7 +75,7 @@ export async function POST(req: Request) {
     if (!result.success) {
       return NextResponse.json(
         { error: result.error || "Failed to submit enquiry." },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -67,14 +83,15 @@ export async function POST(req: Request) {
       {
         ok: true,
         enquiryId: result.enquiryId,
-        message: "Your enquiry has been received. Our team will contact you shortly.",
+        message: "Your enquiry has been received. Response times are not guaranteed.",
       },
       { status: 201 }
     );
   } catch (error) {
+    console.error("Contact enquiry persistence failed:", error);
     return NextResponse.json(
-      { error: "An unexpected error occurred while saving your enquiry." },
-      { status: 500 }
+      { error: "Contact submission is temporarily unavailable. Your enquiry was NOT submitted." },
+      { status: 503 }
     );
   }
 }

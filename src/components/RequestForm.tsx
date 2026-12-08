@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, AlertTriangle } from "lucide-react";
+import { requestSchema } from "@/lib/validation";
 
 type Props = { serviceSlug: string; serviceTitle: string };
 type Errors = Record<string, string[] | undefined>;
@@ -38,8 +39,15 @@ export default function RequestForm({ serviceSlug, serviceTitle }: Props) {
       location: f.get("location"), preferredContact: f.get("preferredContact"), preferredLanguage: f.get("preferredLanguage"),
       message: f.get("message"), consent: f.get("consent") === "on", website: f.get("website"), turnstileToken: token,
     };
+    const parsed = requestSchema.safeParse(body);
+    if (!parsed.success) {
+      setErrors(parsed.error.flatten().fieldErrors);
+      setFormError("Please check the highlighted fields.");
+      setBusy(false);
+      return;
+    }
     try {
-      const res = await fetch("/api/requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const res = await fetch("/api/requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.requestId) { setRequestId(data.requestId); return; }
       setErrors(data.fields ?? {});
@@ -54,9 +62,9 @@ export default function RequestForm({ serviceSlug, serviceTitle }: Props) {
       <div role="status" className="card border-2 border-brand-600 text-center">
         <CheckCircle2 className="mx-auto h-12 w-12 text-brand-700" aria-hidden="true" />
         <h2 className="mt-2 text-xl font-bold text-[#1C2216]">Your request has been received</h2>
-        <p className="mt-2 text-base">Your request ID is</p>
+        <p className="mt-2 text-base">Your ESM Helpline request ID is</p>
         <p className="my-2 font-mono text-2xl font-bold tracking-wider text-[#1C2216]">{requestId}</p>
-        <p className="text-base leading-relaxed">Please note it down. We will contact you using your preferred method. You can check progress on the <Link href="/track" className="font-semibold underline">Track Request</Link> page using this ID and your mobile number.</p>
+        <p className="text-base leading-relaxed">Please note it down. Response times are not guaranteed. You can check progress on the <Link href="/track" className="font-semibold underline">Track Request</Link> page using this ID and your mobile number.</p>
       </div>
     );
   }

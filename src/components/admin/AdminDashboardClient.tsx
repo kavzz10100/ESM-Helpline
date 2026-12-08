@@ -1,20 +1,6 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import {
-  Inbox,
-  MessageSquare,
-  BookOpen,
-  FileCheck2,
-  ShieldCheck,
-  RefreshCw,
-  MapPin,
-  HeartPulse,
-  BellRing,
-  Briefcase,
-  BarChart3,
-  FileClock,
-} from "lucide-react";
 import { AdminNav } from "./AdminNav";
 import { AdminStatsOverview } from "./AdminStatsOverview";
 import { RequestsManager } from "./RequestsManager";
@@ -55,9 +41,10 @@ export function AdminDashboardClient({
   initialEnquiries,
   initialTotalEnquiries,
 }: AdminDashboardClientProps) {
-  const [activeTab, setActiveTab] = useState<string>("requests");
+  const [activeTab, setActiveTab] = useState<string>("dashboard");
   const [stats, setStats] = useState<AdminStats>(initialStats);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [dataError, setDataError] = useState<string | null>(null);
 
   // Requests state
   const [requests, setRequests] = useState<ServiceRequestRecord[]>(initialRequests);
@@ -82,12 +69,14 @@ export function AdminDashboardClient({
   const refreshStats = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/stats");
-      if (res.ok) {
-        const data = await res.json();
-        if (data.stats) setStats(data.stats);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Dashboard statistics could not be refreshed.");
       }
-    } catch {
-      // Keep existing stats
+      if (!data.stats) throw new Error("The server returned no dashboard statistics.");
+      setStats(data.stats);
+    } catch (error) {
+      setDataError(error instanceof Error ? error.message : "Dashboard statistics could not be refreshed.");
     }
   }, []);
 
@@ -105,13 +94,14 @@ export function AdminDashboardClient({
         limit: "15",
       });
       const res = await fetch(`/api/admin/requests?${params.toString()}`);
-      if (res.ok) {
-        const data = await res.json();
-        setRequests(data.requests || []);
-        setTotalRequests(data.total || 0);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Service requests could not be loaded.");
       }
-    } catch {
-      // Keep existing
+      setRequests(data.requests || []);
+      setTotalRequests(data.total || 0);
+    } catch (error) {
+      setDataError(error instanceof Error ? error.message : "Service requests could not be loaded.");
     } finally {
       setLoadingRequests(false);
     }
@@ -128,13 +118,14 @@ export function AdminDashboardClient({
         limit: "15",
       });
       const res = await fetch(`/api/admin/enquiries?${params.toString()}`);
-      if (res.ok) {
-        const data = await res.json();
-        setEnquiries(data.enquiries || []);
-        setTotalEnquiries(data.total || 0);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Contact enquiries could not be loaded.");
       }
-    } catch {
-      // Keep existing
+      setEnquiries(data.enquiries || []);
+      setTotalEnquiries(data.total || 0);
+    } catch (error) {
+      setDataError(error instanceof Error ? error.message : "Contact enquiries could not be loaded.");
     } finally {
       setLoadingEnquiries(false);
     }
@@ -143,8 +134,12 @@ export function AdminDashboardClient({
   // Handle global refresh
   const handleRefresh = async () => {
     setIsRefreshing(true);
-    await Promise.all([refreshStats(), fetchRequests(), fetchEnquiries()]);
-    setIsRefreshing(false);
+    setDataError(null);
+    try {
+      await Promise.all([refreshStats(), fetchRequests(), fetchEnquiries()]);
+    } finally {
+      setIsRefreshing(false);
+    }
   };
 
   // Re-fetch when request filters change
@@ -157,121 +152,63 @@ export function AdminDashboardClient({
     fetchEnquiries();
   }, [fetchEnquiries]);
 
-  const navTabs = [
-    {
-      id: "requests",
-      label: "Service Requests",
-      icon: Inbox,
-      badge: stats.totalRequests,
-    },
-    {
-      id: "enquiries",
-      label: "Contact Enquiries",
-      icon: MessageSquare,
-      badge: stats.newEnquiries > 0 ? `${stats.newEnquiries} new` : stats.totalEnquiries,
-      badgeColor: stats.newEnquiries > 0 ? "bg-amber-500 text-stone-950 font-bold" : "bg-stone-800 text-stone-300",
-    },
-    {
-      id: "updates",
-      label: "Welfare Updates",
-      icon: BellRing,
-    },
-    {
-      id: "jobs",
-      label: "Veteran Jobs",
-      icon: Briefcase,
-    },
-    {
-      id: "welfare",
-      label: "Welfare Directory",
-      icon: MapPin,
-    },
-    {
-      id: "echs",
-      label: "ECHS Locator",
-      icon: HeartPulse,
-    },
-    {
-      id: "documents",
-      label: "Document Checklists",
-      icon: FileCheck2,
-    },
-    {
-      id: "content",
-      label: "Blogs & FAQs",
-      icon: BookOpen,
-    },
-    {
-      id: "reports",
-      label: "Reports",
-      icon: BarChart3,
-    },
-    {
-      id: "audit",
-      label: "Audit Logs",
-      icon: FileClock,
-    },
-    {
-      id: "security",
-      label: "Security & Database",
-      icon: ShieldCheck,
-    },
-  ];
+  const selectTab = (tab: string) => {
+    setActiveTab(tab);
+    if (tab === "assigned") {
+      setAssignedFilter("assigned");
+      setCurrentPage(1);
+    } else if (tab === "requests") {
+      setAssignedFilter("all");
+      setCurrentPage(1);
+    }
+    if (tab === "enquiries") setEnquiryStatus("all");
+  };
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans">
-      <AdminNav user={user} onRefresh={handleRefresh} isRefreshing={isRefreshing} />
+    <div className="min-h-screen bg-[#F7F8FA] font-sans text-[#202938]">
+      <AdminNav
+        user={user}
+        stats={stats}
+        activeTab={activeTab}
+        onSelectTab={selectTab}
+        searchQuery={searchQuery}
+        onSearchQueryChange={(query) => {
+          setSearchQuery(query);
+          setCurrentPage(1);
+        }}
+        onNotificationClick={() => {
+          selectTab(stats.received > 0 ? "requests" : "enquiries");
+          if (stats.received > 0) setSelectedStatus("received");
+        }}
+        onRefresh={handleRefresh}
+        isRefreshing={isRefreshing}
+      />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Real-time Summary Cards */}
-        <AdminStatsOverview
-          stats={stats}
-          selectedStatus={selectedStatus}
-          onSelectStatus={(st) => {
-            setSelectedStatus(st);
-            setCurrentPage(1);
-          }}
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-        />
+      <main className="min-h-screen px-4 pb-8 pt-24 sm:px-6 md:ml-64 md:px-8">
+        <div className="mx-auto max-w-[1500px] space-y-6">
+          {dataError && (
+            <div role="alert" className="flex items-start justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+              <p>{dataError} Existing figures remain visible until a successful refresh.</p>
+              <button type="button" onClick={() => void handleRefresh()} className="shrink-0 font-semibold underline">
+                Retry
+              </button>
+            </div>
+          )}
 
-        {/* Tab Navigation Navigation */}
-        <div className="border-b border-stone-800">
-          <nav className="flex space-x-2 sm:space-x-4 overflow-x-auto pb-1">
-            {navTabs.map((t) => {
-              const Icon = t.icon;
-              const isActive = activeTab === t.id;
+          {activeTab === "dashboard" && (
+            <AdminStatsOverview
+              stats={stats}
+              selectedStatus={selectedStatus}
+              onSelectStatus={(st) => {
+                setSelectedStatus(st);
+                setCurrentPage(1);
+              }}
+              activeTab={activeTab}
+              onSelectTab={selectTab}
+            />
+          )}
 
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setActiveTab(t.id)}
-                  className={`flex items-center gap-2 py-3 px-3 sm:px-4 rounded-t-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap border-b-2 ${
-                    isActive
-                      ? "border-brass-500 text-white bg-stone-900 shadow-sm"
-                      : "border-transparent text-stone-400 hover:text-stone-200 hover:border-stone-700"
-                  }`}
-                >
-                  <Icon className={`h-4 w-4 ${isActive ? "text-brass-400" : "text-stone-400"}`} />
-                  <span>{t.label}</span>
-                  {t.badge !== undefined && (
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full ${
-                        t.badgeColor || (isActive ? "bg-brass-500 text-stone-950" : "bg-stone-800 text-stone-400")
-                      }`}
-                    >
-                      {t.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Tab Panels */}
-        {activeTab === "requests" && (
+          {(activeTab === "requests" || activeTab === "assigned") && (
           <RequestsManager
             initialRequests={requests}
             total={totalRequests}
@@ -306,7 +243,7 @@ export function AdminDashboardClient({
             onRefresh={handleRefresh}
             loading={loadingRequests}
           />
-        )}
+          )}
 
         {activeTab === "enquiries" && (
           <EnquiriesManager
@@ -334,27 +271,43 @@ export function AdminDashboardClient({
 
         {activeTab === "jobs" && <JobsManager />}
 
-        {activeTab === "welfare" && <WelfareDirectoryManager />}
+        {(activeTab === "welfare-schemes" || activeTab === "directory") && (
+          <WelfareDirectoryManager initialSubTab={activeTab === "directory" ? "districts" : "schemes"} />
+        )}
 
         {activeTab === "echs" && <EchsLocatorManager />}
 
         {activeTab === "documents" && <DocumentChecklists />}
 
-        {activeTab === "content" && <ContentManager onNavigateTab={setActiveTab} />}
+        {(activeTab === "blog" || activeTab === "faq") && (
+          <ContentManager
+            key={activeTab}
+            initialSubtab={activeTab === "faq" ? "faqs" : "blogs"}
+            onNavigateTab={selectTab}
+          />
+        )}
 
         {activeTab === "reports" && <ReportsPanel />}
 
         {activeTab === "audit" && <AuditLogsPanel />}
 
-        {activeTab === "security" && <SecuritySettings />}
-      </main>
+        {activeTab === "settings" && <SecuritySettings />}
 
-      {/* Footer */}
-      <footer className="mt-auto border-t border-stone-800 bg-stone-950 py-4 text-center text-xs text-stone-500">
-        <p>
-          Ex-Army Helpline Operations Console &bull; Grounded in PCDA (Pensions) & ECHS Directives &bull; Restricted Access
-        </p>
-      </footer>
+        {activeTab === "users" && (
+          <section className="rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-[#202938]">Users &amp; Volunteers</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#64748B]">
+              User and volunteer administration is not connected to a persistent management API yet.
+              No sample accounts or invented directory records are shown here.
+            </p>
+          </section>
+        )}
+
+          <footer className="border-t border-[#E5E7EB] pt-5 text-center text-xs text-[#64748B]">
+            Ex-Army Helpline Operations Console · Restricted Access
+          </footer>
+        </div>
+      </main>
     </div>
   );
 }

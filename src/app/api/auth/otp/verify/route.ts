@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { verifyUserOtp, loginUserWithOtp, createUserToken, USER_COOKIE_NAME } from "@/lib/userAuth";
+import {
+  verifyUserOtp,
+  loginUserWithOtp,
+  createUserToken,
+  hasUserSessionSecret,
+  USER_COOKIE_NAME,
+} from "@/lib/userAuth";
 
 export const runtime = "nodejs";
 
@@ -18,6 +24,13 @@ export async function POST(req: Request) {
     const validPurpose = purpose === "register" || purpose === "reset_password" ? purpose : "login";
 
     if (validPurpose === "login") {
+      if (!hasUserSessionSecret()) {
+        return NextResponse.json(
+          { success: false, error: "Account sign-in is unavailable until USER_SESSION_SECRET is configured." },
+          { status: 503 }
+        );
+      }
+
       const loginResult = loginUserWithOtp(identifier, otp);
       if (!loginResult.success || !loginResult.user) {
         return NextResponse.json(

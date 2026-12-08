@@ -898,12 +898,28 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                     {evaluation.selectedState.rsb.boardName}
                   </p>
                   <p className="text-xs text-muted">
-                    <strong>Address:</strong> {evaluation.selectedState.rsb.address}
+                    <strong>Verification status:</strong> {evaluation.selectedState.rsb.status} &bull;{" "}
+                    Last checked: {evaluation.selectedState.rsb.verifiedDate}
                   </p>
+                  {evaluation.selectedState.rsb.status === "Verified" &&
+                    evaluation.selectedState.rsb.address !== "Information not yet verified" && (
+                      <p className="text-xs text-muted">
+                        <strong>Address:</strong> {evaluation.selectedState.rsb.address}
+                      </p>
+                    )}
                   <div className="flex flex-wrap gap-3 text-xs pt-1">
-                    <span className="font-semibold text-brand-900">
-                      Phone: {evaluation.selectedState.rsb.phone || "Information not yet verified"}
-                    </span>
+                    {evaluation.selectedState.rsb.status === "Verified" &&
+                    evaluation.selectedState.rsb.phone &&
+                    evaluation.selectedState.rsb.phone !== "Information not yet verified" ? (
+                      <a
+                        href={`tel:${evaluation.selectedState.rsb.phone}`}
+                        className="font-semibold text-brand-900"
+                      >
+                        Phone: {evaluation.selectedState.rsb.phone}
+                      </a>
+                    ) : (
+                      <span className="text-muted">Phone not yet verified</span>
+                    )}
                     <a
                       href={evaluation.selectedState.rsb.officialWebsite}
                       target="_blank"
@@ -911,6 +927,14 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                       className="inline-flex items-center gap-1 font-bold text-brass-800 hover:underline"
                     >
                       Official Portal <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={evaluation.selectedState.rsb.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-brand-800 hover:underline"
+                    >
+                      Source record <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -936,23 +960,44 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                   </div>
                   {evaluation.selectedDistrictOffice ? (
                     <>
-                      <p className="font-serif text-base font-bold text-brand-950">
-                        {evaluation.selectedDistrictOffice.officeDesignation}
+                      {evaluation.selectedDistrictOffice.status === "Verified" ? (
+                        <>
+                          <p className="font-serif text-base font-bold text-brand-950">
+                            {evaluation.selectedDistrictOffice.officeDesignation}
+                          </p>
+                          {evaluation.selectedDistrictOffice.address &&
+                            evaluation.selectedDistrictOffice.address !== "Information not yet verified" && (
+                              <p className="text-xs text-muted">
+                                <strong>Address:</strong> {evaluation.selectedDistrictOffice.address}
+                              </p>
+                            )}
+                          <div className="flex flex-wrap gap-3 text-xs pt-1">
+                            <span>
+                              <strong>Phone:</strong>{" "}
+                              {evaluation.selectedDistrictOffice.phone || "Information not yet verified"}
+                            </span>
+                            <span>
+                              <strong>Email:</strong>{" "}
+                              {evaluation.selectedDistrictOffice.email || "Information not yet verified"}
+                            </span>
+                          </div>
+                        </>
+                      ) : (
+                        <p className="text-xs leading-relaxed text-muted">
+                          Office designation and contact details are not verified for this district. Confirm the current jurisdiction through the official state portal.
+                        </p>
+                      )}
+                      <a
+                        href={evaluation.selectedDistrictOffice.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-brand-800 hover:underline"
+                      >
+                        Official source <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                      <p className="text-[11px] text-muted">
+                        Last checked: {evaluation.selectedDistrictOffice.verifiedDate}
                       </p>
-                      <p className="text-xs text-muted">
-                        <strong>Address:</strong>{" "}
-                        {evaluation.selectedDistrictOffice.address || "Information not yet verified"}
-                      </p>
-                      <div className="flex flex-wrap gap-3 text-xs pt-1">
-                        <span>
-                          <strong>Phone:</strong>{" "}
-                          {evaluation.selectedDistrictOffice.phone || "Information not yet verified"}
-                        </span>
-                        <span>
-                          <strong>Email:</strong>{" "}
-                          {evaluation.selectedDistrictOffice.email || "Information not yet verified"}
-                        </span>
-                      </div>
                     </>
                   ) : (
                     <p className="text-xs text-muted leading-relaxed">
@@ -1000,7 +1045,9 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                             : "border border-brass-300 bg-brass-50 text-brass-900"
                         }`}
                       >
-                        {scheme.scope} Government Scheme
+                        {scheme.scope === "State" && !isVerified
+                          ? "State Welfare Guidance"
+                          : `${scheme.scope} Government Scheme`}
                       </span>
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
@@ -1020,7 +1067,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
 
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
                       <Calendar className="h-3.5 w-3.5 text-brass-700" aria-hidden="true" />
-                      Verified: {scheme.verifiedDate}
+                      {isVerified ? "Source checked:" : "Verification status:"} {scheme.verifiedDate}
                     </span>
                   </div>
 
@@ -1056,7 +1103,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                   <div className="mt-6 grid gap-6 border-t border-brand-100 pt-5 lg:grid-cols-2">
                     <div>
                       <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-950">
-                        Official Eligibility Conditions
+                        {isVerified ? "Official Eligibility Conditions" : "Eligibility Guidance"}
                       </h4>
                       <ul className="mt-2.5 space-y-2 text-xs sm:text-sm text-ink/90">
                         {scheme.eligibilityConditions.map((cond, idx) => (
@@ -1073,7 +1120,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
 
                     <div>
                       <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-950">
-                        Required Documents ({scheme.requiredDocuments.length})
+                        {isVerified ? "Required Documents" : "Document Guidance"} ({scheme.requiredDocuments.length})
                       </h4>
                       <ul className="mt-2.5 space-y-2 text-xs sm:text-sm text-ink/90">
                         {scheme.requiredDocuments.map((doc, idx) => (
@@ -1092,7 +1139,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                   <div className="mt-6 space-y-3 border-t border-brand-100 pt-5">
                     <div>
                       <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-950">
-                        Official Application Procedure
+                        {isVerified ? "Official Application Procedure" : "Application Guidance"}
                       </h4>
                       <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-muted">
                         {scheme.applicationProcedure}
@@ -1113,7 +1160,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                         )
                       </span>
                       <span>
-                        <strong>Last Verified:</strong> {scheme.verifiedDate}
+                        <strong>Verification date:</strong> {scheme.verifiedDate}
                       </span>
                     </div>
                   </div>
@@ -1165,13 +1212,13 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
           <div className="rounded-3xl bg-brand-900 p-8 text-white shadow-lift sm:p-10">
             <div className="max-w-3xl">
               <span className="text-xs font-bold uppercase tracking-widest text-brass-400">
-                Free Veteran Volunteer Guidance
+                Independent Veteran Welfare Guidance
               </span>
               <h3 className="mt-2 font-serif text-2xl font-bold text-white sm:text-3xl">
                 Unsure Which Documents Apply to Your Service Record?
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-                ESM Helpline volunteers can review your situation over phone or WhatsApp and help you prepare the right documents before visiting your Zila Sainik Welfare Office or submitting online on KSB / SPARSH. We never charge fees and never ask for PINs or OTPs.
+                ESM Helpline can provide procedural information and help you locate official sources. Confirm requirements with your Zila Sainik Welfare Office or the relevant KSB / SPARSH authority. Do not share PINs or OTPs.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -1187,7 +1234,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                   )}&pension=${encodeURIComponent(evaluation.pensionLabel)}`}
                   className="btn btn-brass"
                 >
-                  Request Free Assistance
+                  Request Assistance
                 </Link>
 
                 {whatsappNum && (
@@ -1238,7 +1285,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                     {activeDialogScheme.scope} Scheme
                   </span>
                   <span className="text-xs font-semibold text-muted">
-                    Verified: {activeDialogScheme.verifiedDate}
+                    Source last reviewed: {activeDialogScheme.verifiedDate}
                   </span>
                 </div>
                 <h1
@@ -1344,7 +1391,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                   </a>
                 </div>
                 <div>
-                  <strong>Verification Status:</strong> {activeDialogScheme.status} (Last Verified:{" "}
+                  <strong>Source Status:</strong> {activeDialogScheme.status} (Source last reviewed:{" "}
                   {activeDialogScheme.verifiedDate})
                 </div>
                 <div className="pt-1 text-amber-900 font-semibold">

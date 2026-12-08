@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Document Checklist Generator | ESM Helpline",
     description:
       "Prepare your defence pension, ECHS, and Record Office documents cleanly with mandatory/conditional tags, completion tracker, print view, and PDF export.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Document Checklist Generator" }],
+    images: [{ url: "/banners/document-checklist.jpg", width: 1280, height: 720, alt: "ESM Helpline Document Checklist Generator" }],
   },
 };
 
@@ -58,7 +58,9 @@ export default async function DocumentChecklistPage({ searchParams }: Props) {
     <>
       <div className="no-print">
         <PageBanner
-          banner="services"
+          banner="documentChecklist"
+          layout="split"
+          eyebrow="Printable & PDF Tool"
           title="Dynamic Document Checklist Generator"
           lead="Select your defence welfare service, track which documents are ready, verify mandatory vs. conditional rules, and print or download your customized PDF checklist."
           crumbs={crumbs}

@@ -21,9 +21,9 @@ export const metadata: Metadata = {
       "Explore verified post-retirement employment, DGR sponsorship, ESM reservation quotas, and resettlement training programmes.",
     images: [
       {
-        url: "/army.png",
-        width: 1600,
-        height: 900,
+        url: "/banners/veteran-jobs.jpg",
+        width: 1280,
+        height: 720,
         alt: "Veteran Employment & Resettlement Portal",
       },
     ],
@@ -40,7 +40,9 @@ export default function VeteranJobsPage() {
   return (
     <>
       <PageBanner
-        banner="services"
+        banner="veteranJobs"
+        layout="split"
+        eyebrow="Employment & Resettlement"
         title="Veteran Employment & Resettlement Portal"
         lead="Verified government job channels, statutory Ex-Servicemen reservation rules, DGR & AWPO employment avenues, security placements, and resettlement skill programmes."
         crumbs={crumbs}

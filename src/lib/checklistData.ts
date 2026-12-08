@@ -555,13 +555,13 @@ export const defaultServiceChecklists: ServiceChecklistConfig[] = [
       },
       {
         id: "ow-bank-aadhaar",
-        name: "Aadhaar Card & Bank Passbook / Cancelled Cheque (DBT)",
+        name: "Bank account details (scheme-dependent)",
         description:
-          "Applicant's Aadhaar and active savings account passbook clearly printing account number and IFSC.",
-        requirement: "mandatory",
+          "Some schemes require beneficiary bank details or proof of account. Required identifiers and submission method vary by scheme.",
+        requirement: "conditional",
         instructions:
-          "KSB and RSB grants are transferred directly via PFMS/DBT; ensure Aadhaar is seeded with the bank account.",
-        sourceLabel: "KSB PFMS / DBT Guidelines",
+          "Check the current scheme instructions before preparing bank or Aadhaar documents. Do not send sensitive identifiers through this website.",
+        sourceLabel: "KSB Welfare Schemes",
         sourceUrl: "https://desw.gov.in/ksb-welfare-schemes",
       },
       {
@@ -582,9 +582,9 @@ export const defaultServiceChecklists: ServiceChecklistConfig[] = [
           "Official revenue certificate confirming indigent financial status and non-pensioner status.",
         requirement: "conditional",
         instructions:
-          "Mandatory for RMESWF Penury Grant (Age 65+), Non-Pensioner Daughter Marriage Grant, and State indigent relief.",
+          "KSB lists a certificate of penury for its penury assistance. Other schemes have different conditions; verify their current checklists.",
         sourceLabel: "RMESWF Grant Rules",
-        sourceUrl: "https://desw.gov.in/ksb-welfare-schemes",
+        sourceUrl: "https://ksb.gov.in/ex-servicemen-penury.htm",
       },
       {
         id: "ow-marriage",
@@ -593,31 +593,31 @@ export const defaultServiceChecklists: ServiceChecklistConfig[] = [
           "Official marriage certificate and birth/10th certificate showing daughter's age (18+).",
         requirement: "conditional",
         instructions:
-          "Required for KSB/State Daughter Marriage Grants; apply within 180 days of marriage solemnization.",
+          "KSB's central marriage grant requires an online application within 180 days of the marriage. State schemes may have different deadlines and documents.",
         sourceLabel: "KSB Marriage Grant Guidelines",
         sourceUrl: "https://ksb.gov.in/",
       },
       {
         id: "ow-education",
-        name: "Bonafide Student Certificate, Annexure-1 & MEQ Marksheet",
+        name: "PMSS application documents (confirm current list with KSB)",
         description:
-          "Institution-certified enrollment proof and qualifying exam marksheet (60%+ for PMSS).",
+          "Current PMSS document requirements have not been independently verified. Refer to the latest KSB application notice.",
         requirement: "conditional",
         instructions:
-          "Required for Prime Minister's Scholarship Scheme (PMSS) and State Educational Stipends.",
+          "Check the current KSB PMSS notice for eligibility, required documents, and submission instructions before applying.",
         sourceLabel: "KSB PMSS Portal",
-        sourceUrl: "https://ksb.gov.in/prime-ministers-scholarship-scheme-pmss.htm",
+        sourceUrl: "https://ksb.gov.in/introduction-pmss.htm",
       },
       {
         id: "ow-medical",
-        name: "Hospital Discharge Summary, Itemized Bills & ECHS Non-Availability Proof",
+        name: "Hospital admission/discharge records and medical bills",
         description:
-          "Original inpatient medical records signed by attending specialist / Medical Superintendent.",
+          "KSB's serious-disease assistance lists medical bills and hospital admission/discharge reports countersigned by the relevant providers.",
         requirement: "conditional",
         instructions:
-          "Required for RMESWF Serious Disease Assistance (non-pensioners only); file within 180 days of hospital discharge.",
+          "Eligibility, covered diseases, and supporting documents depend on current KSB rules. Confirm the current checklist with KSB.",
         sourceLabel: "KSB Serious Disease Assistance",
-        sourceUrl: "https://desw.gov.in/ksb-welfare-schemes",
+        sourceUrl: "https://ksb.gov.in/treatment-of-serious-diseases.htm",
       },
     ],
   },

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Service } from "@/lib/services";
+import { getServiceRequestPath, type Service } from "@/lib/services";
 import ServiceImage from "./ServiceImage";
 import { ServiceIcon } from "./ui";
 
@@ -53,7 +53,7 @@ export default function ServiceCard({
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
           <Link
-            href={`/request/${s.slug}`}
+            href={getServiceRequestPath(s.slug)}
             className="btn btn-brass btn-sm font-semibold"
           >
             Request Assistance

@@ -270,6 +270,7 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredStates.map((st) => {
             const verifiedDistricts = st.districts.filter((d) => d.status === "Verified").length;
+            const rsbVerified = st.rsb.status === "Verified";
 
             return (
               <div
@@ -298,13 +299,24 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
 
                   {/* RSB Department Name */}
                   <div className="mt-3.5 rounded-2xl bg-brand-50/70 p-3 text-xs">
-                    <p className="font-bold text-brand-950 line-clamp-1">
-                      {st.rsb.boardName}
-                    </p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-bold text-brand-950 line-clamp-1">
+                        {st.rsb.boardName}
+                      </p>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        rsbVerified
+                          ? "bg-emerald-50 text-emerald-800"
+                          : "bg-stone-100 text-stone-700"
+                      }`}>
+                        {rsbVerified ? "Verified" : "Needs verification"}
+                      </span>
+                    </div>
                     <p className="mt-1 text-muted line-clamp-2 leading-relaxed">
-                      {st.rsb.address}
+                      {rsbVerified && st.rsb.address && st.rsb.address !== "Information not yet verified"
+                        ? st.rsb.address
+                        : "Office address not yet verified"}
                     </p>
-                    {st.rsb.phone && st.rsb.phone !== "Information not yet verified" ? (
+                    {rsbVerified && st.rsb.phone && st.rsb.phone !== "Information not yet verified" ? (
                       <div className="mt-2 flex items-center gap-1 font-semibold text-brand-800">
                         <Phone className="h-3 w-3 text-brass-700" />
                         <span>{st.rsb.phone}</span>
@@ -321,18 +333,21 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
                   <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-xl border border-brand-100 bg-white p-2.5 shadow-2xs">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                        ZSWO Offices
+                        District Records
                       </span>
                       <p className="mt-0.5 font-serif text-base font-bold text-brand-950">
-                        {st.districts.length} Districts
+                        {st.districts.length} listed
+                      </p>
+                      <p className="text-[10px] text-muted">
+                        {verifiedDistricts} with verified office details
                       </p>
                     </div>
                     <div className="rounded-xl border border-brand-100 bg-white p-2.5 shadow-2xs">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                        State Schemes
+                        Scheme Records
                       </span>
                       <p className="mt-0.5 font-serif text-base font-bold text-brass-800">
-                        {st.schemes.length} Schemes
+                        {st.schemes.length} listed
                       </p>
                     </div>
                   </div>
@@ -350,8 +365,12 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
 
                   <div className="mt-2.5 flex items-center justify-between text-[11px] text-muted">
                     <span className="inline-flex items-center gap-1">
-                      <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                      Official Gov Records
+                      {rsbVerified ? (
+                        <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                      ) : (
+                        <HelpCircle className="h-3 w-3 text-stone-500" />
+                      )}
+                      {rsbVerified ? `Source checked ${st.rsb.verifiedDate}` : "Contact details not verified"}
                     </span>
                     <a
                       href={st.rsb.officialWebsite}
@@ -404,10 +423,10 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
             </div>
             <div>
               <h5 className="font-serif text-sm font-bold text-brand-950">
-                100% Unfictional Data
+                Source &amp; Verification Labels
               </h5>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                We never fabricate telephone numbers or benefit amounts. Unconfirmed details are explicitly labeled &ldquo;Information not yet verified&rdquo;.
+                Check each record’s verification status and source before relying on contact details, scheme rules, or benefit information.
               </p>
             </div>
           </div>
@@ -421,7 +440,7 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
                 RSB &amp; ZSWO Directory
               </h5>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                Direct connections to Rajya Sainik Boards and local District Sainik Welfare Offices across all 28 states and 8 union territories.
+                Search all 28 states and 8 Union Territories; district office details are shown only when their records are verified.
               </p>
             </div>
           </div>
@@ -435,7 +454,7 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
                 Categorized State Grants
               </h5>
               <p className="mt-1 text-xs text-muted leading-relaxed">
-                Clear categorization of Education, Daughter Marriage, Non-pensioner Penury, and Job Quota benefits with required documents.
+                Browse state and central scheme records by welfare category, and confirm current terms through the linked official source.
               </p>
             </div>
           </div>

@@ -8,18 +8,9 @@ export const orgLd = {
   name: site.name,
   url: site.url,
   logo: abs("/logo.png"),
-  description: site.description,
-  foundingDate: String(site.founded),
-  areaServed: {
-    "@type": "Country",
-    name: "India",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Polur",
-    addressRegion: "Tamil Nadu",
-    addressCountry: "IN",
-  },
+  description: `${site.description} ESM Helpline is an independent assistance initiative and is not affiliated with any government authority.`,
+  disambiguatingDescription:
+    "An independent assistance initiative for ex-servicemen and their families, not a government department or official authority.",
   ...(site.contact.email || site.contact.phone
     ? {
         contactPoint: {
@@ -40,14 +31,6 @@ export const websiteLd = {
   name: site.name,
   url: site.url,
   description: site.description,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${site.url}/services?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export const breadcrumbLd = (items: { name: string; path: string }[]) => ({

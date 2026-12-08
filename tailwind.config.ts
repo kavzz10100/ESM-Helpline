@@ -13,13 +13,17 @@ const config: Config = {
         muted: "#596350",
       },
       fontFamily: {
-        heading: ["var(--font-heading)", "Georgia", "serif"],
-        serif: ["var(--font-heading)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Noto Sans", "Arial", "sans-serif"],
+        heading: ["var(--font-sans)", "Arial", "sans-serif"],
+        serif: ["var(--font-sans)", "Arial", "sans-serif"],
+        sans: ["var(--font-sans)", "Arial", "sans-serif"],
+      },
+      borderRadius: {
+        "2xl": "var(--radius-card)",
+        "3xl": "var(--radius-panel)",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(28,34,22,.06), 0 6px 20px -6px rgba(28,34,22,.10)",
-        lift: "0 2px 4px rgba(28,34,22,.06), 0 16px 32px -12px rgba(28,34,22,.22)",
+        card: "var(--shadow-card)",
+        lift: "var(--shadow-lift)",
       },
     },
   },

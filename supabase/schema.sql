@@ -17,8 +17,12 @@ create table if not exists public.service_requests (
   preferred_language text,
   message text not null,
   status text not null default 'received'
-    check (status in ('received', 'in_review', 'awaiting_documents', 'in_progress', 'completed', 'closed')),
+    check (status in ('received', 'in_review', 'volunteer_assigned', 'awaiting_documents', 'in_progress', 'completed', 'closed')),
+  priority text not null default 'normal'
+    check (priority in ('low', 'normal', 'high', 'urgent')),
   assigned_to text,               -- Admin / Officer assigned to this request
+  follow_up_date date,
+  follow_up_note text,
   public_note text,               -- Short, non-sensitive note visible to customer on /track
   internal_notes text,            -- Private admin notes; NEVER exposed on any public endpoint
   consent_at timestamptz not null default now(),
@@ -27,6 +31,23 @@ create table if not exists public.service_requests (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Keep existing installations aligned with the application workflow.
+alter table public.service_requests
+  add column if not exists priority text not null default 'normal',
+  add column if not exists follow_up_date date,
+  add column if not exists follow_up_note text;
+
+alter table public.service_requests
+  drop constraint if exists service_requests_status_check;
+alter table public.service_requests
+  add constraint service_requests_status_check
+  check (status in ('received', 'in_review', 'volunteer_assigned', 'awaiting_documents', 'in_progress', 'completed', 'closed'));
+alter table public.service_requests
+  drop constraint if exists service_requests_priority_check;
+alter table public.service_requests
+  add constraint service_requests_priority_check
+  check (priority in ('low', 'normal', 'high', 'urgent'));
 
 create index if not exists service_requests_ip_created_idx on public.service_requests (ip_hash, created_at desc);
 create index if not exists service_requests_status_idx on public.service_requests (status, created_at desc);
@@ -56,6 +77,110 @@ create table if not exists public.request_status_history (
 );
 
 create index if not exists request_status_history_req_idx on public.request_status_history (request_id, created_at desc);
+
+-- Insert a new request and its initial status event as one database transaction.
+create or replace function public.create_service_request_with_history(
+  p_request_id text,
+  p_service_slug text,
+  p_full_name text,
+  p_relationship text,
+  p_mobile text,
+  p_email text,
+  p_location text,
+  p_preferred_contact text,
+  p_preferred_language text,
+  p_message text,
+  p_consent_version text,
+  p_ip_hash text
+) returns setof public.service_requests
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+declare
+  created_request public.service_requests;
+begin
+  insert into public.service_requests (
+    request_id, service_slug, full_name, relationship, mobile, email, location,
+    preferred_contact, preferred_language, message, consent_version, ip_hash,
+    status, priority
+  ) values (
+    p_request_id, p_service_slug, p_full_name, p_relationship, p_mobile, p_email, p_location,
+    p_preferred_contact, p_preferred_language, p_message, p_consent_version, p_ip_hash,
+    'received', 'normal'
+  )
+  returning * into created_request;
+
+  insert into public.request_status_history (
+    request_id, previous_status, new_status, changed_by, note
+  ) values (
+    created_request.request_id, null, 'received', 'System / Online Submission',
+    'New service request submitted via Ex-Army Helpline website.'
+  );
+
+  return next created_request;
+end;
+$$;
+
+-- Update a request and append a history event atomically.
+create or replace function public.update_service_request_with_history(
+  p_request_id text,
+  p_updates jsonb,
+  p_changed_by text
+) returns setof public.service_requests
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+declare
+  current_request public.service_requests;
+  updated_request public.service_requests;
+  history_note text;
+begin
+  select * into current_request
+  from public.service_requests
+  where request_id = p_request_id
+  for update;
+
+  if not found then
+    raise exception 'Service request not found.' using errcode = 'P0002';
+  end if;
+
+  update public.service_requests
+  set
+    status = case when p_updates ? 'status' then p_updates->>'status' else current_request.status end,
+    priority = case when p_updates ? 'priority' then p_updates->>'priority' else current_request.priority end,
+    assigned_to = case when p_updates ? 'assigned_to' then p_updates->>'assigned_to' else current_request.assigned_to end,
+    follow_up_date = case when p_updates ? 'follow_up_date' then (p_updates->>'follow_up_date')::date else current_request.follow_up_date end,
+    follow_up_note = case when p_updates ? 'follow_up_note' then p_updates->>'follow_up_note' else current_request.follow_up_note end,
+    public_note = case when p_updates ? 'public_note' then p_updates->>'public_note' else current_request.public_note end,
+    internal_notes = case when p_updates ? 'internal_notes' then p_updates->>'internal_notes' else current_request.internal_notes end,
+    updated_at = now()
+  where request_id = p_request_id
+  returning * into updated_request;
+
+  if current_request.status is distinct from updated_request.status
+     or current_request.assigned_to is distinct from updated_request.assigned_to
+     or current_request.public_note is distinct from updated_request.public_note then
+    history_note := nullif(p_updates->>'public_note', '');
+    if history_note is null then
+      history_note := case
+        when current_request.status is distinct from updated_request.status
+          then 'Status changed from ' || current_request.status || ' to ' || updated_request.status || '.'
+        else 'Request assignment or public update changed.'
+      end;
+    end if;
+
+    insert into public.request_status_history (
+      request_id, previous_status, new_status, changed_by, note
+    ) values (
+      p_request_id, current_request.status, updated_request.status, p_changed_by, history_note
+    );
+  end if;
+
+  return next updated_request;
+end;
+$$;
 
 -- 3. Contact & General Enquiries Table (Separated from service requests)
 create table if not exists public.contact_enquiries (
@@ -101,3 +226,19 @@ alter table public.contact_enquiries enable row level security;
 alter table public.admin_users enable row level security;
 
 -- No public policies: access allowed only via Supabase Service Role Key on the server.
+grant usage on schema public to service_role;
+
+revoke all on table public.service_requests from public, anon, authenticated;
+revoke all on table public.request_status_history from public, anon, authenticated;
+revoke all on table public.contact_enquiries from public, anon, authenticated;
+revoke all on table public.admin_users from public, anon, authenticated;
+
+grant select, insert, update, delete on table public.service_requests to service_role;
+grant select, insert, update, delete on table public.request_status_history to service_role;
+grant select, insert, update, delete on table public.contact_enquiries to service_role;
+grant select, insert, update, delete on table public.admin_users to service_role;
+
+revoke all on function public.create_service_request_with_history(text, text, text, text, text, text, text, text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.create_service_request_with_history(text, text, text, text, text, text, text, text, text, text, text, text) to service_role;
+revoke all on function public.update_service_request_with_history(text, jsonb, text) from public, anon, authenticated;
+grant execute on function public.update_service_request_with_history(text, jsonb, text) to service_role;

@@ -16,12 +16,16 @@ export async function GET(req: Request) {
   const page = parseInt(searchParams.get("page") || "1", 10);
   const limit = parseInt(searchParams.get("limit") || "15", 10);
 
-  const result = await getContactEnquiries({
-    status,
-    query,
-    page,
-    limit,
-  });
-
-  return NextResponse.json(result);
+  try {
+    const result = await getContactEnquiries({
+      status,
+      query,
+      page,
+      limit,
+    });
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error("Admin contact enquiry query failed:", error);
+    return NextResponse.json({ error: "Contact enquiries are temporarily unavailable." }, { status: 503 });
+  }
 }

@@ -194,7 +194,7 @@ export const SUPPORT_OPTIONS: {
 ];
 
 /* -------------------------------------------------------------------------- */
-/*                  VERIFIED CENTRAL WELFARE & ENTITLEMENT SCHEMES            */
+/*                 CENTRAL WELFARE & ENTITLEMENT SCHEME DATA                  */
 /* -------------------------------------------------------------------------- */
 
 const VERIFIED_CENTRAL_CATALOG: Array<
@@ -212,37 +212,26 @@ const VERIFIED_CENTRAL_CATALOG: Array<
     applicants: ["ex-serviceman", "widow", "dependent", "family-member", "other"],
     pensions: ["receiving", "not-receiving", "family-pension", "not-sure"],
     description:
-      "Encourages higher technical and professional degree education (Engineering, Medical, Dental, Veterinary, MBA, MCA) for dependent wards and widows of Ex-Servicemen and Ex-Coast Guard personnel.",
-    benefitAmount:
-      "₹3,000 per month for boys (₹36,000/year); ₹3,600 per month for girls (₹43,200/year), paid annually via DBT.",
+      "Supports higher technical and professional education for dependent wards of Ex-Servicemen and Ex-Coast Guard personnel and their widows.",
+    benefitAmount: "Information not yet verified. Check the current KSB notice for scholarship rates.",
     whoCanApply:
-      "Dependent children and widows of Ex-Servicemen / Ex-Coast Guard admitted to recognized professional degree courses.",
+      "Dependent wards and widows of Ex-Servicemen / Ex-Coast Guard personnel. Confirm current course and applicant eligibility with KSB.",
     eligibilityConditions: [
-      "Minimum 60% marks in Minimum Entry Qualification (MEQ), such as 10+2, Diploma, or Graduation.",
-      "Course must be a professional degree program approved by AICTE, UGC, MCI, DCI, or equivalent regulatory body.",
-      "Priority Order 1–6 applies (wards/widows of martyrs, disabled personnel, gallantry awardees, and general ESM).",
-      "Master's courses are not eligible, except MBA and MCA.",
+      "Current priority categories, qualifying courses, marks criteria, and renewal requirements have not been independently verified; check the current KSB notice.",
     ],
-    requiredDocuments: [
-      "Ex-Servicemen Discharge Certificate / Book",
-      "Annexure-1 Certificate signed by Head of Educational Institution",
-      "Marksheet of Minimum Entry Qualification (10+2 / Diploma / Graduation)",
-      "Aadhaar card of student and Ex-Serviceman",
-      "Cancelled bank cheque or passbook copy with clearly printed IFSC (student's account)",
-      "Bonafide certificate issued by Registrar / Dean / Principal",
-    ],
+    requiredDocuments: [],
     applicationProcedure:
-      "Apply online exclusively via the Kendriya Sainik Board (KSB) portal (ksb.gov.in) during the annual application window (typically August–November). Online verification is completed by the local ZSB, endorsed by RSB, and sanctioned by KSB New Delhi.",
-    officialApplicationUrl: "https://ksb.gov.in/",
+      "Apply through the Kendriya Sainik Board portal when the annual application window is open. Confirm current dates and instructions on KSB before applying.",
+    officialApplicationUrl: "https://ksb.gov.in/introduction-pmss.htm",
     sourcePublisher: "Kendriya Sainik Board (KSB), Ministry of Defence",
-    sourceUrl: "https://ksb.gov.in/prime-ministers-scholarship-scheme-pmss.htm",
-    verifiedDate: "November 2026",
-    status: "Verified",
-    notes: "Annual renewal requires passing each academic year with at least 50% aggregate marks.",
+    sourceUrl: "https://ksb.gov.in/",
+    verifiedDate: "Not verified",
+    status: "Information not yet verified",
+    notes: "The linked KSB introduction page confirms the scheme purpose, but current scholarship rates and detailed application conditions have not been independently verified.",
     relevanceBuilder: (answers) =>
       answers.applicantCategory === "dependent" || answers.applicantCategory === "widow"
-        ? "Potentially applicable for professional degree education under KSB Priority categories."
-        : "Relevant if applying on behalf of dependent wards enrolled in recognized professional degree courses.",
+        ? "Potentially relevant. Confirm current course, applicant, and application criteria with KSB."
+        : "Check current KSB criteria to determine whether this scheme applies.",
   },
   {
     id: "central-echs-healthcare",
@@ -285,35 +274,35 @@ const VERIFIED_CENTRAL_CATALOG: Array<
   },
   {
     id: "central-rmeswf-medical",
-    name: "RMESWF Financial Assistance for Serious Diseases",
+    name: "AFFDF Financial Assistance for Treatment of Serious Diseases",
     scope: "Central",
     supportCategories: ["medical"],
     applicants: ["ex-serviceman", "widow", "dependent", "family-member", "other"],
     pensions: ["not-receiving", "not-sure"],
     description:
-      "Financial assistance under the Raksha Mantri Ex-Servicemen Welfare Fund (RMESWF) for non-pensioner Ex-Servicemen and their widows who are not covered under ECHS for treatment of designated serious illnesses.",
+      "Financial assistance for eligible non-pensioner Ex-Servicemen and widows for treatment of serious diseases, subject to KSB conditions.",
     benefitAmount:
-      "Up to ₹1,25,000 per financial year (75% of admissible expenses for JCOs/ORs; 60% for Officers), subject to KSB sanction.",
+      "KSB lists a maximum of ₹1,50,000 as a one-time grant, and up to ₹75,000 per year for cancer/dialysis. Reimbursement percentages and eligible expenses vary by category; confirm the current terms with KSB.",
     whoCanApply:
-      "Non-pensioner Ex-Servicemen and widows not eligible for ECHS healthcare or other medical reimbursement.",
+      "Non-pensioner Ex-Servicemen of all ranks and their widows who are not ECHS members or availing AFMS facilities.",
     eligibilityConditions: [
-      "Applicant must be a non-pensioner Ex-Serviceman or widow not covered by ECHS.",
-      "Treatment must be for designated critical ailments (e.g., Cancer, Renal Failure, Coronary Artery Surgery, Joint Replacement) in recognized Government / military / empaneled hospitals.",
-      "Must not have received medical reimbursement from any other central/state source.",
-      "Application must be submitted within 180 days from hospital discharge.",
+      "Applicant must be a non-pensioner ESM or widow and not an ECHS member or user of AFMS facilities.",
+      "Treatment must be for a disease listed by KSB and undertaken at an approved government hospital at applicable CGHS/ECHS rates.",
+      "Application requires recommendation from the relevant Zila Sainik Board.",
     ],
     requiredDocuments: [
-      "Service Discharge Book / Certificate & ZSB Identity Card",
-      "Original hospital discharge summary and itemized medical bills",
-      "Medical certificate signed by treating specialist / Medical Superintendent",
-      "Certificate affirming non-availability / non-eligibility of ECHS facility",
-      "Bank passbook copy with legible IFSC and account number",
+      "Complete Service Discharge Book / Documents",
+      "ESM / widow identity card",
+      "Original medical bills countersigned by the attending doctor",
+      "Hospital admission and discharge report countersigned by the hospital",
+      "Applicant's certificate that no State Government or employer reimbursement/medical allowance was received",
+      "Bank account details in PNB or SBI with IFSC",
     ],
     applicationProcedure:
-      "Submit claim online via ksb.gov.in or route through your jurisdictional Zila Sainik Board (ZSWO) within 180 days of discharge for scrutiny and onward sanction by KSB New Delhi.",
-    officialApplicationUrl: "https://ksb.gov.in/",
+      "Submit the prescribed application with recommendation from the Zila Sainik Welfare Officer and supporting documents to KSB. Verify current forms and processing instructions on the official KSB page.",
+    officialApplicationUrl: "https://ksb.gov.in/treatment-of-serious-diseases.htm",
     sourcePublisher: "Kendriya Sainik Board (KSB), Ministry of Defence",
-    sourceUrl: "https://desw.gov.in/ksb-welfare-schemes",
+    sourceUrl: "https://ksb.gov.in/treatment-of-serious-diseases.htm",
     verifiedDate: "November 2026",
     status: "Verified",
     relevanceBuilder: (answers) =>
@@ -329,15 +318,16 @@ const VERIFIED_CENTRAL_CATALOG: Array<
     applicants: ["ex-serviceman", "widow", "family-member", "other"],
     pensions: ["not-receiving", "not-sure"],
     description:
-      "Lifetime monthly financial assistance provided to indigent, non-pensioner Ex-Servicemen and widows aged 65 years and above who have no regular livelihood or pension.",
-    benefitAmount: "₹4,000 per month for life (disbursed via DBT).",
+      "Lifetime financial assistance for eligible non-pensioner Ex-Servicemen and widows in penury, subject to KSB conditions.",
+    benefitAmount:
+      "₹4,000 per month under the earlier rate. KSB states ₹8,000 per month applies from 1 November 2026; confirm the effective rate and payment cycle with KSB.",
     whoCanApply:
-      "Non-pensioner Ex-Servicemen up to the rank of Havildar / equivalent and their widows aged 65 years or above.",
+      "Non-pensioner Ex-Servicemen up to Havildar/equivalent or below and their widows, subject to age and other KSB conditions.",
     eligibilityConditions: [
-      "Must be a non-pensioner Ex-Serviceman or widow aged 65 years or above.",
-      "Rank at discharge must be Havildar (Army), Leading Seaman (Navy), Sergeant (Air Force), or below.",
-      "Certified indigent condition by local revenue authority (Tehsildar/SDM) and recommended by ZSB.",
-      "Must not be receiving any central or state pension.",
+      "Must be a non-pensioner Ex-Serviceman or widow.",
+      "Rank at discharge must be Havildar/equivalent or below.",
+      "Generally, applicant must be 65 years old on 1 April of the financial year of application; KSB describes an exception for a widow of a beneficiary already receiving the grant.",
+      "KSB/Zila Sainik Board verification and the prescribed certificate of penury apply; confirm the current checklist with KSB.",
     ],
     requiredDocuments: [
       "Service Discharge Certificate / Discharge Book",
@@ -348,10 +338,10 @@ const VERIFIED_CENTRAL_CATALOG: Array<
       "Bank passbook copy with IFSC and account number",
     ],
     applicationProcedure:
-      "Register and apply online at ksb.gov.in. Local field verification is conducted by Secretary, Zila Sainik Board. Annual life certificate submission is mandatory for continued payment.",
-    officialApplicationUrl: "https://ksb.gov.in/",
+      "Apply through KSB. Renewal requires an online application and a life certificate countersigned by the Zila Sainik Welfare Officer within the stated annual window; verify current dates with KSB.",
+    officialApplicationUrl: "https://ksb.gov.in/ex-servicemen-penury.htm",
     sourcePublisher: "Kendriya Sainik Board (KSB), Ministry of Defence",
-    sourceUrl: "https://desw.gov.in/ksb-welfare-schemes",
+    sourceUrl: "https://ksb.gov.in/ex-servicemen-penury.htm",
     verifiedDate: "November 2026",
     status: "Verified",
     relevanceBuilder: (answers) =>
@@ -361,42 +351,42 @@ const VERIFIED_CENTRAL_CATALOG: Array<
   },
   {
     id: "central-rmeswf-marriage",
-    name: "RMESWF Financial Assistance for Daughter's Marriage",
+    name: "KSB Financial Assistance for Daughter's Marriage / Widow's Remarriage",
     scope: "Central",
     supportCategories: ["marriage-grant"],
     applicants: ["ex-serviceman", "widow", "dependent", "family-member", "other"],
-    pensions: ["not-receiving", "not-sure"],
+    pensions: ["receiving", "not-receiving", "family-pension", "not-sure"],
     description:
-      "One-time financial grant under Raksha Mantri Ex-Servicemen Welfare Fund (RMESWF) to indigent non-pensioner Ex-Servicemen and widows for solemnizing their daughter's marriage.",
-    benefitAmount: "₹50,000 per eligible daughter (maximum of two daughters).",
+      "Financial assistance under the Armed Forces Flag Day Fund for eligible Ex-Servicemen, widows, and orphan daughters for a daughter's marriage or a widow's remarriage.",
+    benefitAmount:
+      "₹50,000 for qualifying applications under the earlier rate. KSB states ₹1,00,000 per daughter applies to applications dated after 31 October 2026 (effective 1 November 2026); confirm the applicable rate on the KSB source.",
     whoCanApply:
-      "Non-pensioner Ex-Servicemen up to Havildar / equivalent rank and their widows in indigent circumstances.",
+      "Pensioner or non-pensioner Ex-Servicemen up to Havildar/equivalent, their widows, and eligible orphan daughters. Confirm the full conditions with KSB.",
     eligibilityConditions: [
-      "Applicant must be a non-pensioner ESM or widow up to the rank of Havildar / equivalent.",
-      "Must not be drawing any regular service pension or family pension.",
-      "Indigent financial condition certified by local revenue authority / ZSB.",
-      "Daughter must have attained legal marriageable age (18+ years); up to two daughters eligible.",
-      "Application must be submitted within 180 days of marriage solemnization.",
+      "The applicant must be an ESM, widow, or eligible orphan daughter; the ESM must be Havildar/equivalent or below.",
+      "The daughter must be over 18 years of age.",
+      "Apply online within 180 days of the marriage.",
+      "The applicant must not have received a grant for this purpose from the State Government or Service.",
+      "A separate application may be made for each of up to two daughters; verify current conditions with KSB.",
     ],
     requiredDocuments: [
       "Service Discharge Book / Certificate",
       "ZSB-issued ESM / Widow Identity Card",
-      "Official Marriage Certificate issued by Registrar / Municipal Authority / Panchayat",
-      "Age proof of daughter (Birth Certificate / Class 10 marksheet)",
-      "Certificate of indigent / penury condition from Revenue Officer / ZSB",
+      "Marriage certificate from the Marriage Registrar",
+      "Proof of age of daughter",
+      "Applicant's certificate that no State Government or Service grant was received for the marriage",
       "Bank passbook copy / cancelled cheque with IFSC",
+      "PPO",
     ],
     applicationProcedure:
-      "Apply online through the KSB portal (ksb.gov.in) within 180 days of marriage. Verified by District Zila Sainik Welfare Office and endorsed by RSB before DBT disbursal.",
-    officialApplicationUrl: "https://ksb.gov.in/",
+      "Apply online through the KSB portal within 180 days of the marriage. Zila and Rajya Sainik Board verification and recommendation are part of the stated process; payment follows KSB approval and availability of funds.",
+    officialApplicationUrl: "https://ksb.gov.in/marriage-of-esm-daughters.htm",
     sourcePublisher: "Kendriya Sainik Board (KSB), Ministry of Defence",
-    sourceUrl: "https://desw.gov.in/ksb-welfare-schemes",
+    sourceUrl: "https://ksb.gov.in/marriage-of-esm-daughters.htm",
     verifiedDate: "November 2026",
     status: "Verified",
     relevanceBuilder: (answers) =>
-      answers.pensionStatus === "not-receiving"
-        ? "Matches non-pensioner status — confirm rank up to Havildar and submit within 180 days of marriage."
-        : "Central RMESWF marriage grant applies specifically to non-pensioners; pensioners should also check State RSB marriage grants.",
+      "Potentially relevant based on applicant type. Confirm rank, age, deadlines, and current conditions with KSB.",
   },
   {
     id: "central-sparsh-dlc",
@@ -652,6 +642,7 @@ export function evaluateEligibility(
     for (const stScheme of selectedState.schemes) {
       const mappedCats = mapStateCategoryToSupport(stScheme.category);
       if (mappedCats.includes(supportCat)) {
+        const schemeVerified = stScheme.status === "Verified";
         let relevanceNote = `State welfare scheme in ${selectedState.name} administered by ${selectedState.rsb.boardName}.`;
         if (pensionStat === "not-sure") {
           relevanceNote += " Confirm pension and income thresholds with your local Zila Sainik Welfare Office.";
@@ -665,16 +656,30 @@ export function evaluateEligibility(
           name: stScheme.name,
           scope: "State",
           supportCategories: mappedCats,
-          description: stScheme.summary,
-          benefitAmount: stScheme.amount,
-          whoCanApply: stScheme.whoCanApply,
-          eligibilityConditions: stScheme.eligibility,
-          requiredDocuments: stScheme.documents,
-          applicationProcedure: stScheme.procedure,
+          description: schemeVerified
+            ? stScheme.summary
+            : "This state scheme record has not been verified against a current official notification. Use the source link to confirm its details.",
+          benefitAmount: schemeVerified
+            ? stScheme.amount
+            : "Information not yet verified",
+          whoCanApply: schemeVerified
+            ? stScheme.whoCanApply
+            : "Scheme-specific applicant criteria have not been verified.",
+          eligibilityConditions: schemeVerified
+            ? stScheme.eligibility
+            : ["Confirm the current eligibility criteria in the official notification; no criteria are inferred here."],
+          requiredDocuments: schemeVerified
+            ? stScheme.documents
+            : ["The document checklist has not been verified for this scheme. Confirm it with the official authority."],
+          applicationProcedure: schemeVerified
+            ? stScheme.procedure
+            : "Follow the current application instructions in the official source; this directory does not establish a procedure for an unverified scheme record.",
           officialApplicationUrl: stScheme.officialUrl,
           sourcePublisher: stScheme.sourcePublisher,
           sourceUrl: stScheme.sourceUrl,
-          verifiedDate: stScheme.verifiedDate,
+          verifiedDate: schemeVerified
+            ? stScheme.verifiedDate
+            : "Not verified for this scheme",
           status: stScheme.status,
           preliminaryRelevanceNote: relevanceNote,
           notes: stScheme.note,
@@ -722,24 +727,21 @@ export function evaluateEligibility(
       supportCategories: [supportCat],
       description: `State-level ${supportLabel.toLowerCase()} schemes and circulars in ${selectedState.name} are administered locally by ${selectedState.rsb.boardName}.`,
       benefitAmount: "Information not yet verified (Verify locally with State RSB)",
-      whoCanApply: `Domiciled Ex-Servicemen, Veer Naris, and dependents registered with a Zila Sainik Welfare Office in ${selectedState.name}.`,
+      whoCanApply: "Scheme-specific applicant categories have not been verified.",
       eligibilityConditions: [
-        `Permanent domicile / residence in ${selectedState.name}.`,
-        "Valid Ex-Serviceman or Widow Identity Card issued by the jurisdictional ZSWO.",
-        "Subject to latest circulars issued by the State Government.",
+        "No eligibility criteria are inferred for this guidance record.",
+        "Check the current official state notification for the scheme-specific rules.",
       ],
       requiredDocuments: [
-        "Service Discharge Book / Certificate",
-        "Zila Sainik Board Identity Card",
-        `${selectedState.name} Domicile / Residence Certificate`,
-        "Aadhaar Card & Bank Passbook with IFSC",
+        "No document list is inferred for this guidance record.",
+        "Use the official scheme checklist before applying.",
       ],
-      applicationProcedure: `Contact ${selectedDistrictOffice ? selectedDistrictOffice.officeDesignation : `your district Zila Sainik Welfare Office`} or visit ${selectedState.rsb.boardName} (${selectedState.rsb.officialWebsite}) to check current state circulars.`,
+      applicationProcedure: `Check current state welfare notifications through ${selectedState.rsb.boardName} or the linked official portal. Confirm the responsible district office before submitting documents.`,
       officialApplicationUrl: selectedState.rsb.officialWebsite,
       sourcePublisher: selectedState.rsb.boardName,
       sourceUrl: selectedState.rsb.sourceUrl,
-      verifiedDate: selectedState.rsb.verifiedDate,
-      status: selectedState.rsb.status,
+      verifiedDate: "Not verified for a specific scheme",
+      status: "Information not yet verified",
       preliminaryRelevanceNote: `No separate verified state-level ${supportLabel.toLowerCase()} grant figure is stored in our catalog for ${selectedState.name} yet. Please confirm directly with the State RSB.`,
     });
   }
@@ -826,7 +828,7 @@ export function buildChecklistText(
   }
 
   lines.push("====================================================================");
-  lines.push("Need free volunteer guidance? Visit https://exarmyhelpline.vercel.app/contact");
+  lines.push("For assistance, visit https://exarmyhelpline.vercel.app/contact");
   lines.push("====================================================================");
 
   return lines.join("\n");

@@ -21,11 +21,10 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { getService, services } from "@/lib/services";
+import { getService, getServiceRequestPath, services } from "@/lib/services";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import ServiceCard from "@/components/ServiceCard";
 import ServiceDocumentChecklist from "@/components/ServiceDocumentChecklist";
-import RequestForm from "@/components/RequestForm";
 import { breadcrumbLd, faqLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
@@ -82,63 +81,73 @@ export default async function ServicePage({ params }: P) {
         ]}
       />
 
-      {/* A. Hero Section with Service-Specific Imagery */}
-      <header className="relative w-full overflow-hidden bg-[#142010] text-white">
-        <div className="absolute inset-0 z-0">
+      {/* A. Hero Section: Left Content with Slight Olive Gradient + Right Clear Image */}
+      <header className="relative w-full overflow-hidden border-b border-[#C59B27]/30 bg-[#1F351E] text-[#FAF8F5]">
+        {/* Desktop right-side clear image with soft left-edge gradient blend */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[54%]">
           <Image
             src={s.image}
             alt={`${s.title} banner showing armed forces documentation`}
             fill
             priority
-            sizes="100vw"
-            className="object-cover object-center opacity-40 brightness-95"
+            fetchPriority="high"
+            sizes="(min-width: 1024px) 54vw, 100vw"
+            className="object-cover object-center"
           />
-          {/* Gradients ensuring high text contrast */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40 pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#142010] via-black/40 to-transparent pointer-events-none" />
+          {/* Mobile bottom fade */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1F351E] to-transparent lg:hidden"
+          />
+          {/* Desktop slight gradient feathering left edge into #1F351E while keeping right image crisp & clear */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-[#1F351E] via-[#1F351E]/55 via-25% to-transparent"
+          />
         </div>
 
-        <div className="container-x relative z-10 py-12 sm:py-16 lg:py-20">
-          <div className="max-w-3xl">
+        <div className="container-x relative z-10 py-10 sm:py-14 lg:py-18 xl:py-20">
+          <div className="max-w-xl lg:max-w-[52%]">
             {/* Category and Verification pill */}
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="rounded-full bg-[#D49B28] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-black shadow-md">
+            <div className="flex flex-wrap items-center gap-2.5 mb-4">
+              <span className="rounded-full bg-[#C59B27] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1F351E] shadow-sm">
                 {s.category} Assistance
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 backdrop-blur-md px-3.5 py-1 text-xs font-semibold text-white/95">
-                <Sparkles className="h-3 w-3 text-brass-300" />
-                100% Free Welfare Guidance
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/45 bg-[#142313]/75 px-3.5 py-1 text-xs font-semibold text-[#FAF8F5]">
+                <Sparkles className="h-3 w-3 text-[#C59B27]" aria-hidden="true" />
+                Independent Guidance
               </span>
             </div>
 
             {/* H1 Heading */}
-            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-4xl lg:text-5xl">
+            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#FAF8F5] sm:text-4xl lg:text-5xl">
               {s.title}
             </h1>
+            <div className="mt-3.5 h-0.5 w-16 bg-[#C59B27]" aria-hidden="true" />
 
             {/* Short Explanation */}
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-100 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#FAF8F5]/90 font-medium">
               {s.summary}
             </p>
 
             {/* Dual CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#request-assistance"
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href={getServiceRequestPath(s.slug)}
                 className="btn-glossy w-full sm:w-auto px-7 py-3 text-base font-bold shadow-xl text-center"
               >
                 Request Assistance
-              </a>
+              </Link>
               <a
                 href="#process-steps"
-                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/40 bg-black/40 px-6 py-3 text-base font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white shadow-md no-underline text-center"
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#FAF8F5]/35 bg-[#142313]/60 px-6 py-3 text-base font-semibold text-[#FAF8F5] transition-all duration-200 hover:border-[#C59B27] hover:bg-[#142313]/90 no-underline text-center"
               >
                 Learn About the Process
               </a>
               {s.slug === "echs-card" && (
                 <Link
                   href="/echs-locator"
-                  className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-brass-400/70 bg-brand-900/80 px-5 py-3 text-base font-semibold text-brass-200 backdrop-blur-md transition-all hover:bg-brand-800 shadow-md no-underline text-center"
+                  className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#C59B27]/70 bg-[#142313]/75 px-5 py-3 text-base font-semibold text-[#E5C77A] transition-all duration-200 hover:bg-[#142313] no-underline text-center"
                 >
                   ECHS Polyclinic &amp; Hospital Locator
                 </Link>
@@ -146,8 +155,8 @@ export default async function ServicePage({ params }: P) {
             </div>
 
             {/* Helpful Notice Pill */}
-            <div className="mt-6 flex items-center gap-2 text-xs sm:text-sm text-gray-200">
-              <Shield className="h-4 w-4 text-brass-300 shrink-0" />
+            <div className="mt-6 flex items-center gap-2 text-xs sm:text-sm text-[#FAF8F5]/85">
+              <Shield className="h-4 w-4 text-[#C59B27] shrink-0" aria-hidden="true" />
               <span>Independent veteran guidance • Official decisions rest with competent defence authorities</span>
             </div>
           </div>
@@ -158,26 +167,33 @@ export default async function ServicePage({ params }: P) {
       <article className="container-x py-10 sm:py-14 lg:py-16 space-y-12 sm:space-y-16">
         
         {/* B. What This Service Means */}
-        <section aria-labelledby="intro-heading" className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 lg:p-10 shadow-card">
-          <div className="max-w-3xl">
-            <span className="chip">Service Definition</span>
-            <h2 id="intro-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
+        <section aria-labelledby="intro-heading" className="border-b border-[#1F351E]/15 pb-12 sm:pb-14">
+          <div className="max-w-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414]">
+              Service Definition
+            </p>
+            <h2 id="intro-heading" className="mt-2 font-serif text-2xl font-bold text-[#1F351E] sm:text-3xl">
               What This Service Means for Defence Beneficiaries
             </h2>
-            <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">
+            <div className="mt-3 h-0.5 w-16 bg-[#C59B27]" aria-hidden="true" />
+            <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-[#46513E]">
               {s.introduction.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
             {s.overview && s.overview.length > 0 && (
-              <div className="mt-6 rounded-2xl border border-brand-100 bg-brand-50/50 p-5 text-sm sm:text-base text-ink space-y-2">
-                <div className="flex items-center gap-2 font-bold text-brand-900">
-                  <Info className="h-4 w-4 text-brand-700 shrink-0" />
-                  <span>Key Policy Context</span>
+              <div className="mt-8 border-t border-[#1F351E]/12 pt-6">
+                <div className="border-l-2 border-[#C59B27] pl-5 space-y-2.5">
+                  <h3 className="flex items-center gap-2 text-base sm:text-lg font-bold text-[#1F351E]">
+                    <Info className="h-4 w-4 text-[#C59B27] shrink-0" aria-hidden="true" />
+                    <span>Key Policy Context</span>
+                  </h3>
+                  {s.overview.map((ov, i) => (
+                    <p key={i} className="text-sm sm:text-base text-[#46513E] leading-relaxed">
+                      {ov}
+                    </p>
+                  ))}
                 </div>
-                {s.overview.map((ov, i) => (
-                  <p key={i} className="text-muted leading-relaxed">{ov}</p>
-                ))}
               </div>
             )}
           </div>
@@ -286,12 +302,12 @@ export default async function ServicePage({ params }: P) {
         {/* E. Step-by-Step Process */}
         <section id="process-steps" aria-labelledby="steps-heading" className="space-y-6">
           <div>
-            <span className="chip">Application Workflow</span>
+            <span className="chip">Official Procedure</span>
             <h2 id="steps-heading" className="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">
-              Step-by-Step Process: From Preparation to Follow-Up
+              Official Application Procedure
             </h2>
             <p className="mt-2 text-base text-muted max-w-2xl">
-              A transparent, sequential guide to navigating official portals, submitting verification, and following up on status.
+              These steps describe how applicants work with the relevant government portal or office. ESM Helpline can explain the procedure and review documents; applicants submit directly to the authority, which decides eligibility and outcomes.
             </p>
           </div>
 
@@ -368,7 +384,7 @@ export default async function ServicePage({ params }: P) {
               How ESM Helpline Supports You
             </h2>
             <p className="mt-2 text-base text-paper/85">
-              We provide free, compassionate, and step-by-step assistance to make official documentation accessible for all veterans and Veer Naris.
+              We provide procedural information and help readers find relevant documents and official sources. The applicable authority processes and decides applications.
             </p>
           </div>
 
@@ -498,31 +514,31 @@ export default async function ServicePage({ params }: P) {
           </section>
         )}
 
-        {/* K. Final CTA: Embedded Request Assistance Form */}
+        {/* K. Link to the shared Request Assistance form */}
         <section
           id="request-assistance"
           aria-labelledby="cta-heading"
           className="rounded-3xl border-2 border-brand-700 bg-white p-6 sm:p-8 lg:p-12 shadow-lift"
         >
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5 space-y-4">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-4 lg:col-span-7">
               <span className="chip">Direct Assistance</span>
               <h2 id="cta-heading" className="font-serif text-2xl sm:text-3xl font-bold text-ink">
                 Need Guidance with {s.shortTitle}?
               </h2>
               <p className="text-base leading-relaxed text-muted">
-                Complete this simple request form to connect with an experienced veteran volunteer. We will review your query and contact you with clear, step-by-step guidance.
+                Use the ESM Helpline request form to describe the guidance you need. Our assistance is independent of government application submission and approval.
               </p>
 
               <div className="rounded-2xl border border-brand-100 bg-brand-50/60 p-4 space-y-2.5 text-sm text-ink">
                 <div className="flex items-center gap-2 font-semibold text-brand-900">
                   <ShieldCheck className="h-4 w-4 text-brand-700" />
-                  <span>Our Commitment to You</span>
+                  <span>Safety and independence</span>
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  • 100% Free Service — we never charge fees or commissions.<br />
-                  • We never ask for bank passwords, ATM PINs, or Aadhaar OTPs.<br />
-                  • Dedicated guidance for elderly pensioners and Veer Naris.
+                  • ESM Helpline is independent and is not a government department.<br />
+                  • Do not share passwords, PINs, or Aadhaar OTPs.<br />
+                  • Official applications and decisions remain with the competent authority.
                 </p>
               </div>
 
@@ -536,14 +552,17 @@ export default async function ServicePage({ params }: P) {
               )}
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-brand-100 bg-paper p-5 sm:p-7 shadow-sm">
-              <h3 className="text-lg font-bold text-ink mb-1">
-                Submit an Assistance Request for {s.shortTitle}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted mb-5">
-                Fill out your details below. You will receive an official request ID to track progress.
+            <div className="flex flex-col items-start gap-4 rounded-2xl border border-brand-100 bg-paper p-5 sm:p-7 lg:col-span-5">
+              <h3 className="text-lg font-bold text-ink">Continue to the request form</h3>
+              <p className="text-sm leading-relaxed text-muted">
+                The shared form creates an ESM Helpline request; it does not file an application with a government authority.
               </p>
-              <RequestForm serviceSlug={s.slug} serviceTitle={s.title} />
+              <Link href={getServiceRequestPath(s.slug)} className="btn btn-glossy w-full">
+                Request {s.shortTitle} Assistance
+              </Link>
+              <Link href="/track" className="font-semibold text-brand-800 underline hover:text-brand-900">
+                Track an existing ESM Helpline request
+              </Link>
             </div>
           </div>
         </section>
@@ -567,8 +586,8 @@ export default async function ServicePage({ params }: P) {
 
       {/* Floating / Sticky Quick Enquiry Button throughout each service page */}
       <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-        <a
-          href="#request-assistance"
+        <Link
+          href={getServiceRequestPath(s.slug)}
           className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brass-600 via-brass-500 to-brass-600 px-5 py-3 text-sm font-bold text-ink shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-lift focus:outline-none focus:ring-2 focus:ring-brass-400 focus:ring-offset-2 border border-brass-400/60 no-underline"
           aria-label="Quick enquiry: request assistance for this service"
         >
@@ -576,7 +595,7 @@ export default async function ServicePage({ params }: P) {
           <span className="hidden sm:inline">Request Guidance on {s.shortTitle}</span>
           <span className="sm:hidden">Request Help</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-        </a>
+        </Link>
       </div>
 
       {/* Structured Data: Breadcrumb, Service, FAQ & WebPage */}

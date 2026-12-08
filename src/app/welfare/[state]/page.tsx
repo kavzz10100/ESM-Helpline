@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "State Welfare Directory | ESM Helpline" };
   }
 
-  const title = `Ex-Servicemen Welfare Schemes in ${state.name} | RSB & District ZSWO Directory | ESM Helpline`;
-  const description = `Comprehensive guide to Ex-Servicemen welfare schemes, Rajya Sainik Board grants, marriage assistance, education stipends, and ${state.districts.length} District Sainik Welfare Offices in ${state.name}.`;
+  const title = `Ex-Servicemen Welfare Resources in ${state.name} | ESM Helpline`;
+  const description = `Official state welfare portal, scheme references, and district office records for ${state.name}, with verification status and source links.`;
 
   return {
     title,
@@ -66,20 +66,20 @@ export default async function StateWelfarePage({ params, searchParams }: Props) 
 
   const stateFaqs = [
     {
-      q: `How do I apply for state welfare grants in ${state.name}?`,
-      a: `Ex-Servicemen and widows domiciled in ${state.name} can apply for state welfare grants by submitting the prescribed application along with military discharge book and resident certificate to their jurisdictional Zila Sainik Welfare Office (ZSWO). Our directory lists office locations across all ${state.districts.length} districts of ${state.name}.`,
+      q: `How do I confirm current welfare schemes in ${state.name}?`,
+      a: `Scheme availability, eligibility, benefits, documents, and application steps can change. Check the linked official portal for ${state.name} and the current scheme notification before applying.`,
     },
     {
-      q: `What educational benefits are available for children of veterans in ${state.name}?`,
-      a: `In addition to the central Prime Minister's Scholarship Scheme (PMSS) of ₹3,000 to ₹3,600 monthly, ${state.name} provides state educational concessions, book grants, and fee remissions for school, college, and technical courses through the Rajya Sainik Board.`,
+      q: `Are district office details verified for every district in ${state.name}?`,
+      a: `No. Each record displays its own verification status and source. If an address or contact is marked as not verified, use the official state portal to confirm the current office details.`,
     },
     {
-      q: `Are non-pensioner Ex-Servicemen and widows eligible for financial aid in ${state.name}?`,
-      a: `Yes. Non-pensioners, World War II veterans, and indigent Veer Naris who do not draw regular defence service pensions may qualify for monthly penury assistance and daughter marriage grants, subject to the income ceiling published by the ${state.rsb.boardName}.`,
+      q: `Are scheme amounts and eligibility criteria listed as guaranteed?`,
+      a: `No. Any listed scheme information is guidance, not an eligibility decision. Verify the current official notification; details that have not been verified are identified on the page.`,
     },
     {
-      q: `Where is the headquarters of the Rajya Sainik Board in ${state.name}?`,
-      a: `The Directorate of Sainik Welfare for ${state.name} is situated at: ${state.rsb.address}. You can reach their office during government working hours or contact your local district ZSWO.`,
+      q: `Where can I find official application links for ${state.name}?`,
+      a: `Use the official state welfare portal and the source links shown with each scheme record. ESM Helpline is an independent guidance service and does not approve or process government benefits.`,
     },
   ];
 
@@ -88,7 +88,7 @@ export default async function StateWelfarePage({ params, searchParams }: Props) 
       <PageBanner
         banner="state"
         title={`Welfare Schemes & Sainik Offices in ${state.name}`}
-        lead={`Comprehensive official directory of Rajya Sainik Board resources, ${state.districts.length} district ZSWO offices, state grants, and defence resettlement support in ${state.name}.`}
+        lead={`Explore the official state welfare portal, scheme references, and district office records for ${state.name}. Each record shows its source and verification status; unconfirmed details are not presented as verified.`}
         crumbs={crumbs}
       />
 

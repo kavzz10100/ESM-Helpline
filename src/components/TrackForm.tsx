@@ -24,6 +24,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { site } from "@/lib/site";
+import { normaliseMobile, trackSchema } from "@/lib/validation";
 
 interface TimelineStage {
   key: string;
@@ -67,17 +68,12 @@ export default function TrackForm() {
     setError("");
     setResult(null);
 
-    const cleanId = requestId.trim().toUpperCase();
-    const cleanMobile = mobile.replace(/\D/g, "");
-
-    if (!cleanId.startsWith("HLP-") || cleanId.length !== 12) {
-      setError("Please enter a valid 12-character Request ID (format: HLP-XXXXXXXX).");
-      setBusy(false);
-      return;
-    }
-
-    if (cleanMobile.length < 10) {
-      setError("Please enter a valid 10-digit mobile number.");
+    const parsed = trackSchema.safeParse({
+      requestId: requestId.trim().toUpperCase(),
+      mobile: mobile.trim(),
+    });
+    if (!parsed.success) {
+      setError("Please enter a valid Request ID and the 10-digit mobile number used when submitting it.");
       setBusy(false);
       return;
     }
@@ -87,8 +83,8 @@ export default function TrackForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          requestId: cleanId,
-          mobile: cleanMobile,
+          requestId: parsed.data.requestId,
+          mobile: normaliseMobile(parsed.data.mobile),
         }),
       });
 

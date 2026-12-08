@@ -160,32 +160,32 @@ export function RequestDetailModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex justify-center p-2 sm:p-4 md:p-6 animate-in fade-in">
-      <div className="relative w-full max-w-4xl bg-stone-900 text-stone-100 rounded-2xl border border-stone-700 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="relative w-full max-w-4xl bg-white text-[#202938] rounded-2xl border border-[#E5E7EB] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-800 bg-stone-900/90">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] bg-white">
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-brand-800 text-brass-400 border border-brass-500/30">
+            <span className="p-2 rounded-xl bg-[#F6EBD1] text-[#946A20] border border-brass-500/30">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-serif font-bold text-white tracking-wide">
+                <h3 className="text-lg font-sans font-bold text-[#202938] tracking-wide">
                   {request.request_id}
                 </h3>
                 <button
                   type="button"
                   onClick={copyRequestId}
                   title="Copy Request ID"
-                  className="p-1 text-stone-400 hover:text-stone-200 transition-colors"
+                  className="p-1 text-[#64748B] hover:text-[#202938] transition-colors"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
-                <span className="text-xs uppercase font-sans font-bold px-2.5 py-0.5 rounded-full bg-brass-500/20 text-brass-300 border border-brass-500/30">
+                <span className="text-xs uppercase font-sans font-bold px-2.5 py-0.5 rounded-full bg-brass-500/20 text-[#946A20] border border-brass-500/30">
                   {statusLabels[status] || status}
                 </span>
               </div>
-              <p className="text-xs text-stone-400">
-                Service: <strong className="text-stone-200">{serviceTitle}</strong>
+              <p className="text-xs text-[#64748B]">
+                Service: <strong className="text-[#202938]">{serviceTitle}</strong>
               </p>
             </div>
           </div>
@@ -193,7 +193,7 @@ export function RequestDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-stone-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors"
+            className="p-2 text-[#64748B] hover:text-[#202938] rounded-lg hover:bg-[#F7F8FA] transition-colors"
           >
             <X className="h-5 w-5" />
           </button>
@@ -205,14 +205,14 @@ export function RequestDetailModal({
             <div
               className={`p-3.5 rounded-xl border text-sm flex items-start gap-2.5 ${
                 feedback.type === "success"
-                  ? "bg-emerald-950/80 border-emerald-700 text-emerald-200"
-                  : "bg-red-950/80 border-red-700 text-red-200"
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                  : "bg-red-50 border-red-200 text-red-800"
               }`}
             >
               {feedback.type === "success" ? (
-                <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0" />
+                <ShieldCheck className="h-5 w-5 text-emerald-700 shrink-0" />
               ) : (
-                <AlertTriangle className="h-5 w-5 text-red-400 shrink-0" />
+                <AlertTriangle className="h-5 w-5 text-red-600 shrink-0" />
               )}
               <span>{feedback.text}</span>
             </div>
@@ -220,29 +220,29 @@ export function RequestDetailModal({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Customer Details Box */}
-            <div className="bg-stone-800/80 border border-stone-700 rounded-xl p-5 space-y-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-brass-400 flex items-center gap-1.5">
+            <div className="bg-[#F7F8FA] border border-[#E5E7EB] rounded-xl p-5 space-y-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#946A20] flex items-center gap-1.5">
                 <User className="h-4 w-4" />
                 <span>Customer & Veteran Profile</span>
               </h4>
 
               <div className="space-y-2.5 text-sm">
                 <div>
-                  <span className="text-stone-400 text-xs block">Applicant Name</span>
-                  <span className="font-semibold text-white text-base">{request.full_name}</span>
-                  <span className="text-xs text-stone-400 ml-2">
-                    (Relationship: <strong className="text-stone-300 uppercase">{request.relationship}</strong>)
+                  <span className="text-[#64748B] text-xs block">Applicant Name</span>
+                  <span className="font-semibold text-[#202938] text-base">{request.full_name}</span>
+                  <span className="text-xs text-[#64748B] ml-2">
+                    (Relationship: <strong className="text-[#64748B] uppercase">{request.relationship}</strong>)
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stone-700/60">
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#E5E7EB]">
                   <div>
-                    <span className="text-stone-400 text-xs block">Mobile Number</span>
-                    <span className="font-mono text-stone-200">+91 {cleanMobile}</span>
+                    <span className="text-[#64748B] text-xs block">Mobile Number</span>
+                    <span className="font-mono text-[#202938]">+91 {cleanMobile}</span>
                   </div>
                   <div>
-                    <span className="text-stone-400 text-xs block">Preferred Contact</span>
-                    <span className="text-stone-200 capitalize font-medium">{request.preferred_contact}</span>
+                    <span className="text-[#64748B] text-xs block">Preferred Contact</span>
+                    <span className="text-[#202938] capitalize font-medium">{request.preferred_contact}</span>
                   </div>
                 </div>
 
@@ -271,40 +271,40 @@ export function RequestDetailModal({
                       href={`mailto:${request.email}?subject=${encodeURIComponent(
                         `Ex-Army Helpline: Update on ${request.request_id} - ${serviceTitle}`
                       )}`}
-                      className="py-1.5 px-3 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-200 text-xs flex items-center justify-center transition-colors"
+                      className="py-1.5 px-3 rounded-lg bg-[#E5E7EB] hover:bg-[#E5E7EB] text-[#202938] text-xs flex items-center justify-center transition-colors"
                     >
                       <Mail className="h-3.5 w-3.5" />
                     </a>
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stone-700/60 text-xs">
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#E5E7EB] text-xs">
                   <div>
-                    <span className="text-stone-400 block">Email Address</span>
-                    <span className="text-stone-300 truncate block">{request.email || "Not provided"}</span>
+                    <span className="text-[#64748B] block">Email Address</span>
+                    <span className="text-[#64748B] truncate block">{request.email || "Not provided"}</span>
                   </div>
                   <div>
-                    <span className="text-stone-400 block">District / Location</span>
-                    <span className="text-stone-300 flex items-center gap-1">
-                      <MapPin className="h-3 w-3 text-stone-400" />
+                    <span className="text-[#64748B] block">District / Location</span>
+                    <span className="text-[#64748B] flex items-center gap-1">
+                      <MapPin className="h-3 w-3 text-[#64748B]" />
                       {request.location || "Tamil Nadu"}
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-stone-700/60 text-xs">
-                  <span className="text-stone-400 block">Preferred Language</span>
-                  <span className="text-stone-300">{request.preferred_language || "Tamil / English"}</span>
+                <div className="pt-2 border-t border-[#E5E7EB] text-xs">
+                  <span className="text-[#64748B] block">Preferred Language</span>
+                  <span className="text-[#64748B]">{request.preferred_language || "Tamil / English"}</span>
                 </div>
 
-                <div className="pt-2 border-t border-stone-700/60">
-                  <span className="text-stone-400 text-xs block mb-1">Customer Message / Help Needed</span>
-                  <div className="p-3 rounded-lg bg-stone-900 border border-stone-700/60 text-stone-200 text-xs leading-relaxed whitespace-pre-wrap">
+                <div className="pt-2 border-t border-[#E5E7EB]">
+                  <span className="text-[#64748B] text-xs block mb-1">Customer Message / Help Needed</span>
+                  <div className="p-3 rounded-lg bg-white border border-[#E5E7EB] text-[#202938] text-xs leading-relaxed whitespace-pre-wrap">
                     {request.message}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-stone-400 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-[#64748B] pt-1">
                   <span>Submitted: {new Date(request.created_at).toLocaleString("en-IN")}</span>
                   <span>Consent: {request.consent_version}</span>
                 </div>
@@ -312,12 +312,12 @@ export function RequestDetailModal({
             </div>
 
             {/* Document Checklist for Officer */}
-            <div className="bg-stone-800/80 border border-stone-700 rounded-xl p-5 space-y-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-brass-400 flex items-center gap-1.5">
+            <div className="bg-[#F7F8FA] border border-[#E5E7EB] rounded-xl p-5 space-y-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#946A20] flex items-center gap-1.5">
                 <FileText className="h-4 w-4" />
                 <span>Service Document Verification Checklist</span>
               </h4>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-[#64748B]">
                 Official documents required before processing this case on SPARSH / ECHS:
               </p>
 
@@ -331,14 +331,14 @@ export function RequestDetailModal({
                       onClick={() => toggleCheck(idx)}
                       className={`w-full text-left p-2.5 rounded-lg border flex items-start gap-3 transition-colors ${
                         isChecked
-                          ? "bg-emerald-950/40 border-emerald-700/60 text-emerald-200"
-                          : "bg-stone-900/60 border-stone-700/60 text-stone-300 hover:border-stone-600"
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                          : "bg-white border-[#E5E7EB] text-[#64748B] hover:border-[#E5E7EB]"
                       }`}
                     >
                       {isChecked ? (
-                        <CheckSquare className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckSquare className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
                       ) : (
-                        <Square className="h-4 w-4 text-stone-500 shrink-0 mt-0.5" />
+                        <Square className="h-4 w-4 text-[#64748B] shrink-0 mt-0.5" />
                       )}
                       <span className={`text-xs ${isChecked ? "line-through opacity-80" : ""}`}>
                         {item}
@@ -348,8 +348,8 @@ export function RequestDetailModal({
                 })}
               </div>
 
-              <div className="p-3 rounded-lg bg-stone-900/90 border border-amber-600/30 text-xs text-amber-200/90 flex items-start gap-2">
-                <Lock className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-lg bg-white border border-amber-200 text-xs text-amber-800/90 flex items-start gap-2">
+                <Lock className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
                 <span>
                   <strong>Data Privacy Notice:</strong> Documents uploaded by veterans are stored securely with
                   restricted officer access. Never share private PPO or Aadhaar copies externally.
@@ -359,22 +359,22 @@ export function RequestDetailModal({
           </div>
 
           {/* Workflow & Status Management Form */}
-          <form onSubmit={handleSave} className="bg-stone-800/90 border border-stone-700 rounded-xl p-5 space-y-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-brass-400 flex items-center gap-1.5">
+          <form onSubmit={handleSave} className="bg-[#F7F8FA] border border-[#E5E7EB] rounded-xl p-5 space-y-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#946A20] flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4" />
               <span>Update Case Status & Official Notes</span>
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="req-modal-status" className="block text-xs font-semibold text-stone-300 mb-1">
+                <label htmlFor="req-modal-status" className="block text-xs font-semibold text-[#64748B] mb-1">
                   Workflow Status Stage
                 </label>
                 <select
                   id="req-modal-status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ServiceRequestRecord["status"])}
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2.5 px-3 text-sm text-stone-100 focus:border-brass-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white py-2.5 px-3 text-sm text-[#202938] focus:border-brass-500 focus:outline-none"
                 >
                   <option value="received">1. Request Received</option>
                   <option value="in_review">2. Under Review</option>
@@ -384,13 +384,13 @@ export function RequestDetailModal({
                   <option value="completed">6. Guidance Provided</option>
                   <option value="closed">7. Request Closed</option>
                 </select>
-                <p className="text-[11px] text-stone-400 mt-1">
+                <p className="text-[11px] text-[#64748B] mt-1">
                   Changing status notifies the veteran via configured channels.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="req-modal-priority" className="block text-xs font-semibold text-stone-300 mb-1">
+                <label htmlFor="req-modal-priority" className="block text-xs font-semibold text-[#64748B] mb-1">
                   Case Priority
                 </label>
                 <select
@@ -399,20 +399,20 @@ export function RequestDetailModal({
                   onChange={(e) =>
                     setPriority(e.target.value as NonNullable<ServiceRequestRecord["priority"]>)
                   }
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2.5 px-3 text-sm text-stone-100 focus:border-brass-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white py-2.5 px-3 text-sm text-[#202938] focus:border-brass-500 focus:outline-none"
                 >
                   <option value="low">Low Priority</option>
                   <option value="normal">Normal Priority</option>
                   <option value="high">High Priority (Senior / Veer Nari)</option>
                   <option value="urgent">Urgent (Pension Stopped / Medical)</option>
                 </select>
-                <p className="text-[11px] text-stone-400 mt-1">
+                <p className="text-[11px] text-[#64748B] mt-1">
                   Prioritize urgent pension stoppage or Veer Nari claims.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="req-modal-assignee" className="block text-xs font-semibold text-stone-300 mb-1">
+                <label htmlFor="req-modal-assignee" className="block text-xs font-semibold text-[#64748B] mb-1">
                   Assigned Volunteer / Coordinator
                 </label>
                 <input
@@ -422,7 +422,7 @@ export function RequestDetailModal({
                   value={assignedTo}
                   onChange={(e) => setAssignedTo(e.target.value)}
                   placeholder="e.g. Welfare Support Officer"
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2.5 px-3 text-sm text-stone-100 focus:border-brass-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white py-2.5 px-3 text-sm text-[#202938] focus:border-brass-500 focus:outline-none"
                 />
                 <datalist id="volunteer-presets">
                   <option value="Welfare Support Officer" />
@@ -430,16 +430,16 @@ export function RequestDetailModal({
                   <option value="ECHS Polyclinic Coordinator" />
                   <option value="ESM Helpline Administrator" />
                 </datalist>
-                <p className="text-[11px] text-stone-400 mt-1">
+                <p className="text-[11px] text-[#64748B] mt-1">
                   Designate the volunteer or officer handling this case.
                 </p>
               </div>
             </div>
 
             {/* Follow-up Reminder Controls */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-stone-700/60">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#E5E7EB]">
               <div>
-                <label htmlFor="req-modal-followup-date" className="block text-xs font-semibold text-stone-300 mb-1">
+                <label htmlFor="req-modal-followup-date" className="block text-xs font-semibold text-[#64748B] mb-1">
                   Follow-Up Reminder Date (Optional)
                 </label>
                 <input
@@ -447,12 +447,12 @@ export function RequestDetailModal({
                   type="date"
                   value={followUpDate}
                   onChange={(e) => setFollowUpDate(e.target.value)}
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2 px-3 text-xs text-stone-100 focus:border-brass-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="req-modal-followup-note" className="block text-xs font-semibold text-stone-300 mb-1">
+                <label htmlFor="req-modal-followup-note" className="block text-xs font-semibold text-[#64748B] mb-1">
                   Follow-Up Action Reminder Note
                 </label>
                 <input
@@ -461,16 +461,16 @@ export function RequestDetailModal({
                   value={followUpNote}
                   onChange={(e) => setFollowUpNote(e.target.value)}
                   placeholder="e.g. Confirm Jeevan Pramaan SMS update on SPARSH"
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 py-2 px-3 text-xs text-stone-100 focus:border-brass-500 focus:outline-none placeholder-stone-500"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white py-2 px-3 text-xs text-[#202938] focus:border-brass-500 focus:outline-none placeholder-[#64748B]"
                 />
               </div>
             </div>
 
             {/* Public Note vs Internal Notes */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-stone-700/60">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#E5E7EB]">
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1 flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 text-blue-400" />
+                <label className="block text-xs font-semibold text-[#64748B] mb-1 flex items-center gap-1.5">
+                  <Globe className="h-3.5 w-3.5 text-blue-700" />
                   <span>Public Status Note (Visible to Customer on /track)</span>
                 </label>
                 <textarea
@@ -478,16 +478,16 @@ export function RequestDetailModal({
                   value={publicNote}
                   onChange={(e) => setPublicNote(e.target.value)}
                   placeholder="e.g. Documents under review. Our coordinator will call you regarding Form 14 submission."
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 p-2.5 text-xs text-stone-100 focus:border-brass-500 focus:outline-none placeholder-stone-500"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white p-2.5 text-xs text-[#202938] focus:border-brass-500 focus:outline-none placeholder-[#64748B]"
                 />
-                <p className="text-[11px] text-blue-300 mt-1">
+                <p className="text-[11px] text-blue-700 mt-1">
                   ℹ️ This note is displayed when the pensioner looks up their Request ID on the tracking page.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1 flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-[#64748B] mb-1 flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-amber-700" />
                   <span>Internal Staff Notes (STRICTLY PRIVATE)</span>
                 </label>
                 <textarea
@@ -495,9 +495,9 @@ export function RequestDetailModal({
                   value={internalNotes}
                   onChange={(e) => setInternalNotes(e.target.value)}
                   placeholder="e.g. Called veteran on 23-Oct. Awaiting cancelled cheque copy for SPARSH Form 14."
-                  className="w-full rounded-lg border border-stone-600 bg-stone-900 p-2.5 text-xs text-stone-100 focus:border-brass-500 focus:outline-none placeholder-stone-500"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-white p-2.5 text-xs text-[#202938] focus:border-brass-500 focus:outline-none placeholder-[#64748B]"
                 />
-                <p className="text-[11px] text-amber-300 mt-1">
+                <p className="text-[11px] text-amber-700 mt-1">
                   🔒 Confidential: Internal case notes are never revealed to customers.
                 </p>
               </div>
@@ -507,7 +507,7 @@ export function RequestDetailModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="py-2.5 px-6 rounded-lg bg-brass-600 hover:bg-brass-500 text-stone-950 font-semibold text-xs transition-colors shadow-md disabled:opacity-50"
+                className="py-2.5 px-6 rounded-lg bg-brass-600 hover:bg-brass-500 text-[#202938] font-semibold text-xs transition-colors shadow-md disabled:opacity-50"
               >
                 {saving ? "Saving Changes..." : "Save Case Updates"}
               </button>
@@ -515,38 +515,38 @@ export function RequestDetailModal({
           </form>
 
           {/* Status History & Audit Log */}
-          <div className="bg-stone-800/80 border border-stone-700 rounded-xl p-5 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-brass-400 flex items-center gap-1.5">
+          <div className="bg-[#F7F8FA] border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#946A20] flex items-center gap-1.5">
               <History className="h-4 w-4" />
               <span>Case Transition History & Audit Log</span>
             </h4>
 
             {history.length === 0 ? (
-              <p className="text-xs text-stone-500 italic">No previous status transitions recorded.</p>
+              <p className="text-xs text-[#64748B] italic">No previous status transitions recorded.</p>
             ) : (
               <div className="space-y-3">
                 {history.map((h, i) => (
                   <div
                     key={h.id || i}
-                    className="p-3 rounded-lg bg-stone-900 border border-stone-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-lg bg-white border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-stone-200">
+                        <span className="font-semibold text-[#202938]">
                           {statusLabels[h.new_status] || h.new_status}
                         </span>
                         {h.previous_status && (
-                          <span className="text-[11px] text-stone-400">
+                          <span className="text-[11px] text-[#64748B]">
                             (was {statusLabels[h.previous_status] || h.previous_status})
                           </span>
                         )}
                       </div>
-                      {h.note && <p className="text-stone-300 mt-0.5 text-[11px]">{h.note}</p>}
+                      {h.note && <p className="text-[#64748B] mt-0.5 text-[11px]">{h.note}</p>}
                     </div>
 
-                    <div className="text-right shrink-0 text-[11px] text-stone-400">
-                      <div>Updated by: <strong className="text-stone-300">{h.changed_by}</strong></div>
-                      <div className="flex items-center justify-end gap-1 text-stone-500 mt-0.5">
+                    <div className="text-right shrink-0 text-[11px] text-[#64748B]">
+                      <div>Updated by: <strong className="text-[#64748B]">{h.changed_by}</strong></div>
+                      <div className="flex items-center justify-end gap-1 text-[#64748B] mt-0.5">
                         <Clock className="h-3 w-3" />
                         <span>{new Date(h.created_at).toLocaleString("en-IN")}</span>
                       </div>
@@ -559,11 +559,11 @@ export function RequestDetailModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-stone-800 bg-stone-900 flex justify-end">
+        <div className="px-6 py-3 border-t border-[#E5E7EB] bg-white flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="py-2 px-5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium transition-colors"
+            className="py-2 px-5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B] text-xs font-medium transition-colors"
           >
             Close Drawer
           </button>

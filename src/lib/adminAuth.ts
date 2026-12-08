@@ -22,11 +22,15 @@ const SESSION_DURATION_SECONDS = 24 * 60 * 60; // 24 hours
 
 // Secret key for signing admin session tokens
 function getSigningSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.IP_HASH_SALT ||
-    "esm-helpline-secure-admin-session-salt-2026-key"
-  );
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error("ADMIN_SESSION_SECRET must be configured with at least 32 characters.");
+  }
+  return secret;
+}
+
+export function hasAdminSessionSecret(): boolean {
+  return Boolean(process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 32);
 }
 
 /**
@@ -156,19 +160,3 @@ export async function requireAdminRole(
   return { ok: true, session };
 }
 
-// Built-in configured credentials for staff access
-export const defaultAdminUsers = [
-  {
-    username: process.env.ADMIN_USERNAME || "admin",
-    name: "ESM Helpline Administrator",
-    role: "super_admin" as AdminRole,
-    // Default password: Admin@ESM2026! or custom from env
-    ...hashPassword(process.env.ADMIN_PASSWORD || "Admin@ESM2026!", "esm-admin-salt-2026-fixed"),
-  },
-  {
-    username: "officer",
-    name: "Welfare Support Officer",
-    role: "officer" as AdminRole,
-    ...hashPassword("Officer@ESM2026!", "esm-officer-salt-2026-fixed"),
-  },
-];

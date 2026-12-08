@@ -2,6 +2,28 @@
   {
     "category": "admin_action",
     "action": "ADMIN_LOGIN_SUCCESS",
+    "actor": "Kaviya Mathialagan",
+    "actorRole": "super_admin",
+    "targetType": "auth",
+    "targetId": "Mathialagan",
+    "summary": "Admin user \"Mathialagan\" (super_admin) signed in.",
+    "id": "aud-1796637116827-kttn",
+    "createdAt": "2026-12-07T09:51:56.827Z"
+  },
+  {
+    "category": "admin_action",
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "actor": "Kaviya Mathialagan",
+    "actorRole": "super_admin",
+    "targetType": "auth",
+    "targetId": "Mathialagan",
+    "summary": "Admin user \"Mathialagan\" (super_admin) signed in.",
+    "id": "aud-1796304089714-t5s6",
+    "createdAt": "2026-12-03T13:21:29.714Z"
+  },
+  {
+    "category": "admin_action",
+    "action": "ADMIN_LOGIN_SUCCESS",
     "actor": "ESM Helpline Administrator",
     "actorRole": "super_admin",
     "targetType": "auth",

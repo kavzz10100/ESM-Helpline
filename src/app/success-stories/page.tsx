@@ -18,6 +18,9 @@ export const metadata: Metadata = {
       "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Helpline.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ex-Servicemen Welfare Success Stories" }],
   },
+  ...(testimonials.length === 0
+    ? { robots: { index: false, follow: true } }
+    : {}),
 };
 
 export default function Stories() {

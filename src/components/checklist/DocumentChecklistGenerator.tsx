@@ -271,7 +271,7 @@ export function DocumentChecklistGenerator({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-              Verified Official Reference &bull; Updated {activeChecklist.lastUpdatedDate}
+              Official source links &bull; Checklist updated {activeChecklist.lastUpdatedDate}
             </span>
 
             <a

@@ -32,7 +32,11 @@ export async function PATCH(
     });
 
     if (!result.success) {
-      return NextResponse.json({ error: result.error || "Update failed." }, { status: 400 });
+      const notFound = result.error?.toLowerCase().includes("not found");
+      return NextResponse.json(
+        { error: result.error || "Update failed." },
+        { status: notFound ? 404 : 503 }
+      );
     }
 
     recordAuditLog({

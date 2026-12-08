@@ -5,8 +5,8 @@ import {
   ArrowRight,
   Award,
   BadgeCheck,
+  Briefcase,
   Building2,
-  CheckCircle2,
   ClipboardList,
   ExternalLink,
   FileSearch,
@@ -22,72 +22,71 @@ import {
 } from "lucide-react";
 import HeroCarousel from "@/components/HeroCarousel";
 import ServiceCard from "@/components/ServiceCard";
-import ArticleCard from "@/components/ArticleCard";
+import ArticleCard, { fmtDate } from "@/components/ArticleCard";
 import { CtaBand, independentNotice, JsonLd, SectionHeading } from "@/components/ui";
 import { services } from "@/lib/services";
 import { articles } from "@/lib/articles";
+import { getAllWelfareUpdates } from "@/lib/updatesStore";
+import { getAllVeteranJobs } from "@/lib/jobsStore";
+import { isJobExpired } from "@/lib/jobsData";
 import { faqs as allFaqs } from "@/lib/faqs";
 import { faqLd, webPageLd } from "@/lib/jsonld";
-import { verifiedStats, testimonials, gallery, founder } from "@/lib/content";
+import { verifiedStats, testimonials, gallery } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Ex-Servicemen Welfare & Pension Assistance in India | ESM Helpline" },
   description:
-    "Free, independent guidance for Indian ex-servicemen, veterans, widows, and families on SPARSH pensions, digital life certificates, family pension, death reports, NOK corrections, and ECHS cards.",
+    "Independent information and assistance for Indian ex-servicemen, veterans, widows, and families on SPARSH pensions, Jeevan Pramaan, family pension, NOK corrections, ECHS cards, and welfare schemes.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
     title: "Ex-Servicemen Welfare & Pension Assistance in India | ESM Helpline",
     description:
-      "Free, independent guidance for Indian ex-servicemen, veterans, widows, and families on SPARSH pensions, digital life certificates, family pension, death reports, NOK corrections, and ECHS cards.",
+      "Independent information and assistance for Indian ex-servicemen, veterans, widows, and families on SPARSH pensions, Jeevan Pramaan, family pension, NOK corrections, ECHS cards, and welfare schemes.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Welfare Guidance" }],
   },
 };
 
-// 2. Quick Access Navigation Cards
+export const dynamic = "force-dynamic";
+
+// 2. Quick Access Navigation Cards (Text-only layout)
 const quickAccessItems = [
   {
     href: "/welfare",
-    Icon: Award,
     title: "Welfare Schemes",
     desc: "State grants, scholarship aids, daughter's marriage grants & RSB benefits across all 36 states.",
     badge: "State & RSB",
   },
   {
     href: "/services/life-certificate",
-    Icon: Shield,
     title: "Pension Assistance",
     desc: "SPARSH migration status, monthly pension slips, PCDA Prayagraj circulars & grievance tracking.",
     badge: "SPARSH / PCDA",
   },
   {
     href: "/services/echs-card",
-    Icon: HeartHandshake,
     title: "ECHS Services",
     desc: "64KB Smart Card applications, empanelled hospital network, polyclinic directory & claims.",
     badge: "Healthcare",
   },
   {
     href: "/services/life-certificate",
-    Icon: BadgeCheck,
     title: "Life Certificate",
     desc: "Annual Jeevan Pramaan identification, Aadhaar Face RD app steps & DLC submission guides.",
     badge: "DLC / Annual",
   },
   {
     href: "/services/initiate-family-pension",
-    Icon: Users,
     title: "Family Pension",
     desc: "Step-by-step documentation for Veer Naris, dependent parents, and ordinary/special pension claims.",
     badge: "Veer Nari Support",
   },
   {
     href: "/contact",
-    Icon: Phone,
     title: "Important Contacts",
-    desc: "Direct helpline phone, WhatsApp support network, and official Record Office contacts.",
+    desc: "Contact methods when available and links to official Record Office sources.",
     badge: "Helpline Desk",
   },
 ];
@@ -98,7 +97,7 @@ const how = [
     Icon: ListChecks,
     step: "01",
     title: "Select Service",
-    desc: "Choose from our verified guides on SPARSH pensions, Digital Life Certificates, ECHS smart cards, or family pensions to review the required documents.",
+    desc: "Choose a guide on SPARSH pensions, Digital Life Certificates, ECHS smart cards, or family pensions and review its source and verification notes.",
   },
   {
     Icon: ClipboardList,
@@ -110,13 +109,13 @@ const how = [
     Icon: HeartHandshake,
     step: "03",
     title: "Get Guidance",
-    desc: "An experienced defence veteran volunteer reviews your case and contacts you via phone or WhatsApp with clear, one-on-one official portal guidance.",
+    desc: "Submit a request describing the guidance you need. Response times are not guaranteed; official authorities make all application decisions.",
   },
   {
     Icon: FileSearch,
     step: "04",
     title: "Track Request",
-    desc: "Use your unique Request ID to follow progress updates, review liaison officer notes, and check next steps anytime on our tracking portal.",
+    desc: "Use your ESM Helpline Request ID to check request status and next steps on our tracking portal.",
   },
 ];
 
@@ -170,7 +169,7 @@ const commitments = [
   },
   {
     Icon: Sparkles,
-    title: "100% Free Welfare Guidance",
+    title: "Independent Welfare Guidance",
     desc: "We never charge fees, commissions, or service charges. Our mission is pure welfare assistance and community empowerment for armed forces families.",
   },
   {
@@ -188,53 +187,81 @@ const commitments = [
 export default function Home() {
   const faqs = allFaqs.slice(0, 4);
   const socials = Object.entries(site.social).filter(([, v]) => v) as [string, string][];
+  const updates = getAllWelfareUpdates().slice(0, 3);
+  const jobs = getAllVeteranJobs()
+    .filter((job) => !isJobExpired(job) && job.category !== "Ex-servicemen reservation information")
+    .slice(0, 3);
 
   return (
     <>
       {/* 1. HERO SECTION */}
       <HeroCarousel />
 
-      {/* 2. QUICK ACCESS SECTION */}
-      <section aria-label="Quick Access Services" className="container-x relative z-20 -mt-10 sm:-mt-12 lg:-mt-14">
-        <div className="rounded-3xl border border-brand-200 bg-white p-4 sm:p-6 lg:p-8 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-brand-100 pb-4 mb-5">
+      {/* 2. ABOUT ESM HELPLINE */}
+      <section className="container-x section pb-8 sm:pb-10 lg:pb-12" aria-labelledby="home-about-heading">
+        <div className="grid gap-8 rounded-3xl border border-brand-100 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-10">
+          <div>
+            <span className="chip">About ESM Helpline</span>
+            <h2 id="home-about-heading" className="mt-3 section-title">
+              Independent guidance for veterans and their families
+            </h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-muted">
+              ESM Helpline helps ex-servicemen, Veer Naris, and families understand pension, records, ECHS, and welfare procedures. We share guides, checklists, and one-to-one assistance; applications and decisions remain with the relevant official authorities.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/about" className="btn btn-outline btn-sm">About our work</Link>
+              <Link href="/contact" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand-800 underline hover:text-brand-900">
+                Contact ESM Helpline <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <aside className="rounded-2xl border border-brand-100 bg-brand-50/70 p-5 sm:p-6">
+            <div className="flex items-center gap-2 font-semibold text-brand-900">
+              <Shield className="h-5 w-5 shrink-0" aria-hidden="true" />
+              Independent support, official decisions
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              ESM Helpline is not a government office and does not submit, process, approve, or expedite government applications.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      {/* 3. QUICK ACCESS SECTION */}
+      <section aria-label="Quick Access Services" className="container-x">
+        <div className="rounded-3xl border border-[#1F351E]/15 bg-[#FAF8F5] p-5 sm:p-7 lg:p-9 shadow-xl">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-brass-700">Quick Access Hub</span>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414]">Quick Access Hub</span>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F351E] mt-1">
                 Key Veteran Welfare Portals &amp; Assistance
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-muted max-w-md">
+            <p className="text-xs sm:text-sm text-[#46513E] max-w-md">
               Fast navigation designed for easy access by defence veterans, senior citizens, and family pensioners.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {quickAccessItems.map(({ href, Icon, title, desc, badge }) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {quickAccessItems.map(({ href, title, desc, badge }) => (
               <Link
                 key={title}
                 href={href}
-                className="group flex flex-col justify-between rounded-2xl border border-brand-100 bg-[#FAF9F5] p-5 no-underline transition-all duration-200 hover:-translate-y-1 hover:border-brass-500 hover:bg-white hover:shadow-lift"
+                className="group flex flex-col justify-between rounded-2xl border border-[#1F351E]/15 bg-white p-6 no-underline transition-all duration-200 hover:-translate-y-1 hover:border-[#C59B27] hover:bg-white hover:shadow-lift"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-800 text-brass-400 shadow-sm transition-transform duration-200 group-hover:scale-105">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-bold text-brand-900 border border-brand-200/60">
-                      {badge}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-lg font-bold text-ink group-hover:text-brass-700 transition-colors">
+                  <span className="inline-flex items-center rounded-full bg-[#C59B27]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1F351E] border border-[#C59B27]/40">
+                    {badge}
+                  </span>
+                  <h3 className="mt-4 font-serif text-xl font-bold tracking-tight text-[#1F351E] group-hover:text-[#9A7414] transition-colors">
                     {title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#46513E]">
                     {desc}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-brand-800 group-hover:text-brass-700 pt-2 border-t border-brand-100/60">
-                  <span>Access Service</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <div className="mt-5 text-xs font-bold uppercase tracking-wider text-[#1F351E] group-hover:text-[#9A7414] transition-colors">
+                  Access Service
                 </div>
               </Link>
             ))}
@@ -242,11 +269,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. SERVICES SECTION */}
+      {/* 4. SERVICES SECTION */}
       <section className="container-x section" id="services" aria-labelledby="services-h">
         <SectionHeading
           id="services-h"
-          title="Featured Welfare Services for Ex-Servicemen &amp; Families"
+          title="Our Services"
           lead="Explore comprehensive guides for Life Certificates, SPARSH family pensions, death intimation, NOK corrections, and ECHS smart cards, complete with document checklists and official portal links."
           action={
             <div className="flex flex-wrap gap-2">
@@ -280,7 +307,7 @@ export default function Home() {
         <div className="mt-10">{independentNotice}</div>
       </section>
 
-      {/* 4. HOW IT WORKS */}
+      {/* 5. HOW IT WORKS */}
       <section className="border-y border-brand-100 bg-white" aria-labelledby="how-h">
         <div className="container-x section">
           <SectionHeading
@@ -323,7 +350,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. WELFARE INFORMATION & OFFICIAL RESOURCES */}
+      {/* 6. WELFARE INFORMATION & OFFICIAL RESOURCES */}
       <section className="container-x section" aria-labelledby="welfare-info-h">
         <SectionHeading
           id="welfare-info-h"
@@ -407,7 +434,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. TRUST SECTION: PURPOSE, CORE COMMITMENTS & FOUNDER */}
+      {/* 7. ELIGIBILITY, CHECKLIST, AND ECHS TOOLS */}
+      <section className="container-x section" aria-labelledby="tools-heading">
+        <SectionHeading
+          id="tools-heading"
+          title="Tools for Your Next Step"
+          lead="Use these tools to understand eligibility, prepare paperwork, and find ECHS facilities. They provide guidance and directory information, not government decisions."
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              href: "/eligibility-checker",
+              Icon: BadgeCheck,
+              title: "Eligibility Checker",
+              description: "Review common eligibility criteria for welfare and pension-related assistance.",
+              action: "Check eligibility",
+            },
+            {
+              href: "/document-checklist",
+              Icon: FileText,
+              title: "Document Checklist",
+              description: "Prepare a service-specific checklist before contacting the relevant authority.",
+              action: "Build a checklist",
+            },
+            {
+              href: "/echs-locator",
+              Icon: MapPin,
+              title: "ECHS Locator",
+              description: "Find ECHS polyclinics and facilities using the existing directory.",
+              action: "Open the locator",
+            },
+          ].map(({ href, Icon, title, description, action }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex h-full flex-col rounded-2xl border border-brand-100 bg-white p-6 shadow-card no-underline transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-800">
+                <Icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-xl font-semibold text-ink group-hover:text-brand-800">{title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+              <span className="mt-5 inline-flex items-center gap-1.5 border-t border-brand-100 pt-4 text-sm font-semibold text-brand-800">
+                {action} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. TRUST SECTION: PURPOSE, CORE COMMITMENTS & FOUNDER */}
       <section className="border-y border-brand-100 bg-white" aria-labelledby="trust-h">
         <div className="container-x section">
           <SectionHeading
@@ -449,65 +525,38 @@ export default function Home() {
             </div>
           )}
 
-          {/* Founder Profile */}
+          {/* Independent initiative information */}
           <div className="mt-12 rounded-3xl border border-brand-100 bg-paper p-6 sm:p-8 lg:p-10 shadow-card">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
-                <span className="chip">Veteran Leadership</span>
+                <span className="chip">Independent assistance initiative</span>
                 <h3 className="mt-2 font-serif text-2xl font-bold text-ink">
-                  Committed to the Welfare of Indian Armed Forces Veterans
+                  Information to help navigate welfare procedures
                 </h3>
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
-                  {founder
-                    ? founder.bio
-                    : `ESM Helpline was founded in ${site.founded} as an independent welfare initiative to assist Indian Armed Forces veterans, Veer Naris, and their families with pension documentation, SPARSH migration, life certificates, and healthcare entitlements.`}
+                  ESM Helpline is an independent assistance initiative for Indian Armed Forces veterans, Veer Naris, and their families. We publish guides, checklists, and links to help people find relevant procedures and official sources.
                 </p>
                 <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-muted">
-                  Whether you are an elderly pensioner who requires step-by-step assistance with biometric Jeevan Pramaan identification, a Veer Nari claiming family pension, or an ex-serviceman applying for a 64KB ECHS smart card, our volunteer desk is here to guide you with patience, dignity, and respect.
+                  ESM Helpline is not a government department. Submit requests only if you are comfortable sharing the contact information requested; official authorities determine eligibility, process applications, and make final decisions.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <Link href="/about" className="btn btn-glossy text-sm">
-                    Read Our Full Story
+                    About ESM Helpline
                   </Link>
                   <Link href="/contact" className="btn btn-outline text-sm">
-                    Contact Volunteer Desk
+                    Contact
                   </Link>
                 </div>
               </div>
 
               <div className="lg:col-span-4 rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
-                <div className="flex items-center gap-4 border-b border-brand-100 pb-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-800 text-white font-serif text-xl font-bold">
-                    KM
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-ink">
-                      {founder?.name ?? "K Mathialagan"}
-                    </h4>
-                    <p className="text-xs font-semibold text-brass-700">
-                      {founder?.role ?? "Army Veteran & Welfare Specialist"}
-                    </p>
-                    <p className="text-xs text-muted">Polur, Tiruvannamalai, Tamil Nadu</p>
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-2 text-xs sm:text-sm text-ink font-medium">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
-                    <span>Army Veteran with deep service record background</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
-                    <span>Specialist in SPARSH &amp; PCDA Pension procedures</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
-                    <span>Direct assistance for Veer Naris and elderly pensioners</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
-                    <span>Free community guidance — zero commercial motive</span>
-                  </li>
-                </ul>
+                <h4 className="font-serif text-lg font-bold text-ink">Important distinction</h4>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  ESM Helpline is not affiliated with or endorsed by the Government of India, the Ministry of Defence, SPARSH, PCDA, or ECHS.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  Check current requirements and decisions with the relevant official authority.
+                </p>
               </div>
             </div>
           </div>
@@ -534,11 +583,85 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. BLOG & GUIDES PREVIEW */}
+      {/* 9. LATEST WELFARE UPDATES */}
+      <section className="container-x section" aria-labelledby="updates-h">
+        <SectionHeading
+          id="updates-h"
+          title="Latest Welfare Updates"
+          lead="Recent published notices from official authorities, alongside ESM Helpline summaries to help readers locate the relevant source."
+          action={<Link href="/updates" className="btn btn-outline btn-sm">All welfare updates</Link>}
+        />
+        {updates.length > 0 ? (
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {updates.map((update) => (
+              <li key={update.id} className="flex h-full flex-col rounded-2xl border border-brand-100 bg-white p-6 shadow-card">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="chip">{update.category}</span>
+                  <time dateTime={update.publishedDate} className="text-sm text-muted">{fmtDate(update.publishedDate)}</time>
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-ink">
+                  <Link href={`/updates/${update.slug}`} className="no-underline hover:text-brand-800">{update.title}</Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{update.shortDescription}</p>
+                <p className="mt-3 text-xs font-medium text-brand-800">Source: {update.issuingAuthority}</p>
+                <Link href={`/updates/${update.slug}`} className="mt-5 inline-flex items-center gap-1.5 border-t border-brand-100 pt-4 text-sm font-semibold text-brand-800 hover:underline">
+                  Read ESM Helpline summary <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty-state mt-8">No welfare updates are currently published. Visit the updates page for the latest directory information.</p>
+        )}
+      </section>
+
+      {/* 10. VETERAN JOB OPPORTUNITIES */}
+      <section className="border-y border-brand-100 bg-white" aria-labelledby="jobs-h">
+        <div className="container-x section">
+          <SectionHeading
+            id="jobs-h"
+            title="Veteran Job Opportunities"
+            lead="Explore published employment and resettlement listings. Confirm vacancy status, eligibility, and deadlines with each official source before applying."
+            action={<Link href="/veteran-jobs" className="btn btn-outline btn-sm">All opportunities</Link>}
+          />
+          {jobs.length > 0 ? (
+            <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {jobs.map((job) => (
+                <li key={job.id} className="flex h-full flex-col rounded-2xl border border-brand-100 bg-paper p-6 shadow-sm">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-900">
+                    <Briefcase className="h-4 w-4" aria-hidden="true" />
+                    {job.category}
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold text-ink">
+                    <Link href={`/veteran-jobs/${job.slug}`} className="no-underline hover:text-brand-800">{job.jobTitle}</Link>
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-muted">{job.organization}</p>
+                  <p className="mt-1 text-sm text-muted">{job.location}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {job.deadlineNote ?? "Check the official source for current vacancies and application deadlines."}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-brand-100 pt-4">
+                    <Link href={`/veteran-jobs/${job.slug}`} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-800 hover:underline">
+                      Listing details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <a href={job.officialApplicationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-800 hover:underline">
+                      Official source <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="empty-state mt-8">No current job listings are available here. Check the veteran jobs page and official employment sources for current notices.</p>
+          )}
+        </div>
+      </section>
+
+      {/* 11. LATEST BLOG ARTICLES */}
       <section className="container-x section" aria-labelledby="blog-h">
         <SectionHeading
           id="blog-h"
-          title="Veteran Welfare Guides &amp; Articles"
+          title="Latest Blog Articles"
           lead="Practical, step-by-step guides on ECHS smart cards, Next-of-Kin corrections, family pension claims, and SPARSH life certificates."
           action={
             <Link href="/blog" className="btn btn-outline btn-sm">
@@ -657,7 +780,7 @@ export default function Home() {
       {/* 11. FINAL CTA BAND */}
       <CtaBand
         title="Need guidance with a defence pension or health card formality?"
-        text="Submit a short assistance request and an experienced veteran volunteer will contact you via your preferred communication method."
+        text="Submit an assistance request to describe the guidance you need. Response times are not guaranteed."
       >
         <Link href="/request" className="btn btn-brass">
           Request Assistance
@@ -670,7 +793,7 @@ export default function Home() {
         data={webPageLd({
           name: "Ex-Servicemen Welfare & Pension Assistance in India",
           description:
-            "Free, independent guidance for Indian ex-servicemen, veterans, widows, and families on SPARSH pensions, digital life certificates, family pension, death reports, NOK corrections, and ECHS cards.",
+            "Independent information and assistance for Indian ex-servicemen, veterans, widows, and families on SPARSH pensions, Jeevan Pramaan, family pension, NOK corrections, ECHS cards, and welfare schemes.",
           path: "/",
         })}
       />

@@ -43,7 +43,7 @@ const TN_EXWEL_PORTAL: SourceRecord = {
 
 const ECHS_DIRECTORY: SourceRecord = {
   title: "ECHS Regional Centres and attached Station HQs / Polyclinics directory",
-  url: "https://www.echs.gov.in/regional.html",
+  url: "https://www.echs.gov.in/regional_centres.php",
   publisher: "Central Organisation, Ex-Servicemen Contributory Health Scheme, Ministry of Defence",
   checkedOn: "2026-11-11",
   note: "Directory content can change. Confirm phone/email before relying on it."

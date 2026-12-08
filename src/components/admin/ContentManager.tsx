@@ -26,6 +26,7 @@ import type { ManagedArticleItem, ManagedFaqItem } from "@/lib/contentStore";
 
 interface ContentManagerProps {
   onNavigateTab?: (tabId: string) => void;
+  initialSubtab?: "blogs" | "faqs";
 }
 
 const BLOG_CATEGORIES: Exclude<BlogCategory, "All">[] = [
@@ -38,8 +39,8 @@ const BLOG_CATEGORIES: Exclude<BlogCategory, "All">[] = [
   "Defence Welfare Updates",
 ];
 
-export function ContentManager({ onNavigateTab }: ContentManagerProps) {
-  const [activeSubtab, setActiveSubtab] = useState<"blogs" | "faqs">("blogs");
+export function ContentManager({ onNavigateTab, initialSubtab = "blogs" }: ContentManagerProps) {
+  const [activeSubtab, setActiveSubtab] = useState<"blogs" | "faqs">(initialSubtab);
   const [articlesList, setArticlesList] = useState<ManagedArticleItem[]>([]);
   const [faqsList, setFaqsList] = useState<ManagedFaqItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -207,6 +208,8 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
   };
 
   const deleteFaq = async (id: string) => {
+    const faq = faqsList.find((item) => item.id === id);
+    if (!faq || !window.confirm(`Delete this FAQ?\n\n${faq.q}`)) return;
     const res = await fetch(`/api/admin/content?type=faq&id=${encodeURIComponent(id)}`, {
       method: "DELETE",
     });
@@ -224,62 +227,62 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
           <button
             type="button"
             onClick={() => onNavigateTab("welfare")}
-            className="p-3.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-brass-500/60 text-left transition-colors flex items-center gap-3"
+            className="p-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-brass-500/60 text-left transition-colors flex items-center gap-3"
           >
-            <MapPin className="h-5 w-5 text-brass-400 shrink-0" aria-hidden="true" />
+            <MapPin className="h-5 w-5 text-[#946A20] shrink-0" aria-hidden="true" />
             <div>
-              <div className="text-xs font-bold text-white">Welfare Schemes &amp; RSB/ZSB Contacts</div>
-              <div className="text-[11px] text-stone-400">Edit 36 state/UT schemes &amp; district offices</div>
+              <div className="text-xs font-bold text-[#202938]">Welfare Schemes &amp; RSB/ZSB Contacts</div>
+              <div className="text-[11px] text-[#64748B]">Edit 36 state/UT schemes &amp; district offices</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigateTab("updates")}
-            className="p-3.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-brass-500/60 text-left transition-colors flex items-center gap-3"
+            className="p-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-brass-500/60 text-left transition-colors flex items-center gap-3"
           >
-            <BellRing className="h-5 w-5 text-brass-400 shrink-0" aria-hidden="true" />
+            <BellRing className="h-5 w-5 text-[#946A20] shrink-0" aria-hidden="true" />
             <div>
-              <div className="text-xs font-bold text-white">Official Circulars (/updates)</div>
-              <div className="text-[11px] text-stone-400">Publish &amp; verify SPARSH, ECHS &amp; KSB notices</div>
+              <div className="text-xs font-bold text-[#202938]">Official Circulars (/updates)</div>
+              <div className="text-[11px] text-[#64748B]">Publish &amp; verify SPARSH, ECHS &amp; KSB notices</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigateTab("jobs")}
-            className="p-3.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-brass-500/60 text-left transition-colors flex items-center gap-3"
+            className="p-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-brass-500/60 text-left transition-colors flex items-center gap-3"
           >
-            <Briefcase className="h-5 w-5 text-brass-400 shrink-0" aria-hidden="true" />
+            <Briefcase className="h-5 w-5 text-[#946A20] shrink-0" aria-hidden="true" />
             <div>
-              <div className="text-xs font-bold text-white">Veteran Job Listings (/veteran-jobs)</div>
-              <div className="text-[11px] text-stone-400">Manage jobs, DGR schemes &amp; expiration flags</div>
+              <div className="text-xs font-bold text-[#202938]">Veteran Job Listings (/veteran-jobs)</div>
+              <div className="text-[11px] text-[#64748B]">Manage jobs, DGR schemes &amp; expiration flags</div>
             </div>
           </button>
         </div>
       )}
 
       {/* Subtab Selector */}
-      <div className="p-4 rounded-xl bg-stone-900 border border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-serif font-bold text-white flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-brass-400" aria-hidden="true" />
+          <h2 className="text-base font-sans font-bold text-[#202938] flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-[#946A20]" aria-hidden="true" />
             <span>Blog Posts &amp; FAQs Content Management</span>
           </h2>
-          <p className="text-xs text-stone-300">
+          <p className="text-xs text-[#64748B]">
             Create, edit, publish, and archive verified veteran knowledge-base posts and FAQs.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-stone-800 p-1 rounded-lg border border-stone-700">
+          <div className="flex items-center gap-1 bg-[#F7F8FA] p-1 rounded-lg border border-[#E5E7EB]">
             <button
               type="button"
               onClick={() => setActiveSubtab("blogs")}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                 activeSubtab === "blogs"
-                  ? "bg-brass-500 text-stone-950 shadow"
-                  : "text-stone-300 hover:text-white"
+                  ? "bg-brass-500 text-[#202938] shadow"
+                  : "text-[#64748B] hover:text-[#202938]"
               }`}
             >
               Blog Posts ({articlesList.length})
@@ -289,8 +292,8 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               onClick={() => setActiveSubtab("faqs")}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                 activeSubtab === "faqs"
-                  ? "bg-brass-500 text-stone-950 shadow"
-                  : "text-stone-300 hover:text-white"
+                  ? "bg-brass-500 text-[#202938] shadow"
+                  : "text-[#64748B] hover:text-[#202938]"
               }`}
             >
               FAQs ({faqsList.length})
@@ -300,7 +303,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
           <button
             type="button"
             onClick={activeSubtab === "blogs" ? openNewArticle : openNewFaq}
-            className="px-3.5 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-stone-950 text-xs font-bold inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-[#202938] text-xs font-bold inline-flex items-center gap-1.5"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>{activeSubtab === "blogs" ? "Add Blog Post" : "Add FAQ"}</span>
@@ -314,15 +317,15 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
           aria-live="polite"
           className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${
             statusMsg.type === "success"
-              ? "bg-emerald-950/60 border-emerald-700/60 text-emerald-200"
-              : "bg-red-950/60 border-red-700/60 text-red-200"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-red-50 border-red-200 text-red-800"
           }`}
         >
           <span className="flex items-center gap-2">
             {statusMsg.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-red-400" aria-hidden="true" />
+              <AlertCircle className="h-4 w-4 text-red-600" aria-hidden="true" />
             )}
             {statusMsg.text}
           </span>
@@ -330,7 +333,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
             type="button"
             onClick={() => setStatusMsg(null)}
             aria-label="Dismiss notification"
-            className="text-stone-400 hover:text-white"
+            className="text-[#64748B] hover:text-[#202938]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -338,16 +341,16 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
       )}
 
       {activeSubtab === "blogs" ? (
-        <div className="bg-stone-900 border border-stone-800 rounded-xl overflow-hidden shadow-sm">
-          <div className="p-4 border-b border-stone-800 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <FileText className="h-4 w-4 text-brass-400" aria-hidden="true" />
+        <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm">
+          <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-[#202938] flex items-center gap-2">
+              <FileText className="h-4 w-4 text-[#946A20]" aria-hidden="true" />
               <span>Veteran Assistance &amp; Pension Blog Posts</span>
             </h3>
             <Link
               href="/blog"
               target="_blank"
-              className="text-xs text-brass-400 hover:text-brass-300 flex items-center gap-1 font-medium"
+              className="text-xs text-[#946A20] hover:text-[#946A20] flex items-center gap-1 font-medium"
             >
               <span>View Public Blog</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -356,7 +359,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-950 text-stone-400 uppercase tracking-wider border-b border-stone-800 text-[11px]">
+              <thead className="bg-[#F7F8FA] text-[#64748B] uppercase tracking-wider border-b border-[#E5E7EB] text-[11px]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Title &amp; Slug</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Category</th>
@@ -365,34 +368,34 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                   <th scope="col" className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/80 text-stone-200">
+              <tbody className="divide-y divide-[#E5E7EB]/80 text-[#202938]">
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-stone-400">
+                    <td colSpan={5} className="px-4 py-8 text-center text-[#64748B]">
                       Loading articles...
                     </td>
                   </tr>
                 ) : (
                   articlesList.map((post) => (
-                    <tr key={post.slug} className="hover:bg-stone-800/60 transition-colors">
+                    <tr key={post.slug} className="hover:bg-[#F7F8FA] transition-colors">
                       <td className="px-4 py-3 max-w-sm">
-                        <div className="font-semibold text-white line-clamp-1">{post.title}</div>
-                        <div className="text-[11px] text-stone-400 font-mono">/blog/{post.slug}</div>
+                        <div className="font-semibold text-[#202938] line-clamp-1">{post.title}</div>
+                        <div className="text-[11px] text-[#64748B] font-mono">/blog/{post.slug}</div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-stone-800 text-stone-300 border border-stone-700">
+                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-[#F7F8FA] text-[#64748B] border border-[#E5E7EB]">
                           {post.category}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-stone-400 text-[11px]">
+                      <td className="px-4 py-3 whitespace-nowrap text-[#64748B] text-[11px]">
                         {post.updated || post.published}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                             post.status === "archived"
-                              ? "bg-stone-800 text-stone-400 border border-stone-700"
-                              : "bg-emerald-900/60 text-emerald-300 border border-emerald-700/60"
+                              ? "bg-[#F7F8FA] text-[#64748B] border border-[#E5E7EB]"
+                              : "bg-emerald-100 text-emerald-700 border border-emerald-200"
                           }`}
                         >
                           {post.status || "published"}
@@ -404,7 +407,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                             href={`/blog/${post.slug}`}
                             target="_blank"
                             aria-label={`Preview ${post.title}`}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#202938] border border-[#E5E7EB]"
                           >
                             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
@@ -412,7 +415,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                             type="button"
                             onClick={() => openEditArticle(post)}
                             aria-label={`Edit ${post.title}`}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-brass-300 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#946A20] border border-[#E5E7EB]"
                           >
                             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -424,10 +427,10 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                                 ? `Restore ${post.title}`
                                 : `Archive ${post.title}`
                             }
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B] border border-[#E5E7EB]"
                           >
                             {post.status === "archived" ? (
-                              <RotateCcw className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                              <RotateCcw className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
                             ) : (
                               <Archive className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
@@ -442,16 +445,16 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
           </div>
         </div>
       ) : (
-        <div className="bg-stone-900 border border-stone-800 rounded-xl overflow-hidden shadow-sm">
-          <div className="p-4 border-b border-stone-800 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <HelpCircle className="h-4 w-4 text-brass-400" aria-hidden="true" />
+        <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm">
+          <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-[#202938] flex items-center gap-2">
+              <HelpCircle className="h-4 w-4 text-[#946A20]" aria-hidden="true" />
               <span>Frequently Asked Questions (FAQs)</span>
             </h3>
             <Link
               href="/faqs"
               target="_blank"
-              className="text-xs text-brass-400 hover:text-brass-300 flex items-center gap-1 font-medium"
+              className="text-xs text-[#946A20] hover:text-[#946A20] flex items-center gap-1 font-medium"
             >
               <span>View Public FAQs</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -460,33 +463,33 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-950 text-stone-400 uppercase tracking-wider border-b border-stone-800 text-[11px]">
+              <thead className="bg-[#F7F8FA] text-[#64748B] uppercase tracking-wider border-b border-[#E5E7EB] text-[11px]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Question &amp; Answer</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Status</th>
                   <th scope="col" className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/80 text-stone-200">
+              <tbody className="divide-y divide-[#E5E7EB]/80 text-[#202938]">
                 {loading ? (
                   <tr>
-                    <td colSpan={3} className="px-4 py-8 text-center text-stone-400">
+                    <td colSpan={3} className="px-4 py-8 text-center text-[#64748B]">
                       Loading FAQs...
                     </td>
                   </tr>
                 ) : (
                   faqsList.map((faq) => (
-                    <tr key={faq.id} className="hover:bg-stone-800/60 transition-colors">
+                    <tr key={faq.id} className="hover:bg-[#F7F8FA] transition-colors">
                       <td className="px-4 py-3 max-w-xl">
-                        <div className="font-semibold text-white">{faq.q}</div>
-                        <div className="text-[11px] text-stone-400 line-clamp-2 mt-0.5">{faq.a}</div>
+                        <div className="font-semibold text-[#202938]">{faq.q}</div>
+                        <div className="text-[11px] text-[#64748B] line-clamp-2 mt-0.5">{faq.a}</div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                             faq.status === "archived"
-                              ? "bg-stone-800 text-stone-400 border border-stone-700"
-                              : "bg-emerald-900/60 text-emerald-300 border border-emerald-700/60"
+                              ? "bg-[#F7F8FA] text-[#64748B] border border-[#E5E7EB]"
+                              : "bg-emerald-100 text-emerald-700 border border-emerald-200"
                           }`}
                         >
                           {faq.status}
@@ -498,7 +501,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                             type="button"
                             onClick={() => openEditFaq(faq)}
                             aria-label={`Edit FAQ ${faq.q}`}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-brass-300 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#946A20] border border-[#E5E7EB]"
                           >
                             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -506,7 +509,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                             type="button"
                             onClick={() => deleteFaq(faq.id)}
                             aria-label={`Delete FAQ ${faq.q}`}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-red-900/60 text-red-300 border border-stone-700"
+                            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-red-100 text-red-700 border border-[#E5E7EB]"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -527,17 +530,17 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="article-modal-title"
         onClose={() => setArticleModalOpen(false)}
-        className="w-[95vw] max-w-2xl rounded-2xl bg-stone-900 text-stone-100 border border-stone-700 p-0 shadow-2xl m-auto"
+        className="w-[95vw] max-w-2xl rounded-2xl bg-white text-[#202938] border border-[#E5E7EB] p-0 shadow-2xl m-auto"
       >
-        <div className="flex items-center justify-between border-b border-stone-800 px-6 py-4">
-          <h1 id="article-modal-title" className="text-lg font-serif font-bold text-white">
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
+          <h1 id="article-modal-title" className="text-lg font-sans font-bold text-[#202938]">
             {articleForm.slug ? "Edit Blog Post" : "Add Blog Post"}
           </h1>
           <button
             type="button"
             onClick={() => setArticleModalOpen(false)}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300"
+            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -545,7 +548,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
 
         <form onSubmit={saveArticle} className="p-6 space-y-4 text-xs">
           <div>
-            <label htmlFor="blog-title-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="blog-title-in" className="block font-semibold text-[#64748B] mb-1">
               Article Title *
             </label>
             <input
@@ -555,13 +558,13 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               autoFocus
               value={articleForm.title}
               onChange={(e) => setArticleForm({ ...articleForm, title: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="blog-cat-in" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="blog-cat-in" className="block font-semibold text-[#64748B] mb-1">
                 Category *
               </label>
               <select
@@ -573,7 +576,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                     category: e.target.value as Exclude<BlogCategory, "All">,
                   })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               >
                 {BLOG_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -583,7 +586,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               </select>
             </div>
             <div>
-              <label htmlFor="blog-status-in" className="block font-semibold text-stone-300 mb-1">
+              <label htmlFor="blog-status-in" className="block font-semibold text-[#64748B] mb-1">
                 Status
               </label>
               <select
@@ -595,7 +598,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
                     status: e.target.value as "published" | "archived",
                   })
                 }
-                className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
               >
                 <option value="published">Published</option>
                 <option value="archived">Archived</option>
@@ -604,7 +607,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
           </div>
 
           <div>
-            <label htmlFor="blog-desc-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="blog-desc-in" className="block font-semibold text-[#64748B] mb-1">
               SEO Meta Description *
             </label>
             <textarea
@@ -613,12 +616,12 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               required
               value={articleForm.description}
               onChange={(e) => setArticleForm({ ...articleForm, description: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             />
           </div>
 
           <div>
-            <label htmlFor="blog-alt-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="blog-alt-in" className="block font-semibold text-[#64748B] mb-1">
               Cover Image Alt Text
             </label>
             <input
@@ -626,12 +629,12 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               type="text"
               value={articleForm.altText}
               onChange={(e) => setArticleForm({ ...articleForm, altText: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             />
           </div>
 
           <div>
-            <label htmlFor="blog-intro-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="blog-intro-in" className="block font-semibold text-[#64748B] mb-1">
               Article Introduction Paragraphs
             </label>
             <textarea
@@ -639,22 +642,22 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               rows={4}
               value={articleForm.introductionText}
               onChange={(e) => setArticleForm({ ...articleForm, introductionText: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             />
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-stone-800 pt-4">
+          <div className="flex justify-end gap-2 border-t border-[#E5E7EB] pt-4">
             <button
               type="button"
               onClick={() => setArticleModalOpen(false)}
-              className="px-4 py-2 rounded-lg bg-stone-800 text-stone-200"
+              className="px-4 py-2 rounded-lg bg-[#F7F8FA] text-[#202938]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-brass-500 text-stone-950 font-bold inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-brass-500 text-[#202938] font-bold inline-flex items-center gap-1.5"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? "Saving..." : "Save Blog Post"}</span>
@@ -669,17 +672,17 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="faq-modal-title"
         onClose={() => setFaqModalOpen(false)}
-        className="w-[95vw] max-w-xl rounded-2xl bg-stone-900 text-stone-100 border border-stone-700 p-0 shadow-2xl m-auto"
+        className="w-[95vw] max-w-xl rounded-2xl bg-white text-[#202938] border border-[#E5E7EB] p-0 shadow-2xl m-auto"
       >
-        <div className="flex items-center justify-between border-b border-stone-800 px-6 py-4">
-          <h1 id="faq-modal-title" className="text-lg font-serif font-bold text-white">
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
+          <h1 id="faq-modal-title" className="text-lg font-sans font-bold text-[#202938]">
             {faqForm.id ? "Edit FAQ Entry" : "Add FAQ Entry"}
           </h1>
           <button
             type="button"
             onClick={() => setFaqModalOpen(false)}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300"
+            className="p-1.5 rounded-lg bg-[#F7F8FA] hover:bg-[#E5E7EB] text-[#64748B]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -687,7 +690,7 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
 
         <form onSubmit={saveFaq} className="p-6 space-y-4 text-xs">
           <div>
-            <label htmlFor="faq-q-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="faq-q-in" className="block font-semibold text-[#64748B] mb-1">
               Question *
             </label>
             <input
@@ -697,12 +700,12 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               autoFocus
               value={faqForm.q}
               onChange={(e) => setFaqForm({ ...faqForm, q: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             />
           </div>
 
           <div>
-            <label htmlFor="faq-a-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="faq-a-in" className="block font-semibold text-[#64748B] mb-1">
               Answer *
             </label>
             <textarea
@@ -711,12 +714,12 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               required
               value={faqForm.a}
               onChange={(e) => setFaqForm({ ...faqForm, a: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             />
           </div>
 
           <div>
-            <label htmlFor="faq-status-in" className="block font-semibold text-stone-300 mb-1">
+            <label htmlFor="faq-status-in" className="block font-semibold text-[#64748B] mb-1">
               Status
             </label>
             <select
@@ -725,25 +728,25 @@ export function ContentManager({ onNavigateTab }: ContentManagerProps) {
               onChange={(e) =>
                 setFaqForm({ ...faqForm, status: e.target.value as "published" | "archived" })
               }
-              className="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-stone-100"
+              className="w-full px-3 py-2 rounded-lg bg-[#F7F8FA] border border-[#E5E7EB] text-[#202938]"
             >
               <option value="published">Published</option>
               <option value="archived">Archived</option>
             </select>
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-stone-800 pt-4">
+          <div className="flex justify-end gap-2 border-t border-[#E5E7EB] pt-4">
             <button
               type="button"
               onClick={() => setFaqModalOpen(false)}
-              className="px-4 py-2 rounded-lg bg-stone-800 text-stone-200"
+              className="px-4 py-2 rounded-lg bg-[#F7F8FA] text-[#202938]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-brass-500 text-stone-950 font-bold inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-brass-500 text-[#202938] font-bold inline-flex items-center gap-1.5"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? "Saving..." : "Save FAQ"}</span>
