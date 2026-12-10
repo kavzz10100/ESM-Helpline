@@ -128,7 +128,7 @@ function LoginContent() {
       className="grid min-h-[calc(100dvh-5.25rem)] w-full bg-white lg:grid-cols-2"
     >
       {/* Left Half: Full-Height Image with Top-Centered Editorial Title (matching ref 3rd image) */}
-      <div className="relative flex min-h-[300px] flex-col justify-start overflow-hidden bg-[#1F351E] sm:min-h-[380px] lg:min-h-full">
+      <div className="relative flex min-h-[300px] flex-col justify-start overflow-hidden bg-[#183D2B] sm:min-h-[380px] lg:min-h-full">
         <Image
           src="/banners/login-veteran.jpg"
           alt="Indian Armed Forces veteran and family reviewing welfare guidance documents with a volunteer"
@@ -140,13 +140,13 @@ function LoginContent() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#1F351E]/90 via-[#1F351E]/30 via-45% to-[#1F351E]/35"
+          className="absolute inset-0 bg-gradient-to-b from-[#10291D]/90 via-[#183D2B]/35 via-45% to-[#10291D]/45"
         />
-        <div className="relative z-10 mx-auto max-w-lg px-6 pt-10 text-center sm:px-10 sm:pt-14 lg:pt-16 text-[#FAF8F5]">
-          <p className="font-serif text-3xl font-bold tracking-tight text-[#FAF8F5] drop-shadow-sm sm:text-4xl">
+        <div className="relative z-10 mx-auto max-w-lg px-6 pt-10 text-center sm:px-10 sm:pt-14 lg:pt-16 text-[#F7F8F2]">
+          <p className="font-heading text-3xl font-bold tracking-tight text-[#FFFFFF] drop-shadow-sm sm:text-4xl">
             ESM Helpline
           </p>
-          <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#FAF8F5]/95 drop-shadow-sm">
+          <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#F7F8F2]/95 drop-shadow-sm">
             Supporting every Indian Armed Forces veteran and family with clear pension, ECHS, and welfare guidance.
           </p>
         </div>
@@ -157,7 +157,7 @@ function LoginContent() {
         <div className="mx-auto w-full max-w-sm">
           {/* Centered Welcome Header */}
           <div className="text-center">
-            <h1 className="font-serif text-4xl font-bold tracking-tight text-[#1F351E] sm:text-5xl">
+            <h1 className="font-heading text-4xl font-bold tracking-tight text-[#183D2B] sm:text-5xl">
               Welcome
             </h1>
             <p className="mt-2 text-sm text-[#596350]">
@@ -192,12 +192,12 @@ function LoginContent() {
             <div className="relative">
               <label
                 htmlFor="login-identifier"
-                className="absolute -top-2.5 left-3.5 z-10 bg-white px-1.5 text-xs font-semibold text-[#1F351E]"
+                className="absolute -top-2.5 left-3.5 z-10 bg-white px-1.5 text-xs font-semibold text-[#183D2B]"
               >
                 Mobile or Email id
               </label>
               <div className="relative">
-                <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1F351E]/75">
+                <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#183D2B]/75">
                   {identifier.includes("@") ? (
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   ) : (
@@ -212,7 +212,7 @@ function LoginContent() {
                   placeholder="9840123456 or name@gmail.com"
                   required
                   autoComplete="username"
-                  className="w-full rounded-lg border border-[#1F351E]/35 bg-white py-3 pl-10 pr-4 text-sm text-[#1F351E] placeholder:text-[#596350]/60 focus:border-[#C59B27] focus:outline-none focus:ring-1 focus:ring-[#C59B27]"
+                  className="w-full rounded-lg border border-[#E5E9E1] bg-white py-3 pl-10 pr-4 text-sm text-[#202A24] placeholder:text-[#68736A]/65 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
                 />
               </div>
             </div>
@@ -222,12 +222,12 @@ function LoginContent() {
                 <div className="relative">
                   <label
                     htmlFor="login-password"
-                    className="absolute -top-2.5 left-3.5 z-10 bg-white px-1.5 text-xs font-semibold text-[#1F351E]"
+                    className="absolute -top-2.5 left-3.5 z-10 bg-white px-1.5 text-xs font-semibold text-[#183D2B]"
                   >
                     Password
                   </label>
                   <div className="relative">
-                    <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1F351E]/75">
+                    <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#183D2B]/75">
                       <Lock className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <input
@@ -238,12 +238,12 @@ function LoginContent() {
                       placeholder="Enter your password"
                       required
                       autoComplete="current-password"
-                      className="w-full rounded-lg border border-[#1F351E]/35 bg-white py-3 pl-10 pr-10 text-sm text-[#1F351E] placeholder:text-[#596350]/60 focus:border-[#C59B27] focus:outline-none focus:ring-1 focus:ring-[#C59B27]"
+                      className="w-full rounded-lg border border-[#E5E9E1] bg-white py-3 pl-10 pr-10 text-sm text-[#202A24] placeholder:text-[#68736A]/65 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#596350] hover:text-[#1F351E]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#68736A] hover:text-[#183D2B]"
                       aria-label="Toggle password visibility"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
@@ -253,7 +253,7 @@ function LoginContent() {
                 <div className="mt-2 text-right">
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-medium text-[#596350] no-underline hover:text-[#9A7414] hover:underline"
+                    className="text-xs font-medium text-[#68736A] no-underline hover:text-[#183D2B] hover:underline"
                   >
                     Forgot your password?
                   </Link>
@@ -264,12 +264,12 @@ function LoginContent() {
                 <div className="relative">
                   <label
                     htmlFor="login-otp"
-                    className="absolute -top-2.5 left-3.5 z-10 bg-white px-1.5 text-xs font-semibold text-[#1F351E]"
+                    className="absolute -top-2.5 left-3.5 z-10 bg-white px-1.5 text-xs font-semibold text-[#183D2B]"
                   >
                     6-Digit OTP Code
                   </label>
                   <div className="relative">
-                    <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1F351E]/75">
+                    <div className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#183D2B]/75">
                       <KeyRound className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <input
@@ -281,7 +281,7 @@ function LoginContent() {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                       placeholder={otpSent ? "Enter 6-digit code" : "Click Send OTP below"}
-                      className="w-full rounded-lg border border-[#1F351E]/35 bg-white py-3 pl-10 pr-4 font-mono text-sm tracking-widest text-[#1F351E] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#596350]/60 focus:border-[#C59B27] focus:outline-none focus:ring-1 focus:ring-[#C59B27]"
+                      className="w-full rounded-lg border border-[#E5E9E1] bg-white py-3 pl-10 pr-4 font-mono text-sm tracking-widest text-[#202A24] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#68736A]/65 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
                     />
                   </div>
                 </div>
@@ -290,7 +290,7 @@ function LoginContent() {
                     type="button"
                     onClick={handleSendOtp}
                     disabled={loading}
-                    className="text-xs font-semibold text-[#9A7414] hover:text-[#1F351E] underline disabled:opacity-50"
+                    className="text-xs font-semibold text-[#183D2B] hover:text-[#10291D] underline disabled:opacity-50"
                   >
                     {otpSent ? "Resend OTP Code" : "Send OTP Code"}
                   </button>
@@ -312,9 +312,9 @@ function LoginContent() {
 
           {/* OR Divider */}
           <div className="my-6 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[#1F351E]/15" />
+            <div className="h-px flex-1 bg-[#E5E9E1]" />
             <span className="text-xs font-semibold uppercase tracking-wider text-[#596350]">OR</span>
-            <div className="h-px flex-1 bg-[#1F351E]/15" />
+            <div className="h-px flex-1 bg-[#E5E9E1]" />
           </div>
 
           {/* 3-Option Quick Actions Row (Google / OTP Toggle / Admin Portal) */}
@@ -324,7 +324,7 @@ function LoginContent() {
               onClick={handleGoogleSignIn}
               disabled={loading}
               title="Continue with Google"
-              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-[#1F351E]/15 bg-[#FAF8F5] px-3 text-xs font-bold text-[#1F351E] transition-all duration-200 hover:border-[#C59B27] hover:bg-[#C59B27]/15 disabled:opacity-60"
+              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-[#E5E9E1] bg-[#F7F8F2] px-3 text-xs font-bold text-[#183D2B] transition-all duration-200 hover:border-[#D5B66A] hover:bg-[#D5B66A]/15 disabled:opacity-60"
             >
               <span aria-hidden="true" className="text-base font-bold text-[#4285F4]">G</span>
               <span>Google</span>
@@ -336,16 +336,16 @@ function LoginContent() {
                 setMode(mode === "password" ? "otp" : "password");
                 setError(null);
               }}
-              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-[#1F351E]/15 bg-[#FAF8F5] px-3 text-xs font-bold text-[#1F351E] transition-all duration-200 hover:border-[#C59B27] hover:bg-[#C59B27]/15"
+              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-[#E5E9E1] bg-[#F7F8F2] px-3 text-xs font-bold text-[#183D2B] transition-all duration-200 hover:border-[#D5B66A] hover:bg-[#D5B66A]/15"
             >
               {mode === "password" ? (
                 <>
-                  <KeyRound className="h-3.5 w-3.5 text-[#C59B27]" aria-hidden="true" />
+                  <KeyRound className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
                   <span>OTP</span>
                 </>
               ) : (
                 <>
-                  <Lock className="h-3.5 w-3.5 text-[#C59B27]" aria-hidden="true" />
+                  <Lock className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
                   <span>Password</span>
                 </>
               )}
@@ -353,17 +353,17 @@ function LoginContent() {
 
             <Link
               href="/admin/login"
-              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-[#1F351E]/15 bg-[#FAF8F5] px-3 text-xs font-bold text-[#1F351E] no-underline transition-all duration-200 hover:border-[#C59B27] hover:bg-[#C59B27]/15"
+              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-[#E5E9E1] bg-[#F7F8F2] px-3 text-xs font-bold text-[#183D2B] no-underline transition-all duration-200 hover:border-[#D5B66A] hover:bg-[#D5B66A]/15"
             >
-              <Shield className="h-3.5 w-3.5 text-[#C59B27]" aria-hidden="true" />
+              <Shield className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
               <span>Admin</span>
             </Link>
           </div>
 
           {/* Register Footer Link */}
-          <p className="mt-7 text-center text-xs text-[#46513E]">
+          <p className="mt-7 text-center text-xs text-[#68736A]">
             Don&apos;t have account?{" "}
-            <Link href="/register" className="font-bold text-[#1F351E] no-underline hover:text-[#9A7414] hover:underline">
+            <Link href="/register" className="font-bold text-[#183D2B] no-underline hover:text-[#9A7A2C] hover:underline">
               Register Now
             </Link>
           </p>

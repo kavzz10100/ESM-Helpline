@@ -56,12 +56,13 @@ export default function WelfareDirectoryPage() {
     <>
       <PageBanner
         banner="state"
+        eyebrow="28 States & 8 Union Territories"
         title="State & District Ex-Servicemen Welfare Directory"
         lead="Search welfare resources across all 28 Indian States and 8 Union Territories. Official portals, district records, and scheme details include source and verification notes; unconfirmed information is clearly identified."
         crumbs={crumbs}
       />
 
-      <main className="bg-[#FAF8F5] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x">
           <WelfareDirectory states={states} />
         </div>

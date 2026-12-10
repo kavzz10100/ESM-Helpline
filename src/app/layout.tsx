@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,9 +8,14 @@ import { JsonLd } from "@/components/ui";
 import { orgLd, websiteLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -60,13 +65,19 @@ export const metadata: Metadata = {
   },
   verification: site.googleVerification ? { google: site.googleVerification } : undefined,
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#2B3A1C" };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#183D2B" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={dmSans.variable} suppressHydrationWarning>
-      <body className="font-sans antialiased" suppressHydrationWarning>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-3">Skip to main content</a>
+    <html lang="en-IN" className={`${manrope.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased bg-paper text-ink" suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-[#183D2B]"
+        >
+          Skip to main content
+        </a>
         <Header />
         <main id="main">{children}</main>
         <Footer />

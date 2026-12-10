@@ -24,8 +24,8 @@ export default async function RequestPage({ params }: P) {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <aside className="lg:sticky lg:top-8">
             <Image
-              src="/contact.png"
-              alt="Indian Army, Navy and Air Force personnel standing together beneath the Indian flag"
+              src="/banners/login-veteran.jpg"
+              alt="Indian Armed Forces veteran and family reviewing welfare and pension documentation with a counselor"
               width={1600}
               height={900}
               priority

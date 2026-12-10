@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/veteran-jobs/${job.slug}`,
       images: [
         {
-          url: "/army.png",
+          url: "/banners/veteran-jobs.jpg",
           width: 1600,
           height: 900,
           alt: `${job.jobTitle} — ${job.organization}`,
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${job.jobTitle} | ESM Helpline`,
       description: `${job.organization} — ${job.location}`,
-      images: ["/army.png"],
+      images: ["/banners/veteran-jobs.jpg"],
     },
   };
 }

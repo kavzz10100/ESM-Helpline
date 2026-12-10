@@ -76,7 +76,7 @@ export default function ServicePageExperience({
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/90 drop-shadow-sm">{service.category} support</p>
             <h1 className="mt-2 text-white drop-shadow-md">{service.title}</h1>
             <p className="mt-3 max-w-3xl text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-sm">{service.summary}</p>
-            <p className="mt-4 inline-flex rounded-full border border-white/30 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white backdrop-blur-md bg-black/30 shadow-md">
+            <p className="mt-4 inline-flex rounded-full border border-white/25 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white bg-[#10291D]/85 shadow-md">
               Response times are not guaranteed. Official authorities make all application decisions.
             </p>
           </div>

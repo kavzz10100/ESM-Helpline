@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Welfare Guides & Articles | ESM Helpline",
     description:
       "Practical, step-by-step guides for Indian Armed Forces veterans, Veer Naris, and defence pensioners on SPARSH pensions, Jeevan Pramaan, ECHS cards, family pension, and NOK documentation.",
-    images: [{ url: "/navy.png", width: 1661, height: 947, alt: "Ex-Servicemen Welfare Guides & Articles" }],
+    images: [{ url: "/banners/document-checklist.jpg", width: 1600, height: 900, alt: "Ex-Servicemen Welfare Guides & Articles" }],
   },
 };
 
@@ -51,6 +51,7 @@ export default function Blog() {
     <>
       <PageBanner
         banner="blog"
+        eyebrow="Editorial Handbooks"
         title="Ex-Servicemen Welfare Guides & Articles"
         lead="Practical, plain-language explainers and verified step-by-step procedures to help veterans, pensioners, and military families navigate SPARSH, ECHS, and service records."
         crumbs={crumbs}

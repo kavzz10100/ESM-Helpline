@@ -642,7 +642,7 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
 
       {/* 5. Request Detail & Tracking Modal */}
       {selectedRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#10291D]/65 p-4 animate-in fade-in">
           <div className="relative w-full max-w-2xl rounded-3xl border border-[#E3DCCF] bg-white p-6 shadow-2xl sm:p-8">
             
             {/* Modal Header */}

@@ -1,16 +1,44 @@
 /**
  * Full-width page banners & feature visuals. Swap `src` for a dedicated photo any time
  * (drop the file in /public/banners and point to it here).
- * `position` is the CSS object-position crop used on wide screens.
+ * `position` is the CSS object-position crop used so subjects stay clearly framed on the right.
  */
 export const banners = {
-  services: { src: "/army.png", position: "50% 62%", alt: "Indian Army personnel in uniform" },
-  blog: { src: "/navy.png", position: "50% 58%", alt: "Indian Navy vessel at sea" },
-  about: { src: "/AirForce.png", position: "50% 30%", alt: "Indian Air Force aircraft in flight" },
-  contact: { src: "/navy.png", position: "50% 10%", alt: "Indian Navy maritime support" },
-  faqs: { src: "/navy.png", position: "50% 10%", alt: "Indian Navy maritime support" },
-  track: { src: "/AirForce.png", position: "55% 68%", alt: "Indian Air Force operations" },
-  state: { src: "/map.png", position: "50% 45%", alt: "State-wise Indian veteran welfare map" },
+  services: {
+    src: "/banners/login-veteran.jpg",
+    position: "70% 24%",
+    alt: "Senior Indian Armed Forces veteran and spouse reviewing pension and welfare guides with a coordinator",
+  },
+  blog: {
+    src: "/banners/document-checklist.jpg",
+    position: "60% 50%",
+    alt: "Veteran service discharge book, checklist folder, and reading glasses on a desk",
+  },
+  about: {
+    src: "/banners/about-veterans.jpg",
+    position: "72% 24%",
+    alt: "Senior Indian Armed Forces veterans conversing warmly with a family member at a veteran welfare centre",
+  },
+  contact: {
+    src: "/banners/contact-desk.jpg",
+    position: "70% 24%",
+    alt: "Indian veteran welfare helpdesk advisor assisting a senior veteran with pension documents",
+  },
+  faqs: {
+    src: "/FAQ.jpg",
+    position: "56% 45%",
+    alt: "Open FAQ handbook and desk keyboard for ex-servicemen welfare guidance",
+  },
+  track: {
+    src: "/banners/track-status.jpg",
+    position: "68% 50%",
+    alt: "Open defence service pension register, brass fountain pen, and olive document folder on a green desk",
+  },
+  state: {
+    src: "/state.png",
+    position: "64% 52%",
+    alt: "Olive leather ledger, antique brass compass, and map of India on a desk mat",
+  },
   veteranJobs: {
     src: "/banners/veteran-jobs.jpg",
     position: "50% 20%",

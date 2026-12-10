@@ -33,9 +33,8 @@ export function readingTime(article: Article) {
 
 export default function ArticleCard({ a }: { a: Article }) {
   return (
-    <li className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-card transition-all duration-300 focus-within:-translate-y-1 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift">
-      {/* Article thumbnail */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-100">
+    <li className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E9E1] bg-white shadow-card transition-all duration-300 focus-within:-translate-y-1 focus-within:shadow-lift hover:-translate-y-1 hover:border-[#D5B66A]/80 hover:shadow-lift">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
         {a.image ? (
           <Image
             src={a.image}
@@ -47,49 +46,48 @@ export default function ArticleCard({ a }: { a: Article }) {
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-full w-full items-end bg-gradient-to-br from-brand-900 via-brand-800 to-brass-700 p-5"
+            className="flex h-full w-full items-end bg-[#183D2B] p-5"
           >
-            <span className="font-serif text-xl font-bold text-white">
+            <span className="font-heading text-xl font-bold text-white">
               {a.category}
             </span>
           </div>
         )}
         <div className="absolute left-3 top-3">
-          <span className="inline-block rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand-900 shadow-sm backdrop-blur-sm">
+          <span className="inline-block rounded-full border border-[#D5B66A]/40 bg-[#10291D]/90 px-3 py-1 text-xs font-semibold text-white">
             {a.category}
           </span>
         </div>
       </div>
 
-      {/* Card body */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted">
-          <span className="inline-flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#68736A]">
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 text-[#183D2B]" aria-hidden="true" />
             <time dateTime={a.published}>{fmtDate(a.published)}</time>
           </span>
-          <span className="inline-flex items-center gap-1">
-            <Clock3 className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5">
+            <Clock3 className="h-3.5 w-3.5 text-[#183D2B]" aria-hidden="true" />
             {readingTime(a)} min read
           </span>
         </div>
 
-        <h3 className="mt-3.5 font-serif text-xl font-bold leading-snug text-brand-950 sm:text-2xl">
+        <h3 className="mt-3.5 font-heading text-xl font-bold leading-snug text-[#202A24]">
           <Link
             href={`/blog/${a.slug}`}
-            className="no-underline after:absolute after:inset-0 hover:text-brand-800 transition-colors"
+            className="no-underline transition-colors after:absolute after:inset-0 group-hover:text-[#183D2B]"
           >
             {a.title}
           </Link>
         </h3>
 
-        <p className="mt-3 flex-1 text-base leading-relaxed text-muted line-clamp-3">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#68736A] line-clamp-3">
           {a.description}
         </p>
 
-        <div className="mt-5 border-t border-brand-100 pt-4">
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800 group-hover:text-brass-700 group-hover:underline">
-            Read More
+        <div className="mt-5 border-t border-[#E5E9E1] pt-4">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#183D2B] group-hover:text-[#7A5D1E]">
+            Read Guide
             <ArrowRight
               className="h-4 w-4 transition-transform group-hover:translate-x-1"
               aria-hidden="true"

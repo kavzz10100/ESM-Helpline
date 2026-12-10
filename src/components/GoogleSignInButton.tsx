@@ -25,7 +25,7 @@ export default function GoogleSignInButton() {
 
   return (
     <div>
-      <button type="button" onClick={signIn} disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#D8D2C6] bg-white px-5 py-3 font-semibold text-[#162816] shadow-sm transition hover:bg-[#F7F4ED] disabled:cursor-wait disabled:opacity-60">
+      <button type="button" onClick={signIn} disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#E5E9E1] bg-white px-5 py-3 font-semibold text-[#202A24] shadow-sm transition hover:bg-[#F7F8F2] disabled:cursor-wait disabled:opacity-60">
         <span aria-hidden="true" className="font-bold text-lg text-[#4285F4]">G</span>
         {busy ? "Connecting to Google…" : "Continue with Google"}
       </button>

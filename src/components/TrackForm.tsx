@@ -467,7 +467,7 @@ export default function TrackForm() {
                     href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=Hello%20ESM%20Helpline,%20I%20am%20inquiring%20about%20my%20request%20${result.request_id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 no-underline"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-[#183D2B] px-6 py-3 text-sm sm:text-base font-semibold text-white transition-all hover:bg-[#10291D] no-underline"
                   >
                     <MessageCircle className="h-4 w-4 text-emerald-400" />
                     <span>WhatsApp Message</span>

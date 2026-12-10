@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getServiceRequestPath, services } from "@/lib/services";
-import { Breadcrumbs } from "@/components/ui";
+import PageBanner from "@/components/PageBanner";
 import ServiceImage from "@/components/ServiceImage";
 
 export const metadata: Metadata = {
@@ -13,11 +13,17 @@ export const metadata: Metadata = {
 export default function RequestIndex() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Request Assistance" }]} />
-      <div className="container-x section !pt-6">
-        <h1>Request assistance</h1>
-        <p className="mt-3">Which service do you need help with?</p>
-        <h2 className="sr-only">Choose an ex-servicemen welfare service for assistance</h2>
+      <PageBanner
+        banner="contact"
+        eyebrow="Guided Assistance"
+        title="Request Assistance"
+        lead="Select an ex-servicemen welfare service below to submit an assistance request."
+        crumbs={[{ name: "Home", href: "/" }, { name: "Request Assistance" }]}
+      />
+      <div className="container-x section">
+        <h2 className="font-heading text-2xl font-bold text-[#202A24] sm:text-3xl">
+          Choose an ex-servicemen welfare service for assistance
+        </h2>
         <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
           {services.map((s, index) => (
             <li key={s.slug}>

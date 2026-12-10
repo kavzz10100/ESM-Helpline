@@ -5,16 +5,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: { 50: "#EBF0E6", 100: "#E2E6DC", 200: "#CBD3C4", 600: "#596350", 700: "#46513E", 800: "#2B3A1C", 900: "#1C2216" },
-        brass: { 50: "#F9F4E8", 100: "#EFE1B8", 300: "#E5C77A", 500: "#C28E26", 600: "#A87618", 700: "#755613" },
-        alert: { 50: "#FDF3F1", 700: "#BA2D2D" },
-        paper: "#F8F8F4",
-        ink: "#1C2216",
-        muted: "#596350",
+        brand: {
+          50: "#EEF2EA",
+          100: "#E5E9E1",
+          200: "#CFD8C9",
+          300: "#B3C2AB",
+          600: "#4A6655",
+          700: "#294B38",
+          800: "#183D2B",
+          900: "#10291D",
+          950: "#0B1E15",
+        },
+        brass: {
+          50: "#FAF6EB",
+          100: "#F2E9CF",
+          200: "#E7D5A4",
+          300: "#DFC888",
+          400: "#D5B66A",
+          500: "#C7A34F",
+          600: "#A88332",
+          700: "#7A5D1E",
+          800: "#5C4514",
+        },
+        alert: {
+          50: "#FDF3F1",
+          700: "#BA2D2D",
+        },
+        paper: "#F7F8F2",
+        ink: "#202A24",
+        muted: "#68736A",
       },
       fontFamily: {
-        heading: ["var(--font-sans)", "Arial", "sans-serif"],
-        serif: ["var(--font-sans)", "Arial", "sans-serif"],
+        heading: ["var(--font-heading)", "var(--font-sans)", "Arial", "sans-serif"],
+        serif: ["var(--font-heading)", "var(--font-sans)", "Arial", "sans-serif"],
         sans: ["var(--font-sans)", "Arial", "sans-serif"],
       },
       borderRadius: {
@@ -29,4 +52,5 @@ const config: Config = {
   },
   plugins: [],
 };
+
 export default config;

@@ -89,7 +89,7 @@ export default function SchemeDetailModal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#10291D]/65 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -97,7 +97,7 @@ export default function SchemeDetailModal({
       {/* Modal Dialog Card */}
       <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-brand-200 bg-white shadow-2xl">
         {/* Modal Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between border-b border-brand-100 bg-white/95 px-6 py-5 backdrop-blur-md sm:px-8">
+        <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E5E9E1] bg-white px-6 py-5 sm:px-8">
           <div className="flex-1 pr-4">
             <div className="flex flex-wrap items-center gap-2">
               <span

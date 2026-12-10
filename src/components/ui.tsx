@@ -15,12 +15,23 @@ export function ServiceIcon({ name, className = "h-7 w-7" }: { name: Service["ic
 export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; href?: string }[]; tone?: "dark" | "light" }) {
   const light = tone === "light";
   return (
-    <nav aria-label="Breadcrumb" className={light ? "text-[0.9375rem] text-white/85" : "container-x pt-6 text-[0.9375rem] text-muted"}>
-      <ol className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
+    <nav aria-label="Breadcrumb" className={light ? "text-sm text-[#F7F8F2]/85" : "container-x pt-6 text-sm text-[#68736A]"}>
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((it, i) => (
-          <li key={it.name} className="flex items-center gap-1">
-            {it.href ? <Link href={it.href} className={light ? "underline hover:text-white" : "underline hover:text-ink"}>{it.name}</Link> : <span aria-current="page" className={`font-semibold ${light ? "text-white" : "text-ink"}`}>{it.name}</span>}
-            {i < items.length - 1 && <ChevronRight className="h-4 w-4" aria-hidden="true" />}
+          <li key={it.name} className="flex items-center gap-1.5">
+            {it.href ? (
+              <Link
+                href={it.href}
+                className={light ? "no-underline hover:text-[#D5B66A] hover:underline" : "no-underline hover:text-[#183D2B] hover:underline"}
+              >
+                {it.name}
+              </Link>
+            ) : (
+              <span aria-current="page" className={`font-semibold ${light ? "text-[#D5B66A]" : "text-[#202A24]"}`}>
+                {it.name}
+              </span>
+            )}
+            {i < items.length - 1 && <ChevronRight className="h-4 w-4 opacity-70" aria-hidden="true" />}
           </li>
         ))}
       </ol>
@@ -30,11 +41,11 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; h
 
 export function Notice({ children, title }: { children: React.ReactNode; title: string }) {
   return (
-    <aside className="flex gap-4 rounded-r-xl border-l-4 border-brand-600 bg-brand-50 p-5 sm:p-6" role="note">
-      <Info className="mt-0.5 h-6 w-6 shrink-0 text-brand-700" aria-hidden="true" />
+    <aside className="flex gap-4 rounded-r-xl border border-[#E5E9E1] border-l-4 border-l-[#183D2B] bg-white p-5 shadow-sm sm:p-6" role="note">
+      <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#183D2B]" aria-hidden="true" />
       <div>
-        <p className="font-sans text-base font-bold text-brand-900 sm:text-lg">{title}</p>
-        <div className="mt-1.5 text-base leading-relaxed text-ink">{children}</div>
+        <p className="font-heading text-base font-bold text-[#183D2B] sm:text-lg">{title}</p>
+        <div className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#68736A]">{children}</div>
       </div>
     </aside>
   );
@@ -48,26 +59,46 @@ export const independentNotice = (
 );
 
 /** Consistent heading block for page sections: title + optional lead on the left, optional action on the right */
-export function SectionHeading({ title, lead, action, id }: { title: string; lead?: string; action?: React.ReactNode; id?: string }) {
+export function SectionHeading({
+  title,
+  lead,
+  action,
+  id,
+  eyebrow,
+}: {
+  title: string;
+  lead?: string;
+  action?: React.ReactNode;
+  id?: string;
+  eyebrow?: string;
+}) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
-        <h2 id={id} className="section-title">{title}</h2>
-        {lead && <p className="mt-3 text-lg text-muted">{lead}</p>}
+        {eyebrow && (
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#7A5D1E]">
+            {eyebrow}
+          </p>
+        )}
+        <h2 id={id} className="section-title text-[#202A24]">{title}</h2>
+        {lead && <p className="mt-3 text-base sm:text-lg text-[#68736A]">{lead}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }
 
-/** Closing call-to-action panel. Rounded and inset so it never merges with the footer. */
+/** Closing call-to-action panel. Deep military-green with antique gold accent. */
 export function CtaBand({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
     <section className="container-x pb-12 sm:pb-16 lg:pb-20" aria-label="Get help">
-      <div className="flex flex-col gap-6 rounded-3xl bg-brand-800 p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+      <div className="flex flex-col gap-6 rounded-2xl border border-[#294B38] bg-[#183D2B] p-8 text-white shadow-card sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
         <div className="max-w-2xl">
-          <h2 className="text-white">{title}</h2>
-          <p className="mt-3 text-lg text-white/85">{text}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D5B66A]">
+            Dedicated Support Desk
+          </p>
+          <h2 className="mt-2 font-heading text-white">{title}</h2>
+          <p className="mt-3 text-base sm:text-lg text-[#F7F8F2]/85">{text}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">{children}</div>
       </div>

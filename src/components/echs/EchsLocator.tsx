@@ -714,7 +714,7 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(320px,1fr)_minmax(0,1.25fr)] items-start">
           {/* Left: Interactive Sovereign India SVG State Map */}
-          <div className="rounded-3xl border border-brand-200 bg-[#FAF8F5] p-5 shadow-sm lg:sticky lg:top-24">
+          <div className="rounded-3xl border border-brand-200 bg-[#F7F8F2] p-5 shadow-sm lg:sticky lg:top-24">
             <div className="flex items-center justify-between border-b border-brand-200/70 pb-3">
               <div className="flex items-center gap-2">
                 <MapPin
@@ -777,26 +777,24 @@ export function EchsLocator({ facilities, allStates }: EchsLocatorProps) {
                       className="cursor-pointer outline-none transition-colors duration-150 focus-visible:stroke-brand-950 focus-visible:stroke-[2.5]"
                       fill={
                         isSelected
-                          ? "#1B3B2B"
+                          ? "#183D2B"
                           : isHovered
-                          ? "#C28E26"
+                          ? "#D5B66A"
                           : count > 0
                           ? "#B7D3BE"
-                          : "#EAE4D6"
+                          : "#E5E9E1"
                       }
                       stroke={
                         isSelected
-                          ? "#C28E26"
+                          ? "#D5B66A"
                           : isHovered
-                          ? "#8C6215"
+                          ? "#183D2B"
                           : "#FFFFFF"
                       }
                       strokeWidth={isSelected ? "2.4" : "1.1"}
                       strokeLinejoin="round"
                     >
-                      <title>
-                        {st.name} ({count} facilities indexed)
-                      </title>
+                      <title>{`${st.name} (${count} facilities indexed)`}</title>
                     </path>
                   );
                 })}

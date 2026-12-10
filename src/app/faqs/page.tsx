@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/ui";
 import PageBanner from "@/components/PageBanner";
+import FaqAccordion from "@/components/FaqAccordion";
 import { getManagedFaqs } from "@/lib/contentStore";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
@@ -27,6 +28,7 @@ export default function FAQsPage() {
       <PageBanner
         banner="faqs"
         overlap
+        eyebrow="Knowledge Base"
         title="Ex-Servicemen Welfare FAQs"
         lead="Direct and practical guidance on SPARSH pensions, ECHS cards, next-of-kin documentation, and welfare claims."
         crumbs={[{ name: "Home", href: "/" }, { name: "FAQs" }]}
@@ -40,31 +42,8 @@ export default function FAQsPage() {
               Frequently Asked Questions About Ex-Servicemen Welfare
             </h2>
 
-            <div className="mt-6 space-y-3">
-              {faqs.map((faq, index) => (
-                <details
-                  key={faq.q}
-                  className="group rounded-2xl border border-brand-100 bg-paper p-5 transition-colors open:bg-white open:shadow-card sm:p-6"
-                >
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-ink sm:text-lg [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-start gap-3">
-                      <span className="shrink-0 font-sans text-sm font-bold text-brand-700">
-                        {String(index + 1).padStart(2, "0")}.
-                      </span>
-                      <span>{faq.q}</span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-lg font-bold text-ink transition-transform group-open:rotate-45 group-open:bg-brass-500"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-brand-100 pt-4 text-base leading-relaxed text-muted">
-                    {faq.a}
-                  </div>
-                </details>
-              ))}
+            <div className="mt-6">
+              <FaqAccordion items={faqs} numbered />
             </div>
           </section>
 

@@ -15,11 +15,11 @@ export default function ServiceCard({
 }) {
   return (
     <li
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${className}`}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-[#E5E9E1] bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#D5B66A]/80 hover:shadow-lift ${className}`}
     >
       <Link
         href={`/services/${s.slug}`}
-        className="block overflow-hidden relative"
+        className="relative block overflow-hidden bg-[#EEF2EA]"
         aria-label={`Read the ${s.title} service guide`}
       >
         <ServiceImage
@@ -27,34 +27,34 @@ export default function ServiceCard({
           className="aspect-[16/9] w-full transition-transform duration-500 group-hover:scale-105"
           priority={priority}
         />
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-brand-900/85 backdrop-blur-md px-3 py-1 text-xs font-semibold text-white shadow-sm">
-          <ServiceIcon name={s.icon} className="h-3.5 w-3.5 text-brass-300" />
+        <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-[#D5B66A]/40 bg-[#10291D]/90 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+          <ServiceIcon name={s.icon} className="h-3.5 w-3.5 text-[#D5B66A]" />
           <span>{s.category}</span>
         </div>
       </Link>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-heading text-xl font-bold text-[#202A24]">
           <Link
             href={`/services/${s.slug}`}
-            className="text-inherit no-underline hover:text-brand-800 transition-colors"
+            className="text-inherit no-underline transition-colors group-hover:text-[#183D2B]"
           >
             {s.title}
           </Link>
         </h3>
-        <p className="mt-2.5 flex-1 text-base leading-relaxed text-muted">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#68736A]">
           {s.summary}
         </p>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-brand-100 pt-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E9E1] pt-4">
           <Link
             href={`/services/${s.slug}`}
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand-800 hover:text-brass-600 no-underline transition-colors"
+            className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-bold text-[#183D2B] no-underline transition-colors hover:text-[#7A5D1E]"
           >
             Learn More
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
           <Link
             href={getServiceRequestPath(s.slug)}
-            className="btn btn-brass btn-sm font-semibold"
+            className="btn btn-brass btn-sm font-bold"
           >
             Request Assistance
           </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { JsonLd } from "@/components/ui";
+import PageBanner from "@/components/PageBanner";
 import { testimonials } from "@/lib/content";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 import PageFAQs from "@/components/PageFAQs";
@@ -27,9 +28,14 @@ export default function Stories() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Success Stories" }];
   return (
     <>
-      <Breadcrumbs items={crumbs} />
-      <div className="container-x narrow section !pt-6">
-        <h1>Ex-Servicemen Welfare Success Stories</h1>
+      <PageBanner
+        banner="about"
+        eyebrow="Community Voices"
+        title="Ex-Servicemen Welfare Success Stories"
+        lead="Verified experiences shared with explicit permission by veterans, Veer Naris, and families supported by ESM Helpline."
+        crumbs={crumbs}
+      />
+      <div className="container-x narrow section">
         {testimonials.length === 0 ? (
           <p className="mt-4">
             We only publish stories that families have agreed to share. Verified stories will appear here soon. In the meantime,{" "}

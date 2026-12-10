@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: "/contact",
     title: "Contact Us | Ex-Servicemen Welfare & Support Desk | ESM Helpline",
     description: "Contact ESM Helpline via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
-    images: [{ url: "/contact.png", width: 1974, height: 1210, alt: "Contact ESM Helpline Veteran Support Desk" }],
+    images: [{ url: "/banners/contact-desk.jpg", width: 1600, height: 900, alt: "Contact ESM Helpline Veteran Support Desk" }],
   },
 };
 
@@ -79,6 +79,7 @@ export default function Contact() {
       <PageBanner
         banner="contact"
         overlap
+        eyebrow="Helpdesk & Support Channels"
         title="Contact & Support Directory"
         lead="Direct touchpoints for ex-servicemen, widows, and dependents seeking pension clarity and welfare assistance."
         crumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
@@ -94,7 +95,7 @@ export default function Contact() {
                 <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#8C6215]">
                   Communication Lines
                 </span>
-                <h2 id="channels-heading" className="font-serif text-2xl font-bold text-[#162816] sm:text-3xl">
+                <h2 id="channels-heading" className="font-heading text-2xl font-bold text-[#202A24] sm:text-3xl">
                   Contact ESM Helpline
                 </h2>
                 <p className="mt-1 text-sm text-muted">
@@ -107,7 +108,7 @@ export default function Contact() {
                   {contactMethods.map((m) => (
                     <div
                       key={m.label}
-                      className="group flex min-w-0 flex-col justify-between rounded-2xl border border-[#E9E4D4] bg-[#FAF8F5] p-5 transition-all duration-200 hover:border-[#C28E26] hover:bg-white hover:shadow-md"
+                      className="group flex min-w-0 flex-col justify-between rounded-2xl border border-[#E5E9E1] bg-[#F7F8F2] p-5 transition-all duration-200 hover:border-[#D5B66A] hover:bg-white hover:shadow-md"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
@@ -132,7 +133,7 @@ export default function Contact() {
                         <dt className="mt-3 text-xs font-semibold text-muted uppercase tracking-wider">
                           {m.label}
                         </dt>
-                        <dd className="mt-1 break-words font-serif text-lg font-bold text-[#162816]">
+                        <dd className="mt-1 break-words font-heading text-lg font-bold text-[#202A24]">
                           {m.value}
                         </dd>
                         <p className="mt-1 text-xs text-muted leading-relaxed">
@@ -145,7 +146,7 @@ export default function Contact() {
                           href={m.href}
                           target={m.href.startsWith("http") ? "_blank" : undefined}
                           rel={m.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="inline-flex min-h-11 items-center text-sm font-bold text-[#8C6215] group-hover:text-[#162816] underline underline-offset-4"
+                          className="inline-flex min-h-11 items-center text-sm font-bold text-[#183D2B] group-hover:text-[#10291D] underline underline-offset-4"
                         >
                           {m.actionLabel} &rarr;
                         </a>
@@ -154,7 +155,7 @@ export default function Contact() {
                   ))}
                 </div>
               ) : (
-                <div className="mt-6 rounded-2xl border border-dashed border-[#D5CDC0] bg-[#FAF8F5] p-8 text-center">
+                <div className="mt-6 rounded-2xl border border-dashed border-[#E5E9E1] bg-[#F7F8F2] p-8 text-center">
                   <p className="text-base text-muted">
                     No confirmed phone, messaging, or email contact is currently listed. You can submit an online assistance request; response times are not guaranteed.
                   </p>
@@ -167,7 +168,7 @@ export default function Contact() {
                   <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#8C6215]">
                     Direct Written Query
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#162816] mt-0.5">
+                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#202A24] mt-0.5">
                     Send an Enquiry to Our Welfare Desk
                   </h3>
                   <p className="text-xs text-muted mt-1">
@@ -179,15 +180,15 @@ export default function Contact() {
 
               {/* Physical Office / Address block if present */}
               {c.address && (
-                <div className="mt-6 rounded-2xl border border-[#E9E4D4] bg-[#FAF8F5] p-5 sm:p-6">
+                <div className="mt-6 rounded-2xl border border-[#E5E9E1] bg-[#F7F8F2] p-5 sm:p-6">
                   <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#8C6215]">
                     Liaison Center
                   </span>
-                  <h3 className="mt-1 text-lg font-bold text-[#162816]">Visit Our Desk</h3>
+                  <h3 className="mt-1 text-lg font-bold text-[#202A24]">Visit Our Desk</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#2B3B2B]">{c.address}</p>
                   {c.hours && (
                     <p className="mt-2 text-xs font-semibold text-muted">
-                      Visiting Timings: <span className="text-[#162816]">{c.hours}</span>
+                      Visiting Timings: <span className="text-[#202A24]">{c.hours}</span>
                     </p>
                   )}
                 </div>
@@ -197,8 +198,8 @@ export default function Contact() {
 
           {/* Quick Request & Status Sidebar */}
           <aside aria-labelledby="callback-heading" className="min-w-0 space-y-6">
-            <div className="rounded-3xl bg-[#162816] p-7 text-white shadow-xl sm:p-8">
-              <span className="inline-block rounded-full bg-[#C28E26] px-3 py-1 text-sm font-bold uppercase tracking-wide text-[#162816]">
+            <div className="rounded-3xl bg-[#10291D] p-7 text-white shadow-xl sm:p-8">
+              <span className="inline-block rounded-full bg-[#D5B66A] px-3 py-1 text-sm font-bold uppercase tracking-wide text-[#10291D]">
               Assistance
               </span>
 
@@ -230,8 +231,8 @@ export default function Contact() {
 
             </div>
 
-            <div className="rounded-3xl border border-[#E5DEC7] bg-[#FAF8F5] p-6 shadow-sm">
-              <h3 className="font-serif text-lg font-bold text-[#162816]">Important Notice</h3>
+            <div className="rounded-3xl border border-[#E5E9E1] bg-[#F7F8F2] p-6 shadow-sm">
+              <h3 className="font-heading text-lg font-bold text-[#202A24]">Important Notice</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 ESM Helpline is independent and is not a government department. Official applications and decisions are handled by the relevant authorities. Confirm any applicable charges with the responsible provider.
               </p>

@@ -170,12 +170,12 @@ function IndiaGeographicMap({
                 className="cursor-pointer outline-none transition-colors duration-200 focus-visible:stroke-brand-950 focus-visible:stroke-[2.5]"
                 fill={
                   isSelected
-                    ? "#C28E26"
+                    ? "#183D2B"
                     : isHovered
-                    ? "#E7A55B"
+                    ? "#D5B66A"
                     : mapColors[index % mapColors.length]
                 }
-                stroke={isSelected ? "#162816" : isHovered ? "#8C6215" : "#FFFFFF"}
+                stroke={isSelected ? "#D5B66A" : isHovered ? "#183D2B" : "#FFFFFF"}
                 strokeWidth={isSelected ? "2.5" : isHovered ? "2.0" : "1.2"}
                 strokeLinejoin="round"
               >
@@ -188,7 +188,7 @@ function IndiaGeographicMap({
         {/* Hover / Selected Live Indicator Pill */}
         <div
           aria-live="polite"
-          className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-brand-200 bg-white/95 px-4 py-1.5 text-xs font-bold text-brand-950 shadow-md backdrop-blur-sm"
+          className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-xs font-bold text-brand-950 shadow-md"
         >
           {hovered ? (
             <span className="text-brass-800">{hovered.name}</span>
@@ -277,7 +277,7 @@ export default function StateWelfare({ initialSlug = "tamil-nadu" }: { initialSl
 
   return (
     <section
-      className="bg-[#FAF8F5] pb-20 pt-10 sm:pb-24 sm:pt-14"
+      className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14"
       aria-labelledby="state-welfare-heading"
     >
       <div className="container-x space-y-10">

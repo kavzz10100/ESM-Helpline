@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  transpilePackages: ["framer-motion", "motion-dom", "motion-utils"],
+  webpack: (config, { dev }) => {
+    if (dev) {
+      // Avoid stale Windows disk webpack cache across dev restarts causing undefined client module factories
+      config.cache = { type: "memory" };
+    }
+    return config;
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,

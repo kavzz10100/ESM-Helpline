@@ -67,7 +67,7 @@ export default async function DocumentChecklistPage({ searchParams }: Props) {
         />
       </div>
 
-      <main className="bg-[#FAF8F5] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x max-w-5xl">
           <DocumentChecklistGenerator
             checklists={checklists}

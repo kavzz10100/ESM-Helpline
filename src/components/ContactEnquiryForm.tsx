@@ -146,7 +146,7 @@ export function ContactEnquiryForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-bold text-[#162816] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-name" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
             Your Full Name *
           </label>
           <input
@@ -156,12 +156,12 @@ export function ContactEnquiryForm() {
             placeholder="e.g. Havildar K. Ramanathan"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-xl border border-[#D5CDC0] bg-white px-3.5 py-2.5 text-sm text-[#162816] placeholder-stone-400 focus:border-[#C28E26] focus:outline-none focus:ring-1 focus:ring-[#C28E26]"
+            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-mobile" className="block text-xs font-bold text-[#162816] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-mobile" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
             10-Digit Mobile Number *
           </label>
           <input
@@ -171,14 +171,14 @@ export function ContactEnquiryForm() {
             placeholder="e.g. 9840123456"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
-            className="w-full rounded-xl border border-[#D5CDC0] bg-white px-3.5 py-2.5 text-sm text-[#162816] placeholder-stone-400 focus:border-[#C28E26] focus:outline-none focus:ring-1 focus:ring-[#C28E26]"
+            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-bold text-[#162816] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-email" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
             Email Address (Optional)
           </label>
           <input
@@ -187,12 +187,12 @@ export function ContactEnquiryForm() {
             placeholder="e.g. raman@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-[#D5CDC0] bg-white px-3.5 py-2.5 text-sm text-[#162816] placeholder-stone-400 focus:border-[#C28E26] focus:outline-none focus:ring-1 focus:ring-[#C28E26]"
+            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-subject" className="block text-xs font-bold text-[#162816] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-subject" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
             Subject / Query Category *
           </label>
           <input
@@ -202,13 +202,13 @@ export function ContactEnquiryForm() {
             placeholder="e.g. SPARSH migration or OROP inquiry"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full rounded-xl border border-[#D5CDC0] bg-white px-3.5 py-2.5 text-sm text-[#162816] placeholder-stone-400 focus:border-[#C28E26] focus:outline-none focus:ring-1 focus:ring-[#C28E26]"
+            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-bold text-[#162816] uppercase tracking-wider mb-1">
+        <label htmlFor="contact-message" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
           Message & Query Details *
         </label>
         <textarea
@@ -218,7 +218,7 @@ export function ContactEnquiryForm() {
           placeholder="Please explain how our volunteer team can assist you with your pension, welfare scheme, or defence record enquiry..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-xl border border-[#D5CDC0] bg-white p-3.5 text-sm text-[#162816] placeholder-stone-400 focus:border-[#C28E26] focus:outline-none focus:ring-1 focus:ring-[#C28E26]"
+          className="w-full rounded-xl border border-[#E5E9E1] bg-white p-3.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
         />
       </div>
 

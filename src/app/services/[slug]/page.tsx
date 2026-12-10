@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { getService, getServiceRequestPath, services } from "@/lib/services";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
+import FaqAccordion from "@/components/FaqAccordion";
 import ServiceCard from "@/components/ServiceCard";
 import ServiceDocumentChecklist from "@/components/ServiceDocumentChecklist";
 import { breadcrumbLd, faqLd, serviceLd, webPageLd } from "@/lib/jsonld";
@@ -71,7 +72,7 @@ export default async function ServicePage({ params }: P) {
     .filter(Boolean) as typeof services;
 
   return (
-    <div className="bg-[#FAF8F5]">
+    <div className="bg-[#F7F8F2] pb-20 sm:pb-8">
       {/* Breadcrumb Navigation */}
       <Breadcrumbs
         items={[
@@ -81,13 +82,13 @@ export default async function ServicePage({ params }: P) {
         ]}
       />
 
-      {/* A. Hero Section: Left Content with Slight Olive Gradient + Right Clear Image */}
-      <header className="relative w-full overflow-hidden border-b border-[#C59B27]/30 bg-[#1F351E] text-[#FAF8F5]">
-        {/* Desktop right-side clear image with soft left-edge gradient blend */}
+      {/* A. Hero Section: Left Content with Slight Dark Forest Gradient + Right Clear Image */}
+      <header className="relative w-full overflow-hidden border-b border-[#D5B66A]/30 bg-[#183D2B] text-[#F7F8F2]">
+        {/* Desktop right-side clear image with soft left-edge blend */}
         <div className="relative aspect-[16/9] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[54%]">
           <Image
             src={s.image}
-            alt={`${s.title} banner showing armed forces documentation`}
+            alt={`${s.title} banner showing Indian defence welfare documentation`}
             fill
             priority
             fetchPriority="high"
@@ -97,12 +98,12 @@ export default async function ServicePage({ params }: P) {
           {/* Mobile bottom fade */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1F351E] to-transparent lg:hidden"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#183D2B] to-transparent lg:hidden"
           />
-          {/* Desktop slight gradient feathering left edge into #1F351E while keeping right image crisp & clear */}
+          {/* Desktop slight gradient feathering left edge into #183D2B while keeping right image clear */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-[#1F351E] via-[#1F351E]/55 via-25% to-transparent"
+            className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-[#183D2B] via-[#183D2B]/55 via-25% to-transparent"
           />
         </div>
 
@@ -110,23 +111,23 @@ export default async function ServicePage({ params }: P) {
           <div className="max-w-xl lg:max-w-[52%]">
             {/* Category and Verification pill */}
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              <span className="rounded-full bg-[#C59B27] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1F351E] shadow-sm">
+              <span className="rounded-full bg-[#D5B66A] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10291D] shadow-sm">
                 {s.category} Assistance
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/45 bg-[#142313]/75 px-3.5 py-1 text-xs font-semibold text-[#FAF8F5]">
-                <Sparkles className="h-3 w-3 text-[#C59B27]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5B66A]/45 bg-[#10291D]/80 px-3.5 py-1 text-xs font-semibold text-[#F7F8F2]">
+                <Sparkles className="h-3 w-3 text-[#D5B66A]" aria-hidden="true" />
                 Independent Guidance
               </span>
             </div>
 
             {/* H1 Heading */}
-            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#FAF8F5] sm:text-4xl lg:text-5xl">
+            <h1 className="font-heading text-3xl font-bold leading-tight tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-5xl">
               {s.title}
             </h1>
-            <div className="mt-3.5 h-0.5 w-16 bg-[#C59B27]" aria-hidden="true" />
+            <div className="mt-3.5 h-0.5 w-16 bg-[#D5B66A]" aria-hidden="true" />
 
             {/* Short Explanation */}
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#FAF8F5]/90 font-medium">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#F7F8F2]/90 font-medium">
               {s.summary}
             </p>
 
@@ -134,20 +135,20 @@ export default async function ServicePage({ params }: P) {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href={getServiceRequestPath(s.slug)}
-                className="btn-glossy w-full sm:w-auto px-7 py-3 text-base font-bold shadow-xl text-center"
+                className="btn btn-brass w-full sm:w-auto px-7 py-3 text-base font-bold shadow-card text-center"
               >
                 Request Assistance
               </Link>
               <a
                 href="#process-steps"
-                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#FAF8F5]/35 bg-[#142313]/60 px-6 py-3 text-base font-semibold text-[#FAF8F5] transition-all duration-200 hover:border-[#C59B27] hover:bg-[#142313]/90 no-underline text-center"
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/30 bg-[#10291D]/65 px-6 py-3 text-base font-semibold text-[#FFFFFF] transition-all duration-200 hover:border-[#D5B66A] hover:bg-[#10291D] no-underline text-center"
               >
                 Learn About the Process
               </a>
               {s.slug === "echs-card" && (
                 <Link
                   href="/echs-locator"
-                  className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#C59B27]/70 bg-[#142313]/75 px-5 py-3 text-base font-semibold text-[#E5C77A] transition-all duration-200 hover:bg-[#142313] no-underline text-center"
+                  className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#D5B66A]/65 bg-[#10291D]/75 px-5 py-3 text-base font-semibold text-[#D5B66A] transition-all duration-200 hover:bg-[#10291D] no-underline text-center"
                 >
                   ECHS Polyclinic &amp; Hospital Locator
                 </Link>
@@ -155,8 +156,8 @@ export default async function ServicePage({ params }: P) {
             </div>
 
             {/* Helpful Notice Pill */}
-            <div className="mt-6 flex items-center gap-2 text-xs sm:text-sm text-[#FAF8F5]/85">
-              <Shield className="h-4 w-4 text-[#C59B27] shrink-0" aria-hidden="true" />
+            <div className="mt-6 flex items-center gap-2 text-xs sm:text-sm text-[#F7F8F2]/85">
+              <Shield className="h-4 w-4 text-[#D5B66A] shrink-0" aria-hidden="true" />
               <span>Independent veteran guidance • Official decisions rest with competent defence authorities</span>
             </div>
           </div>
@@ -167,29 +168,29 @@ export default async function ServicePage({ params }: P) {
       <article className="container-x py-10 sm:py-14 lg:py-16 space-y-12 sm:space-y-16">
         
         {/* B. What This Service Means */}
-        <section aria-labelledby="intro-heading" className="border-b border-[#1F351E]/15 pb-12 sm:pb-14">
+        <section aria-labelledby="intro-heading" className="border-b border-[#E5E9E1] pb-12 sm:pb-14">
           <div className="max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7A2C]">
               Service Definition
             </p>
-            <h2 id="intro-heading" className="mt-2 font-serif text-2xl font-bold text-[#1F351E] sm:text-3xl">
+            <h2 id="intro-heading" className="mt-2 font-heading text-2xl font-bold text-[#202A24] sm:text-3xl">
               What This Service Means for Defence Beneficiaries
             </h2>
-            <div className="mt-3 h-0.5 w-16 bg-[#C59B27]" aria-hidden="true" />
-            <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-[#46513E]">
+            <div className="mt-3 h-0.5 w-16 bg-[#D5B66A]" aria-hidden="true" />
+            <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-[#202A24]/90">
               {s.introduction.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
             {s.overview && s.overview.length > 0 && (
-              <div className="mt-8 border-t border-[#1F351E]/12 pt-6">
-                <div className="border-l-2 border-[#C59B27] pl-5 space-y-2.5">
-                  <h3 className="flex items-center gap-2 text-base sm:text-lg font-bold text-[#1F351E]">
-                    <Info className="h-4 w-4 text-[#C59B27] shrink-0" aria-hidden="true" />
+              <div className="mt-8 border-t border-[#E5E9E1] pt-6">
+                <div className="border-l-2 border-[#D5B66A] pl-5 space-y-2.5">
+                  <h3 className="flex items-center gap-2 text-base sm:text-lg font-bold text-[#202A24]">
+                    <Info className="h-4 w-4 text-[#183D2B] shrink-0" aria-hidden="true" />
                     <span>Key Policy Context</span>
                   </h3>
                   {s.overview.map((ov, i) => (
-                    <p key={i} className="text-sm sm:text-base text-[#46513E] leading-relaxed">
+                    <p key={i} className="text-sm sm:text-base text-[#68736A] leading-relaxed">
                       {ov}
                     </p>
                   ))}
@@ -392,7 +393,7 @@ export default async function ServicePage({ params }: P) {
             {s.helplineHelp.map((help, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm"
+                className="flex items-start gap-3 rounded-2xl border border-white/15 bg-[#10291D]/70 p-4"
               >
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-brass-300 mt-0.5" aria-hidden="true" />
                 <p className="text-sm sm:text-base text-paper/95 leading-relaxed font-medium">
@@ -462,30 +463,7 @@ export default async function ServicePage({ params }: P) {
             </p>
           </div>
 
-          <div className="space-y-3.5">
-            {s.faqs.map((faq, idx) => (
-              <details
-                key={faq.q}
-                className="group rounded-2xl border border-brand-100 bg-paper p-5 open:bg-white open:shadow-sm sm:px-6 transition-all"
-              >
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base sm:text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start gap-2.5">
-                    <HelpCircle className="h-5 w-5 shrink-0 text-brand-700 mt-1" aria-hidden="true" />
-                    <span>{faq.q}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-2xl leading-none text-brass-700 transition-transform group-open:rotate-45 shrink-0"
-                  >
-                    +
-                  </span>
-                </summary>
-                <div className="mt-3 pt-3 border-t border-brand-100/60 pl-7 text-sm sm:text-base leading-relaxed text-muted">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={s.faqs} numbered />
         </section>
 
         {/* J. Related Services */}
@@ -585,13 +563,13 @@ export default async function ServicePage({ params }: P) {
       </article>
 
       {/* Floating / Sticky Quick Enquiry Button throughout each service page */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-3 sm:bottom-6 sm:right-6">
         <Link
           href={getServiceRequestPath(s.slug)}
-          className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brass-600 via-brass-500 to-brass-600 px-5 py-3 text-sm font-bold text-ink shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-lift focus:outline-none focus:ring-2 focus:ring-brass-400 focus:ring-offset-2 border border-brass-400/60 no-underline"
+          className="group inline-flex items-center gap-2 rounded-full border border-[#D5B66A] bg-[#D5B66A] px-5 py-3 text-sm font-bold text-[#10291D] shadow-lift transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C6A24C] focus:outline-none focus:ring-2 focus:ring-[#D5B66A] focus:ring-offset-2 no-underline"
           aria-label="Quick enquiry: request assistance for this service"
         >
-          <MessageSquare className="h-4 w-4 text-ink" aria-hidden="true" />
+          <MessageSquare className="h-4 w-4 text-[#10291D]" aria-hidden="true" />
           <span className="hidden sm:inline">Request Guidance on {s.shortTitle}</span>
           <span className="sm:hidden">Request Help</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

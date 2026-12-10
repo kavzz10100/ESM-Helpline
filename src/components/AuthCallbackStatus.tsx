@@ -29,7 +29,7 @@ export default function AuthCallbackStatus() {
 
   return (
     <div className="text-center">
-      <p role={signedIn ? "status" : "alert"} className="text-lg font-semibold text-[#162816]">{status}</p>
+      <p role={signedIn ? "status" : "alert"} className="text-lg font-semibold text-[#202A24]">{status}</p>
       <Link href={signedIn ? "/" : "/login"} className="btn btn-brass mt-6">{signedIn ? "Continue to home" : "Back to sign in"}</Link>
     </div>
   );

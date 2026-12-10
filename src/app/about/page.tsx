@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Compass, ExternalLink, Target } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     title: "About Us | Ex-Servicemen Welfare & Support | ESM Helpline",
     description:
       "Learn about ESM Helpline's mission and independent welfare information for Indian Armed Forces veterans, Veer Naris, and families.",
-    images: [{ url: "/about.png", width: 1672, height: 941, alt: "About ESM Helpline Welfare Mission" }],
+    images: [{ url: "/banners/about-veterans.jpg", width: 1600, height: 900, alt: "About ESM Helpline Welfare Mission" }],
   },
 };
 
@@ -34,6 +35,7 @@ export default function About() {
     <>
       <PageBanner
         banner="about"
+        eyebrow="Independent Veteran Initiative"
         title="About ESM Helpline"
         lead="Clear information and practical help for ex-servicemen and their families."
         crumbs={[{ name: "Home", href: "/" }, { name: "About" }]}
@@ -76,6 +78,36 @@ export default function About() {
             </p>
           </section>
         </div>
+
+        {/* Founder & Initiative Profile */}
+        <section
+          aria-labelledby="about-founder-heading"
+          className="mt-14 grid items-center gap-8 rounded-2xl border border-[#E5E9E1] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-4">
+            <div className="relative mx-auto aspect-[4/5] max-w-xs overflow-hidden rounded-2xl border border-[#D5B66A]/45 bg-[#10291D]">
+              <Image
+                src="/CEO.jpeg"
+                alt="Founder of ESM Helpline — independent Indian Ex-Servicemen Welfare & Assistance Portal"
+                fill
+                sizes="(min-width: 1024px) 320px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-8">
+            <span className="chip">Founder &amp; Veteran Initiative</span>
+            <h2 id="about-founder-heading" className="mt-3 font-heading text-2xl font-bold text-[#202A24] sm:text-3xl">
+              Standing Beside Those Who Served, Long After Uniform
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#202A24]/90">
+              ESM Helpline was founded to give Army, Navy, and Air Force veterans, Veer Naris, and families a clear, dignified starting point when navigating pension documentation, SPARSH formalities, and ECHS procedures.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-[#68736A]">
+              By translating official circulars into structured checklists and connecting readers directly to competent government portals, this initiative helps families prepare accurate records without unnecessary travel or confusion.
+            </p>
+          </div>
+        </section>
 
         {/* FAQs */}
         <div className="mt-14">

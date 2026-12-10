@@ -4,8 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { site } from "@/lib/site";
+import { EASE_PREMIUM } from "@/lib/motionTokens";
 
 const nav = [
   { type: "link", href: "/", label: "Home" },
@@ -45,6 +47,7 @@ const nav = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [userSession, setUserSession] = useState<{ name: string; role: string } | null>(null);
   const path = usePathname();
@@ -55,6 +58,10 @@ export default function Header() {
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -140,69 +147,72 @@ export default function Header() {
         const active = item.items.some((entry) => isActive(entry.href));
         const expanded = openDropdown === item.id;
         return (
-          <div className="relative" data-nav-dropdown key={item.id}>
+          <div className="relative shrink-0" data-nav-dropdown key={item.id}>
             <button
               type="button"
               aria-expanded={expanded}
               aria-controls={`desktop-${item.id}-menu`}
               onClick={() => setOpenDropdown(expanded ? null : item.id)}
-              className={`relative inline-flex items-center gap-1.5 rounded-xl px-3 py-2 font-semibold whitespace-nowrap transition-all duration-200 ${
-                active
-                  ? "bg-[#1F351E] text-[#FAF8F5] shadow-sm"
+              className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-all duration-200 ${active
+                  ? "bg-[#183D2B] text-white shadow-sm"
                   : expanded
-                    ? "bg-[#C59B27]/20 text-[#1F351E]"
-                    : "text-[#1F351E]/90 hover:bg-[#C59B27]/15 hover:text-[#1F351E]"
-              }`}
+                    ? "bg-white/80 text-[#183D2B] shadow-xs backdrop-blur-sm"
+                    : "text-[#202A24] hover:bg-white/65 hover:text-[#183D2B]"
+                }`}
             >
               <span>{item.label}</span>
               <ChevronDown
                 aria-hidden="true"
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  active ? "text-[#C59B27]" : ""
-                } ${expanded ? "rotate-180" : ""}`}
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${active ? "text-[#D5B66A]" : "text-[#68736A]"
+                  } ${expanded ? "rotate-180" : ""}`}
               />
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-[#C59B27]"
+                  className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] rounded-full bg-[#D5B66A]"
                 />
               )}
             </button>
-            {expanded && (
-              <div
-                id={`desktop-${item.id}-menu`}
-                className={`absolute top-full z-50 mt-2.5 rounded-lg border border-[#C59B27]/45 bg-[#FAF8F5] p-3.5 shadow-[0_20px_44px_-12px_rgba(31,53,30,0.26),0_4px_14px_rgba(197,155,39,0.16)] ring-1 ring-[#1F351E]/10 ${
-                  item.id === "more" ? "-left-24 w-[33rem]" : "left-0 w-[33rem]"
-                }`}
-              >
-                <p className="mb-2.5 border-b border-[#1F351E]/10 px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7414]">
-                  {item.id === "services" ? "Guidance Services" : "Tools & Resources"}
-                </p>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-                  {item.items.map((entry) => {
-                    const entryActive = isActive(entry.href);
-                    return (
-                      <Link
-                        key={entry.href}
-                        href={entry.href}
-                        aria-current={entryActive ? "page" : undefined}
-                        onClick={() => setOpenDropdown(null)}
-                        className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-md px-3.5 py-2.5 text-sm font-semibold no-underline transition-all duration-200 ${
-                          entryActive
-                            ? "border-l-2 border-[#C59B27] bg-[#1F351E] text-[#FAF8F5] shadow-sm"
-                            : "text-[#1F351E]/90 hover:bg-[#C59B27]/15 hover:text-[#1F351E]"
-                        }`}
-                      >
-                        <span>{entry.label}</span>
-                        {entryActive && (
-                          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C59B27]" />
-                        )}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+
+            <AnimatePresence>
+              {expanded && (
+                <motion.div
+                  id={`desktop-${item.id}-menu`}
+                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: EASE_PREMIUM }}
+                  className={`absolute top-full z-50 mt-2.5 rounded-xl border border-[#183D2B]/15 bg-white/95 p-3.5 shadow-[0_20px_44px_-12px_rgba(16,41,29,0.22),0_4px_14px_rgba(24,61,43,0.08)] ring-1 ring-white/80 backdrop-blur-xl ${item.id === "more" ? "-left-24 w-[33rem]" : "left-0 w-[33rem]"
+                    }`}
+                >
+                  <p className="mb-2.5 border-b border-[#E5E9E1] px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7A5D1E]">
+                    {item.id === "services" ? "Guidance Services" : "Tools & Resources"}
+                  </p>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                    {item.items.map((entry) => {
+                      const entryActive = isActive(entry.href);
+                      return (
+                        <Link
+                          key={entry.href}
+                          href={entry.href}
+                          aria-current={entryActive ? "page" : undefined}
+                          onClick={() => setOpenDropdown(null)}
+                          className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-md px-3.5 py-2.5 text-sm font-semibold no-underline transition-all duration-200 ${entryActive
+                              ? "border-l-2 border-[#D5B66A] bg-[#183D2B] text-white shadow-sm"
+                              : "text-[#202A24] hover:bg-[#F7F8F2]/90 hover:text-[#183D2B]"
+                            }`}
+                        >
+                          <span>{entry.label}</span>
+                          {entryActive && (
+                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D5B66A]" />
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       }
@@ -213,17 +223,16 @@ export default function Header() {
           key={item.href}
           href={item.href}
           aria-current={active ? "page" : undefined}
-          className={`relative rounded-xl px-3 py-2 font-semibold whitespace-nowrap no-underline transition-all duration-200 ${
-            active
-              ? "bg-[#1F351E] text-[#FAF8F5] font-bold shadow-sm"
-              : "text-[#1F351E]/90 hover:bg-[#C59B27]/15 hover:text-[#1F351E]"
-          }`}
+          className={`relative shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold no-underline transition-all duration-200 ${active
+              ? "bg-[#183D2B] font-bold text-white shadow-sm"
+              : "text-[#202A24] hover:bg-white/65 hover:text-[#183D2B]"
+            }`}
         >
           {item.label}
           {active && (
             <span
               aria-hidden="true"
-              className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-[#C59B27]"
+              className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] rounded-full bg-[#D5B66A]"
             />
           )}
         </Link>
@@ -243,36 +252,46 @@ export default function Header() {
               aria-expanded={expanded}
               aria-controls={`mobile-${item.id}-menu`}
               onClick={() => setOpenDropdown(expanded ? null : item.id)}
-              className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-base font-semibold transition-all duration-200 ${
-                active
-                  ? "bg-[#1F351E] text-[#FAF8F5]"
+              className={`flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-left text-base font-semibold transition-all duration-200 ${active
+                  ? "bg-[#183D2B] text-white"
                   : expanded
-                    ? "bg-[#C59B27]/20 text-[#1F351E]"
-                    : "text-[#1F351E]/90 hover:bg-[#C59B27]/15"
-              }`}
+                    ? "bg-[#E5E9E1] text-[#183D2B]"
+                    : "text-[#202A24] hover:bg-[#E5E9E1]/60"
+                }`}
             >
               {item.label}
-              <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+              <ChevronDown
+                aria-hidden="true"
+                className={`h-5 w-5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+              />
             </button>
-            {expanded && (
-              <div id={`mobile-${item.id}-menu`} className="ml-3 mt-1.5 space-y-1 border-l-2 border-[#C59B27]/50 pl-3">
-                {item.items.map((entry) => (
-                  <Link
-                    key={entry.href}
-                    href={entry.href}
-                    tabIndex={open ? 0 : -1}
-                    aria-current={isActive(entry.href) ? "page" : undefined}
-                    className={`flex items-center rounded-xl px-3.5 py-2.5 text-sm font-semibold no-underline transition-all duration-200 ${
-                      isActive(entry.href)
-                        ? "border-l-2 border-[#C59B27] bg-[#1F351E] text-[#FAF8F5]"
-                        : "text-[#1F351E]/90 hover:bg-[#C59B27]/15 hover:text-[#1F351E]"
-                    }`}
-                  >
-                    {entry.label}
-                  </Link>
-                ))}
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {expanded && (
+                <motion.div
+                  id={`mobile-${item.id}-menu`}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: EASE_PREMIUM }}
+                  className="ml-3 mt-1.5 space-y-1 overflow-hidden border-l-2 border-[#D5B66A] pl-3"
+                >
+                  {item.items.map((entry) => (
+                    <Link
+                      key={entry.href}
+                      href={entry.href}
+                      tabIndex={open ? 0 : -1}
+                      aria-current={isActive(entry.href) ? "page" : undefined}
+                      className={`flex items-center rounded-lg px-3.5 py-2.5 text-sm font-semibold no-underline transition-all duration-200 ${isActive(entry.href)
+                          ? "bg-[#183D2B] text-white"
+                          : "text-[#202A24] hover:bg-[#E5E9E1]/70 hover:text-[#183D2B]"
+                        }`}
+                    >
+                      {entry.label}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       }
@@ -284,11 +303,10 @@ export default function Header() {
           href={item.href}
           tabIndex={open ? 0 : -1}
           aria-current={active ? "page" : undefined}
-          className={`flex items-center rounded-xl px-4 py-3.5 text-base font-semibold no-underline transition-all duration-200 ${
-            active
-              ? "border-l-2 border-[#C59B27] bg-[#1F351E] text-[#FAF8F5] shadow-sm"
-              : "text-[#1F351E]/90 hover:bg-[#C59B27]/15 hover:text-[#1F351E]"
-          }`}
+          className={`flex items-center rounded-lg px-4 py-3.5 text-base font-semibold no-underline transition-all duration-200 ${active
+              ? "border-l-2 border-[#D5B66A] bg-[#183D2B] text-white shadow-sm"
+              : "text-[#202A24] hover:bg-[#E5E9E1]/70 hover:text-[#183D2B]"
+            }`}
         >
           {item.label}
         </Link>
@@ -296,161 +314,178 @@ export default function Header() {
     });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#C59B27]/25 bg-[#FAF8F5]/95 shadow-[0_4px_16px_rgba(31,53,30,0.06)] backdrop-blur-md transition-all duration-200">
-      <div className="container-x flex items-center justify-between py-3 sm:py-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-4">
-        <Link
-          href="/"
-          className="group flex shrink-0 items-center gap-3 no-underline transition-opacity hover:opacity-95"
-        >
-          <Image
-            src="/logo.png"
-            alt="ESM Helpline Emblem"
-            width={96}
-            height={96}
-            priority
-            className="h-14 w-auto max-w-[80px] object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-16"
-          />
-          <div className="flex flex-col justify-center">
-            <span className="whitespace-nowrap font-serif text-xl font-bold leading-none tracking-tight text-[#1F351E] sm:text-2xl">
-              {site.name}
-            </span>
-            <span className="mt-1.5 whitespace-nowrap text-xs font-semibold tracking-wide text-[#9A7414] sm:text-sm">
-              We Support Our Veterans
-            </span>
-          </div>
-        </Link>
-
-        <nav aria-label="Main" className="hidden items-center justify-center gap-1 text-[length:var(--type-navigation)] xl:flex">
-          {renderDesktopNav()}
-        </nav>
-
-        <div className="hidden items-center gap-2.5 justify-self-end xl:flex">
-          {mounted && userSession ? (
-            <Link
-              href="/dashboard"
-              suppressHydrationWarning
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#1F351E] bg-[#FAF8F5] px-4 py-2.5 text-sm font-bold text-[#1F351E] shadow-sm no-underline transition-all duration-200 hover:border-[#C59B27] hover:bg-[#1F351E] hover:text-[#FAF8F5]"
-            >
-              <User className="h-4 w-4 text-[#C59B27]" />
-              <span>My Requests</span>
-            </Link>
-          ) : (
-            <Link
-              href="/login"
-              aria-current={isActive("/login") ? "page" : undefined}
-              className={`inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-bold no-underline shadow-sm transition-all duration-200 ${
-                isActive("/login")
-                  ? "border-[#C59B27] bg-[#1F351E] text-[#C59B27]"
-                  : "border-[#1F351E] bg-[#FAF8F5] text-[#1F351E] hover:border-[#C59B27] hover:bg-[#1F351E] hover:text-[#FAF8F5]"
-              }`}
-            >
-              <User className="h-4 w-4 text-[#C59B27]" aria-hidden="true" />
-              <span>Sign In</span>
-            </Link>
-          )}
-          <Link href="/request" className="btn-glossy min-h-[48px] px-4 py-2.5 text-sm font-bold xl:px-5">
-            Request Assistance
-          </Link>
-        </div>
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          aria-controls="mobile-drawer"
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D5CDC0] bg-white text-[#162816] shadow-sm transition-colors hover:bg-[#F2ECE1] xl:hidden"
-        >
-          <Menu className="h-6 w-6" aria-hidden="true" />
-        </button>
-      </div>
-
-      <div
-        className={`fixed inset-0 z-50 overflow-hidden xl:hidden ${open ? "" : "pointer-events-none"}`}
-        aria-hidden={!open}
+    <MotionConfig reducedMotion="user">
+      <header
+        className={`sticky top-0 z-40 border-b backdrop-blur-md backdrop-saturate-150 transition-all duration-300 ${scrolled
+            ? "border-[#183D2B]/15 bg-[#F7F8F2]/85 shadow-[0_10px_28px_-10px_rgba(16,41,29,0.2)]"
+            : "border-[#183D2B]/10 bg-[#F7F8F2]/75 shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]"
+          }`}
       >
         <div
-          onClick={() => setOpen(false)}
-          className={`absolute inset-0 bg-black/45 backdrop-blur-sm transition-opacity duration-300 ${
-            open ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <aside
-          ref={drawerRef}
-          id="mobile-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          className={`absolute right-0 top-0 flex h-full w-[84%] max-w-sm flex-col border-l border-[#E5DEC7] bg-[#FAF8F5] shadow-2xl transition-transform duration-300 ease-out ${
-            open ? "translate-x-0" : "translate-x-full"
-          }`}
+          className={`container-x flex items-center justify-between transition-all duration-300 xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-3 ${scrolled ? "py-2.5 sm:py-3" : "py-3 sm:py-3.5"
+            }`}
         >
-          <div className="flex items-center justify-between border-b border-[#E3DCCF] bg-[#F2EDE2] px-5 py-5">
-            <div className="flex items-center gap-3">
-              <Image src="/logo.png" alt="ESM Helpline Emblem" width={52} height={52} className="h-12 w-auto object-contain" />
-              <div className="flex flex-col">
-                <span className="font-serif text-lg font-bold text-[#162816]">{site.name}</span>
-                <span className="text-sm font-semibold text-[#8C6215]">We Support Our Veterans</span>
-              </div>
+          <Link
+            href="/"
+            className="group flex shrink-0 items-center gap-2.5 no-underline transition-opacity hover:opacity-95"
+          >
+            <Image
+              src="/logo.png"
+              alt="ESM Helpline Emblem"
+              width={96}
+              height={96}
+              priority
+              className={`w-auto max-w-[68px] object-contain transition-all duration-300 group-hover:scale-105 ${scrolled ? "h-11 sm:h-12" : "h-12 sm:h-14"
+                }`}
+            />
+            <div className="flex flex-col justify-center">
+              <span className="whitespace-nowrap font-heading text-lg font-extrabold leading-none tracking-tight text-[#183D2B] sm:text-xl">
+                {site.name}
+              </span>
+              <span className="mt-1 whitespace-nowrap text-xs font-semibold tracking-wide text-[#7A5D1E]">
+                We Support Our Veterans
+              </span>
             </div>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              tabIndex={open ? 0 : -1}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D5CDC0] bg-white text-[#162816] transition-colors hover:bg-gray-100"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+          </Link>
 
-          <nav aria-label="Mobile Navigation" className="flex-1 space-y-1 overflow-y-auto px-4 py-5">
-            {renderMobileNav()}
+          <nav aria-label="Main" className="hidden items-center justify-center gap-0.5 xl:flex">
+            {renderDesktopNav()}
           </nav>
 
-          <div className="border-t border-[#E3DCCF] bg-[#F2EDE2] p-5 space-y-2.5">
+          <div className="hidden shrink-0 items-center gap-2 justify-self-end xl:flex">
             {mounted && userSession ? (
               <Link
                 href="/dashboard"
                 suppressHydrationWarning
-                tabIndex={open ? 0 : -1}
-                className="btn-glossy block w-full px-4 py-3.5 text-center text-base font-bold"
+                className="inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-[10px] border border-[#183D2B]/25 bg-white/75 px-3.5 py-2 text-sm font-bold text-[#183D2B] shadow-xs backdrop-blur-sm no-underline transition-all duration-200 hover:border-[#183D2B] hover:bg-[#183D2B] hover:text-white"
               >
-                My Requests &amp; Dashboard
+                <User className="h-4 w-4 text-[#A88332]" />
+                <span>My Requests</span>
               </Link>
             ) : (
-              <>
-                <Link
-                  href="/login"
-                  suppressHydrationWarning
-                  tabIndex={open ? 0 : -1}
-                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1F351E] bg-[#FAF8F5] px-4 py-3 text-center text-base font-bold text-[#1F351E] no-underline transition-all duration-200 hover:border-[#C59B27] hover:bg-[#1F351E] hover:text-[#FAF8F5]"
-                >
-                  <User className="h-4 w-4 text-[#C59B27]" aria-hidden="true" />
-                  <span>Sign In</span>
-                </Link>
-                <Link
-                  href="/admin/login"
-                  suppressHydrationWarning
-                  tabIndex={open ? 0 : -1}
-                  className="block text-center text-xs font-semibold text-[#596350] hover:text-[#1F351E] transition-colors"
-                >
-                  Staff / Admin Operations Login
-                </Link>
-              </>
+              <Link
+                href="/login"
+                aria-current={isActive("/login") ? "page" : undefined}
+                className={`inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-[10px] border px-3.5 py-2 text-sm font-bold no-underline shadow-xs backdrop-blur-sm transition-all duration-200 ${isActive("/login")
+                    ? "border-[#D5B66A] bg-[#183D2B] text-[#D5B66A]"
+                    : "border-[#183D2B]/25 bg-white/75 text-[#183D2B] hover:border-[#183D2B] hover:bg-[#183D2B] hover:text-white"
+                  }`}
+              >
+                <User className="h-4 w-4 text-[#A88332]" aria-hidden="true" />
+                <span>Sign In</span>
+              </Link>
             )}
             <Link
               href="/request"
-              tabIndex={open ? 0 : -1}
-              className="btn-glossy block w-full px-4 py-3.5 text-center text-base font-bold"
+              className="btn-brass inline-flex min-h-[42px] items-center whitespace-nowrap px-4 py-2 text-sm font-bold shadow-md shadow-[#D5B66A]/20"
             >
               Request Assistance
             </Link>
           </div>
-        </aside>
-      </div>
-    </header>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-drawer"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#183D2B]/20 bg-white/80 text-[#183D2B] shadow-xs backdrop-blur-sm transition-colors hover:bg-white xl:hidden"
+          >
+            <Menu className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div
+          className={`fixed inset-0 z-50 overflow-hidden xl:hidden ${open ? "" : "pointer-events-none"}`}
+          aria-hidden={!open}
+        >
+          <div
+            onClick={() => setOpen(false)}
+            className={`absolute inset-0 bg-[#10291D]/65 backdrop-blur-xs transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"
+              }`}
+          />
+          <aside
+            ref={drawerRef}
+            id="mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className={`absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col border-l border-white/60 bg-[#F7F8F2]/95 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"
+              }`}
+          >
+            <div className="flex items-center justify-between border-b border-[#E5E9E1] bg-white/80 px-5 py-4 backdrop-blur-md">
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/logo.png"
+                  alt="ESM Helpline Emblem"
+                  width={48}
+                  height={48}
+                  className="h-11 w-auto object-contain"
+                />
+                <div className="flex flex-col">
+                  <span className="font-heading text-lg font-extrabold text-[#183D2B]">{site.name}</span>
+                  <span className="text-xs font-semibold text-[#7A5D1E]">We Support Our Veterans</span>
+                </div>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                tabIndex={open ? 0 : -1}
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#CFD8C9] bg-[#F7F8F2] text-[#183D2B] transition-colors hover:bg-[#E5E9E1]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile Navigation" className="flex-1 space-y-1 overflow-y-auto px-4 py-5">
+              {renderMobileNav()}
+            </nav>
+
+            <div className="space-y-2.5 border-t border-[#E5E9E1] bg-white/85 p-5 backdrop-blur-md">
+              {mounted && userSession ? (
+                <Link
+                  href="/dashboard"
+                  suppressHydrationWarning
+                  tabIndex={open ? 0 : -1}
+                  className="btn w-full py-3.5 text-center text-base font-bold"
+                >
+                  My Requests &amp; Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    suppressHydrationWarning
+                    tabIndex={open ? 0 : -1}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-[#183D2B]/30 bg-[#F7F8F2] px-4 py-3 text-center text-base font-bold text-[#183D2B] no-underline transition-all duration-200 hover:bg-[#183D2B] hover:text-white"
+                  >
+                    <User className="h-4 w-4 text-[#A88332]" aria-hidden="true" />
+                    <span>Sign In</span>
+                  </Link>
+                  <Link
+                    href="/admin/login"
+                    suppressHydrationWarning
+                    tabIndex={open ? 0 : -1}
+                    className="block text-center text-xs font-semibold text-[#68736A] transition-colors hover:text-[#183D2B]"
+                  >
+                    Staff / Admin Operations Login
+                  </Link>
+                </>
+              )}
+              <Link
+                href="/request"
+                tabIndex={open ? 0 : -1}
+                className="btn-brass block w-full py-3.5 text-center text-base font-bold"
+              >
+                Request Assistance
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </header>
+    </MotionConfig>
   );
 }

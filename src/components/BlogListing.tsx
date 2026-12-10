@@ -249,7 +249,7 @@ export default function BlogListing({ initialArticles }: BlogListingProps) {
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     Featured Guide
                   </span>
-                  <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand-900 backdrop-blur-sm">
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-brand-900 shadow-sm">
                     {featuredArticle.category}
                   </span>
                 </div>

@@ -384,7 +384,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 23,
       coverageNote: "23 District Defence Services Welfare Offices (ZSBs).",
     },
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     description:
       "Punjab has one of the highest concentrations of military veterans in India. The state provides War Jagir allowances, World War veteran pensions, substantial marriage grants, and a 13% civil services reservation.",
     schemes: [
@@ -511,7 +511,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 33,
       coverageNote: "33 District Sainik Kalyan Offices (ZSBs).",
     },
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     description:
       "Rajasthan honors its martial traditions through land allotment concessions, non-pensioner old age grants, daughter marriage assistance, and reservation in state administrative services.",
     schemes: [
@@ -633,7 +633,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 22,
       coverageNote: "22 District Sainik & Ardh Sainik Welfare Offices (ZSBs).",
     },
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     description:
       "Haryana leads in welfare grants with monthly financial aid to WW-II veterans, disabled soldier grants, ₹51,000 Kanyadan marriage assistance, and strong job reservation norms.",
     schemes: [
@@ -741,7 +741,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 31,
       coverageNote: "31 District Sainik Welfare and Resettlement Offices.",
     },
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     description:
       "Karnataka provides educational awards for high scorers, marriage grants for widows' daughters, funeral relief, and 10% horizontal reservation in KPSC civil posts.",
     schemes: [
@@ -1026,7 +1026,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 75,
       coverageNote: "75 District Sainik Welfare Offices (covering all 75 districts of UP).",
     },
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     description:
       "Uttar Pradesh operates the largest network of 75 District Sainik Welfare Boards in India, providing daughter marriage grants, martyr ex-gratia packages, and 5% reservation in state exams.",
     schemes: [
@@ -1099,7 +1099,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 12,
       coverageNote: "12 District Sainik Welfare Offices (Hamirpur, Kangra, Mandi, Shimla, etc.).",
     },
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     description:
       "Himachal Pradesh, known as Veer Bhoomi, provides dedicated monthly aid to non-pensioner veterans, war jagir allowances, and a specialized Ex-Servicemen Employment Cell with 15% quota.",
     schemes: [
@@ -1172,7 +1172,7 @@ export const stateWelfareProfiles: Record<string, StateWelfareProfile> = {
       zsbCount: 13,
       coverageNote: "13 District Sainik Kalyan Offices.",
     },
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     description:
       "Uttarakhand (Sainya Dham) provides financial aid to WW-II veterans, martyr dependent packages, education assistance, and Veer Chandra Singh Garhwali self-employment grants.",
     schemes: [
@@ -1255,7 +1255,7 @@ export function getFullStateProfile(slug: string): StateWelfareProfile {
       officialWebsite: "https://ksb.gov.in/",
       coverageNote: `Official administrative directory for ${matchedName}. District-wise contacts and local Sainik Welfare circulars are coordinated through Kendriya Sainik Board and the local Rajya Sainik Board.`,
     },
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     description: `Official welfare information, central defence benefits, and localized Rajya Sainik Board guidance for Ex-Servicemen, Veer Naris, and military families in ${matchedName}.`,
     schemes: [
       {

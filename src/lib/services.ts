@@ -47,7 +47,7 @@ export const SPARSH = "https://sparsh.defencepension.gov.in/";
 export const services: Service[] = [
   {
     slug: "life-certificate",
-    image: "/LIFE_CERTIFICATE.jpeg",
+    image: "/banners/eligibility-checker.jpg",
     title: "Life Certificate Assistance",
     shortTitle: "Life Certificate",
     icon: "badge",
@@ -266,7 +266,7 @@ export const services: Service[] = [
   },
   {
     slug: "death-report",
-    image: "/DEATH_REPORT.jpg",
+    image: "/banners/welfare-updates.jpg",
     title: "Death Report Assistance",
     shortTitle: "Death Report",
     icon: "file",
@@ -490,7 +490,7 @@ export const services: Service[] = [
   },
   {
     slug: "initiate-family-pension",
-    image: "/FAMILY_PENSION.jpg",
+    image: "/banners/login-veteran.jpg",
     title: "Initiate Family Pension",
     shortTitle: "Family Pension",
     icon: "users",
@@ -716,7 +716,7 @@ export const services: Service[] = [
   },
   {
     slug: "name-dob-correction-nok",
-    image: "/NAME_DATE.jpg",
+    image: "/banners/document-checklist.jpg",
     title: "NOK Name / DOB Correction",
     shortTitle: "NOK Name / DOB Correction",
     icon: "pen",
@@ -934,7 +934,7 @@ export const services: Service[] = [
   },
   {
     slug: "echs-card",
-    image: "/ECHS.png",
+    image: "/banners/echs-locator.jpg",
     title: "New ECHS Card Application Assistance",
     shortTitle: "New ECHS Card",
     icon: "heart",

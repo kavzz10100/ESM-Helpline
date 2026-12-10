@@ -104,7 +104,7 @@ const states: WelfareState[] = [
     slug: "karnataka",
     name: "Karnataka",
     nativeName: "ಕರ್ನಾಟಕ",
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     stats: { schemeCount: 6, zsbCount: 31 },
     schemes: [
       ...centralSchemes,
@@ -123,7 +123,7 @@ const states: WelfareState[] = [
     slug: "punjab",
     name: "Punjab",
     nativeName: "ਪੰਜਾਬ",
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     stats: { schemeCount: 6, zsbCount: 23 },
     schemes: [
       ...centralSchemes,
@@ -142,7 +142,7 @@ const states: WelfareState[] = [
     slug: "rajasthan",
     name: "Rajasthan",
     nativeName: "राजस्थान",
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     stats: { schemeCount: 6, zsbCount: 33 },
     schemes: [
       ...centralSchemes,
@@ -199,7 +199,7 @@ const states: WelfareState[] = [
     slug: "haryana",
     name: "Haryana",
     nativeName: "हरियाणा",
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     stats: { schemeCount: 6, zsbCount: 22 },
     schemes: [
       ...centralSchemes,
@@ -218,7 +218,7 @@ const states: WelfareState[] = [
     slug: "uttar-pradesh",
     name: "Uttar Pradesh",
     nativeName: "उत्तर प्रदेश",
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     stats: { schemeCount: 6, zsbCount: 75 },
     schemes: [
       ...centralSchemes,
@@ -237,7 +237,7 @@ const states: WelfareState[] = [
     slug: "himachal-pradesh",
     name: "Himachal Pradesh",
     nativeName: "हिमाचल प्रदेश",
-    image: "/army.png",
+    image: "/banners/login-veteran.jpg",
     stats: { schemeCount: 6, zsbCount: 12 },
     schemes: [
       ...centralSchemes,
@@ -256,7 +256,7 @@ const states: WelfareState[] = [
     slug: "uttarakhand",
     name: "Uttarakhand",
     nativeName: "उत्तराखंड",
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     stats: { schemeCount: 6, zsbCount: 13 },
     schemes: [
       ...centralSchemes,
@@ -296,7 +296,7 @@ export function getWelfareState(slug: string): WelfareState | undefined {
     slug,
     name,
     nativeName: "",
-    image: "/Armed_Forces.png",
+    image: "/banners/welfare-updates.jpg",
     stats: { schemeCount: centralSchemes.length + stateGuidance.length, zsbCount: null },
     schemes: [...centralSchemes, ...stateGuidance],
     fallback: true,

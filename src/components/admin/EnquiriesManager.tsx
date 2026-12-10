@@ -283,7 +283,7 @@ export function EnquiriesManager({
 
       {/* Enquiry Detail Modal */}
       {activeEnquiry && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex justify-center p-4 md:p-6 animate-in fade-in">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-[#10291D]/65 flex justify-center p-4 md:p-6 animate-in fade-in">
           <div className="relative w-full max-w-2xl bg-white text-[#202938] rounded-2xl border border-[#E5E7EB] shadow-2xl p-6 space-y-5 my-auto">
             <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
               <div className="flex items-center gap-2">

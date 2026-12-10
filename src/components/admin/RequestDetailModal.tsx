@@ -159,7 +159,7 @@ export function RequestDetailModal({
   const cleanMobile = request.mobile.replace(/\D/g, "").slice(-10);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex justify-center p-2 sm:p-4 md:p-6 animate-in fade-in">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#10291D]/65 flex justify-center p-2 sm:p-4 md:p-6 animate-in fade-in">
       <div className="relative w-full max-w-4xl bg-white text-[#202938] rounded-2xl border border-[#E5E7EB] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] bg-white">
