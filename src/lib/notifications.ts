@@ -29,40 +29,40 @@ export interface NotificationResult {
 
 function getEmailContent(payload: CustomerNotificationPayload) {
   const service = payload.serviceTitle;
-  const trackingUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "https://exarmyhelpline.vercel.app"}/track`;
+  const trackingUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "https://esm-helpline-portal.vercel.app"}/track`;
   const note = payload.publicNote;
 
   switch (payload.type) {
     case "request_submitted":
       return {
         subject: `Request received: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nWe have received your request for ${service}.\nRequest ID: ${payload.requestId}\nStatus: Received\n\nYou can check its progress at ${trackingUrl} using your Request ID and registered mobile number.\n\nESM Helpline`,
+        text: `Dear ${payload.customerName},\n\nWe have received your request for ${service}.\nRequest ID: ${payload.requestId}\nStatus: Received\n\nYou can check its progress at ${trackingUrl} using your Request ID and registered mobile number.\n\nESM Helpline Polur`,
       };
     case "request_assigned":
       return {
         subject: `Coordinator assigned: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nA coordinator has been assigned to your ${service} request (${payload.requestId}).\nStatus: ${payload.status}\n\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+        text: `Dear ${payload.customerName},\n\nA coordinator has been assigned to your ${service} request (${payload.requestId}).\nStatus: ${payload.status}\n\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
       };
     case "info_required":
     case "follow_up_required":
       return {
         subject: `Follow-up required: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) needs follow-up.\n${note ? `Guidance: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) needs follow-up.\n${note ? `Guidance: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
       };
     case "request_completed":
       return {
         subject: `Request completed: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been marked complete.\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been marked complete.\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
       };
     case "enquiry_received":
       return {
         subject: `Enquiry received: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nWe have received your enquiry (${payload.requestId}). Our team will review it.\n\nESM Helpline`,
+        text: `Dear ${payload.customerName},\n\nWe have received your enquiry (${payload.requestId}). Our team will review it.\n\nESM Helpline Polur`,
       };
     case "status_updated":
       return {
         subject: `Request update: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been updated.\nStatus: ${payload.status}\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been updated.\nStatus: ${payload.status}\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
       };
   }
 }
@@ -128,7 +128,7 @@ export async function sendCustomerNotification(
   ) {
     const staffContent = {
       subject: `New ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"}: ${payload.requestId}`,
-      text: `A new ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"} was received.\nReference: ${payload.requestId}\nService: ${payload.serviceTitle}\n\nReview it in the ESM Helpline admin console.`,
+      text: `A new ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"} was received.\nReference: ${payload.requestId}\nService: ${payload.serviceTitle}\n\nReview it in the ESM Helpline Polur admin console.`,
     };
     if (await sendEmail(adminEmail, staffContent, payload)) {
       deliveredTo.push("admin");

@@ -7,21 +7,21 @@ import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline, an independent welfare guidance initiative for Indian ex-servicemen.",
+    "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline Polur, an independent welfare guidance initiative for Indian ex-servicemen.",
   alternates: { canonical: "/terms" },
   openGraph: {
     type: "website",
     url: "/terms",
-    title: "Terms of Service | ESM Helpline",
+    title: "Terms of Service | ESM Helpline Polur",
     description:
-      "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Terms of Service" }],
+      "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline Polur.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Polur Terms of Service" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms of Service | ESM Helpline",
+    title: "Terms of Service | ESM Helpline Polur",
     description:
-      "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline.",
+      "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline Polur.",
     images: ["/opengraph-image"],
   },
 };
@@ -35,7 +35,7 @@ export default function TermsPage() {
       <div className="container-x narrow section !pt-6 space-y-6">
         <h1>Terms of Service</h1>
         <Notice title="Independent Welfare Assistance Initiative">
-          ESM Helpline is an independent, non-governmental volunteer initiative
+          ESM Helpline Polur is an independent, non-governmental volunteer initiative
           dedicated to providing educational guidance, procedural clarity, and
           documentation assistance to Indian Armed Forces veterans and their
           families. We are not an official government entity or affiliated with
@@ -45,7 +45,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2>1. Scope of Assistance</h2>
           <p className="text-base leading-relaxed text-ink">
-            ESM Helpline provides informational resources, document checklists, and
+            ESM Helpline Polur provides informational resources, document checklists, and
             procedural directions to help ex-servicemen and their next-of-kin navigate
             official defence portals. All advice is provided in good faith based on
             publicly available circulars and regulations where available. Information
@@ -57,7 +57,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2>2. No Government Authority or Outcome Guarantee</h2>
           <p className="text-base leading-relaxed text-ink">
-            ESM Helpline does not have the authority to approve, sanction, grant, or
+            ESM Helpline Polur does not have the authority to approve, sanction, grant, or
             disburse pensions, medical claims, or official cards. All administrative
             actions and final decisions are taken exclusively by the competent official
             authorities, including the Principal Controller of Defence Accounts
@@ -69,7 +69,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2>3. Fees and Official Charges</h2>
           <p className="text-base leading-relaxed text-ink">
-            The fee arrangements for assistance from ESM Helpline have not been
+            The fee arrangements for assistance from ESM Helpline Polur have not been
             independently confirmed. Ask for clarification before proceeding.
             Government or third-party charges, if any, are set by the relevant
             provider; verify them through its official source. Do not pay anyone
@@ -118,7 +118,7 @@ export default function TermsPage() {
           webPageLd({
             name: "Terms of Service",
             description:
-              "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline.",
+              "Read the terms of service, scope of assistance, and non-governmental advisory notice for ESM Helpline Polur.",
             path: "/terms",
             breadcrumbs: [
               { name: "Home", path: "/" },

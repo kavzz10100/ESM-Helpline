@@ -237,122 +237,97 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <div className="container-x mt-8 space-y-8">
+      {/* Main Content Area — Open Page Content aligned to container-x */}
+      <div className="container-x mt-8 divide-y divide-[#D8DFD2]">
 
-        {/* 1. Analytics & KPI Cards */}
-        <div>
-          <div className="flex items-center justify-between mb-3">
+        {/* 1. Analytics & KPI Strip (Open Editorial Metrics, No Cards) */}
+        <section className="pb-10" aria-labelledby="dashboard-analytics-heading">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D8DFD2]">
             <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-brass-600" />
-              <h2 className="font-serif text-lg font-bold text-ink">
+              <BarChart3 className="h-5 w-5 text-[#7A5D1E]" />
+              <h2 id="dashboard-analytics-heading" className="font-serif text-lg font-bold text-[#183D2B]">
                 Request Performance &amp; Analytics
               </h2>
             </div>
-            <span className="text-xs text-muted font-medium">Real-time status tracking</span>
+            <span className="text-xs font-semibold text-[#4B574E]">Real-time status tracking</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Total Requests Card */}
-            <div className="card !p-5 border-[#E2E6DC] bg-white transition hover:shadow-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted">
-                  Total Requests
-                </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                  <FileText className="h-4 w-4" />
-                </div>
+          <div className="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
+            {/* Total Requests */}
+            <div className="border-l-2 border-[#183D2B] pl-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4B574E]">
+                <FileText className="h-3.5 w-3.5 text-[#183D2B]" />
+                <span>Total Requests</span>
               </div>
-              <p className="mt-2 text-3xl font-serif font-bold text-ink">{analytics.total}</p>
-              <div className="mt-2 flex items-center gap-1.5 text-xs text-muted">
-                <span className="font-semibold text-ink">{analytics.total} total cases</span> logged under your profile
-              </div>
+              <p className="mt-2 text-3xl font-serif font-bold text-[#202A24]">{analytics.total}</p>
+              <p className="mt-1 text-xs text-[#4B574E]">
+                <span className="font-semibold text-[#202A24]">{analytics.total} cases</span> logged under profile
+              </p>
             </div>
 
-            {/* Active / In Progress Card */}
-            <div className="card !p-5 border-[#E2E6DC] bg-white transition hover:shadow-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted">
-                  Active &amp; Processing
-                </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-                  <Clock className="h-4 w-4" />
-                </div>
-              </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <p className="text-3xl font-serif font-bold text-ink">{analytics.activeCount}</p>
+            {/* Active / In Progress */}
+            <div className="border-l-2 border-[#3B82F6] pl-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4B574E]">
+                <Clock className="h-3.5 w-3.5 text-blue-700" />
+                <span>Active &amp; Processing</span>
                 {analytics.activeCount > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800 animate-pulse">
+                  <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800">
                     Live
                   </span>
                 )}
               </div>
-              <div className="mt-2 text-xs text-muted">
-                Liaison officer assigned &amp; tracking
-              </div>
+              <p className="mt-2 text-3xl font-serif font-bold text-[#202A24]">{analytics.activeCount}</p>
+              <p className="mt-1 text-xs text-[#4B574E]">Liaison officer assigned &amp; tracking</p>
             </div>
 
-            {/* Action Required Card */}
-            <div className="card !p-5 border-[#E2E6DC] bg-white transition hover:shadow-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted">
-                  Awaiting Documents
-                </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-700">
-                  <AlertTriangle className="h-4 w-4" />
-                </div>
+            {/* Action Required */}
+            <div className="border-l-2 border-rose-600 pl-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4B574E]">
+                <AlertTriangle className="h-3.5 w-3.5 text-rose-700" />
+                <span>Awaiting Documents</span>
               </div>
-              <p className="mt-2 text-3xl font-serif font-bold text-ink">{analytics.awaitingDocs}</p>
-              <div className="mt-2 text-xs text-muted">
+              <p className="mt-2 text-3xl font-serif font-bold text-[#202A24]">{analytics.awaitingDocs}</p>
+              <p className="mt-1 text-xs">
                 {analytics.awaitingDocs > 0 ? (
-                  <span className="font-semibold text-rose-600">Pending veteran verification</span>
+                  <span className="font-semibold text-rose-700">Pending veteran verification</span>
                 ) : (
-                  <span className="text-emerald-700 font-medium">All documents verified</span>
+                  <span className="font-semibold text-[#183D2B]">All documents verified</span>
                 )}
-              </div>
+              </p>
             </div>
 
-            {/* Resolved & Completed Card */}
-            <div className="card !p-5 border-[#E2E6DC] bg-white transition hover:shadow-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted">
-                  Resolved / Success
-                </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-                  <CheckCircle2 className="h-4 w-4" />
-                </div>
+            {/* Resolved & Completed */}
+            <div className="border-l-2 border-emerald-700 pl-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4B574E]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
+                <span>Resolved / Success</span>
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <p className="text-3xl font-serif font-bold text-ink">{analytics.completed}</p>
-                <span className="text-xs font-bold text-emerald-700">
-                  {analytics.resolutionRate}% rate
-                </span>
+                <p className="text-3xl font-serif font-bold text-[#202A24]">{analytics.completed}</p>
+                <span className="text-xs font-bold text-emerald-800">{analytics.resolutionRate}% rate</span>
               </div>
-              <div className="mt-2 text-xs text-muted">
-                Pensions &amp; grants confirmed credited
-              </div>
+              <p className="mt-1 text-xs text-[#4B574E]">Pensions &amp; grants confirmed credited</p>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 2. Visual Pipeline Progress & Service Breakdown */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          
-          {/* Status Pipeline Progress Visual */}
-          <div className="card !p-6 border-[#E2E6DC] bg-white lg:col-span-7">
-            <div className="flex items-center justify-between border-b border-brand-100 pb-3">
+        {/* 2. Visual Pipeline Progress & Service Breakdown (Open Two-Column Flow) */}
+        <section className="py-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Status Pipeline Progress */}
+          <div className="lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-[#D8DFD2] pb-3">
               <div className="flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-brass-600" />
-                <h3 className="font-serif text-base font-bold text-ink">
+                <TrendingUp className="h-4 w-4 text-[#7A5D1E]" />
+                <h3 className="font-serif text-base font-bold text-[#183D2B]">
                   Pipeline Workflow Stages
                 </h3>
               </div>
-              <span className="text-xs font-semibold text-muted">Lifecycle status distribution</span>
+              <span className="text-xs font-semibold text-[#4B574E]">Lifecycle status distribution</span>
             </div>
 
             {/* Progress Bar Visualization */}
             <div className="mt-5">
-              <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-stone-100 p-0.5">
+              <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-[#E5E9E1] p-0.5">
                 <div
                   style={{
                     width: `${analytics.total ? (analytics.statusCounts.received / analytics.total) * 100 : 0}%`,
@@ -394,66 +369,66 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5 text-xs">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-blue-500 shrink-0" />
-                  <span className="text-muted">Received:</span>
-                  <span className="font-bold text-ink">{analytics.statusCounts.received}</span>
+                  <span className="text-[#4B574E]">Received:</span>
+                  <span className="font-bold text-[#202A24]">{analytics.statusCounts.received}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-500 shrink-0" />
-                  <span className="text-muted">Review:</span>
-                  <span className="font-bold text-ink">{analytics.statusCounts.inReview}</span>
+                  <span className="text-[#4B574E]">Review:</span>
+                  <span className="font-bold text-[#202A24]">{analytics.statusCounts.inReview}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500 shrink-0" />
-                  <span className="text-muted">Docs:</span>
-                  <span className="font-bold text-ink">{analytics.statusCounts.awaitingDocs}</span>
+                  <span className="text-[#4B574E]">Docs:</span>
+                  <span className="font-bold text-[#202A24]">{analytics.statusCounts.awaitingDocs}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-purple-500 shrink-0" />
-                  <span className="text-muted">Progress:</span>
-                  <span className="font-bold text-ink">{analytics.statusCounts.inProgress}</span>
+                  <span className="text-[#4B574E]">Progress:</span>
+                  <span className="font-bold text-[#202A24]">{analytics.statusCounts.inProgress}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0" />
-                  <span className="text-muted">Closed:</span>
-                  <span className="font-bold text-ink">{analytics.statusCounts.completed}</span>
+                  <span className="text-[#4B574E]">Closed:</span>
+                  <span className="font-bold text-[#202A24]">{analytics.statusCounts.completed}</span>
                 </div>
               </div>
 
-              <div className="mt-5 rounded-xl bg-brand-50/70 p-3 text-xs text-brand-900 border border-brand-200/60 flex items-center justify-between">
+              <div className="mt-5 border-l-2 border-[#D5B66A] pl-4 py-1 text-xs text-[#202A24] flex flex-wrap items-center justify-between gap-2">
                 <span>Helpline Response SLA: First contact within <strong>4 working hours</strong></span>
-                <span className="font-semibold text-brass-700">Average resolution: 3–5 days</span>
+                <span className="font-semibold text-[#7A5D1E]">Average resolution: 3–5 days</span>
               </div>
             </div>
           </div>
 
           {/* Service Category Distribution */}
-          <div className="card !p-6 border-[#E2E6DC] bg-white lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-brand-100 pb-3">
+          <div className="lg:col-span-5">
+            <div className="flex items-center justify-between border-b border-[#D8DFD2] pb-3">
               <div className="flex items-center gap-2">
-                <PieChart className="h-4 w-4 text-brass-600" />
-                <h3 className="font-serif text-base font-bold text-ink">
+                <PieChart className="h-4 w-4 text-[#7A5D1E]" />
+                <h3 className="font-serif text-base font-bold text-[#183D2B]">
                   Assistance Categories
                 </h3>
               </div>
-              <span className="text-xs font-semibold text-muted">Service demand</span>
+              <span className="text-xs font-semibold text-[#4B574E]">Service demand</span>
             </div>
 
             <div className="mt-4 space-y-3">
               {Object.entries(analytics.services).length === 0 ? (
-                <p className="text-xs text-muted py-4 text-center">No service requests logged yet.</p>
+                <p className="text-xs text-[#4B574E] py-4">No service requests logged yet.</p>
               ) : (
                 Object.entries(analytics.services).map(([serviceName, count]) => {
                   const pct = Math.round((count / analytics.total) * 100);
                   return (
                     <div key={serviceName} className="text-xs">
-                      <div className="flex items-center justify-between font-semibold text-ink mb-1">
+                      <div className="flex items-center justify-between font-semibold text-[#202A24] mb-1">
                         <span className="truncate pr-2">{serviceName}</span>
-                        <span className="text-muted shrink-0">{count} ({pct}%)</span>
+                        <span className="text-[#4B574E] shrink-0">{count} ({pct}%)</span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-stone-100 overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-[#E5E9E1] overflow-hidden">
                         <div
                           style={{ width: `${pct}%` }}
-                          className="h-full bg-brand-700 rounded-full transition-all"
+                          className="h-full bg-[#183D2B] rounded-full transition-all"
                         />
                       </div>
                     </div>
@@ -462,17 +437,16 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
               )}
             </div>
           </div>
+        </section>
 
-        </div>
-
-        {/* 3. Requests Table & Filtering */}
-        <div className="card !p-6 border-[#E2E6DC] bg-white">
-          <div className="flex flex-col gap-4 border-b border-brand-100 pb-4 lg:flex-row lg:items-center lg:justify-between">
+        {/* 3. Requests List & Filtering (Open Editorial Rows, No Outer Card) */}
+        <section className="py-10">
+          <div className="flex flex-col gap-4 border-b border-[#D8DFD2] pb-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-ink">
+              <h2 className="font-serif text-lg font-bold text-[#183D2B]">
                 Your Assistance Requests
               </h2>
-              <p className="text-xs text-muted">
+              <p className="text-xs text-[#4B574E]">
                 Track status, review officer case notes, and view required next steps
               </p>
             </div>
@@ -485,13 +459,13 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by ID or service…"
-                  className="w-full sm:w-64 rounded-xl border border-brand-200 bg-paper py-2 pl-9 pr-3 text-xs text-ink placeholder:text-muted/60 focus:border-brass-600 focus:bg-white focus:outline-none"
+                  className="w-full sm:w-64 rounded-lg border border-[#D8DFD2] bg-white py-2 pl-9 pr-3 text-xs text-[#202A24] placeholder:text-[#4B574E] focus:border-[#183D2B] focus:outline-none"
                 />
-                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#4B574E]" />
               </div>
 
               {/* Status Tabs */}
-              <div className="flex items-center gap-1 rounded-xl bg-brand-50 p-1 border border-brand-100 overflow-x-auto">
+              <div className="flex items-center gap-1 rounded-lg bg-[#F0F2EC] p-1 border border-[#D8DFD2] overflow-x-auto">
                 {[
                   { id: "all", label: "All" },
                   { id: "active", label: "Active" },
@@ -502,10 +476,10 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
                     key={tab.id}
                     type="button"
                     onClick={() => setStatusFilter(tab.id)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors whitespace-nowrap ${
+                    className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors whitespace-nowrap ${
                       statusFilter === tab.id
-                        ? "bg-brand-800 text-white shadow-sm"
-                        : "text-muted hover:text-ink"
+                        ? "bg-[#183D2B] text-white shadow-sm"
+                        : "text-[#4B574E] hover:text-[#202A24]"
                     }`}
                   >
                     {tab.label}
@@ -516,12 +490,12 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
           </div>
 
           {/* Requests List */}
-          <div className="mt-4 divide-y divide-brand-100">
+          <div className="divide-y divide-[#D8DFD2]">
             {filteredRequests.length === 0 ? (
               <div className="py-12 text-center">
-                <FileText className="mx-auto h-10 w-10 text-muted/40" />
-                <h4 className="mt-3 font-serif text-sm font-bold text-ink">No requests found</h4>
-                <p className="mt-1 text-xs text-muted">
+                <FileText className="mx-auto h-10 w-10 text-[#4B574E]" />
+                <h4 className="mt-3 font-serif text-sm font-bold text-[#202A24]">No requests found</h4>
+                <p className="mt-1 text-xs text-[#4B574E]">
                   {searchQuery || statusFilter !== "all"
                     ? "Try clearing filters to see all your assistance cases."
                     : "You haven't submitted any service requests yet."}
@@ -544,7 +518,7 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
                 return (
                   <div
                     key={req.id}
-                    className="flex flex-col gap-4 py-4.5 transition-colors sm:flex-row sm:items-center sm:justify-between hover:bg-brand-50/40 rounded-xl px-2"
+                    className="flex flex-col gap-4 py-5 transition-colors sm:flex-row sm:items-center sm:justify-between hover:bg-white/70 px-2"
                   >
                     {/* Left details */}
                     <div className="space-y-1.5 flex-1 pr-4">
@@ -603,10 +577,11 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
               })
             )}
           </div>
-        </div>
+        </section>
 
-        {/* 4. Support & Emergency Card */}
-        <div className="rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-800 to-brand-900 p-6 text-white shadow-lg">
+        {/* 4. Support & Emergency Banner (Open Horizontal Strip) */}
+        <section className="pt-10">
+          <div className="rounded-xl border border-[#183D2B] bg-[#183D2B] p-6 sm:p-8 text-white">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="inline-flex rounded-full bg-brass-400 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black">
@@ -636,7 +611,8 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
               </Link>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
 
       </div>
 

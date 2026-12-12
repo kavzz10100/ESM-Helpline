@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Shield, KeyRound, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
-import { Breadcrumbs } from "@/components/ui";
+import AuthSplitShell, {
+  AUTH_INPUT_CLASS,
+  AUTH_LABEL_CLASS,
+  AUTH_PRIMARY_BTN_CLASS,
+} from "@/components/auth/AuthSplitShell";
 
 function VerifyOtpContent() {
   const router = useRouter();
@@ -14,21 +17,89 @@ function VerifyOtpContent() {
   const initialDebugOtp = searchParams.get("debugOtp") || "";
 
   const [identifier, setIdentifier] = useState(initialId);
-  const [otp, setOtp] = useState(initialDebugOtp);
+  const [digits, setDigits] = useState<string[]>(() => {
+    const clean = initialDebugOtp.replace(/\D/g, "").slice(0, 6);
+    return Array.from({ length: 6 }, (_, i) => clean[i] || "");
+  });
+  const [resendCooldown, setResendCooldown] = useState(initialId ? 45 : 0);
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const [debugOtp, setDebugOtp] = useState<string | null>(initialDebugOtp);
+  const [debugOtp, setDebugOtp] = useState<string | null>(initialDebugOtp || null);
+
+  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+
+  useEffect(() => {
+    inputRefs.current[0]?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
+  const handleDigitChange = (index: number, raw: string) => {
+    const clean = raw.replace(/\D/g, "");
+    if (!clean) {
+      setDigits((prev) => {
+        const next = [...prev];
+        next[index] = "";
+        return next;
+      });
+      return;
+    }
+
+    if (clean.length > 1) {
+      const sliced = clean.slice(0, 6).split("");
+      setDigits(Array.from({ length: 6 }, (_, i) => sliced[i] || ""));
+      const focusIdx = Math.min(sliced.length, 5);
+      inputRefs.current[focusIdx]?.focus();
+      return;
+    }
+
+    setDigits((prev) => {
+      const next = [...prev];
+      next[index] = clean;
+      return next;
+    });
+    if (index < 5) {
+      inputRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleDigitKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Backspace" && !digits[index] && index > 0) {
+      inputRefs.current[index - 1]?.focus();
+    } else if (e.key === "ArrowLeft" && index > 0) {
+      inputRefs.current[index - 1]?.focus();
+    } else if (e.key === "ArrowRight" && index < 5) {
+      inputRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleDigitPaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    if (!pasted) return;
+    e.preventDefault();
+    const chars = pasted.split("");
+    setDigits(Array.from({ length: 6 }, (_, i) => chars[i] || ""));
+    inputRefs.current[Math.min(chars.length, 5)]?.focus();
+  };
+
+  const otpCode = digits.join("");
 
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!identifier.trim()) {
-      setError("Please provide your mobile number or email.");
+      setError("Please enter your email or mobile number.");
       return;
     }
-    if (!otp.trim()) {
-      setError("Please enter the 6-digit OTP code.");
+    if (otpCode.length !== 6) {
+      setError("Please enter the complete 6-digit verification code.");
       return;
     }
 
@@ -41,11 +112,10 @@ function VerifyOtpContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           identifier: identifier.trim(),
-          otp: otp.trim(),
+          otp: otpCode,
           purpose,
         }),
       });
-
       const data = await res.json();
 
       if (!res.ok || !data.success) {
@@ -54,13 +124,16 @@ function VerifyOtpContent() {
       }
 
       if (purpose === "login") {
-        router.push("/dashboard");
+        window.dispatchEvent(new Event("esm-auth-changed"));
+        router.push("/profile");
         router.refresh();
       } else if (purpose === "reset_password") {
-        router.push(`/reset-password?identifier=${encodeURIComponent(identifier.trim())}&otp=${otp.trim()}`);
+        router.push(
+          `/reset-password?identifier=${encodeURIComponent(identifier.trim())}&otp=${encodeURIComponent(otpCode)}&verified=1`
+        );
       } else {
-        setMessage("Verification completed successfully!");
-        setTimeout(() => router.push("/login"), 1000);
+        setMessage("Verification completed successfully.");
+        setTimeout(() => router.push("/login"), 900);
       }
     } catch {
       setError("Network error. Please try again.");
@@ -71,7 +144,7 @@ function VerifyOtpContent() {
 
   const handleResend = async () => {
     if (!identifier.trim()) {
-      setError("Please enter your mobile number or email first.");
+      setError("Please enter your email or mobile number first.");
       return;
     }
     setResending(true);
@@ -86,124 +159,140 @@ function VerifyOtpContent() {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || "Failed to resend code.");
+        setError(data.error || "Failed to resend verification code.");
         return;
       }
-      setMessage(data.message || "New code sent.");
+      setMessage(data.message || "A new verification code has been sent.");
+      setResendCooldown(60);
       if (data.debugOtp) {
         setDebugOtp(data.debugOtp);
-        setOtp(data.debugOtp);
+        const chars = String(data.debugOtp).slice(0, 6).split("");
+        setDigits(Array.from({ length: 6 }, (_, i) => chars[i] || ""));
       }
     } catch {
-      setError("Network error resending code.");
+      setError("Network error while resending code.");
     } finally {
       setResending(false);
     }
   };
 
+  const backHref = purpose === "reset_password" ? "/forgot-password" : "/login";
+
   return (
-    <>
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Verify OTP" }]} />
-      <section className="container-x section !pt-6 !pb-16">
-        <div className="mx-auto max-w-lg">
-          <div className="rounded-3xl border border-[#E5DEC7] bg-white p-6 shadow-card sm:p-8">
-            <div className="flex items-center gap-3 border-b border-[#EBE5D6] pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-800 text-brass-400 shadow-sm">
-                <KeyRound className="h-5 w-5" />
-              </div>
-              <div>
-                <h1 className="font-serif text-2xl font-bold text-ink">Verify Security Code</h1>
-                <p className="text-xs text-muted">Confirm identity for account security</p>
-              </div>
-            </div>
+    <AuthSplitShell
+      title="Verify Security Code"
+      subtitle="Enter the 6-digit verification code sent to your email or mobile."
+      topLink={{ label: "Back", href: backHref }}
+      footer={
+        <p>
+          Need a different sign-in method?{" "}
+          <Link href="/login" className="font-bold text-[#183D2B] underline hover:text-[#7A5D1E]">
+            Return to Sign In
+          </Link>
+        </p>
+      }
+    >
+      {debugOtp && (
+        <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
+          Testing code:{" "}
+          <span className="rounded bg-emerald-200/80 px-1.5 py-0.5 font-mono font-bold">
+            {debugOtp}
+          </span>
+        </div>
+      )}
 
-            {debugOtp && (
-              <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
-                <span className="font-semibold">Test Code:</span>{" "}
-                <span className="font-mono font-bold bg-emerald-200/80 px-1.5 py-0.5 rounded">{debugOtp}</span>
-              </div>
-            )}
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+        >
+          {error}
+        </div>
+      )}
 
-            {error && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
-                <span>{error}</span>
-              </div>
-            )}
+      {message && (
+        <div
+          role="status"
+          className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800"
+        >
+          {message}
+        </div>
+      )}
 
-            {message && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
-                <span>{message}</span>
-              </div>
-            )}
+      <form onSubmit={handleVerify} className="space-y-5">
+        <div>
+          <label htmlFor="otp-identifier" className={AUTH_LABEL_CLASS}>
+            Email or Mobile Number
+          </label>
+          <input
+            id="otp-identifier"
+            type="text"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            placeholder="name@example.com or 9840123456"
+            required
+            className={AUTH_INPUT_CLASS}
+          />
+        </div>
 
-            <form onSubmit={handleVerify} className="mt-5 space-y-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1">
-                  Mobile Number or Email
-                </label>
-                <input
-                  type="text"
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. 9840123456"
-                  required
-                  className="w-full rounded-xl border border-brand-200/80 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-brass-600 focus:bg-white focus:outline-none"
-                />
-              </div>
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className={AUTH_LABEL_CLASS.replace("mb-1.5 block", "block")}>
+              6-Digit OTP Code
+            </span>
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={resending || resendCooldown > 0}
+              className="text-xs font-bold text-[#183D2B] underline hover:text-[#7A5D1E] disabled:cursor-not-allowed disabled:text-[#4B574E] disabled:no-underline"
+            >
+              {resending
+                ? "Sending..."
+                : resendCooldown > 0
+                  ? `Resend in ${resendCooldown}s`
+                  : "Resend OTP"}
+            </button>
+          </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                    6-Digit Verification Code
-                  </label>
-                  <button
-                    type="button"
-                    onClick={handleResend}
-                    disabled={resending}
-                    className="flex items-center gap-1 text-xs font-bold text-brass-700 hover:text-brass-800 hover:underline disabled:opacity-50"
-                  >
-                    <RefreshCw className={`h-3 w-3 ${resending ? "animate-spin" : ""}`} />
-                    <span>Resend Code</span>
-                  </button>
-                </div>
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                  placeholder="123456"
-                  required
-                  className="w-full rounded-xl border border-brand-200/80 bg-paper px-4 py-2.5 text-center font-mono text-lg tracking-widest text-ink focus:border-brass-600 focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-glossy w-full py-3 text-sm font-bold shadow-lg disabled:opacity-60"
-              >
-                {loading ? "Verifying..." : "Verify & Continue"}
-              </button>
-            </form>
-
-            <div className="mt-6 border-t border-[#EBE5D6] pt-4 text-center text-xs text-muted">
-              Back to{" "}
-              <Link href="/login" className="font-bold text-brand-900 underline hover:text-brass-700">
-                Sign In
-              </Link>
-            </div>
+          <div className="grid grid-cols-6 gap-2 sm:gap-2.5" role="group" aria-label="6-digit OTP">
+            {digits.map((digit, index) => (
+              <input
+                key={index}
+                ref={(el) => {
+                  inputRefs.current[index] = el;
+                }}
+                type="text"
+                inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                maxLength={1}
+                aria-label={`OTP digit ${index + 1}`}
+                value={digit}
+                onChange={(e) => handleDigitChange(index, e.target.value)}
+                onKeyDown={(e) => handleDigitKeyDown(index, e)}
+                onPaste={handleDigitPaste}
+                className="h-12 w-full rounded-xl border border-[#D8DFD2] bg-white text-center font-mono text-lg font-bold text-[#183D2B] transition-colors focus:border-[#183D2B] focus:outline-none focus:ring-2 focus:ring-[#D5B66A]/50 sm:h-13"
+              />
+            ))}
           </div>
         </div>
-      </section>
-    </>
+
+        <button type="submit" disabled={loading} className={AUTH_PRIMARY_BTN_CLASS}>
+          {loading ? "Verifying..." : "Verify & Continue"}
+        </button>
+      </form>
+    </AuthSplitShell>
   );
 }
 
 export default function VerifyOtpPage() {
   return (
-    <Suspense fallback={<div className="container-x section text-center py-20 text-muted">Loading verification...</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#FAF9F6] text-sm text-[#4B574E]">
+          Loading verification...
+        </div>
+      }
+    >
       <VerifyOtpContent />
     </Suspense>
   );

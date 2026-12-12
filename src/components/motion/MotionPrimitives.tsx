@@ -100,7 +100,7 @@ export function StaggerItem({
 }) {
   const Component = as === "li" ? motion.li : motion.div;
   return (
-    <Component variants={staggerItemVariants} className={className}>
+    <Component variants={staggerItemVariants} className={`min-w-0 ${className}`}>
       {children}
     </Component>
   );

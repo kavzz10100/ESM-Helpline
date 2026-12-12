@@ -15,7 +15,7 @@ export function ServiceIcon({ name, className = "h-7 w-7" }: { name: Service["ic
 export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; href?: string }[]; tone?: "dark" | "light" }) {
   const light = tone === "light";
   return (
-    <nav aria-label="Breadcrumb" className={light ? "text-sm text-[#F7F8F2]/85" : "container-x pt-6 text-sm text-[#68736A]"}>
+    <nav aria-label="Breadcrumb" className={light ? "text-sm text-[#F7F8F2]/85" : "container-x pt-6 text-sm text-[#4B574E]"}>
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((it, i) => (
           <li key={it.name} className="flex items-center gap-1.5">
@@ -45,7 +45,7 @@ export function Notice({ children, title }: { children: React.ReactNode; title: 
       <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#183D2B]" aria-hidden="true" />
       <div>
         <p className="font-heading text-base font-bold text-[#183D2B] sm:text-lg">{title}</p>
-        <div className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#68736A]">{children}</div>
+        <div className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#4B574E]">{children}</div>
       </div>
     </aside>
   );
@@ -53,7 +53,7 @@ export function Notice({ children, title }: { children: React.ReactNode; title: 
 
 export const independentNotice = (
   <Notice title="Independent helpline – not a government office">
-    ESM Helpline offers guidance and support to ex-servicemen of the Army, Navy and Air Force. We do not process, approve or guarantee any government application, and we are not
+    ESM Helpline Polur offers guidance and support to ex-servicemen and families of the Army, Navy, Air Force, and CAPF/CRPF. We do not process, approve or guarantee any government application, and we are not
     affiliated with the Ministry of Defence, ECHS or any government body unless stated. Applications are decided only by the official authorities.
   </Notice>
 );
@@ -81,7 +81,7 @@ export function SectionHeading({
           </p>
         )}
         <h2 id={id} className="section-title text-[#202A24]">{title}</h2>
-        {lead && <p className="mt-3 text-base sm:text-lg text-[#68736A]">{lead}</p>}
+        {lead && <p className="mt-3 text-base sm:text-lg text-[#4B574E]">{lead}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

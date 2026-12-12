@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/veteran-jobs/${job.slug}` },
     openGraph: {
       type: "article",
-      title: `${job.jobTitle} | ESM Helpline`,
+      title: `${job.jobTitle} | ESM Helpline Polur`,
       description: `${job.organization} — ${job.eligibilityConditions.slice(0, 140)}`,
       url: `/veteran-jobs/${job.slug}`,
       images: [
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${job.jobTitle} | ESM Helpline`,
+      title: `${job.jobTitle} | ESM Helpline Polur`,
       description: `${job.organization} — ${job.location}`,
       images: ["/banners/veteran-jobs.jpg"],
     },
@@ -290,7 +290,7 @@ export default async function VeteranJobDetailPage({ params }: Props) {
                   aria-hidden="true"
                 />
                 <p>
-                  <strong>Important:</strong> ESM Helpline never charges placement fees and does
+                  <strong>Important:</strong> ESM Helpline Polur never charges placement fees and does
                   not guarantee selection. Always verify current vacancies, pay scales, and
                   closing dates directly on the official employer or government portal before
                   applying.
@@ -387,7 +387,7 @@ export default async function VeteranJobDetailPage({ params }: Props) {
             { name: job.jobTitle, path: `/veteran-jobs/${job.slug}` },
           ]),
           webPageLd({
-            name: `${job.jobTitle} | ESM Helpline`,
+            name: `${job.jobTitle} | ESM Helpline Polur`,
             description: job.eligibilityConditions,
             path: `/veteran-jobs/${job.slug}`,
           }),

@@ -41,7 +41,7 @@ export default function ServiceCard({
             {s.title}
           </Link>
         </h3>
-        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#68736A]">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#4B574E]">
           {s.summary}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E9E1] pt-4">

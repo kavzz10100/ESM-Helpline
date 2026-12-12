@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import UpdatesPortal from "@/components/updates/UpdatesPortal";
 import { CtaBand, JsonLd } from "@/components/ui";
 import { getAllWelfareUpdates } from "@/lib/updatesStore";
@@ -9,17 +9,24 @@ import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Welfare Updates & Official Sources | ESM Helpline",
+  title: "Welfare Updates & Official Sources | ESM Helpline Polur",
   description:
     "Browse source-linked SPARSH, ECHS, KSB, grants, financial assistance, DGR, and state welfare updates with dates and official source links.",
   alternates: { canonical: "/updates" },
   openGraph: {
     type: "website",
     url: "/updates",
-    title: "Welfare Updates & Official Sources | ESM Helpline",
+    title: "Welfare Updates & Official Sources | ESM Helpline Polur",
     description:
       "Search SPARSH, ECHS, KSB, grant, financial assistance, DGR, and state welfare entries with official source links and plain-language summaries.",
     images: [{ url: "/banners/welfare-updates.jpg", width: 1280, height: 720, alt: "Welfare Updates and Official Sources" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Welfare Updates & Official Sources | ESM Helpline Polur",
+    description:
+      "Search SPARSH, ECHS, KSB, grant, financial assistance, DGR, and state welfare entries with official source links and plain-language summaries.",
+    images: ["/banners/welfare-updates.jpg"],
   },
 };
 
@@ -32,13 +39,15 @@ export default function WelfareUpdatesPage() {
 
   return (
     <>
-      <PageBanner
-        banner="welfareUpdates"
-        layout="split"
+      <PageHero
         eyebrow="Official Welfare Circulars"
         title="Welfare Updates & Official Sources"
-        lead="Browse source-linked updates across SPARSH, ECHS, KSB, grants, financial assistance, DGR, and state welfare. Each entry is an independent ESM Helpline summary; use the official link for current notices and rules."
-        crumbs={crumbs}
+        description="Browse source-linked updates across SPARSH, ECHS, KSB, grants, financial assistance, DGR, and state welfare. Each entry is an independent summary with direct links to official circulars."
+        image="/banners/updates.jpg"
+        imageAlt="Official ex-servicemen welfare notice board and policy circulars"
+        imagePosition="62% 45%"
+        overlayStrength="medium"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Welfare Updates" }]}
       />
 
       <div className="container-x section">
@@ -67,7 +76,7 @@ export default function WelfareUpdatesPage() {
             { name: "Welfare Updates", path: "/updates" },
           ]),
           webPageLd({
-            name: "Welfare Updates & Official Sources | ESM Helpline",
+            name: "Welfare Updates & Official Sources | ESM Helpline Polur",
             description:
               "Source-linked defence pension, ECHS, KSB, grant, DGR, and state welfare updates.",
             path: "/updates",

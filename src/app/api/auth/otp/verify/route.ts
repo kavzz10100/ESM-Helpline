@@ -6,6 +6,7 @@ import {
   hasUserSessionSecret,
   USER_COOKIE_NAME,
 } from "@/lib/userAuth";
+import { syncUserRecordToProfileStore } from "@/lib/profileStore";
 
 export const runtime = "nodejs";
 
@@ -39,11 +40,14 @@ export async function POST(req: Request) {
         );
       }
 
+      await syncUserRecordToProfileStore(loginResult.user);
+
       const token = createUserToken({
         id: loginResult.user.id,
         name: loginResult.user.name,
         email: loginResult.user.email,
         mobile: loginResult.user.mobile,
+        authProvider: loginResult.user.authProvider,
       });
 
       const res = NextResponse.json({

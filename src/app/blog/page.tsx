@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getManagedArticles } from "@/lib/contentStore";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import BlogListing from "@/components/BlogListing";
 import PageFAQs from "@/components/PageFAQs";
 import { CtaBand, JsonLd } from "@/components/ui";
@@ -17,10 +17,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/blog",
-    title: "Welfare Guides & Articles | ESM Helpline",
+    title: "Welfare Guides & Articles | ESM Helpline Polur",
     description:
       "Practical, step-by-step guides for Indian Armed Forces veterans, Veer Naris, and defence pensioners on SPARSH pensions, Jeevan Pramaan, ECHS cards, family pension, and NOK documentation.",
     images: [{ url: "/banners/document-checklist.jpg", width: 1600, height: 900, alt: "Ex-Servicemen Welfare Guides & Articles" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Welfare Guides & Articles | ESM Helpline Polur",
+    description:
+      "Practical, step-by-step guides for Indian Armed Forces veterans, Veer Naris, and defence pensioners on SPARSH pensions, Jeevan Pramaan, ECHS cards, family pension, and NOK documentation.",
+    images: ["/banners/document-checklist.jpg"],
   },
 };
 
@@ -34,8 +41,8 @@ const blogFaqs = [
     a: "No. These articles are educational, plain-language guides designed to help veterans and military families navigate official portals. They provide direct links to official government sources (SPARSH, Jeevan Pramaan, ECHS, PCDA, KSB). Always confirm current statutory requirements with the competent authority.",
   },
   {
-    q: "Can ESM Helpline guarantee approval of my pension or ECHS application?",
-    a: "No. ESM Helpline is an independent veteran welfare initiative. We provide document preparation and procedural assistance, but final approvals rest solely with the respective Record Offices, PCDA, SPARSH, or ECHS authorities.",
+    q: "Can ESM Helpline Polur guarantee approval of my pension or ECHS application?",
+    a: "No. ESM Helpline Polur is an independent veteran welfare initiative. We provide document preparation and procedural assistance, but final approvals rest solely with the respective Record Offices, PCDA, SPARSH, or ECHS authorities.",
   },
   {
     q: "Where can I get direct one-on-one help with a pension or welfare issue?",
@@ -49,12 +56,15 @@ export default function Blog() {
 
   return (
     <>
-      <PageBanner
-        banner="blog"
+      <PageHero
         eyebrow="Editorial Handbooks"
         title="Ex-Servicemen Welfare Guides & Articles"
-        lead="Practical, plain-language explainers and verified step-by-step procedures to help veterans, pensioners, and military families navigate SPARSH, ECHS, and service records."
-        crumbs={crumbs}
+        description="Practical, plain-language explainers and verified step-by-step procedures to help veterans, pensioners, and military families navigate SPARSH, ECHS, and service records."
+        image="/banners/track-status.jpg"
+        imageAlt="Open welfare handbook, fountain pen, and glasses on a green desk mat"
+        imagePosition="68% 50%"
+        overlayStrength="light"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
       />
 
       <div className="container-x section">

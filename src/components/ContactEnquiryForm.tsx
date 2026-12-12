@@ -35,7 +35,7 @@ export function ContactEnquiryForm() {
 
       if (details.length > 0 && !message) {
         setMessage(
-          `Hello ESM Helpline, I would like guidance regarding:\n${details.join("\n")}\n\nPlease advise on eligibility and required documents.`
+          `Hello ESM Helpline Polur, I would like guidance regarding:\n${details.join("\n")}\n\nPlease advise on eligibility and required documents.`
         );
       }
     }

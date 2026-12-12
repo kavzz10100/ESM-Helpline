@@ -124,7 +124,7 @@ export function AdminNav({
           <Shield className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#202938]">ESM Helpline</p>
+          <p className="truncate text-sm font-bold text-[#202938]">ESM Helpline Polur</p>
           <p className="text-xs text-[#64748B]">Admin operations</p>
         </div>
       </div>

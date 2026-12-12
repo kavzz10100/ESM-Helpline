@@ -1,5 +1,5 @@
 /**
- * Standardized Request Stages & Definitions for ESM Helpline
+ * Standardized Request Stages & Definitions for ESM Helpline Polur
  */
 
 export type RequestStageKey =
@@ -45,7 +45,7 @@ export const REQUEST_STAGES: Record<RequestStageKey, StageDefinition> = {
     key: "volunteer_assigned",
     label: "Volunteer Assigned",
     shortLabel: "Volunteer Assigned",
-    description: "An ESM Helpline team member has been assigned to assist with your request. ESM Helpline is independent and is not a government department.",
+    description: "An ESM Helpline Polur team member has been assigned to assist with your request. ESM Helpline Polur is independent and is not a government department.",
     nextAction: "Response timing may vary. Official authorities make all application decisions.",
     badgeStyle: "bg-indigo-100 text-indigo-900 border-indigo-300",
   },

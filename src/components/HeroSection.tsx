@@ -1,10 +1,7 @@
-"use client";
-
+import { useId } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, ShieldCheck, LockKeyhole, Compass } from "lucide-react";
-import { EASE_PREMIUM } from "@/lib/motionTokens";
+import { ArrowRight, Compass, LockKeyhole, ShieldCheck } from "lucide-react";
 
 const TRUST_HIGHLIGHTS = [
   {
@@ -22,150 +19,80 @@ const TRUST_HIGHLIGHTS = [
 ];
 
 export default function HeroSection() {
+  const headingId = useId();
+
   return (
     <section
-      aria-label="Ex-Servicemen Welfare & Assistance Hero"
-      className="relative isolate flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-[#10291D] text-[#FFFFFF]"
+      aria-labelledby={headingId}
+      className="relative isolate flex min-h-[calc(100dvh-4.5rem)] w-full items-end overflow-hidden border-b border-[#D5B66A]/25 bg-[#183D2B] text-white sm:min-h-[calc(100dvh-5rem)] sm:items-center"
     >
-      {/* Full-width background photography with gentle cinematic zoom */}
-      <motion.div
-        initial={{ scale: 1.05 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 10, ease: "easeOut" }}
-        className="absolute inset-0 -z-20"
-      >
-        <Image
-          src="/herobanner.png"
-          alt="Uniformed service personnel and veterans supported by ESM Helpline guidance and welfare services"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover object-[65%_12%]"
-        />
-      </motion.div>
-
-      {/* Dark forest-green editorial overlay for strong text legibility */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#10291D] via-[#10291D]/88 via-48% to-[#10291D]/25"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-36 bg-gradient-to-t from-[#10291D] to-transparent"
+      {/* Full-bleed edge-to-edge photography */}
+      <Image
+        src="/herobanner.png"
+        alt="Indian Armed Forces personnel and veterans supported by ESM Helpline Polur guidance and welfare services"
+        fill
+        priority
+        fetchPriority="high"
+        quality={75}
+        sizes="100vw"
+        className="-z-20 object-cover object-[68%_15%] sm:object-[72%_18%]"
       />
 
-      <div className="container-x relative w-full py-16 sm:py-20 lg:py-24">
-        <div className="max-w-3xl">
-          {/* Frosted glass eyebrow label */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE_PREMIUM }}
+      {/* Single directional light forest-green gradient overlay matching PageHero */}
+      <div
+        aria-hidden="true"
+        className="page-hero-overlay page-hero-overlay--home pointer-events-none absolute inset-0 -z-10"
+      />
+
+      <div className="container-x w-full pb-8 pt-10 sm:py-12 lg:py-16">
+        <div className="max-w-2xl text-left">
+          <span className="inline-flex items-center rounded-full border border-[#D5B66A]/70 bg-[#10291D]/55 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D5B66A] backdrop-blur-xs sm:text-[11px] sm:tracking-[0.16em]">
+            Indian Ex-Servicemen Welfare &amp; Documentation Portal
+          </span>
+
+          <h1
+            id={headingId}
+            className="mt-4 hero-title font-heading font-extrabold leading-[1.08] tracking-tight text-white page-hero-text-shadow"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D5B66A]/45 bg-[#10291D]/60 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D5B66A] shadow-lg shadow-black/15 backdrop-blur-md">
-              Indian Ex-Servicemen Welfare &amp; Documentation Portal
-            </span>
-          </motion.div>
-
-          {/* Staggered editorial headline */}
-          <h1 className="mt-6 font-heading text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-[#FFFFFF] drop-shadow-xs sm:text-5xl lg:text-[3.5rem]">
-            <motion.span
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: EASE_PREMIUM }}
-              className="block"
-            >
-              Your Service Deserves
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.18, ease: EASE_PREMIUM }}
-              className="mt-1 block text-[#D5B66A]"
-            >
-              a Lifetime of Support.
-            </motion.span>
+            Your Service Deserves{" "}
+            <span className="text-[#D5B66A]">a Lifetime of Support.</span>
           </h1>
 
-          {/* Fade-up supporting description */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.28, ease: EASE_PREMIUM }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#F7F8F2]/90 sm:text-lg"
-          >
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/90 sm:text-lg page-hero-text-shadow">
             Clear pension guidance, central and state welfare scheme navigation, record-office
             documentation checklists, and dedicated support for Army, Navy, Air Force, and CAPF
             veterans, Veer Naris, and families.
-          </motion.p>
+          </p>
 
-          {/* Sequential CTA button entrance with frosted glass secondary button */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.36, ease: EASE_PREMIUM }}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link
+              href="/request"
+              className="btn btn-brass w-full px-6 py-3.5 text-sm font-bold shadow-md shadow-black/20 sm:w-auto sm:text-base"
             >
-              <Link
-                href="/request"
-                className="btn btn-brass px-6 py-3.5 text-sm shadow-lg shadow-[#D5B66A]/20 sm:text-base"
-              >
-                Request Assistance
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.44, ease: EASE_PREMIUM }}
+              Request Assistance
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/services"
+              className="btn w-full border border-white/40 bg-[#10291D]/50 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs hover:border-[#D5B66A] hover:bg-[#10291D]/75 sm:w-auto sm:text-base"
             >
-              <Link
-                href="/services"
-                className="btn border border-white/25 bg-white/10 px-6 py-3.5 text-sm text-[#FFFFFF] shadow-lg shadow-black/15 backdrop-blur-md transition-all duration-200 hover:border-[#D5B66A]/70 hover:bg-white/20 sm:text-base"
-              >
-                Explore Services
-              </Link>
-            </motion.div>
+              Explore Services
+            </Link>
           </div>
 
-          {/* Frosted glass trust highlights container */}
-          <motion.ul
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.52, ease: EASE_PREMIUM }}
-            className="mt-9 inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2.5 rounded-2xl border border-white/15 bg-[#10291D]/55 px-5 py-3.5 text-xs font-medium text-[#F7F8F2]/90 shadow-lg shadow-black/15 backdrop-blur-md"
-          >
+          <ul className="mt-6 inline-flex w-full max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-white/15 bg-[#10291D]/60 px-4 py-3 text-xs font-medium text-white/95 backdrop-blur-xs sm:w-auto sm:gap-x-5">
             {TRUST_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <li key={item.text} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <li key={item.text} className="inline-flex items-center gap-1.5">
                   <Icon className="h-4 w-4 shrink-0 text-[#D5B66A]" aria-hidden="true" />
                   <span>{item.text}</span>
                 </li>
               );
             })}
-          </motion.ul>
+          </ul>
         </div>
       </div>
-
-      {/* Subtle glass scroll indicator */}
-      <motion.a
-        href="#services-overview"
-        aria-label="Scroll to welfare services"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.7, duration: 0.5 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 rounded-full border border-white/15 bg-[#10291D]/50 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#F7F8F2]/80 backdrop-blur-md transition-colors hover:border-[#D5B66A]/50 hover:text-[#D5B66A] sm:inline-flex"
-      >
-        <span>Scroll</span>
-        <motion.span
-          animate={{ y: [0, 4, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
-        </motion.span>
-      </motion.a>
     </section>
   );
 }

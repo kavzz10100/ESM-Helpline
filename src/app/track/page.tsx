@@ -11,7 +11,7 @@ import {
   Info,
 } from "lucide-react";
 import TrackForm from "@/components/TrackForm";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import { ORDERED_STAGES, getStageDetails } from "@/lib/requestStages";
 import { site } from "@/lib/site";
 
@@ -27,16 +27,18 @@ export default function Track() {
 
   return (
     <>
-      <PageBanner
-        banner="track"
-        overlap
+      <PageHero
         eyebrow="Live Case Status"
         title="Track Your Request"
-        lead="Check the live status and 7-stage progress roadmap of your assistance request."
-        crumbs={[{ name: "Home", href: "/" }, { name: "Track Request" }]}
+        description="Check the live status and 7-stage progress roadmap of your assistance request."
+        image="/banners/track-status.jpg"
+        imageAlt="Open defence service pension register, brass fountain pen, and olive folder on a desk mat"
+        imagePosition="68% 50%"
+        overlayStrength="light"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Track Request" }]}
       />
 
-      <div className="container-x relative z-10 -mt-12 pb-14 sm:-mt-14 sm:pb-16 lg:-mt-16 lg:pb-24">
+      <div className="container-x pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-24">
         <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Main Track Form & Result Section (7 columns) */}
           <div className="lg:col-span-7 space-y-6">
@@ -68,7 +70,7 @@ export default function Track() {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
-                Every request submitted to ESM Helpline passes through a structured workflow to ensure thoroughness and confidentiality.
+                Every request submitted to ESM Helpline Polur passes through a structured workflow to ensure thoroughness and confidentiality.
               </p>
 
               <dl className="divide-y divide-brand-100 text-sm">

@@ -1,34 +1,31 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  const isPreviewDeploy = Boolean(
+    process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+  );
+
+  if (isPreviewDeploy) {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin",
-          "/admin/",
-          "/dashboard",
-          "/dashboard/",
-          "/track",
-          "/track/",
-          "/request",
-          "/request/",
-          "/login",
-          "/login/",
-          "/register",
-          "/register/",
-          "/forgot-password",
-          "/reset-password",
-          "/verify-otp",
-          "/auth/",
-        ],
+        disallow: ["/admin/", "/api/"],
       },
     ],
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

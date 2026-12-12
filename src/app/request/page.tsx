@@ -1,24 +1,52 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getServiceRequestPath, services } from "@/lib/services";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import ServiceImage from "@/components/ServiceImage";
+import { JsonLd } from "@/components/ui";
+import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Request Assistance | ESM Helpline",
-  description: "Select an ex-servicemen welfare service and submit an assistance request.",
-  robots: { index: false, follow: false },
+  title: "Request Assistance | Ex-Servicemen Welfare Support",
+  description:
+    "Select an ex-servicemen welfare service—Life Certificate, Death Report, Family Pension, NOK Correction, or ECHS Card—and submit an assistance request to ESM Helpline Polur.",
+  alternates: { canonical: "/request" },
+  openGraph: {
+    type: "website",
+    url: "/request",
+    title: "Request Assistance | ESM Helpline Polur",
+    description:
+      "Select an ex-servicemen welfare service and submit an assistance request to ESM Helpline Polur.",
+    images: [
+      {
+        url: "/banners/contact-desk.jpg",
+        width: 1600,
+        height: 900,
+        alt: "Request Ex-Servicemen Welfare Assistance",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Request Assistance | ESM Helpline Polur",
+    description:
+      "Select an ex-servicemen welfare service and submit an assistance request to ESM Helpline Polur.",
+    images: ["/banners/contact-desk.jpg"],
+  },
 };
 
 export default function RequestIndex() {
   return (
     <>
-      <PageBanner
-        banner="contact"
+      <PageHero
         eyebrow="Guided Assistance"
         title="Request Assistance"
-        lead="Select an ex-servicemen welfare service below to submit an assistance request."
-        crumbs={[{ name: "Home", href: "/" }, { name: "Request Assistance" }]}
+        description="Select an ex-servicemen welfare service below to submit an assistance request."
+        image="/banners/contact-desk.jpg"
+        imageAlt="Indian veteran welfare helpdesk advisor assisting a senior veteran with documentation requests"
+        imagePosition="70% 25%"
+        overlayStrength="strong"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Request Assistance" }]}
       />
       <div className="container-x section">
         <h2 className="font-heading text-2xl font-bold text-[#202A24] sm:text-3xl">
@@ -37,6 +65,24 @@ export default function RequestIndex() {
           ))}
         </ul>
       </div>
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Request Assistance", path: "/request" },
+          ]),
+          webPageLd({
+            name: "Request Assistance | ESM Helpline Polur",
+            description:
+              "Select an ex-servicemen welfare service and submit an assistance request to ESM Helpline Polur.",
+            path: "/request",
+            breadcrumbs: [
+              { name: "Home", path: "/" },
+              { name: "Request Assistance", path: "/request" },
+            ],
+          }),
+        ]}
+      />
     </>
   );
 }

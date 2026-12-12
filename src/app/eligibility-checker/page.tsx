@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import PageFAQs from "@/components/PageFAQs";
 import { EligibilityChecker } from "@/components/eligibility/EligibilityChecker";
 import { getAllWelfareStates } from "@/lib/welfareStore";
@@ -7,17 +7,24 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Veteran Welfare Eligibility Checker | ESM Helpline",
+  title: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
   description:
     "Answer 5 quick questions to discover potentially relevant Central (KSB, SPARSH, ECHS, DGR) and State Rajya Sainik Board welfare schemes, documents required, and official links.",
   alternates: { canonical: "/eligibility-checker" },
   openGraph: {
     type: "website",
     url: "/eligibility-checker",
-    title: "Veteran Welfare Eligibility Checker | ESM Helpline",
+    title: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
     description:
       "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and military families across all 36 States & UTs.",
     images: [{ url: "/banners/eligibility-checker.jpg", width: 1280, height: 720, alt: "Veteran Welfare Eligibility Checker" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
+    description:
+      "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and military families across all 36 States & UTs.",
+    images: ["/banners/eligibility-checker.jpg"],
   },
 };
 
@@ -36,7 +43,7 @@ const checkerFaqs = [
   },
   {
     q: "What if I am unsure about my pension or SPARSH status?",
-    a: "Choose 'Not sure' in Step 4. The checker will surface options marked for verification. Confirm your PPO status and all eligibility details with the relevant official authority; you can also submit a request to ESM Helpline, though response times are not guaranteed.",
+    a: "Choose 'Not sure' in Step 4. The checker will surface options marked for verification. Confirm your PPO status and all eligibility details with the relevant official authority; you can also submit a request to ESM Helpline Polur, though response times are not guaranteed.",
   },
 ];
 
@@ -51,13 +58,19 @@ export default function EligibilityCheckerPage() {
 
   return (
     <>
-      <PageBanner
-        banner="eligibilityChecker"
-        layout="split"
+      <PageHero
         eyebrow="5-Step Scheme Discovery"
         title="Veteran Welfare Eligibility Checker"
-        lead="Discover potentially relevant Central and State Ex-Servicemen welfare schemes, required document checklists, and official application links in five simple steps."
-        crumbs={crumbs}
+        description="Discover potentially relevant Central and State Ex-Servicemen welfare schemes, required document checklists, and official application links in five simple steps."
+        image="/banners/eligibility-checker.jpg"
+        imageAlt="Indian Armed Forces veteran and spouse reviewing welfare scheme guides and tablet together"
+        imagePosition="62% 24%"
+        overlayStrength="medium"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Welfare Directory", href: "/welfare" },
+          { label: "Eligibility Checker" },
+        ]}
       />
 
       <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
@@ -81,7 +94,7 @@ export default function EligibilityCheckerPage() {
             { name: "Eligibility Checker", path: "/eligibility-checker" },
           ]),
           webPageLd({
-            name: "Veteran Welfare Eligibility Checker | ESM Helpline",
+            name: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
             description:
               "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and families across all 36 States & UTs.",
             path: "/eligibility-checker",

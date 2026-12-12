@@ -1,11 +1,15 @@
 const env = (v?: string) => (v && v.trim() ? v.trim() : undefined);
 
+export const SITE_URL = (
+  env(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://esm-helpline-portal.vercel.app"
+).replace(/\/+$/, "");
+
 export const site = {
-  name: "ESM Helpline",
+  name: "ESM Helpline Polur",
   tagline: "Your Welfare, Our Mission.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://exarmyhelpline.vercel.app").replace(/\/$/, ""),
+  url: SITE_URL,
   description:
-    "Guidance for Indian ex-servicemen and families on defence pensions, life certificates, family pension, ECHS cards and welfare formalities.",
+    "Guidance for Indian Army, Navy, Air Force, and CAPF/CRPF ex-servicemen and families on defence pensions, life certificates, family pension, ECHS cards and welfare formalities.",
   // Leave env vars empty until the helpline owner confirms them. Empty values are hidden in the UI.
   contact: {
     phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),

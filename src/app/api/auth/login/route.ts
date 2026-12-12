@@ -6,6 +6,7 @@ import {
   hasUserSessionSecret,
   USER_COOKIE_NAME,
 } from "@/lib/userAuth";
+import { syncUserRecordToProfileStore } from "@/lib/profileStore";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -64,11 +65,14 @@ export async function POST(req: Request) {
       );
     }
 
+    await syncUserRecordToProfileStore(result.user);
+
     const token = createUserToken({
       id: result.user.id,
       name: result.user.name,
       email: result.user.email,
       mobile: result.user.mobile,
+      authProvider: result.user.authProvider,
     });
 
     const res = NextResponse.json({

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Compass, ExternalLink, Target } from "lucide-react";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import { CtaBand, independentNotice, JsonLd } from "@/components/ui";
 import { SPARSH } from "@/lib/services";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
@@ -11,15 +11,22 @@ import PageFAQs from "@/components/PageFAQs";
 export const metadata: Metadata = {
   title: "About Us | Ex-Servicemen Welfare & Support",
   description:
-    "Learn about ESM Helpline's mission and independent welfare information for Indian Armed Forces veterans, Veer Naris, and families.",
+    "Learn about ESM Helpline Polur's mission and independent welfare information for Indian Army, Navy, Air Force, and CAPF/CRPF veterans, Veer Naris, and families.",
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
     url: "/about",
-    title: "About Us | Ex-Servicemen Welfare & Support | ESM Helpline",
+    title: "About Us | Ex-Servicemen Welfare & Support | ESM Helpline Polur",
     description:
-      "Learn about ESM Helpline's mission and independent welfare information for Indian Armed Forces veterans, Veer Naris, and families.",
-    images: [{ url: "/banners/about-veterans.jpg", width: 1600, height: 900, alt: "About ESM Helpline Welfare Mission" }],
+      "Learn about ESM Helpline Polur's mission and independent welfare information for Indian Army, Navy, Air Force, and CAPF/CRPF veterans, Veer Naris, and families.",
+    images: [{ url: "/banners/about-veterans.jpg", width: 1600, height: 900, alt: "About ESM Helpline Polur Welfare Mission" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Ex-Servicemen Welfare & Support | ESM Helpline Polur",
+    description:
+      "Learn about ESM Helpline Polur's mission and independent welfare information for Indian Army, Navy, Air Force, and CAPF/CRPF veterans, Veer Naris, and families.",
+    images: ["/banners/about-veterans.jpg"],
   },
 };
 
@@ -33,12 +40,15 @@ const sources = [
 export default function About() {
   return (
     <>
-      <PageBanner
-        banner="about"
+      <PageHero
         eyebrow="Independent Veteran Initiative"
-        title="About ESM Helpline"
-        lead="Clear information and practical help for ex-servicemen and their families."
-        crumbs={[{ name: "Home", href: "/" }, { name: "About" }]}
+        title="About ESM Helpline Polur"
+        description="Clear information and practical help for Army, Navy, Air Force, and CAPF/CRPF ex-servicemen and their families."
+        image="/banners/about-veterans.jpg"
+        imageAlt="Senior Indian Armed Forces veterans conversing warmly with a family member at a veteran welfare centre"
+        imagePosition="72% 28%"
+        overlayStrength="strong"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
       />
 
       <div className="container-x section">
@@ -88,7 +98,7 @@ export default function About() {
             <div className="relative mx-auto aspect-[4/5] max-w-xs overflow-hidden rounded-2xl border border-[#D5B66A]/45 bg-[#10291D]">
               <Image
                 src="/CEO.jpeg"
-                alt="Founder of ESM Helpline — independent Indian Ex-Servicemen Welfare & Assistance Portal"
+                alt="Founder of ESM Helpline Polur — independent Indian Ex-Servicemen Welfare & Assistance Portal"
                 fill
                 sizes="(min-width: 1024px) 320px, 100vw"
                 className="object-cover object-top"
@@ -101,9 +111,9 @@ export default function About() {
               Standing Beside Those Who Served, Long After Uniform
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#202A24]/90">
-              ESM Helpline was founded to give Army, Navy, and Air Force veterans, Veer Naris, and families a clear, dignified starting point when navigating pension documentation, SPARSH formalities, and ECHS procedures.
+              ESM Helpline Polur was founded to give Army, Navy, Air Force, and CAPF/CRPF veterans, Veer Naris, and families a clear, dignified starting point when navigating pension documentation, SPARSH formalities, and ECHS procedures.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-[#68736A]">
+            <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
               By translating official circulars into structured checklists and connecting readers directly to competent government portals, this initiative helps families prepare accurate records without unnecessary travel or confusion.
             </p>
           </div>
@@ -112,15 +122,15 @@ export default function About() {
         {/* FAQs */}
         <div className="mt-14">
           <PageFAQs
-            title="FAQs about ESM Helpline"
+            title="FAQs about ESM Helpline Polur"
             items={[
               {
-                q: "What does ESM Helpline do?",
+                q: "What does ESM Helpline Polur do?",
                 a: "We provide practical information and guidance for ex-servicemen and families navigating pension and welfare formalities.",
               },
               {
-                q: "Is ESM Helpline a government office?",
-                a: "No. ESM Helpline is independent. Official departments and authorities process and decide applications.",
+                q: "Is ESM Helpline Polur a government office?",
+                a: "No. ESM Helpline Polur is independent. Official departments and authorities process and decide applications.",
               },
               {
                 q: "Which veteran welfare topics can I ask about?",
@@ -189,9 +199,9 @@ export default function About() {
             { name: "About", path: "/about" },
           ]),
           webPageLd({
-            name: "About ESM Helpline",
+            name: "About ESM Helpline Polur",
             description:
-              "Learn about ESM Helpline's mission and independent welfare information for Indian Armed Forces veterans, Veer Naris, and families.",
+              "Learn about ESM Helpline Polur's mission and independent welfare information for Indian Armed Forces veterans, Veer Naris, and families.",
             path: "/about",
             breadcrumbs: [
               { name: "Home", path: "/" },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Instagram, Mail, MessageCircle, Phone } from "lucide-react";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import { independentNotice, JsonLd } from "@/components/ui";
 import { site } from "@/lib/site";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
@@ -10,14 +10,20 @@ import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | Ex-Servicemen Welfare & Support Desk",
-  description: "Contact ESM Helpline via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
+  description: "Contact ESM Helpline Polur via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     url: "/contact",
-    title: "Contact Us | Ex-Servicemen Welfare & Support Desk | ESM Helpline",
-    description: "Contact ESM Helpline via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
-    images: [{ url: "/banners/contact-desk.jpg", width: 1600, height: 900, alt: "Contact ESM Helpline Veteran Support Desk" }],
+    title: "Contact Us | Ex-Servicemen Welfare & Support Desk | ESM Helpline Polur",
+    description: "Contact ESM Helpline Polur via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
+    images: [{ url: "/banners/contact-desk.jpg", width: 1600, height: 900, alt: "Contact ESM Helpline Polur Veteran Support Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Ex-Servicemen Welfare & Support Desk | ESM Helpline Polur",
+    description: "Contact ESM Helpline Polur via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
+    images: ["/banners/contact-desk.jpg"],
   },
 };
 
@@ -52,7 +58,7 @@ export default function Contact() {
     site.social?.Instagram && {
       tag: "Community",
       label: "Instagram Updates",
-      value: "ESM Helpline on Instagram",
+      value: "ESM Helpline Polur on Instagram",
       sub: "Public circulars & awareness posts",
       href: site.social.Instagram,
       actionLabel: "Follow",
@@ -76,16 +82,18 @@ export default function Contact() {
 
   return (
     <>
-      <PageBanner
-        banner="contact"
-        overlap
+      <PageHero
         eyebrow="Helpdesk & Support Channels"
         title="Contact & Support Directory"
-        lead="Direct touchpoints for ex-servicemen, widows, and dependents seeking pension clarity and welfare assistance."
-        crumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
+        description="Direct touchpoints for ex-servicemen, widows, and dependents seeking pension clarity and welfare assistance."
+        image="/banners/contact-desk.jpg"
+        imageAlt="Indian veteran welfare helpdesk advisor assisting a senior veteran with pension documents"
+        imagePosition="70% 25%"
+        overlayStrength="strong"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      <div className="container-x relative z-10 -mt-10 pb-16 sm:-mt-14 sm:pb-20">
+      <div className="container-x pb-16 pt-10 sm:pb-20 sm:pt-14">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
           
           {/* Main Channels Column */}
@@ -96,7 +104,7 @@ export default function Contact() {
                   Communication Lines
                 </span>
                 <h2 id="channels-heading" className="font-heading text-2xl font-bold text-[#202A24] sm:text-3xl">
-                  Contact ESM Helpline
+                  Direct Helpline Touchpoints
                 </h2>
                 <p className="mt-1 text-sm text-muted">
                   Select a contact method when available, or send an enquiry through the form. Response times are not guaranteed.
@@ -234,18 +242,18 @@ export default function Contact() {
             <div className="rounded-3xl border border-[#E5E9E1] bg-[#F7F8F2] p-6 shadow-sm">
               <h3 className="font-heading text-lg font-bold text-[#202A24]">Important Notice</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                ESM Helpline is independent and is not a government department. Official applications and decisions are handled by the relevant authorities. Confirm any applicable charges with the responsible provider.
+                ESM Helpline Polur is independent and is not a government department. Official applications and decisions are handled by the relevant authorities. Confirm any applicable charges with the responsible provider.
               </p>
             </div>
           </aside>
         </div>
 
         <PageFAQs
-          title="FAQs about contacting ESM Helpline"
+          title="FAQs about contacting ESM Helpline Polur"
           items={[
-            { q: "How can I contact ESM Helpline?", a: "Use a contact method listed above when available, or submit an assistance request through the website." },
+            { q: "How can I contact ESM Helpline Polur?", a: "Use a contact method listed above when available, or submit an assistance request through the website." },
             { q: "Can I request help with an ex-servicemen welfare service?", a: "Yes. Select the relevant service on the Request Assistance page and provide your contact details so we can respond." },
-            { q: "Does ESM Helpline provide emergency response?", a: "No. For emergencies, contact local emergency services. This helpline provides guidance on the welfare services listed on this website." },
+            { q: "Does ESM Helpline Polur provide emergency response?", a: "No. For emergencies, contact local emergency services. This helpline provides guidance on the welfare services listed on this website." },
           ]}
         />
         <div className="mt-10">{independentNotice}</div>
@@ -258,7 +266,7 @@ export default function Contact() {
             { name: "Contact", path: "/contact" },
           ]),
           webPageLd({
-            name: "Contact ESM Helpline",
+            name: "Contact ESM Helpline Polur",
             description:
               "Direct touchpoints for ex-servicemen, widows, and dependents seeking pension clarity and welfare assistance.",
             path: "/contact",

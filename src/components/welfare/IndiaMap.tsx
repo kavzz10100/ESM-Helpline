@@ -93,7 +93,7 @@ export function IndiaMap({
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-[#202A24] sm:text-base">
               Interactive Sovereign India Map
             </h3>
-            <p className="text-xs text-[#68736A]">
+            <p className="text-xs text-[#4B574E]">
               Hover or select any State or Union Territory to inspect Sainik Welfare Offices
             </p>
           </div>
@@ -107,7 +107,7 @@ export function IndiaMap({
       </div>
 
       {/* SVG Map Container */}
-      <div className="relative mt-4 flex min-h-[370px] items-center justify-center rounded-xl bg-[#F7F8F2]/60 p-2 sm:min-h-[480px]">
+      <div className="relative mt-4 flex min-h-[340px] flex-col items-center justify-center rounded-xl bg-[#F7F8F2]/60 p-2 sm:min-h-[480px]">
         <svg
           viewBox="0 20 650 650"
           role="group"
@@ -183,7 +183,7 @@ export function IndiaMap({
                       {activeStateRecord.name}
                     </span>
                     {activeStateRecord.nativeName && (
-                      <p className="text-[11px] font-medium text-[#68736A]">
+                      <p className="text-[11px] font-medium text-[#4B574E]">
                         {activeStateRecord.nativeName}
                       </p>
                     )}
@@ -192,7 +192,7 @@ export function IndiaMap({
                     {activeStateRecord.category}
                   </span>
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-[#E5E9E1] pt-2.5 text-xs text-[#68736A]">
+                <div className="mt-3 flex items-center justify-between border-t border-[#E5E9E1] pt-2.5 text-xs text-[#4B574E]">
                   <span className="flex items-center gap-1.5">
                     <Building2 className="h-3.5 w-3.5 text-[#183D2B]" aria-hidden="true" />
                     <strong className="text-[#202A24]">
@@ -225,7 +225,7 @@ export function IndiaMap({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-xl border border-[#E5E9E1] bg-[#FFFFFF] p-3.5 text-center text-xs text-[#68736A] shadow-sm"
+                className="rounded-xl border border-[#E5E9E1] bg-[#FFFFFF] p-3.5 text-center text-xs text-[#4B574E] shadow-sm"
               >
                 Hover over or select any State/UT on the map to inspect district offices &amp;
                 welfare guides.

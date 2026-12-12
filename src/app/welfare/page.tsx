@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageBanner from "@/components/PageBanner";
+import PageHero from "@/components/PageHero";
 import PageFAQs from "@/components/PageFAQs";
 import { WelfareDirectory } from "@/components/welfare/WelfareDirectory";
 import { getAllWelfareStates } from "@/lib/welfareStore";
@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "State-wise Ex-Servicemen Welfare Directory | ESM Helpline",
+  title: "State-wise Ex-Servicemen Welfare Directory | ESM Helpline Polur",
   description:
     "Search welfare resources across all 28 Indian States and 8 Union Territories. Review official portals, district office records, scheme information, and verification notes.",
   alternates: { canonical: "/welfare" },
@@ -17,7 +17,14 @@ export const metadata: Metadata = {
     title: "State-wise Ex-Servicemen Welfare Directory",
     description:
       "Explore state and district welfare resources with official source links and verification notes.",
-    images: [{ url: "/map.png", width: 1983, height: 793, alt: "State-wise Ex-Servicemen Welfare Directory Map" }],
+    images: [{ url: "/state.png", width: 1600, height: 900, alt: "State-wise Ex-Servicemen Welfare Directory" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "State-wise Ex-Servicemen Welfare Directory",
+    description:
+      "Search welfare resources across all 28 Indian States and 8 Union Territories with official source links.",
+    images: ["/state.png"],
   },
 };
 
@@ -39,8 +46,8 @@ const directoryFaqs = [
     a: "We have not confirmed that record against a current, specific official source. Do not rely on an unverified address, contact, scheme amount, or eligibility detail; follow the linked official portal instead.",
   },
   {
-    q: "Does ESM Helpline charge any fees for welfare guidance?",
-    a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government charges with the relevant official provider.",
+    q: "Does ESM Helpline Polur charge any fees for welfare guidance?",
+    a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government charges with the relevant official provider.",
   },
 ];
 
@@ -54,12 +61,15 @@ export default function WelfareDirectoryPage() {
 
   return (
     <>
-      <PageBanner
-        banner="state"
+      <PageHero
         eyebrow="28 States & 8 Union Territories"
         title="State & District Ex-Servicemen Welfare Directory"
-        lead="Search welfare resources across all 28 Indian States and 8 Union Territories. Official portals, district records, and scheme details include source and verification notes; unconfirmed information is clearly identified."
-        crumbs={crumbs}
+        description="Search welfare resources across all 28 Indian States and 8 Union Territories. Official portals, district records, and scheme details include source and verification notes; unconfirmed information is clearly identified."
+        image="/state.png"
+        imageAlt="Map of India, brass compass, and olive welfare register on a desk mat"
+        imagePosition="64% 55%"
+        overlayStrength="medium"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "State-wise Welfare" }]}
       />
 
       <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
@@ -82,7 +92,7 @@ export default function WelfareDirectoryPage() {
             { name: "State & District Welfare Directory", path: "/welfare" },
           ]),
           webPageLd({
-            name: "State & District Ex-Servicemen Welfare Directory | ESM Helpline",
+            name: "State & District Ex-Servicemen Welfare Directory | ESM Helpline Polur",
             description:
               "Explore official Rajya Sainik Board contacts, Zila Sainik Welfare Offices, state welfare grants, education stipends, and horizontal civil job quotas across India.",
             path: "/welfare",

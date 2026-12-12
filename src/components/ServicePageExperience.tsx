@@ -92,7 +92,7 @@ export default function ServicePageExperience({
               value: "300+", 
               desc: "Veterans supported through our guidance channels.", 
               tag: "Impact",
-              icon: "🛡️",
+              icon: "ðŸ›¡ï¸",
               showAvatars: true 
             },
             { 
@@ -100,7 +100,7 @@ export default function ServicePageExperience({
               value: "100%", 
               desc: "Commitment to accurate, verified documentation.", 
               tag: "Quality",
-              icon: "✨",
+              icon: "âœ¨",
               showAvatars: false 
             },
             { 
@@ -108,7 +108,7 @@ export default function ServicePageExperience({
               value: "24 hours", 
               desc: "Average initial response and review turnaround.", 
               tag: "Speed",
-              icon: "⚡",
+              icon: "âš¡",
               showAvatars: false 
             },
           ].map((stat) => (
@@ -246,7 +246,7 @@ export default function ServicePageExperience({
             <p className="mt-3 text-base leading-7 text-muted">Complete the form to create a reference ID on this device.</p>
           </div>
           <div className="mt-5 rounded-2xl bg-[#E8ECE4] p-5 text-sm leading-6 text-[#273818]" role="note">
-            This page currently creates a local reference only. Your details and selected files are not sent to ESM Helpline or saved, and this ID cannot be used on the Track Request page. Do not enter a full PPO, Aadhaar, bank-account number, or other sensitive information here.
+            This page currently creates a local reference only. Your details and selected files are not sent to ESM Helpline Polur or saved, and this ID cannot be used on the Track Request page. Do not enter a full PPO, Aadhaar, bank-account number, or other sensitive information here.
           </div>
           {requestId ? (
             <div role="status" className="mt-5 rounded-2xl border-2 border-[#273818] bg-white p-6">

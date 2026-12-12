@@ -349,7 +349,7 @@ export function EnquiriesManager({
                 </a>
                 <a
                   href={`https://wa.me/91${activeEnquiry.mobile.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(
-                    `Namaste ${activeEnquiry.full_name}, regarding your enquiry to Ex-Army Helpline.`
+                    `Namaste ${activeEnquiry.full_name}, regarding your enquiry to ESM Helpline Polur.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -361,7 +361,7 @@ export function EnquiriesManager({
                 {activeEnquiry.email && (
                   <a
                     href={`mailto:${activeEnquiry.email}?subject=${encodeURIComponent(
-                      `Re: ${activeEnquiry.subject} - Ex-Army Helpline`
+                      `Re: ${activeEnquiry.subject} - ESM Helpline Polur`
                     )}`}
                     className="py-1.5 px-3 rounded-lg bg-[#E5E7EB] hover:bg-[#E5E7EB] text-[#202938] text-xs flex items-center justify-center transition-colors"
                   >

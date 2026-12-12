@@ -257,7 +257,7 @@ export function RequestDetailModal({
                   </a>
                   <a
                     href={`https://wa.me/91${cleanMobile}?text=${encodeURIComponent(
-                      `Namaste ${request.full_name}, this is regarding your Ex-Army Helpline case ${request.request_id} for ${serviceTitle}.`
+                      `Namaste ${request.full_name}, this is regarding your ESM Helpline Polur case ${request.request_id} for ${serviceTitle}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -269,7 +269,7 @@ export function RequestDetailModal({
                   {request.email && (
                     <a
                       href={`mailto:${request.email}?subject=${encodeURIComponent(
-                        `Ex-Army Helpline: Update on ${request.request_id} - ${serviceTitle}`
+                        `ESM Helpline Polur: Update on ${request.request_id} - ${serviceTitle}`
                       )}`}
                       className="py-1.5 px-3 rounded-lg bg-[#E5E7EB] hover:bg-[#E5E7EB] text-[#202938] text-xs flex items-center justify-center transition-colors"
                     >
@@ -428,7 +428,7 @@ export function RequestDetailModal({
                   <option value="Welfare Support Officer" />
                   <option value="SPARSH Liaison Desk" />
                   <option value="ECHS Polyclinic Coordinator" />
-                  <option value="ESM Helpline Administrator" />
+                  <option value="ESM Helpline Polur Administrator" />
                 </datalist>
                 <p className="text-[11px] text-[#64748B] mt-1">
                   Designate the volunteer or officer handling this case.
@@ -481,7 +481,7 @@ export function RequestDetailModal({
                   className="w-full rounded-lg border border-[#E5E7EB] bg-white p-2.5 text-xs text-[#202938] focus:border-brass-500 focus:outline-none placeholder-[#64748B]"
                 />
                 <p className="text-[11px] text-blue-700 mt-1">
-                  ℹ️ This note is displayed when the pensioner looks up their Request ID on the tracking page.
+                  â„¹ï¸ This note is displayed when the pensioner looks up their Request ID on the tracking page.
                 </p>
               </div>
 
@@ -498,7 +498,7 @@ export function RequestDetailModal({
                   className="w-full rounded-lg border border-[#E5E7EB] bg-white p-2.5 text-xs text-[#202938] focus:border-brass-500 focus:outline-none placeholder-[#64748B]"
                 />
                 <p className="text-[11px] text-amber-700 mt-1">
-                  🔒 Confidential: Internal case notes are never revealed to customers.
+                  ðŸ”’ Confidential: Internal case notes are never revealed to customers.
                 </p>
               </div>
             </div>

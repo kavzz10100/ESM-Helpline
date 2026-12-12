@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import { getManagedArticleBySlug, getManagedArticles } from "@/lib/contentStore";
 import { getService } from "@/lib/services";
-import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { JsonLd } from "@/components/ui";
+import PageHero from "@/components/PageHero";
 import { articleLd, breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 import ArticleCard, { fmtDate, readingTime } from "@/components/ArticleCard";
 import TableOfContents from "@/components/TableOfContents";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       type: "article",
       publishedTime: a.published,
       modifiedTime: a.updated ?? a.published,
-      title: `${title} | ESM Helpline`,
+      title: `${title} | ESM Helpline Polur`,
       description: a.description,
       url: `/blog/${a.slug}`,
       images: [
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ESM Helpline`,
+      title: `${title} | ESM Helpline Polur`,
       description: a.description,
       images: [a.image || "/logo.png"],
     },
@@ -101,88 +102,72 @@ export default async function ArticlePage({ params }: P) {
 
   const articleFullUrl = `${site.url}/blog/${a.slug}`;
 
+  const rawHero = a.image;
+  const heroImage =
+    !rawHero ||
+    rawHero === "/banners/welfare-updates.jpg" ||
+    rawHero === "/map.png" ||
+    rawHero === "/banners/login-veteran.jpg"
+      ? "/banners/track-status.jpg"
+      : rawHero;
+
   return (
     <>
-      {/* Header & Hero */}
-      <header className="border-b border-brand-100 bg-white">
-        <div className="container-x pb-8 pt-6 sm:pb-12 sm:pt-8">
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Blog", href: "/blog" },
-              { name: a.category, href: "/blog" },
-            ]}
-          />
-
-          <div className="mt-6 max-w-4xl">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 no-underline transition-colors hover:text-brass-700 hover:underline"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to all welfare guides
-            </Link>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-brand-100 px-3.5 py-1 text-xs font-bold text-brand-900">
-                {a.category}
+      <PageHero
+        height="compact"
+        eyebrow={a.category}
+        title={a.title}
+        description={a.description}
+        image={heroImage}
+        imageAlt={a.altText || a.title}
+        imagePosition="65% 35%"
+        overlayStrength="strong"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Blog", href: "/blog" },
+          { label: a.title },
+        ]}
+        meta={
+          <div className="flex flex-wrap items-center gap-3 text-xs text-white/90">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10291D]/60 px-3 py-1">
+              <Calendar className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
+              Published {fmtDate(a.published)}
+            </span>
+            {a.updated && a.updated !== a.published && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10291D]/60 px-3 py-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
+                Reviewed {fmtDate(a.updated)}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                <Calendar className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
-                Published {fmtDate(a.published)}
-              </span>
-              {a.updated && a.updated !== a.published && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                  Reviewed {fmtDate(a.updated)}
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1 text-xs text-muted">
-                <Clock3 className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
-                {readingTime(a)} min read
-              </span>
-            </div>
-
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-brand-950 sm:text-4xl lg:text-5xl">
-              {a.title}
-            </h1>
-
-            <p className="mt-4 text-lg font-medium leading-relaxed text-muted sm:text-xl">
-              {a.description}
-            </p>
-
-            {/* Introduction paragraphs */}
-            {a.introduction && a.introduction.length > 0 && (
-              <div className="mt-6 space-y-4 border-l-4 border-brass-600 bg-brand-50/60 p-4 sm:p-5">
-                {a.introduction.map((intro, idx) => (
-                  <p key={idx} className="text-base leading-relaxed text-ink/90 sm:text-lg">
-                    {intro}
-                  </p>
-                ))}
-              </div>
             )}
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#10291D]/60 px-3 py-1">
+              <Clock3 className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
+              {readingTime(a)} min read
+            </span>
           </div>
+        }
+      />
 
-          {/* Featured Header Image */}
-          {a.image && (
-            <div className="mt-8 max-w-5xl overflow-hidden rounded-3xl border border-brand-100 bg-brand-100 shadow-card">
-              <div className="relative aspect-[16/8] w-full sm:aspect-[21/9]">
-                <Image
-                  src={a.image}
-                  alt={a.altText || a.title}
-                  fill
-                  priority
-                  sizes="(min-width: 1200px) 1100px, 100vw"
-                  className="object-cover"
-                />
-              </div>
+      {/* Main Content Area */}
+      <main className="container-x py-10 sm:py-14">
+        <div className="mb-8 space-y-5">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 no-underline transition-colors hover:text-brass-700 hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to all welfare guides
+          </Link>
+
+          {a.introduction && a.introduction.length > 0 && (
+            <div className="max-w-4xl space-y-4 border-l-4 border-brass-600 bg-brand-50/60 p-4 sm:p-5">
+              {a.introduction.map((intro, idx) => (
+                <p key={idx} className="text-base leading-relaxed text-ink/90 sm:text-lg">
+                  {intro}
+                </p>
+              ))}
             </div>
           )}
         </div>
-      </header>
-
-      {/* Main Content Area */}
-      <main className="container-x py-10 sm:py-16">
         <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,2.2fr)_minmax(18rem,1fr)] lg:gap-14">
           {/* Main Body Column */}
           <div className="min-w-0 space-y-12">
@@ -373,7 +358,7 @@ export default async function ArticlePage({ params }: P) {
                     This article provides general informational and procedural guidance for Indian Armed Forces veterans, Veer Naris, and their families. It is not an official government notification. Rules, portal features, and document lists are governed by the Ministry of Defence, PCDA (P) Prayagraj, SPARSH, and ECHS Central Organisation.
                   </p>
                   <p className="text-sm leading-relaxed text-brand-900 sm:text-base">
-                    ESM Helpline is an independent welfare initiative. We do not approve applications, disburse pensions, or represent ourselves as a government body. All official determinations are made solely by competent defence authorities.
+                    ESM Helpline Polur is an independent welfare initiative. We do not approve applications, disburse pensions, or represent ourselves as a government body. All official determinations are made solely by competent defence authorities.
                   </p>
                 </div>
               </div>

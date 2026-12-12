@@ -61,7 +61,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
             >
               Rajya &amp; Zila Sainik Welfare Directory Across All 36 States &amp; UTs
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#68736A]">
+            <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
               Explore official Rajya Sainik Board portals, Zila Sainik Welfare Offices, and
               regional welfare guides by clicking any state on the map.
             </p>
@@ -78,7 +78,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
         </div>
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+          <Reveal className="min-w-0 lg:col-span-7">
             <IndiaMap
               states={states}
               selectedSlug={selectedSlug}
@@ -86,10 +86,10 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
             />
           </Reveal>
 
-          <Reveal delay={0.1} className="space-y-5 lg:col-span-5">
+          <Reveal delay={0.1} className="min-w-0 space-y-5 lg:col-span-5">
             {/* Quick selector pills */}
             <div className="rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-5 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#68736A]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#4B574E]">
                 Quick Select Region
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -134,20 +134,20 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                         {activeState.name}
                       </h3>
                       {activeState.nativeName && (
-                        <p className="text-xs font-medium text-[#68736A]">
+                        <p className="text-xs font-medium text-[#4B574E]">
                           {activeState.nativeName}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#68736A]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#4B574E]">
                     {activeState.description}
                   </p>
 
                   <div className="mt-5 grid grid-cols-2 gap-3 border-y border-[#E5E9E1] py-4">
                     <div className="rounded-xl bg-[#F7F8F2] p-3">
-                      <span className="flex items-center gap-1.5 text-xs text-[#68736A]">
+                      <span className="flex items-center gap-1.5 text-xs text-[#4B574E]">
                         <Building2 className="h-3.5 w-3.5 text-[#183D2B]" aria-hidden="true" />
                         District Offices
                       </span>
@@ -156,7 +156,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                       </p>
                     </div>
                     <div className="rounded-xl bg-[#F7F8F2] p-3">
-                      <span className="flex items-center gap-1.5 text-xs text-[#68736A]">
+                      <span className="flex items-center gap-1.5 text-xs text-[#4B574E]">
                         <ShieldCheck className="h-3.5 w-3.5 text-[#183D2B]" aria-hidden="true" />
                         Listed Schemes
                       </span>
@@ -167,7 +167,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                   </div>
 
                   <div className="mt-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#68736A]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#4B574E]">
                       Nodal Sainik Board
                     </p>
                     <p className="mt-1 text-sm font-semibold text-[#202A24]">
@@ -175,10 +175,10 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2.5">
+                  <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                     <Link
                       href={`/welfare/${activeState.slug}`}
-                      className="btn btn-primary flex-1 px-4 py-2.5 text-xs sm:text-sm"
+                      className="btn btn-primary w-full px-4 py-2.5 text-xs sm:flex-1 sm:text-sm"
                     >
                       Explore {activeState.name}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -188,7 +188,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                         href={activeState.rsbWebsite}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-outline px-4 py-2.5 text-xs sm:text-sm"
+                        className="btn btn-outline w-full px-4 py-2.5 text-xs sm:w-auto sm:text-sm"
                       >
                         Official Portal
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

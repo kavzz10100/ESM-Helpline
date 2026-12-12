@@ -139,9 +139,9 @@ export const articles: Article[] = [
       },
       {
         id: "helpline-vs-government",
-        h: "ESM Helpline Assistance vs. Official Processing",
+        h: "ESM Helpline Polur Assistance vs. Official Processing",
         p: [
-          "ESM Helpline is an independent assistance initiative. We provide information about smartphone app installation, document checklists, and SPARSH status tracking.",
+          "ESM Helpline Polur is an independent assistance initiative. We provide information about smartphone app installation, document checklists, and SPARSH status tracking.",
           "We do not approve, sanction, or update life certificates on official government databases. All approvals and pension releases are executed solely by PCDA (P) Prayagraj, Record Offices, and authorised banks.",
         ],
       },
@@ -154,7 +154,7 @@ export const articles: Article[] = [
       },
       {
         name: "Aadhaar Card Number",
-        note: "Only provide identity details through an official submission route when required by its current instructions. Do not send Aadhaar details to ESM Helpline.",
+        note: "Only provide identity details through an official submission route when required by its current instructions. Do not send Aadhaar details to ESM Helpline Polur.",
         source: "official",
       },
       {
@@ -229,8 +229,8 @@ export const articles: Article[] = [
         a: "A fixed update period could not be verified. Keep the official acknowledgement and check the certificate status on SPARSH. If it remains pending, follow the current official support instructions.",
       },
       {
-        q: "Does ESM Helpline charge any fees for life certificate assistance?",
-        a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and never share banking passwords, PINs, or Aadhaar OTPs.",
+        q: "Does ESM Helpline Polur charge any fees for life certificate assistance?",
+        a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and never share banking passwords, PINs, or Aadhaar OTPs.",
       },
     ],
   },
@@ -291,7 +291,7 @@ export const articles: Article[] = [
       },
       {
         id: "helpline-role",
-        h: "How ESM Helpline Guides Families",
+        h: "How ESM Helpline Polur Guides Families",
         p: [
           "Our veteran volunteers assist Veer Naris and bereaved families by reviewing document completeness, identifying the correct Record Office channels, and explaining the first Digital Life Certificate requirement.",
           "All statutory pension determinations, eligibility decisions, and fund transfers are managed exclusively by PCDA (P) Prayagraj and Record Offices.",
@@ -1144,8 +1144,8 @@ export const articles: Article[] = [
         a: "SPARSH Grievance is the internal departmental service managed directly by PCDA. CPGRAMS is the Government of India's central apex grievance portal overseen by the Prime Minister's Office and DARPG for escalated complaints.",
       },
       {
-        q: "Can ESM Helpline file a CPGRAMS complaint on my behalf?",
-        a: "No. ESM Helpline does not file official legal or government grievances on behalf of citizens. We provide step-by-step educational guidance so pensioners and families can file their own complaints securely.",
+        q: "Can ESM Helpline Polur file a CPGRAMS complaint on my behalf?",
+        a: "No. ESM Helpline Polur does not file official legal or government grievances on behalf of citizens. We provide step-by-step educational guidance so pensioners and families can file their own complaints securely.",
       },
     ],
   },

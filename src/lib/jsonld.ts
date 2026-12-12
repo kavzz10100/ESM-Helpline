@@ -8,7 +8,7 @@ export const orgLd = {
   name: site.name,
   url: site.url,
   logo: abs("/logo.png"),
-  description: `${site.description} ESM Helpline is an independent assistance initiative and is not affiliated with any government authority.`,
+  description: `${site.description} ESM Helpline Polur is an independent assistance initiative and is not affiliated with any government authority.`,
   disambiguatingDescription:
     "An independent assistance initiative for ex-servicemen and their families, not a government department or official authority.",
   ...(site.contact.email || site.contact.phone

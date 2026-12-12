@@ -35,6 +35,26 @@ export const metadata: Metadata = {
   title: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
   description: site.description,
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
+    description: site.description,
+    images: [
+      {
+        url: "/herobanner.png",
+        width: 1600,
+        height: 900,
+        alt: "ESM Helpline Polur — Indian Ex-Servicemen Welfare & Assistance Portal",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
+    description: site.description,
+    images: ["/herobanner.png"],
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -101,7 +121,7 @@ export default function HomePage() {
               >
                 Practical Reading for Pensioners &amp; Next of Kin
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#68736A]">
+              <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
                 Clear, plain-language handbooks on SPARSH logins, Digital Life Certificates, family
                 pension documentation, and ECHS procedures.
               </p>
@@ -158,7 +178,7 @@ export default function HomePage() {
                     className="rounded-xl border border-[#E5E9E1] bg-[#F7F8F2] p-6"
                   >
                     <p className="text-sm leading-relaxed text-[#202A24]">&ldquo;{t.quote}&rdquo;</p>
-                    <footer className="mt-3 text-xs font-semibold text-[#68736A]">
+                    <footer className="mt-3 text-xs font-semibold text-[#4B574E]">
                       {t.name} &mdash; {t.context}
                     </footer>
                   </blockquote>
@@ -192,8 +212,8 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             {/* Updates column */}
-            <Reveal className="flex flex-col rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-6 shadow-sm sm:p-7">
-              <div className="flex items-center justify-between gap-4 border-b border-[#E5E9E1] pb-4">
+            <Reveal className="min-w-0 flex flex-col rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-5 shadow-sm sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E9E1] pb-4">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F7F8F2] text-[#183D2B]">
                     <Newspaper className="h-4 w-4" aria-hidden="true" />
@@ -217,7 +237,7 @@ export default function HomePage() {
                     href={`/updates/${upd.slug}`}
                     className="group block py-4 transition-colors first:pt-2 last:pb-0"
                   >
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#68736A]">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#4B574E]">
                       <span className="rounded-full bg-[#F7F8F2] px-2.5 py-0.5 text-[#183D2B]">
                         {upd.category}
                       </span>
@@ -229,7 +249,7 @@ export default function HomePage() {
                     <h4 className="mt-1.5 font-heading text-base font-bold text-[#202A24] transition-colors group-hover:text-[#183D2B]">
                       {upd.title}
                     </h4>
-                    <p className="mt-1 line-clamp-2 text-sm text-[#68736A]">
+                    <p className="mt-1 line-clamp-2 text-sm text-[#4B574E]">
                       {upd.shortDescription}
                     </p>
                   </Link>
@@ -240,9 +260,9 @@ export default function HomePage() {
             {/* Jobs column */}
             <Reveal
               delay={0.08}
-              className="flex flex-col rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-6 shadow-sm sm:p-7"
+              className="min-w-0 flex flex-col rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-5 shadow-sm sm:p-7"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-[#E5E9E1] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E9E1] pb-4">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F7F8F2] text-[#183D2B]">
                     <Briefcase className="h-4 w-4" aria-hidden="true" />
@@ -266,7 +286,7 @@ export default function HomePage() {
                     href={`/veteran-jobs/${job.slug}`}
                     className="group block py-4 transition-colors first:pt-2 last:pb-0"
                   >
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#68736A]">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#4B574E]">
                       <span className="rounded-full bg-[#F7F8F2] px-2.5 py-0.5 text-[#183D2B]">
                         {job.category}
                       </span>
@@ -278,7 +298,7 @@ export default function HomePage() {
                     <h4 className="mt-1.5 font-heading text-base font-bold text-[#202A24] transition-colors group-hover:text-[#183D2B]">
                       {job.jobTitle}
                     </h4>
-                    <p className="mt-1 text-sm text-[#68736A]">
+                    <p className="mt-1 text-sm text-[#4B574E]">
                       {job.organization} &bull; Verified {fmtDate(job.lastVerifiedDate)}
                     </p>
                   </Link>
@@ -330,7 +350,7 @@ export default function HomePage() {
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </div>
-                    <figcaption className="px-4 py-3 text-xs font-medium text-[#68736A]">
+                    <figcaption className="px-4 py-3 text-xs font-medium text-[#4B574E]">
                       {g.caption ?? g.alt}
                     </figcaption>
                   </figure>
@@ -375,7 +395,7 @@ export default function HomePage() {
           </div>
 
           {socials.length > 0 && (
-            <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-[#E5E9E1] bg-[#FFFFFF] px-5 py-4 text-xs text-[#68736A]">
+            <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-[#E5E9E1] bg-[#FFFFFF] px-5 py-4 text-xs text-[#4B574E]">
               <span className="font-semibold uppercase tracking-wider text-[#202A24]">
                 Follow official helpline channels:
               </span>

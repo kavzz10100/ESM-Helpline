@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -16,6 +15,10 @@ import {
   ShieldCheck,
   Stethoscope,
   Briefcase,
+  Award,
+  FileCheck2,
+  Heart,
+  Quote,
   Newspaper,
 } from "lucide-react";
 
@@ -136,70 +139,68 @@ const SERVICE_FILTERS: { id: ServiceCategory; label: string }[] = [
 /* =========================================================
    WELFARE TOOLS
 ========================================================= */
-
 const WELFARE_TOOLS = [
   {
     tag: "36 States & UTs",
     title: "State-Wise Welfare Directory",
-    image: "/images/welfare/state-directory.jpg",
     description:
       "Find Rajya Sainik Board portals, Zila Sainik Welfare Offices, and official state welfare resource links arranged state by state.",
     href: "/welfare",
     cta: "Browse state directory",
-    icon: MapPin,
+    image: "/state_welfare.png",
+    imagePosition: "center",
   },
   {
     tag: "Self-Check Tool",
     title: "Welfare Eligibility Checker",
-    image: "/images/welfare/eligibility.jpg",
     description:
       "Answer a few structured questions on service category and status to discover relevant Central and State guidance avenues.",
     href: "/eligibility-checker",
     cta: "Check eligibility",
-    icon: Compass,
+    image: "/eligibility_checker.png",
+    imagePosition: "center",
   },
   {
     tag: "Editorial Reference",
     title: "Central & State Welfare Guides",
-    image: "/images/welfare/welfare-guides.jpg",
     description:
       "Read structured walkthroughs covering Kendriya Sainik Board and Rajya Sainik Board documentation requirements before applying.",
     href: "/blog/central-state-ex-servicemen-welfare-schemes",
     cta: "Read welfare guide",
-    icon: Building2,
+    image: "/central_state.png",
+    imagePosition: "left center",
   },
   {
     tag: "Paperwork Prep",
     title: "Document Checklist Builder",
-    image: "/images/welfare/document-checklist.jpg",
     description:
       "Generate a tailored document checklist for pension, family pension, ECHS, or record correction prior to your office visit.",
     href: "/document-checklist",
     cta: "Build checklist",
-    icon: ClipboardCheck,
+    image: "/document_checker.png",
+    imagePosition: "right center",
   },
   {
     tag: "Medical Network",
     title: "ECHS Polyclinic Locator",
-    image: "/images/welfare/echs.jpg",
     description:
       "Search regional Ex-Servicemen Contributory Health Scheme polyclinics and healthcare facilities across states and districts.",
     href: "/echs-locator",
     cta: "Locate polyclinics",
-    icon: Stethoscope,
+    image: "/echs_hospital.png",
+    imagePosition: "center",
   },
   {
     tag: "Circulars & Careers",
     title: "Updates & Veteran Jobs",
-    image: "/images/welfare/veteran-jobs.jpg",
     description:
       "Follow verified defence welfare updates alongside public-sector, banking, security, and corporate roles for ex-servicemen.",
     href: "/veteran-jobs",
     cta: "Explore veteran jobs",
-    icon: Briefcase,
+    image: "/jobs.png",
+    imagePosition: "center",
   },
 ] as const;
-
 /* =========================================================
    PROCESS STEPS
 ========================================================= */
@@ -240,7 +241,7 @@ const WHY_US_ITEMS = [
     icon: ShieldCheck,
     title: "Independent & Transparent",
     description:
-      "ESM Helpline is an independent information and documentation support initiative, clearly unaffiliated with MoD, DESW, PCDA, or SPARSH.",
+      "ESM Helpline Polur is an independent information and documentation support initiative, clearly unaffiliated with MoD, DESW, PCDA, or SPARSH.",
   },
   {
     icon: LockKeyhole,
@@ -291,15 +292,15 @@ export function ServicesGridSection() {
     <section
       id="services-overview"
       aria-labelledby="services-overview-heading"
-      className="relative overflow-hidden border-b border-[#183D2B]/12 bg-[#F7F8F2] py-10 sm:py-12 lg:py-14"
+      className="relative overflow-hidden border-b border-[#183D2B]/15 bg-[#F7F8F2] py-10 sm:py-12 lg:py-14"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-[#D5B66A]/12 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-[#D5B66A]/15 blur-3xl"
       />
 
       <div className="container-x relative">
-        <div className="flex flex-col justify-between gap-5 border-b border-[#183D2B]/12 pb-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#183D2B]/15 pb-6 lg:flex-row lg:items-end">
           <Reveal className="max-w-2xl">
             <span className="inline-block rounded-full border border-[#D5B66A]/65 bg-white/80 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#183D2B] backdrop-blur-md">
               Core Assistance Services
@@ -334,7 +335,7 @@ export function ServicesGridSection() {
               href="/services"
               className="inline-flex items-center rounded-xl bg-[#183D2B] px-4 py-2.5 text-sm font-bold text-white no-underline shadow-sm transition-all duration-200 hover:bg-[#10291D]"
             >
-              View All Service Guides ↗
+              View All Service Guides â†—
             </Link>
           </Reveal>
         </div>
@@ -427,8 +428,8 @@ export function ServicesGridSection() {
                 </div>
 
                 <div className="flex lg:col-span-4 lg:justify-end">
-                  <span className="btn btn-brass inline-flex items-center px-5 py-3 text-sm font-bold">
-                    {flagshipService.cta} ↗
+                  <span className="btn btn-brass inline-flex w-full items-center justify-center px-5 py-3 text-sm font-bold sm:w-auto">
+                    {flagshipService.cta} â†—
                   </span>
                 </div>
               </div>
@@ -445,7 +446,7 @@ export function ServicesGridSection() {
             <StaggerItem key={service.code}>
               <Link
                 href={service.href}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#183D2B]/14 bg-white/85 p-6 no-underline shadow-[0_8px_24px_-12px_rgba(16,41,29,0.12)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#7A5D1E]/55 hover:bg-white hover:shadow-card"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#183D2B]/15 bg-white/95 p-6 no-underline shadow-[0_8px_24px_-12px_rgba(16,41,29,0.12)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#7A5D1E]/60 hover:bg-white hover:shadow-card"
               >
                 <span
                   aria-hidden="true"
@@ -453,8 +454,8 @@ export function ServicesGridSection() {
                 />
 
                 <div>
-                  <div className="flex items-baseline justify-between gap-3 border-b border-[#183D2B]/10 pb-3.5">
-                    <span className="font-mono text-2xl font-extrabold tracking-tight text-[#183D2B]/30 transition-colors duration-200 group-hover:text-[#7A5D1E]">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-[#183D2B]/15 pb-3.5">
+                    <span className="font-mono text-2xl font-extrabold tracking-tight text-[#183D2B]/70 transition-colors duration-200 group-hover:text-[#7A5D1E]">
                       {service.code}
                     </span>
 
@@ -467,7 +468,7 @@ export function ServicesGridSection() {
                     {service.title}
                   </h3>
 
-                  <p className="mt-1 text-xs font-semibold text-[#68736A]">
+                  <p className="mt-1 text-xs font-semibold text-[#4B574E]">
                     Authority: {service.authority}
                   </p>
 
@@ -493,7 +494,7 @@ export function ServicesGridSection() {
                     aria-hidden="true"
                     className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   >
-                    ↗
+                    â†—
                   </span>
                 </div>
               </Link>
@@ -513,12 +514,12 @@ export function WelfareSchemesSection() {
   return (
     <section
       aria-labelledby="welfare-schemes-heading"
-      className="border-b border-[#183D2B]/12 bg-white py-10 sm:py-12 lg:py-14"
+      className="border-b border-[#183D2B]/15 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24"
     >
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <span className="inline-flex items-center rounded-full border border-[#D5B66A]/65 bg-[#F7F8F2] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#183D2B]">
+            <span className="inline-flex items-center rounded-full border border-[#D5B66A]/65 bg-[#F7F8F2]/85 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#183D2B] backdrop-blur-xs">
               Welfare Schemes &amp; Self-Service Tools
             </span>
 
@@ -530,57 +531,61 @@ export function WelfareSchemesSection() {
             </h2>
 
             <p className="mt-3 text-base leading-relaxed text-[#526056] sm:text-lg">
-              Explore welfare directories, eligibility guidance, document
-              preparation tools, ECHS facilities, and veteran updates —
-              organised in one accessible place. Always verify final
-              eligibility and entitlements through the relevant official
-              authority.
+              Explore welfare directories, eligibility guidance, document preparation tools, ECHS
+              facilities, and veteran updates — organised in one accessible place. Always verify
+              final eligibility and entitlements through the relevant official authority.
             </p>
           </Reveal>
         </div>
 
-        <StaggerGrid className="mt-7 grid gap-5 md:grid-cols-2">
+        <StaggerGrid className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WELFARE_TOOLS.map((tool, index) => (
             <StaggerItem key={tool.title}>
               <Link
                 href={tool.href}
-                className="group flex h-full min-h-[176px] overflow-hidden rounded-2xl border border-[#183D2B]/14 bg-[#F7F8F2] text-[#202A24] no-underline shadow-[0_8px_24px_-14px_rgba(16,41,29,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D5B66A] hover:bg-white hover:shadow-[0_18px_36px_-18px_rgba(16,41,29,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5D1E] focus-visible:ring-offset-2"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#183D2B]/15 bg-[#F7F8F2]/75 text-[#202A24] no-underline shadow-[0_10px_28px_-14px_rgba(16,41,29,0.16)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#D5B66A] hover:bg-[#FFFFFF] hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5B66A] focus-visible:ring-offset-2"
               >
-                <div className="relative w-[112px] shrink-0 overflow-hidden bg-[#183D2B] sm:w-[150px] lg:w-[36%]">
+                {/* Dedicated image frame at the top of each card */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#183D2B]/10 bg-[#10291D]">
                   <Image
                     src={tool.image}
                     alt={tool.title}
                     fill
-                    sizes="(min-width: 768px) 240px, 112px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    quality={75}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    style={{ objectPosition: tool.imagePosition }}
                   />
-
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#10291D]/10 via-transparent to-[#10291D]/25" />
-
-                  <span className="absolute left-2.5 top-2.5 rounded-md border border-white/35 bg-[#10291D]/75 px-2 py-1 font-mono text-[10px] font-bold tracking-wider text-white backdrop-blur-sm sm:left-3 sm:top-3 sm:text-[11px]">
-                    0{index + 1}
-                  </span>
+                  <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
+                    <span className="rounded-md border border-[#D5B66A]/60 bg-[#10291D]/80 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#D5B66A] backdrop-blur-md">
+                      0{index + 1}
+                    </span>
+                    <span className="rounded-full border border-white/25 bg-[#10291D]/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                      {tool.tag}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5 lg:p-6">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#7A5D1E] sm:text-[10px] sm:tracking-[0.16em]">
-                    {tool.tag}
-                  </span>
+                {/* Card content body */}
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <h3 className="font-heading text-lg font-extrabold leading-snug tracking-tight text-[#183D2B] transition-colors group-hover:text-[#7A5D1E]">
+                      {tool.title}
+                    </h3>
 
-                  <h3 className="mt-1.5 font-heading text-base font-extrabold leading-snug tracking-tight text-[#183D2B] transition-colors group-hover:text-[#7A5D1E] sm:text-lg lg:text-xl">
-                    {tool.title}
-                  </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#526056]">
+                      {tool.description}
+                    </p>
+                  </div>
 
-                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#526056] sm:text-sm">
-                    {tool.description}
-                  </p>
-
-                  <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#183D2B] transition-colors group-hover:text-[#7A5D1E] sm:text-sm">
-                    {tool.cta}
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  <span className="mt-5 inline-flex items-center justify-between border-t border-[#183D2B]/10 pt-4 text-sm font-bold text-[#183D2B] transition-colors group-hover:text-[#7A5D1E]">
+                    <span>{tool.cta}</span>
+                    <span
                       aria-hidden="true"
-                    />
+                      className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    >
+                      â†—
+                    </span>
                   </span>
                 </div>
               </Link>
@@ -588,7 +593,7 @@ export function WelfareSchemesSection() {
           ))}
         </StaggerGrid>
 
-        <Reveal className="mt-7 flex justify-center">
+        <Reveal className="mt-9 flex justify-center">
           <Link
             href="/welfare"
             className="inline-flex items-center gap-2 rounded-xl bg-[#183D2B] px-5 py-3 text-sm font-bold text-white no-underline shadow-sm transition-colors hover:bg-[#10291D]"
@@ -625,7 +630,7 @@ export function HowItWorksTimeline() {
             Four Calm, Transparent Steps From Question to Clarity
           </h2>
 
-          <p className="mt-3 text-base leading-relaxed text-[#68736A]">
+          <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
             Whether you prepare paperwork independently using our guides or
             request guided follow-up, every stage stays documented and
             predictable.
@@ -675,18 +680,18 @@ export function HowItWorksTimeline() {
                   delay: idx * 0.12,
                   ease: EASE_PREMIUM,
                 }}
-                className="relative flex items-start gap-5 pl-1 lg:flex-col lg:gap-4 lg:pl-0"
+                className="relative flex items-start gap-4 lg:flex-col lg:gap-4"
               >
                 <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#D5B66A] bg-[#183D2B] font-heading text-sm font-bold text-white shadow-sm lg:h-14 lg:w-14 lg:text-base">
                   {item.step}
                 </div>
 
-                <div className="rounded-xl border border-[#E5E9E1] bg-white p-5 shadow-sm lg:w-full lg:flex-1">
+                <div className="min-w-0 flex-1 rounded-xl border border-[#E5E9E1] bg-white p-5 shadow-sm lg:w-full">
                   <h3 className="font-heading text-base font-bold text-[#202A24] sm:text-lg">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-[#68736A]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4B574E]">
                     {item.description}
                   </p>
                 </div>
@@ -724,7 +729,7 @@ export function WhyChooseUsSection() {
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-[#F7F8F2]/85">
-              Every checklist, portal link, and request form on ESM Helpline
+              Every checklist, portal link, and request form on ESM Helpline Polur
               follows strict security and verification discipline so
               veterans and Veer Naris never lose time or compromise
               sensitive information.
@@ -784,179 +789,218 @@ export function WhyChooseUsSection() {
 /* =========================================================
    5. FOUNDER SECTION
 ========================================================= */
-
 export function FounderSection() {
   const trustItems = [
     {
       title: "Veteran-Led",
-      description: "Founded by a retired Army serviceman.",
+      description: "Founded by a retired Artillery regiment serviceman.",
+      icon: Award,
     },
     {
       title: "Clear Guidance",
-      description: "Practical welfare and documentation support.",
+      description: "Practical welfare & documentation navigation.",
+      icon: FileCheck2,
     },
     {
       title: "Family-Focused",
-      description: "Supporting veterans and their families.",
+      description: "Dedicated support for veterans and their dependents.",
+      icon: Heart,
     },
   ];
 
   return (
     <section
-      aria-labelledby="founder-profile-heading"
-      className="relative isolate overflow-hidden border-b border-[#D5B66A]/20 bg-[#10291D] py-8 text-white sm:py-10 lg:py-12"
+      aria-labelledby="about-founder-heading"
+      className="relative isolate overflow-hidden border-b border-[#D5B66A]/20 bg-[#0B1F15] py-16 text-white sm:py-20 lg:py-24"
     >
-      {/* Background accents */}
+      {/* Ambient background glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-0 -z-10 h-80 w-80 rounded-full bg-[#D5B66A]/10 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[500px] w-[600px] -translate-x-1/2 rounded-full bg-[#D5B66A]/5 blur-[120px]"
       />
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-80 w-80 rounded-full bg-[#183D2B] blur-3xl"
+        className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-96 w-96 rounded-full bg-[#183D2B]/20 blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-1/4 -z-10 h-80 w-80 rounded-full bg-[#0D2619]/30 blur-[90px]"
       />
 
-      <div className="container-x">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      {/* Subtle topographic background texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.03] bg-[radial-gradient(#D5B66A_1.5px,transparent_1.5px)] [background-size:24px_24px]"
+      />
 
-          {/* Founder Image */}
-          <Reveal className="lg:col-span-4">
-            <div className="relative mx-auto w-full max-w-[360px] lg:mx-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-              {/* Decorative Border */}
-              <div className="absolute -inset-2 rounded-2xl border border-[#D5B66A]/40" />
-
-              {/* Founder Image - No Text Overlay */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#D5B66A]/50 bg-[#183D2B] shadow-2xl">
-                <Image
-                  src="/CEO.jpeg"
-                  alt="Hony. Naib Subedar Mathialagan K (Retd.), Founder of ESM ARMY HELPLINE"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 360px, 90vw"
-                  className="object-cover object-[center_20%] transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-
-              {/* Founder Details - Below Image */}
-              <div className="mt-5 text-center">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#D5B66A]/40 bg-[#183D2B] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E8CF8E]">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Indian Army Veteran
-                </span>
-
-                <h3 className="mt-3 font-heading text-xl font-bold leading-snug text-white">
-                  Hony. Naib Subedar Mathialagan K
-                </h3>
-
-                <p className="mt-1 text-sm font-semibold text-[#E8CF8E]">
-                  (Retd.) · Founder, ESM ARMY HELPLINE
-                </p>
-
-                <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#D5B66A]/30 bg-white/[0.06] px-4 py-2">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#D5B66A]" />
-                  <span className="text-xs font-bold text-white">
-                    24 Years of Service · Artillery Regiment
-                  </span>
-                </div>
-              </div>
+        {/* Top Header Section */}
+        <Reveal>
+          <div className="mb-12 text-center lg:mb-16">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D5B66A]/30 bg-[#143322]/60 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8CF8E] shadow-sm">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#D5B66A]" />
+              Honoring Service • Continuing Mission
             </div>
-          </Reveal>
-
-          {/* Founder Story */}
-          <Reveal delay={0.12} className="lg:col-span-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D5B66A]/40 bg-[#183D2B] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8CF8E]">
-              <ShieldCheck className="h-4 w-4" />
-              Founded by an Army Veteran
-            </span>
 
             <h2
-              id="founder-profile-heading"
-              className="mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl xl:text-[42px]"
+              id="about-founder-heading"
+              className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
-              A Veteran’s Commitment.
-              <span className="mt-1 block text-[#D5B66A]">
-                A Continued Mission to Serve.
-              </span>
+              ABOUT OUR FOUNDER
             </h2>
 
-            {/* Founder Name */}
-            <div className="mt-4 border-l-2 border-[#D5B66A] pl-4">
-              <p className="font-heading text-base font-bold text-white sm:text-lg">
-                Hony. Naib Subedar Mathialagan K (Retd.)
-              </p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#E8CF8E]/90 sm:text-base">
+              Hony. Naib Subedar Mathialagan K (Retd.) — 24 Years of Dedicated Service, Artillery Regiment
+            </p>
 
-              <p className="mt-1 text-sm font-medium text-[#E8CF8E]">
-                Founder – ESM ARMY HELPLINE
+            <div className="mx-auto mt-4 h-[1px] w-24 bg-gradient-to-r from-transparent via-[#D5B66A]/60 to-transparent" />
+          </div>
+        </Reveal>
+
+        {/* Main Content Grid */}
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+
+          {/* Left Column: Quote, Bio & CTA */}
+          <Reveal className="flex flex-col space-y-6 lg:col-span-7">
+            {/* Quote Box */}
+            <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm sm:p-6">
+              <Quote className="absolute -top-3 left-4 h-6 w-6 text-[#D5B66A]/30 rotate-180" />
+              <p className="font-serif text-base italic leading-relaxed text-white/95 sm:text-lg">
+                "Military service does not end when the uniform comes off. The spirit of dedication, responsibility, and service continues beyond retirement."
               </p>
             </div>
 
-            <p className="mt-4 text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-              Military service does not end when the uniform comes off.
-              The spirit of dedication, responsibility, and service
-              continues beyond retirement.
-            </p>
-
-            <p className="mt-3 text-sm leading-6 text-white/70 sm:text-[15px] sm:leading-7">
-              Founded by Hony. Naib Subedar Mathialagan K (Retd.),
-              ESM ARMY HELPLINE aims to support Ex-Servicemen, veterans,
-              Veer Naris, and their families through guidance on pension
-              procedures, life certificates, family pension, ECHS
-              assistance, and essential welfare documentation.
-            </p>
-
-            <p className="mt-3 text-sm leading-6 text-white/70 sm:text-[15px] sm:leading-7">
-              His commitment is to make welfare-related processes easier
-              to understand and navigate, while extending a helping hand
-              to veterans and their families with clear information and
-              organised guidance.
-            </p>
-
-            {/* Trust Highlights */}
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {trustItems.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 transition-all duration-300 hover:border-[#D5B66A]/50 hover:bg-white/[0.08]"
-                >
-                  <h3 className="font-heading text-sm font-bold text-[#E8CF8E]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-1.5 text-xs leading-5 text-white/65">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+            {/* Biography Text */}
+            <div className="space-y-4 text-sm leading-relaxed text-white/80 sm:text-base sm:leading-relaxed">
+              <p>
+                Founded by <strong className="font-semibold text-white">Hony. Naib Subedar Mathialagan K (Retd.)</strong>, retired after 24 years of dedicated service in the <span className="text-[#E8CF8E] font-medium">Indian Army Artillery Regiment</span>, ESM Helpline Polur is built on firsthand experience of military life.
+              </p>
+              <p>
+                Our mission is to guide Army, Navy, Air Force, and CAPF/CRPF veterans, Veer Naris, and their families through pension procedures, documentation, and essential welfare schemes with clarity, transparency, and dignity.
+              </p>
             </div>
 
-            {/* CTA */}
-            <div className="mt-5 flex flex-wrap gap-3 border-t border-white/15 pt-5">
+            {/* Signature Block */}
+            <div className="pt-2">
+              <div className="font-serif text-2xl italic tracking-wide text-[#E8CF8E] select-none font-medium">
+                Mathialagan K.
+              </div>
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-white/65">
+                HONY. NAIB SUBEDAR (RETD.) • 24 YEARS SERVICE
+              </p>
+            </div>
+
+            {/* Call to Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-3">
               <Link
                 href="/about"
-                className="btn btn-brass inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold"
+                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D5B66A] to-[#E8CF8E] px-6 py-3 text-sm font-bold text-[#0B1F15] transition-all hover:scale-[1.02] hover:brightness-105 active:scale-[0.98]"
               >
                 Discover Our Mission
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-xl border border-white/25 px-5 py-2.5 text-sm font-bold text-white no-underline transition-all hover:border-[#D5B66A] hover:bg-white/5"
+                className="inline-flex items-center rounded-xl border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-bold text-white transition-all hover:border-[#D5B66A] hover:bg-white/[0.08]"
               >
                 Contact Our Team
               </Link>
             </div>
 
-            {/* Independence Disclaimer */}
-            <p className="mt-4 text-[11px] leading-relaxed text-white/45">
-              ESM ARMY HELPLINE is an independent veteran-support initiative
-              and is not an official Government of India or Defence
-              establishment portal.
+            {/* Disclaimer */}
+            <p className="text-[11px] leading-normal text-white/80">
+              ESM Helpline Polur is an independent veteran-support initiative and not an official Government of India or Defence establishment portal.
             </p>
           </Reveal>
+
+          {/* Right Column: Layered Founder Portrait with Aligned Badges */}
+          <Reveal delay={0.15} className="relative lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-[380px] lg:ml-auto lg:mr-0">
+
+              {/* Decorative background border glow */}
+              <div className="absolute -inset-2 rounded-2xl border border-[#D5B66A]/20 bg-[#143322]/20 blur-[2px]" />
+
+              {/* Main Image Container */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#D5B66A]/45 bg-[#10291D] shadow-2xl">
+                <Image
+                  src="/CEO.png"
+                  alt="Hony. Naib Subedar Mathialagan K (Retd.), Founder of ESM Helpline Polur"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 380px, 90vw"
+                  className="object-cover object-[center_20%] transition-transform duration-700 hover:scale-105"
+                />
+
+                {/* Top Badge with high-contrast dark background */}
+                <div className="absolute right-3 top-3 flex items-center gap-2 rounded-xl border border-[#D5B66A]/60 bg-[#10291D]/95 px-3.5 py-2 shadow-lg backdrop-blur-md">
+                  <Award className="h-4 w-4 shrink-0 text-[#D5B66A]" aria-hidden="true" />
+                  <div className="text-left leading-tight">
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-white">RETIRED</div>
+                    <div className="text-[9px] font-bold uppercase tracking-wide text-[#E8CF8E]">24 Yrs Service</div>
+                  </div>
+                </div>
+
+                {/* Aligned Bottom Badges Bar */}
+                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#0B1F15]/95 px-3 py-1.5 shadow-lg backdrop-blur-md">
+                    <svg
+                      viewBox="0 0 18 12"
+                      className="h-3 w-[18px] shrink-0 rounded-[2px] ring-1 ring-white/30"
+                      aria-hidden="true"
+                    >
+                      <rect x="0" y="0" width="18" height="4" fill="#FF9933" />
+                      <rect x="0" y="4" width="18" height="4" fill="#FFFFFF" />
+                      <rect x="0" y="8" width="18" height="4" fill="#138808" />
+                      <circle cx="9" cy="6" r="1.5" fill="none" stroke="#000080" strokeWidth="0.6" />
+                      <circle cx="9" cy="6" r="0.35" fill="#000080" />
+                    </svg>
+                    <span className="text-[11px] font-bold tracking-wide text-white">
+                      ARTILLERY VETERAN (RETD.)
+                    </span>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#0B1F15]/95 px-3 py-1.5 shadow-lg backdrop-blur-md">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#D5B66A]" aria-hidden="true" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-white">
+                      Veteran-Led
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
         </div>
+
+        {/* Bottom Section: Trust Cards Ribbon */}
+        <Reveal delay={0.25}>
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16 lg:gap-6">
+            {trustItems.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={index}
+                  className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition-all duration-300 hover:border-[#D5B66A]/50 hover:bg-white/[0.07]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#143322] border border-[#D5B66A]/30 text-[#D5B66A] transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-sm font-bold tracking-wide text-[#E8CF8E]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-white/70">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
+
       </div>
     </section>
   );

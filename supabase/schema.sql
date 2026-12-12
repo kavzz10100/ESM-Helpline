@@ -115,7 +115,7 @@ begin
     request_id, previous_status, new_status, changed_by, note
   ) values (
     created_request.request_id, null, 'received', 'System / Online Submission',
-    'New service request submitted via Ex-Army Helpline website.'
+    'New service request submitted via ESM Helpline Polur website.'
   );
 
   return next created_request;
@@ -242,3 +242,60 @@ revoke all on function public.create_service_request_with_history(text, text, te
 grant execute on function public.create_service_request_with_history(text, text, text, text, text, text, text, text, text, text, text, text) to service_role;
 revoke all on function public.update_service_request_with_history(text, jsonb, text) from public, anon, authenticated;
 grant execute on function public.update_service_request_with_history(text, jsonb, text) to service_role;
+
+-- 5. Veteran / Family User Profiles
+create table if not exists public.user_profiles (
+  id text primary key,
+  email text unique not null,
+  full_name text not null,
+  mobile text default '',
+  district text default '',
+  state text default '',
+  avatar_url text default '',
+  service_branch text default '',
+  service_category text default '',
+  rank_service_no text default '',
+  echs_polyclinic text default '',
+  auth_provider text not null default 'email'
+    check (auth_provider in ('email', 'google')),
+  has_password boolean not null default true,
+  password_hash text default '',
+  salt text default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists user_profiles_touch on public.user_profiles;
+create trigger user_profiles_touch before update on public.user_profiles
+for each row execute function public.touch_updated_at();
+
+-- 6. Saved Document Checklists per User Profile
+create table if not exists public.saved_checklists (
+  id text primary key,
+  user_id text not null,
+  user_email text not null,
+  service_key text not null,
+  title text not null,
+  official_authority text not null default '',
+  official_portal_url text not null default '',
+  checked_ids jsonb not null default '{}'::jsonb,
+  completed_count integer not null default 0,
+  total_count integer not null default 0,
+  saved_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists saved_checklists_user_idx on public.saved_checklists (user_email, updated_at desc);
+
+drop trigger if exists saved_checklists_touch on public.saved_checklists;
+create trigger saved_checklists_touch before update on public.saved_checklists
+for each row execute function public.touch_updated_at();
+
+alter table public.user_profiles enable row level security;
+alter table public.saved_checklists enable row level security;
+
+revoke all on table public.user_profiles from public, anon, authenticated;
+revoke all on table public.saved_checklists from public, anon, authenticated;
+
+grant select, insert, update, delete on table public.user_profiles to service_role;
+grant select, insert, update, delete on table public.saved_checklists to service_role;

@@ -9,7 +9,7 @@ import {
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
 export const metadata: Metadata = {
-  title: "Admin Operations Console | Ex-Army Helpline",
+  title: "Admin Operations Console | ESM Helpline Polur",
   description: "Secure management console for veteran service requests, pension assistance, and customer enquiries.",
   robots: {
     index: false,

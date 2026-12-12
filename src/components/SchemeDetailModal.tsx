@@ -75,7 +75,7 @@ export default function SchemeDetailModal({
   const isVerified = scheme.status === "Verified";
 
   const whatsappMessage = encodeURIComponent(
-    `Hello ESM Helpline, I need guidance regarding ${scheme.name} for ${stateName}. Please help me with eligibility and application documents.`
+    `Hello ESM Helpline Polur, I need guidance regarding ${scheme.name} for ${stateName}. Please help me with eligibility and application documents.`
   );
   const whatsappNumber = (site.contact.whatsapp ?? "").replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
@@ -274,13 +274,13 @@ export default function SchemeDetailModal({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-brass-400">
-                  ESM Helpline Guidance
+                  ESM Helpline Polur Guidance
                 </span>
                 <h4 className="mt-1 font-serif text-xl font-bold text-white">
                   Need Help Applying for this Scheme?
                 </h4>
                 <p className="mt-1 text-xs leading-relaxed text-white/80 sm:text-sm">
-                  ESM Helpline can provide procedural information. Confirm eligibility and application requirements with the relevant official authority.
+                  ESM Helpline Polur can provide procedural information. Confirm eligibility and application requirements with the relevant official authority.
                 </p>
               </div>
 

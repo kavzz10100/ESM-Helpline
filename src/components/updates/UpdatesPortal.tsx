@@ -124,7 +124,7 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
             Welfare Updates &amp; Official Source Links
           </p>
           <p>
-            Entries are ESM Helpline summaries linked to official portals. The linked authority page
+            Entries are ESM Helpline Polur summaries linked to official portals. The linked authority page
             is the source of truth for current rules and notices; summaries on this site are not
             verbatim circular text. Each entry shows its publishing date, source link, and last source
             review date.
@@ -443,7 +443,7 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
                     </p>
                   </div>
 
-                  {/* Official Issuing Authority vs ESM Helpline Summary Distinction */}
+                  {/* Official Issuing Authority vs ESM Helpline Polur Summary Distinction */}
                   <div className="space-y-2.5 rounded-xl border border-brand-100 bg-paper p-4 text-xs">
                     <div className="flex items-start gap-2">
                       <Building2
@@ -465,7 +465,7 @@ export default function UpdatesPortal({ initialUpdates }: UpdatesPortalProps) {
 
                     <div className="border-t border-brand-200/70 pt-2.5">
                       <p className="font-bold uppercase tracking-wider text-brass-700">
-                        ESM Helpline Summary (Plain-Language Guidance)
+                        ESM Helpline Polur Summary (Plain-Language Guidance)
                       </p>
                       <p className="mt-0.5 text-xs leading-relaxed text-ink line-clamp-2">
                         {item.esmHelplineSummary}

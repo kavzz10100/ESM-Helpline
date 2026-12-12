@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { registerUser, createUserToken, hasUserSessionSecret, USER_COOKIE_NAME } from "@/lib/userAuth";
+import { syncUserRecordToProfileStore } from "@/lib/profileStore";
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -23,16 +24,16 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { name, email, mobile, password } = body;
+    const { name, email, mobile, serviceCategory, password } = body;
 
-    if (!name || !mobile || !password) {
+    if (!name || !email || !password) {
       return NextResponse.json(
-        { success: false, error: "Please enter your name, mobile number, and password." },
+        { success: false, error: "Please enter your full name, email address, and password." },
         { status: 400 }
       );
     }
 
-    if (password.length < 6) {
+    if (String(password).length < 6) {
       return NextResponse.json(
         { success: false, error: "Password must be at least 6 characters." },
         { status: 400 }
@@ -41,8 +42,9 @@ export async function POST(req: Request) {
 
     const result = registerUser({
       name: String(name).trim(),
-      email: email ? String(email).trim() : `${mobile.replace(/\D/g, "")}@esmhelpline.in`,
-      mobile: String(mobile).trim(),
+      email: String(email).trim(),
+      mobile: mobile ? String(mobile).trim() : "",
+      serviceCategory: serviceCategory ? String(serviceCategory).trim() : undefined,
       password: String(password),
     });
 
@@ -53,11 +55,14 @@ export async function POST(req: Request) {
       );
     }
 
+    await syncUserRecordToProfileStore(result.user);
+
     const token = createUserToken({
       id: result.user.id,
       name: result.user.name,
       email: result.user.email,
       mobile: result.user.mobile,
+      authProvider: "email",
     });
 
     const res = NextResponse.json({
@@ -67,6 +72,8 @@ export async function POST(req: Request) {
         name: result.user.name,
         email: result.user.email,
         mobile: result.user.mobile,
+        serviceCategory: result.user.serviceCategory,
+        serviceBranch: result.user.serviceBranch,
       },
     });
 

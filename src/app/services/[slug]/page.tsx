@@ -22,7 +22,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getService, getServiceRequestPath, services } from "@/lib/services";
-import { Breadcrumbs, JsonLd } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { JsonLd } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServiceCard from "@/components/ServiceCard";
 import ServiceDocumentChecklist from "@/components/ServiceDocumentChecklist";
@@ -30,6 +31,37 @@ import { breadcrumbLd, faqLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
+
+const SERVICE_HERO_IMAGES: Record<
+  string,
+  { image: string; position?: string; overlay?: "light" | "medium" | "strong" }
+> = {
+  "life-certificate": {
+    image: "/banners/life-certificate.jpg",
+    position: "65% 30%",
+    overlay: "medium",
+  },
+  "death-report": {
+    image: "/DEATH_REPORT.jpg",
+    position: "60% 45%",
+    overlay: "medium",
+  },
+  "initiate-family-pension": {
+    image: "/banners/family-pension.jpg",
+    position: "65% 28%",
+    overlay: "medium",
+  },
+  "name-dob-correction-nok": {
+    image: "/NAME_DATE.jpg",
+    position: "58% 40%",
+    overlay: "strong",
+  },
+  "echs-card": {
+    image: "/banners/echs-locator.jpg",
+    position: "65% 25%",
+    overlay: "medium",
+  },
+};
 
 export const dynamicParams = false;
 
@@ -60,6 +92,12 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: s.metaTitle,
+      description: s.metaDescription,
+      images: [s.image],
+    },
   };
 }
 
@@ -71,98 +109,45 @@ export default async function ServicePage({ params }: P) {
     .map((r) => getService(r))
     .filter(Boolean) as typeof services;
 
+  const heroConfig = SERVICE_HERO_IMAGES[s.slug] ?? {
+    image: s.image,
+    position: "center",
+    overlay: "medium" as const,
+  };
+
   return (
     <div className="bg-[#F7F8F2] pb-20 sm:pb-8">
-      {/* Breadcrumb Navigation */}
-      <Breadcrumbs
-        items={[
-          { name: "Home", href: "/" },
-          { name: "Services", href: "/services" },
-          { name: s.shortTitle },
+      <PageHero
+        eyebrow={`${s.category} Assistance · Independent Guidance`}
+        title={s.title}
+        description={s.summary}
+        image={heroConfig.image}
+        imageAlt={`${s.title} — Indian Armed Forces veteran welfare documentation`}
+        imagePosition={heroConfig.position}
+        overlayStrength={heroConfig.overlay}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: s.shortTitle },
         ]}
-      />
-
-      {/* A. Hero Section: Left Content with Slight Dark Forest Gradient + Right Clear Image */}
-      <header className="relative w-full overflow-hidden border-b border-[#D5B66A]/30 bg-[#183D2B] text-[#F7F8F2]">
-        {/* Desktop right-side clear image with soft left-edge blend */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[54%]">
-          <Image
-            src={s.image}
-            alt={`${s.title} banner showing Indian defence welfare documentation`}
-            fill
-            priority
-            fetchPriority="high"
-            sizes="(min-width: 1024px) 54vw, 100vw"
-            className="object-cover object-center"
-          />
-          {/* Mobile bottom fade */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#183D2B] to-transparent lg:hidden"
-          />
-          {/* Desktop slight gradient feathering left edge into #183D2B while keeping right image clear */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-[#183D2B] via-[#183D2B]/55 via-25% to-transparent"
-          />
-        </div>
-
-        <div className="container-x relative z-10 py-10 sm:py-14 lg:py-18 xl:py-20">
-          <div className="max-w-xl lg:max-w-[52%]">
-            {/* Category and Verification pill */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              <span className="rounded-full bg-[#D5B66A] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10291D] shadow-sm">
-                {s.category} Assistance
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5B66A]/45 bg-[#10291D]/80 px-3.5 py-1 text-xs font-semibold text-[#F7F8F2]">
-                <Sparkles className="h-3 w-3 text-[#D5B66A]" aria-hidden="true" />
-                Independent Guidance
-              </span>
-            </div>
-
-            {/* H1 Heading */}
-            <h1 className="font-heading text-3xl font-bold leading-tight tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-5xl">
-              {s.title}
-            </h1>
-            <div className="mt-3.5 h-0.5 w-16 bg-[#D5B66A]" aria-hidden="true" />
-
-            {/* Short Explanation */}
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#F7F8F2]/90 font-medium">
-              {s.summary}
-            </p>
-
-            {/* Dual CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href={getServiceRequestPath(s.slug)}
-                className="btn btn-brass w-full sm:w-auto px-7 py-3 text-base font-bold shadow-card text-center"
-              >
-                Request Assistance
-              </Link>
-              <a
-                href="#process-steps"
-                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/30 bg-[#10291D]/65 px-6 py-3 text-base font-semibold text-[#FFFFFF] transition-all duration-200 hover:border-[#D5B66A] hover:bg-[#10291D] no-underline text-center"
-              >
-                Learn About the Process
-              </a>
-              {s.slug === "echs-card" && (
-                <Link
-                  href="/echs-locator"
-                  className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#D5B66A]/65 bg-[#10291D]/75 px-5 py-3 text-base font-semibold text-[#D5B66A] transition-all duration-200 hover:bg-[#10291D] no-underline text-center"
-                >
-                  ECHS Polyclinic &amp; Hospital Locator
-                </Link>
-              )}
-            </div>
-
-            {/* Helpful Notice Pill */}
-            <div className="mt-6 flex items-center gap-2 text-xs sm:text-sm text-[#F7F8F2]/85">
-              <Shield className="h-4 w-4 text-[#D5B66A] shrink-0" aria-hidden="true" />
-              <span>Independent veteran guidance • Official decisions rest with competent defence authorities</span>
-            </div>
-          </div>
-        </div>
-      </header>
+        primaryCta={{
+          label: "Request Assistance",
+          href: getServiceRequestPath(s.slug),
+        }}
+        secondaryCta={{
+          label: "Learn About the Process",
+          href: "#process-steps",
+        }}
+      >
+        {s.slug === "echs-card" && (
+          <Link
+            href="/echs-locator"
+            className="btn border border-[#D5B66A]/65 bg-[#10291D]/60 px-5 py-3 text-sm font-semibold text-[#D5B66A] backdrop-blur-xs hover:bg-[#10291D] sm:text-base"
+          >
+            ECHS Polyclinic &amp; Hospital Locator
+          </Link>
+        )}
+      </PageHero>
 
       {/* Main Content Article */}
       <article className="container-x py-10 sm:py-14 lg:py-16 space-y-12 sm:space-y-16">
@@ -190,7 +175,7 @@ export default async function ServicePage({ params }: P) {
                     <span>Key Policy Context</span>
                   </h3>
                   {s.overview.map((ov, i) => (
-                    <p key={i} className="text-sm sm:text-base text-[#68736A] leading-relaxed">
+                    <p key={i} className="text-sm sm:text-base text-[#4B574E] leading-relaxed">
                       {ov}
                     </p>
                   ))}
@@ -308,7 +293,7 @@ export default async function ServicePage({ params }: P) {
               Official Application Procedure
             </h2>
             <p className="mt-2 text-base text-muted max-w-2xl">
-              These steps describe how applicants work with the relevant government portal or office. ESM Helpline can explain the procedure and review documents; applicants submit directly to the authority, which decides eligibility and outcomes.
+              These steps describe how applicants work with the relevant government portal or office. ESM Helpline Polur can explain the procedure and review documents; applicants submit directly to the authority, which decides eligibility and outcomes.
             </p>
           </div>
 
@@ -382,7 +367,7 @@ export default async function ServicePage({ params }: P) {
               Volunteer Guidance
             </span>
             <h2 id="helpline-heading" className="mt-3 text-white font-serif text-2xl sm:text-3xl font-bold">
-              How ESM Helpline Supports You
+              How ESM Helpline Polur Supports You
             </h2>
             <p className="mt-2 text-base text-paper/85">
               We provide procedural information and help readers find relevant documents and official sources. The applicable authority processes and decides applications.
@@ -404,7 +389,7 @@ export default async function ServicePage({ params }: P) {
           </div>
 
           <div className="mt-8 rounded-2xl border border-white/20 bg-black/30 p-4 text-xs sm:text-sm text-paper/80">
-            <strong>Important Principle:</strong> ESM Helpline does not charge any fee. We do not approve, sanction, or expedite government cases. Official determinations are made solely by the authorized government portals and Record Offices.
+            <strong>Important Principle:</strong> ESM Helpline Polur does not charge any fee. We do not approve, sanction, or expedite government cases. Official determinations are made solely by the authorized government portals and Record Offices.
           </div>
         </section>
 
@@ -505,7 +490,7 @@ export default async function ServicePage({ params }: P) {
                 Need Guidance with {s.shortTitle}?
               </h2>
               <p className="text-base leading-relaxed text-muted">
-                Use the ESM Helpline request form to describe the guidance you need. Our assistance is independent of government application submission and approval.
+                Use the ESM Helpline Polur request form to describe the guidance you need. Our assistance is independent of government application submission and approval.
               </p>
 
               <div className="rounded-2xl border border-brand-100 bg-brand-50/60 p-4 space-y-2.5 text-sm text-ink">
@@ -514,7 +499,7 @@ export default async function ServicePage({ params }: P) {
                   <span>Safety and independence</span>
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  • ESM Helpline is independent and is not a government department.<br />
+                  • ESM Helpline Polur is independent and is not a government department.<br />
                   • Do not share passwords, PINs, or Aadhaar OTPs.<br />
                   • Official applications and decisions remain with the competent authority.
                 </p>
@@ -533,13 +518,13 @@ export default async function ServicePage({ params }: P) {
             <div className="flex flex-col items-start gap-4 rounded-2xl border border-brand-100 bg-paper p-5 sm:p-7 lg:col-span-5">
               <h3 className="text-lg font-bold text-ink">Continue to the request form</h3>
               <p className="text-sm leading-relaxed text-muted">
-                The shared form creates an ESM Helpline request; it does not file an application with a government authority.
+                The shared form creates an ESM Helpline Polur request; it does not file an application with a government authority.
               </p>
               <Link href={getServiceRequestPath(s.slug)} className="btn btn-glossy w-full">
                 Request {s.shortTitle} Assistance
               </Link>
               <Link href="/track" className="font-semibold text-brand-800 underline hover:text-brand-900">
-                Track an existing ESM Helpline request
+                Track an existing ESM Helpline Polur request
               </Link>
             </div>
           </div>
@@ -554,7 +539,7 @@ export default async function ServicePage({ params }: P) {
                 Independent Welfare Assistance Service — Not a Government Office
               </p>
               <p className="mt-1 text-muted text-xs sm:text-sm leading-relaxed">
-                ESM Helpline is an independent volunteer welfare initiative for Indian Ex-Servicemen and their families. We provide educational guidance, document review, and procedural clarity. We are not affiliated with the Ministry of Defence, Indian Armed Forces, PCDA, SPARSH, or ECHS. All administrative actions, sanctions, and final approvals are decided exclusively by the competent official authorities.
+                ESM Helpline Polur is an independent volunteer welfare initiative for Indian Ex-Servicemen and their families. We provide educational guidance, document review, and procedural clarity. We are not affiliated with the Ministry of Defence, Indian Armed Forces, PCDA, SPARSH, or ECHS. All administrative actions, sanctions, and final approvals are decided exclusively by the competent official authorities.
               </p>
             </div>
           </div>

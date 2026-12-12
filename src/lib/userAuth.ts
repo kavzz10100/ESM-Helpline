@@ -11,6 +11,7 @@ export interface UserSessionPayload {
   email: string | null;
   mobile: string;
   role: "user";
+  authProvider?: "email" | "google";
   iat: number;
   exp: number;
 }
@@ -20,6 +21,15 @@ export interface UserRecord {
   name: string;
   email: string;
   mobile: string;
+  district?: string;
+  state?: string;
+  avatarUrl?: string;
+  serviceBranch?: string;
+  serviceCategory?: string;
+  rankServiceNo?: string;
+  echsPolyclinic?: string;
+  authProvider: "email" | "google";
+  hasPassword: boolean;
   passwordHash: string;
   salt: string;
   verified: boolean;
@@ -32,7 +42,6 @@ interface OtpEntry {
   expiresAt: number;
 }
 
-// Global in-memory storage across hot reloads in dev
 const globalUsers = globalThis as unknown as {
   __esm_users__?: Map<string, UserRecord>;
   __esm_otps__?: Map<string, OtpEntry>;
@@ -67,6 +76,7 @@ export function hashPassword(password: string, existingSalt?: string): { hash: s
 }
 
 export function verifyPassword(password: string, hash: string, salt: string): boolean {
+  if (!hash || !salt) return false;
   try {
     const candidateHash = pbkdf2Sync(password, salt, 100000, 64, "sha512").toString("hex");
     const hashBuf = Buffer.from(hash, "hex");
@@ -78,7 +88,13 @@ export function verifyPassword(password: string, hash: string, salt: string): bo
   }
 }
 
-export function createUserToken(user: { id: string; name: string; email?: string | null; mobile: string }): string {
+export function createUserToken(user: {
+  id: string;
+  name: string;
+  email?: string | null;
+  mobile: string;
+  authProvider?: "email" | "google";
+}): string {
   const now = Math.floor(Date.now() / 1000);
   const payload: UserSessionPayload = {
     id: user.id,
@@ -86,6 +102,7 @@ export function createUserToken(user: { id: string; name: string; email?: string
     email: user.email || null,
     mobile: user.mobile,
     role: "user",
+    authProvider: user.authProvider || "email",
     iat: now,
     exp: now + SESSION_DURATION_SECONDS,
   };
@@ -143,32 +160,32 @@ export async function getUserSession(req?: Request): Promise<UserSessionPayload 
   }
 }
 
-// Normalise mobile to 10 digits
+export function getUsersMemoryMap(): Map<string, UserRecord> {
+  return usersMap;
+}
+
 function cleanMobile(mobile: string): string {
   return mobile.replace(/\D/g, "").slice(-10);
 }
 
-// Find user by email or mobile
 export function findUserByIdentifier(identifier: string): UserRecord | null {
   const cleanId = identifier.trim().toLowerCase();
   const mobileClean = cleanMobile(cleanId);
 
   for (const user of usersMap.values()) {
-    if (user.email.toLowerCase() === cleanId) return user;
-    if (mobileClean.length === 10 && cleanMobile(user.mobile) === mobileClean) return user;
+    if (user.email && user.email.toLowerCase() === cleanId) return user;
+    if (mobileClean.length === 10 && user.mobile && cleanMobile(user.mobile) === mobileClean) return user;
   }
   return null;
 }
 
-// Send OTP
 export function sendUserOtp(
   identifier: string,
   purpose: "register" | "login" | "reset_password"
 ): { success: boolean; message: string; debugOtp?: string } {
   const cleanKey = identifier.trim().toLowerCase();
-  // Generate 6 digit OTP
   const otp = String(randomInt(100000, 999999));
-  const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
+  const expiresAt = Date.now() + 10 * 60 * 1000;
 
   otpsMap.set(`${cleanKey}:${purpose}`, { otp, purpose, expiresAt });
 
@@ -179,7 +196,6 @@ export function sendUserOtp(
   };
 }
 
-// Verify OTP
 export function verifyUserOtp(
   identifier: string,
   otp: string,
@@ -188,7 +204,6 @@ export function verifyUserOtp(
   const cleanKey = identifier.trim().toLowerCase();
   const entry = otpsMap.get(`${cleanKey}:${purpose}`);
 
-  // Optional non-production test OTP only when explicitly enabled
   if (
     process.env.NODE_ENV !== "production" &&
     process.env.ALLOW_DEV_OTP === "true" &&
@@ -212,34 +227,66 @@ export function verifyUserOtp(
   return false;
 }
 
-// Register user
+function mapRegistrationCategory(rawCategory?: string): {
+  serviceBranch: string;
+  serviceCategory: string;
+} {
+  const value = (rawCategory || "").trim();
+  if (value === "Dependent") {
+    return { serviceBranch: "", serviceCategory: "Dependent" };
+  }
+  if (value === "Army" || value === "Navy" || value === "Air Force" || value === "CAPF") {
+    return {
+      serviceBranch: value === "CAPF" ? "CAPF / CRPF" : value,
+      serviceCategory: "Ex-Serviceman",
+    };
+  }
+  return { serviceBranch: "", serviceCategory: value || "Ex-Serviceman" };
+}
+
 export function registerUser(input: {
   name: string;
   email: string;
-  mobile: string;
+  mobile?: string;
+  serviceCategory?: string;
   password?: string;
 }): { success: boolean; user?: UserRecord; error?: string } {
   const cleanEmail = input.email.trim().toLowerCase();
-  const cleanMob = cleanMobile(input.mobile);
+  const cleanMob = input.mobile ? cleanMobile(input.mobile) : "";
 
-  if (!input.name.trim()) return { success: false, error: "Name is required." };
-  if (cleanMob.length !== 10) return { success: false, error: "Valid 10-digit mobile number is required." };
+  if (!input.name.trim()) return { success: false, error: "Full name is required." };
+  if (!cleanEmail || !cleanEmail.includes("@")) {
+    return { success: false, error: "Please enter a valid email address." };
+  }
+  if (input.mobile && cleanMob.length !== 10) {
+    return { success: false, error: "Please enter a valid 10-digit mobile number." };
+  }
 
   if (findUserByIdentifier(cleanEmail)) {
     return { success: false, error: "An account with this email address already exists. Please sign in." };
   }
-  if (findUserByIdentifier(cleanMob)) {
+  if (cleanMob.length === 10 && findUserByIdentifier(cleanMob)) {
     return { success: false, error: "An account with this mobile number already exists. Please sign in." };
   }
 
   const pwd = input.password || "Veteran@" + randomInt(1000, 9999);
   const { hash, salt } = hashPassword(pwd);
+  const mapped = mapRegistrationCategory(input.serviceCategory);
 
   const newUser: UserRecord = {
     id: `usr-${Date.now()}-${randomInt(100, 999)}`,
     name: input.name.trim(),
     email: cleanEmail,
     mobile: cleanMob,
+    district: "",
+    state: "",
+    avatarUrl: "",
+    serviceBranch: mapped.serviceBranch,
+    serviceCategory: mapped.serviceCategory,
+    rankServiceNo: "",
+    echsPolyclinic: "",
+    authProvider: "email",
+    hasPassword: Boolean(input.password),
     passwordHash: hash,
     salt,
     verified: true,
@@ -250,7 +297,48 @@ export function registerUser(input: {
   return { success: true, user: newUser };
 }
 
-// Login with password
+export function upsertGoogleUser(input: {
+  email: string;
+  name?: string;
+  avatarUrl?: string;
+}): UserRecord {
+  const cleanEmail = input.email.trim().toLowerCase();
+  const existing = findUserByIdentifier(cleanEmail);
+  if (existing) {
+    existing.authProvider = "google";
+    if (!existing.avatarUrl && input.avatarUrl) {
+      existing.avatarUrl = input.avatarUrl;
+    }
+    if ((!existing.name || existing.name === "Veteran Member") && input.name) {
+      existing.name = input.name.trim();
+    }
+    usersMap.set(existing.id, existing);
+    return existing;
+  }
+
+  const newUser: UserRecord = {
+    id: `usr-g-${Date.now()}-${randomInt(100, 999)}`,
+    name: input.name?.trim() || cleanEmail.split("@")[0],
+    email: cleanEmail,
+    mobile: "",
+    district: "",
+    state: "",
+    avatarUrl: input.avatarUrl || "",
+    serviceBranch: "",
+    serviceCategory: "Ex-Serviceman",
+    rankServiceNo: "",
+    echsPolyclinic: "",
+    authProvider: "google",
+    hasPassword: false,
+    passwordHash: "",
+    salt: "",
+    verified: true,
+    createdAt: new Date().toISOString(),
+  };
+  usersMap.set(newUser.id, newUser);
+  return newUser;
+}
+
 export function loginUserWithPassword(
   identifier: string,
   password: string
@@ -258,6 +346,12 @@ export function loginUserWithPassword(
   const user = findUserByIdentifier(identifier);
   if (!user) {
     return { success: false, error: "No account found matching this email or mobile number." };
+  }
+  if (!user.hasPassword) {
+    return {
+      success: false,
+      error: "This account uses Google Sign-In. Please continue with Google or set a password in Account & Security.",
+    };
   }
 
   const valid = verifyPassword(password, user.passwordHash, user.salt);
@@ -268,7 +362,6 @@ export function loginUserWithPassword(
   return { success: true, user };
 }
 
-// Login with OTP
 export function loginUserWithOtp(
   identifier: string,
   otp: string
@@ -280,12 +373,12 @@ export function loginUserWithOtp(
 
   let user = findUserByIdentifier(identifier);
   if (!user) {
-    // Automatically register if veteran is logging in with verified OTP
     const cleanMob = cleanMobile(identifier);
+    const isEmail = identifier.includes("@");
     const regResult = registerUser({
       name: "Veteran Member",
-      email: identifier.includes("@") ? identifier : `${cleanMob}@esmhelpline.in`,
-      mobile: cleanMob.length === 10 ? cleanMob : "9840123456",
+      email: isEmail ? identifier : `${cleanMob}@esmhelpline.in`,
+      mobile: cleanMob.length === 10 ? cleanMob : "",
       password: "Veteran@Verified2026",
     });
     if (!regResult.success || !regResult.user) {
@@ -297,7 +390,6 @@ export function loginUserWithOtp(
   return { success: true, user };
 }
 
-// Reset password
 export function resetUserPassword(
   identifier: string,
   otp: string,
@@ -320,6 +412,7 @@ export function resetUserPassword(
   const { hash, salt } = hashPassword(newPassword);
   user.passwordHash = hash;
   user.salt = salt;
+  user.hasPassword = true;
   usersMap.set(user.id, user);
 
   return { success: true };

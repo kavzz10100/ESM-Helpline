@@ -71,7 +71,7 @@ export default function FaqAccordion({
                   transition={{ duration: 0.24, ease: EASE_PREMIUM }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-[#E5E9E1] px-5 pb-5 pt-4 text-sm leading-relaxed text-[#68736A] sm:px-6 sm:text-base">
+                  <div className="border-t border-[#E5E9E1] px-5 pb-5 pt-4 text-sm leading-relaxed text-[#4B574E] sm:px-6 sm:text-base">
                     {numbered ? item.a : item.a}
                   </div>
                 </motion.div>

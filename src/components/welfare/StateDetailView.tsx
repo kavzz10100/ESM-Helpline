@@ -114,7 +114,7 @@ export function StateDetailView({
   ).length;
 
   const whatsappInquiryUrl = encodeURIComponent(
-    `Hello ESM Helpline, I need assistance regarding Ex-Servicemen Welfare Schemes and District Sainik Welfare Office in ${state.name}. Please guide me.`
+    `Hello ESM Helpline Polur, I need assistance regarding Ex-Servicemen Welfare Schemes and District Sainik Welfare Office in ${state.name}. Please guide me.`
   );
 
   return (
@@ -153,12 +153,12 @@ export function StateDetailView({
               </div>
             </div>
 
-            <h1
+            <h2
               id="state-rsb-heading"
-              className="mt-4 font-serif text-3xl font-bold tracking-tight text-brand-950 sm:text-4xl"
+              className="mt-4 font-heading text-2xl font-bold tracking-tight text-[#202A24] sm:text-3xl"
             >
-              Ex-Servicemen Welfare Schemes in {state.name}
-            </h1>
+              Directorate Overview &amp; Regional Portal
+            </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
               {state.description}
@@ -171,9 +171,9 @@ export function StateDetailView({
                 <span>Rajya Sainik Board (State Headquarters)</span>
               </div>
 
-              <h2 className="mt-2 font-serif text-lg font-bold text-brand-950">
+              <h3 className="mt-2 font-serif text-lg font-bold text-brand-950">
                 {state.rsb.boardName}
-              </h2>
+              </h3>
               {state.rsb.departmentName && (
                 <p className="text-xs font-semibold text-muted">
                   {state.rsb.departmentName}
@@ -785,7 +785,7 @@ export function StateDetailView({
             Need Guidance Applying for Welfare in {state.name}?
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-            Navigating state government rules, eligibility certificates, and local Zila Sainik Board paperwork can be overwhelming. ESM Helpline provides independent procedural information for veterans, Veer Naris, and their families.
+            Navigating state government rules, eligibility certificates, and local Zila Sainik Board paperwork can be overwhelming. ESM Helpline Polur provides independent procedural information for veterans, Veer Naris, and their families.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

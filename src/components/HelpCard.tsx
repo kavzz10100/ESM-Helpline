@@ -19,7 +19,7 @@ export default function HelpCard() {
         <h3 className="font-heading text-xl font-bold text-[#202A24]">
           Not sure where to start?
         </h3>
-        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#68736A]">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#4B574E]">
           Tell us what guidance you need. Response times are not guaranteed, and official authorities make all application decisions.
         </p>
         <div className="mt-6 border-t border-[#D5B66A]/40 pt-4">

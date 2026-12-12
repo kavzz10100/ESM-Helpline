@@ -59,7 +59,7 @@ export default function Footer() {
           <Link href="/" className="inline-flex items-center gap-3 no-underline hover:no-underline">
             <Image
               src="/logo.png"
-              alt="ESM Helpline Logo"
+              alt="ESM Helpline Polur Logo"
               width={80}
               height={80}
               className="h-14 w-auto max-w-[70px] object-contain sm:h-16"
@@ -77,8 +77,8 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-sm leading-relaxed text-[#F7F8F2]/80">
-            An independent, non-governmental assistance initiative for Indian
-            Ex-Servicemen, Veer Naris, and their families, with information about
+            An independent, non-governmental assistance initiative for Indian Army, Navy, Air Force,
+            and CAPF/CRPF Ex-Servicemen, Veer Naris, and their families, with guidance on
             SPARSH defence pensions, life certificates, ECHS healthcare, and
             record corrections.
           </p>
@@ -149,7 +149,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Mail className="h-5 w-5 shrink-0 text-[#D5B66A] mt-0.5" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-[#F7F8F2]/65 font-semibold">Email</span>
+                  <span className="block text-xs text-[#F7F8F2]/85 font-semibold">Email</span>
                   <a
                     href={`mailto:${site.contact.email}`}
                     className="text-[#F7F8F2] hover:text-[#D5B66A] no-underline hover:no-underline transition-colors"
@@ -163,7 +163,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-5 w-5 shrink-0 text-[#D5B66A] mt-0.5" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-[#F7F8F2]/65 font-semibold">Address</span>
+                  <span className="block text-xs text-[#F7F8F2]/85 font-semibold">Address</span>
                   <span>{site.contact.address}</span>
                 </div>
               </li>
@@ -172,7 +172,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Phone className="h-5 w-5 shrink-0 text-[#D5B66A] mt-0.5" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-[#F7F8F2]/65 font-semibold">Direct Helpline</span>
+                  <span className="block text-xs text-[#F7F8F2]/85 font-semibold">Direct Helpline</span>
                   <a
                     href={`tel:${site.contact.phone}`}
                     className="text-[#F7F8F2] hover:text-[#D5B66A] no-underline hover:no-underline transition-colors"
@@ -186,7 +186,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-[#D5B66A] mt-0.5" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-[#F7F8F2]/65 font-semibold">Contact hours</span>
+                  <span className="block text-xs text-[#F7F8F2]/85 font-semibold">Contact hours</span>
                   <span>{site.contact.hours}</span>
                 </div>
               </li>
@@ -205,7 +205,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-[#294B38] bg-[#0B1E15]">
-        <div className="container-x flex flex-col gap-3 py-5 text-xs text-[#F7F8F2]/75 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-3 py-5 text-xs text-[#F7F8F2]/85 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved. Independent volunteer initiative.
           </p>
@@ -213,11 +213,11 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-[#D5B66A] no-underline hover:no-underline transition-colors">
               Privacy Policy
             </Link>
-            <span aria-hidden="true" className="text-[#F7F8F2]/30">•</span>
+            <span aria-hidden="true" className="text-[#F7F8F2]/60">•</span>
             <Link href="/terms" className="hover:text-[#D5B66A] no-underline hover:no-underline transition-colors">
               Terms of Service
             </Link>
-            <span aria-hidden="true" className="text-[#F7F8F2]/30">•</span>
+            <span aria-hidden="true" className="text-[#F7F8F2]/60">•</span>
             <Link href="/faqs" className="hover:text-[#D5B66A] no-underline hover:no-underline transition-colors">
               FAQs
             </Link>

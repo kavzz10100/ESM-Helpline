@@ -258,8 +258,8 @@ export const services: Service[] = [
         a: "Log in to your SPARSH profile at sparsh.defencepension.gov.in and check the 'Identification' section for the current status and next due date. If the status is unclear, follow the current SPARSH support instructions and retain your Jeevan Pramaan acknowledgement.",
       },
       {
-        q: "Does ESM Helpline charge any fee for life certificate assistance?",
-        a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government service charges with the relevant official provider. Never share passwords, PINs, or OTPs.",
+        q: "Does ESM Helpline Polur charge any fee for life certificate assistance?",
+        a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government service charges with the relevant official provider. Never share passwords, PINs, or OTPs.",
       },
     ],
     related: ["initiate-family-pension", "echs-card", "death-report"],
@@ -482,7 +482,7 @@ export const services: Service[] = [
         a: "Military hospital death certificates (Form AFMSF-8) are officially recognized. Deaths abroad require a certified local death certificate authenticated by the Indian Embassy or Consulate.",
       },
       {
-        q: "How does ESM Helpline support bereaved families?",
+        q: "How does ESM Helpline Polur support bereaved families?",
         a: "Our volunteers provide respectful, clear, step-by-step guidance on organizing documents, submitting the online death report on SPARSH, contacting the Record Office, and preparing for the family pension claim.",
       },
     ],
@@ -510,7 +510,7 @@ export const services: Service[] = [
     introduction: [
       "Defence Family Pension provides lifelong financial security to the surviving spouse, dependent children, or dependent parents of a deceased Indian Armed Forces pensioner. It is a statutory right sanctioned under the Pension Regulations for the Army, Navy, and Air Force.",
       "In the modern SPARSH ecosystem, the transition from service pension to family pension is initiated digitally under the 'Initiate Family Pension' service. Once the pensioner's demise is verified by the Record Office, PCDA issues an amended or fresh Family Pension Payment Order (e-PPO).",
-      "Navigating single bank account requirements, joint endorsement verifications, and first digital identification can be daunting for elderly widows and grieving families. ESM Helpline assists beneficiaries in assembling clean, compliant document sets.",
+      "Navigating single bank account requirements, joint endorsement verifications, and first digital identification can be daunting for elderly widows and grieving families. ESM Helpline Polur assists beneficiaries in assembling clean, compliant document sets.",
     ],
     overview: [
       "Family pension is sanctioned under two main categories: Ordinary Family Pension (for demise occurring in non-service-attributable circumstances) and Special / Liberalized Family Pension (for war casualty or service-attributable casualties).",
@@ -701,15 +701,15 @@ export const services: Service[] = [
       },
       {
         q: "How long does it take for a Family PPO to be issued?",
-        a: "Processing depends on the claimant's records and the checks required by the competent authority. ESM Helpline cannot estimate an issue date; check the current status with SPARSH or the relevant Record Office.",
+        a: "Processing depends on the claimant's records and the checks required by the competent authority. ESM Helpline Polur cannot estimate an issue date; check the current status with SPARSH or the relevant Record Office.",
       },
       {
         q: "Does the family pensioner also get ECHS healthcare cards?",
         a: "Yes. Family pensioners and eligible dependents are fully entitled to ECHS benefits. Once the Family PPO is issued, the family pensioner should update their 64KB smart card category at the Station HQ.",
       },
       {
-        q: "Does ESM Helpline process or approve the pension?",
-        a: "No. ESM Helpline is an independent volunteer initiative. We guide families on organizing correct documentation and submitting through official channels. Sanction and payments are made solely by PCDA and Record Offices.",
+        q: "Does ESM Helpline Polur process or approve the pension?",
+        a: "No. ESM Helpline Polur is an independent volunteer initiative. We guide families on organizing correct documentation and submitting through official channels. Sanction and payments are made solely by PCDA and Record Offices.",
       },
     ],
     related: ["death-report", "name-dob-correction-nok", "echs-card"],
@@ -923,11 +923,11 @@ export const services: Service[] = [
       },
       {
         q: "How long does the entire correction process typically take?",
-        a: "The time depends on the documents and verification required by the relevant Record Office and PCDA. ESM Helpline cannot estimate an issue date; follow up with the authority handling the correction.",
+        a: "The time depends on the documents and verification required by the relevant Record Office and PCDA. ESM Helpline Polur cannot estimate an issue date; follow up with the authority handling the correction.",
       },
       {
-        q: "How can ESM Helpline assist me with my NOK correction?",
-        a: "The website provides information about documents and Record Office channels. Confirm the current procedure with the relevant Record Office; ESM Helpline's fee arrangements have not been independently confirmed.",
+        q: "How can ESM Helpline Polur assist me with my NOK correction?",
+        a: "The website provides information about documents and Record Office channels. Confirm the current procedure with the relevant Record Office; ESM Helpline Polur's fee arrangements have not been independently confirmed.",
       },
     ],
     related: ["initiate-family-pension", "echs-card", "death-report"],
@@ -977,7 +977,7 @@ export const services: Service[] = [
       },
       {
         title: "2. Apply through the official card portal",
-        text: "Use the ECHS-linked 64-KB smart-card portal and follow its current instructions. Do not send sensitive documents to ESM Helpline.",
+        text: "Use the ECHS-linked 64-KB smart-card portal and follow its current instructions. Do not send sensitive documents to ESM Helpline Polur.",
       },
       {
         title: "3. Follow up with ECHS",
@@ -1036,8 +1036,8 @@ export const services: Service[] = [
         a: "Check the current ECHS card portal and policy circulars for validity and renewal requirements for each beneficiary category.",
       },
       {
-        q: "Does ESM Helpline charge any fees for helping with ECHS applications?",
-        a: "ESM Helpline's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify current ECHS requirements with the official authority.",
+        q: "Does ESM Helpline Polur charge any fees for helping with ECHS applications?",
+        a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify current ECHS requirements with the official authority.",
       },
     ],
     related: ["life-certificate", "initiate-family-pension", "death-report"],

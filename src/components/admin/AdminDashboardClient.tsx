@@ -304,7 +304,7 @@ export function AdminDashboardClient({
         )}
 
           <footer className="border-t border-[#E5E7EB] pt-5 text-center text-xs text-[#64748B]">
-            Ex-Army Helpline Operations Console · Restricted Access
+            ESM Helpline Polur Operations Console · Restricted Access
           </footer>
         </div>
       </main>

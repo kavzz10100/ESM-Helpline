@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileQuestion, Home, Phone, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Page Not Found (404) | ESM Helpline",
+  title: "Page Not Found (404) | ESM Helpline Polur",
   description: "The page you are looking for could not be found. Explore our ex-servicemen welfare services, state schemes directory, or contact our helpline.",
   robots: { index: false, follow: true },
 };

@@ -61,7 +61,7 @@ export default function ArticleCard({ a }: { a: Article }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#68736A]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4B574E]">
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 text-[#183D2B]" aria-hidden="true" />
             <time dateTime={a.published}>{fmtDate(a.published)}</time>
@@ -81,7 +81,7 @@ export default function ArticleCard({ a }: { a: Article }) {
           </Link>
         </h3>
 
-        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#68736A] line-clamp-3">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#4B574E] line-clamp-3">
           {a.description}
         </p>
 

@@ -33,7 +33,7 @@ const config: Config = {
         },
         paper: "#F7F8F2",
         ink: "#202A24",
-        muted: "#68736A",
+        muted: "#4B574E",
       },
       fontFamily: {
         heading: ["var(--font-heading)", "var(--font-sans)", "Arial", "sans-serif"],

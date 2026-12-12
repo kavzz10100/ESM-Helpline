@@ -38,42 +38,42 @@ const featuredServices = [
   {
     title: "SPARSH Pension Portal",
     desc: "Digital life certificates, migration status & monthly pension slips.",
-    icon: "📜",
+    icon: "ðŸ“œ",
     href: "/services/life-certificate",
     tag: "Pension",
   },
   {
     title: "ECHS Healthcare & Cards",
     desc: "64KB Smart Card applications, empanelled hospitals & claims.",
-    icon: "🏥",
+    icon: "ðŸ¥",
     href: "/services/echs-card",
     tag: "Medical",
   },
   {
     title: "State Welfare & Grants",
     desc: "State grant processing, gallantry awards allowance & RSB benefits.",
-    icon: "🎖️",
+    icon: "ðŸŽ–ï¸",
     href: "/state-wise-welfare",
     tag: "Grants",
   },
   {
     title: "Children Education Grant",
     desc: "KSB education scholarships & financial assistance for wards.",
-    icon: "🎓",
+    icon: "ðŸŽ“",
     href: "/state-wise-welfare",
     tag: "Welfare",
   },
   {
     title: "Family Pension Claim",
     desc: "Step-by-step guidance for widows, dependents & first DLC submission.",
-    icon: "🛡️",
+    icon: "ðŸ›¡ï¸",
     href: "/services/initiate-family-pension",
     tag: "Family",
   },
   {
     title: "NOK Record Correction",
     desc: "Spelling, DOB & Part II order correction for service records & PPO.",
-    icon: "📝",
+    icon: "ðŸ“",
     href: "/services/name-dob-correction-nok",
     tag: "Records",
   },
@@ -147,7 +147,7 @@ export default function HeroCarousel() {
           {/* Left Column (8 cols): Title, Supporting Text, CTAs & Search */}
           <div className="lg:col-span-8 flex flex-col items-start justify-start text-left">
             <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider shadow-md bg-[#D49B28] text-black">
-              <span>ESM Helpline</span>
+              <span>ESM Helpline Polur</span>
               <span className="text-black/50" aria-hidden="true">•</span>
               <span>We Support Our Veterans</span>
             </div>

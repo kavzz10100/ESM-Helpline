@@ -47,9 +47,14 @@ const nav = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [userSession, setUserSession] = useState<{ name: string; role: string } | null>(null);
+  const [userSession, setUserSession] = useState<{
+    name: string;
+    role: string;
+    avatarUrl?: string;
+  } | null>(null);
   const path = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -67,17 +72,25 @@ export default function Header() {
   useEffect(() => {
     setOpen(false);
     setOpenDropdown(null);
+    setUserMenuOpen(false);
   }, [path]);
 
   useEffect(() => {
-    if (!openDropdown) return;
+    if (!openDropdown && !userMenuOpen) return;
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenDropdown(null);
+      if (event.key === "Escape") {
+        setOpenDropdown(null);
+        setUserMenuOpen(false);
+      }
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Element) || !event.target.closest("[data-nav-dropdown]")) {
+      if (!(event.target instanceof Element)) return;
+      if (!event.target.closest("[data-nav-dropdown]")) {
         setOpenDropdown(null);
+      }
+      if (!event.target.closest("[data-user-menu]")) {
+        setUserMenuOpen(false);
       }
     };
 
@@ -87,20 +100,42 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [openDropdown]);
+  }, [openDropdown, userMenuOpen]);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.authenticated && data?.user) {
-          setUserSession(data.user);
-        } else {
-          setUserSession(null);
-        }
-      })
-      .catch(() => setUserSession(null));
+    const loadSession = () => {
+      fetch("/api/auth/me")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.authenticated && data?.user) {
+            setUserSession(data.user);
+          } else {
+            setUserSession(null);
+          }
+        })
+        .catch(() => setUserSession(null));
+    };
+
+    loadSession();
+    window.addEventListener("esm-auth-changed", loadSession);
+    return () => window.removeEventListener("esm-auth-changed", loadSession);
   }, [path]);
+
+  const getInitials = (fullName: string) => {
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "U";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  };
+
+  const handleHeaderSignOut = async () => {
+    setUserMenuOpen(false);
+    setOpen(false);
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUserSession(null);
+    window.dispatchEvent(new Event("esm-auth-changed"));
+    window.location.href = "/";
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -163,7 +198,7 @@ export default function Header() {
               <span>{item.label}</span>
               <ChevronDown
                 aria-hidden="true"
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${active ? "text-[#D5B66A]" : "text-[#68736A]"
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${active ? "text-[#D5B66A]" : "text-[#4B574E]"
                   } ${expanded ? "rotate-180" : ""}`}
               />
               {active && (
@@ -316,27 +351,23 @@ export default function Header() {
   return (
     <MotionConfig reducedMotion="user">
       <header
-        className={`sticky top-0 z-40 border-b backdrop-blur-md backdrop-saturate-150 transition-all duration-300 ${scrolled
-            ? "border-[#183D2B]/15 bg-[#F7F8F2]/85 shadow-[0_10px_28px_-10px_rgba(16,41,29,0.2)]"
-            : "border-[#183D2B]/10 bg-[#F7F8F2]/75 shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]"
+        className={`sticky top-0 z-40 h-[72px] sm:h-[80px] border-b backdrop-blur-md backdrop-saturate-150 transition-shadow duration-300 ${scrolled
+            ? "border-[#183D2B]/15 bg-[#F7F8F2]/90 shadow-[0_10px_28px_-10px_rgba(16,41,29,0.2)]"
+            : "border-[#183D2B]/10 bg-[#F7F8F2]/80 shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]"
           }`}
       >
-        <div
-          className={`container-x flex items-center justify-between transition-all duration-300 xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-3 ${scrolled ? "py-2.5 sm:py-3" : "py-3 sm:py-3.5"
-            }`}
-        >
+        <div className="container-x flex h-full items-center justify-between xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-3">
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5 no-underline transition-opacity hover:opacity-95"
           >
             <Image
               src="/logo.png"
-              alt="ESM Helpline Emblem"
+              alt="ESM Helpline Polur Emblem"
               width={96}
               height={96}
               priority
-              className={`w-auto max-w-[68px] object-contain transition-all duration-300 group-hover:scale-105 ${scrolled ? "h-11 sm:h-12" : "h-12 sm:h-14"
-                }`}
+              className="h-11 w-auto max-w-[68px] object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12"
             />
             <div className="flex flex-col justify-center">
               <span className="whitespace-nowrap font-heading text-lg font-extrabold leading-none tracking-tight text-[#183D2B] sm:text-xl">
@@ -354,14 +385,59 @@ export default function Header() {
 
           <div className="hidden shrink-0 items-center gap-2 justify-self-end xl:flex">
             {mounted && userSession ? (
-              <Link
-                href="/dashboard"
-                suppressHydrationWarning
-                className="inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-[10px] border border-[#183D2B]/25 bg-white/75 px-3.5 py-2 text-sm font-bold text-[#183D2B] shadow-xs backdrop-blur-sm no-underline transition-all duration-200 hover:border-[#183D2B] hover:bg-[#183D2B] hover:text-white"
-              >
-                <User className="h-4 w-4 text-[#A88332]" />
-                <span>My Requests</span>
-              </Link>
+              <div className="relative" data-user-menu>
+                <button
+                  type="button"
+                  aria-expanded={userMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  className="inline-flex min-h-[42px] items-center gap-2.5 whitespace-nowrap rounded-[10px] border border-[#183D2B]/25 bg-white/85 px-3 py-1.5 text-sm font-bold text-[#183D2B] shadow-xs backdrop-blur-sm transition-all duration-200 hover:border-[#183D2B] hover:bg-white"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#183D2B] text-xs font-extrabold text-[#D5B66A]">
+                    {getInitials(userSession.name)}
+                  </span>
+                  <span className="max-w-[140px] truncate">{userSession.name}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-3.5 w-3.5 text-[#4B574E] transition-transform duration-200 ${
+                      userMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {userMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-[#183D2B]/15 bg-white p-1.5 shadow-[0_18px_36px_-12px_rgba(16,41,29,0.22)]"
+                  >
+                    <Link
+                      role="menuitem"
+                      href="/profile"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="block rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#202A24] no-underline transition-colors hover:bg-[#F7F8F2] hover:text-[#183D2B]"
+                    >
+                      My Profile
+                    </Link>
+                    <Link
+                      role="menuitem"
+                      href="/profile?tab=checklists"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="block rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#202A24] no-underline transition-colors hover:bg-[#F7F8F2] hover:text-[#183D2B]"
+                    >
+                      Saved Checklists
+                    </Link>
+                    <div className="my-1 border-t border-[#E5E9E1]" />
+                    <button
+                      role="menuitem"
+                      type="button"
+                      onClick={handleHeaderSignOut}
+                      className="block w-full rounded-lg px-3.5 py-2.5 text-left text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
               <Link
                 href="/login"
@@ -395,6 +471,7 @@ export default function Header() {
             <Menu className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
+      </header>
 
         <div
           className={`fixed inset-0 z-50 overflow-hidden xl:hidden ${open ? "" : "pointer-events-none"}`}
@@ -418,7 +495,7 @@ export default function Header() {
               <div className="flex items-center gap-3">
                 <Image
                   src="/logo.png"
-                  alt="ESM Helpline Emblem"
+                  alt="ESM Helpline Polur Emblem"
                   width={48}
                   height={48}
                   className="h-11 w-auto object-contain"
@@ -446,14 +523,40 @@ export default function Header() {
 
             <div className="space-y-2.5 border-t border-[#E5E9E1] bg-white/85 p-5 backdrop-blur-md">
               {mounted && userSession ? (
-                <Link
-                  href="/dashboard"
-                  suppressHydrationWarning
-                  tabIndex={open ? 0 : -1}
-                  className="btn w-full py-3.5 text-center text-base font-bold"
-                >
-                  My Requests &amp; Dashboard
-                </Link>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-[#E5E9E1] bg-[#FAF9F6] px-3.5 py-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#183D2B] text-xs font-extrabold text-[#D5B66A]">
+                      {getInitials(userSession.name)}
+                    </span>
+                    <span className="truncate text-sm font-bold text-[#183D2B]">
+                      {userSession.name}
+                    </span>
+                  </div>
+                  <Link
+                    href="/profile"
+                    suppressHydrationWarning
+                    tabIndex={open ? 0 : -1}
+                    className="block w-full rounded-[10px] border border-[#183D2B]/25 bg-white px-4 py-2.5 text-center text-sm font-bold text-[#183D2B] no-underline hover:bg-[#F7F8F2]"
+                  >
+                    My Profile
+                  </Link>
+                  <Link
+                    href="/profile?tab=checklists"
+                    suppressHydrationWarning
+                    tabIndex={open ? 0 : -1}
+                    className="block w-full rounded-[10px] border border-[#183D2B]/25 bg-white px-4 py-2.5 text-center text-sm font-bold text-[#183D2B] no-underline hover:bg-[#F7F8F2]"
+                  >
+                    Saved Checklists
+                  </Link>
+                  <button
+                    type="button"
+                    tabIndex={open ? 0 : -1}
+                    onClick={handleHeaderSignOut}
+                    className="block w-full rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-center text-sm font-bold text-red-700 hover:bg-red-50"
+                  >
+                    Sign Out
+                  </button>
+                </div>
               ) : (
                 <>
                   <Link
@@ -469,7 +572,7 @@ export default function Header() {
                     href="/admin/login"
                     suppressHydrationWarning
                     tabIndex={open ? 0 : -1}
-                    className="block text-center text-xs font-semibold text-[#68736A] transition-colors hover:text-[#183D2B]"
+                    className="block text-center text-xs font-semibold text-[#4B574E] transition-colors hover:text-[#183D2B]"
                   >
                     Staff / Admin Operations Login
                   </Link>
@@ -485,7 +588,6 @@ export default function Header() {
             </div>
           </aside>
         </div>
-      </header>
     </MotionConfig>
   );
 }
