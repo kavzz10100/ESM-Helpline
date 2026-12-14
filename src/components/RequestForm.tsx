@@ -62,7 +62,7 @@ export default function RequestForm({ serviceSlug, serviceTitle }: Props) {
       <div role="status" className="card border-2 border-brand-600 text-center">
         <CheckCircle2 className="mx-auto h-12 w-12 text-brand-700" aria-hidden="true" />
         <h2 className="mt-2 text-xl font-bold text-[#1C2216]">Your request has been received</h2>
-        <p className="mt-2 text-base">Your ESM Helpline Polur request ID is</p>
+        <p className="mt-2 text-base">Your ESM Network request ID is</p>
         <p className="my-2 font-mono text-2xl font-bold tracking-wider text-[#1C2216]">{requestId}</p>
         <p className="text-base leading-relaxed">Please note it down. Response times are not guaranteed. You can check progress on the <Link href="/track" className="font-semibold underline">Track Request</Link> page using this ID and your mobile number.</p>
       </div>
@@ -103,7 +103,7 @@ export default function RequestForm({ serviceSlug, serviceTitle }: Props) {
       <div>
         <label className="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
           <input type="checkbox" name="consent" className="mt-1 h-5 w-5 shrink-0" {...field("consent")} />
-          <span>I agree that ESM Helpline Polur may store these details and contact me about this request, as described in the <Link href="/privacy" target="_blank" className="font-semibold underline">Privacy Policy</Link>. *</span>
+          <span>I agree that ESM Network may store these details and contact me about this request, as described in the <Link href="/privacy" target="_blank" className="font-semibold underline">Privacy Policy</Link>. *</span>
         </label><Err k="consent" />
       </div>
       {SITE_KEY && <div ref={tsRef} />}

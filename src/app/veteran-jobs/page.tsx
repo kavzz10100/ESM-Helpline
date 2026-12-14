@@ -6,34 +6,34 @@ import { CtaBand, JsonLd } from "@/components/ui";
 import { getAllVeteranJobs } from "@/lib/jobsStore";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
+  title: "Veteran Jobs & Resettlement Portal",
   description:
-    "Verified government job portals, Ex-Servicemen horizontal reservation norms, DGR employment, private-sector placements, security/admin roles, and skill development schemes.",
+    "Explore verified government portals, Ex-Servicemen reservation norms, DGR & AWPO jobs, private placements, and resettlement training programmes.",
   alternates: { canonical: "/veteran-jobs" },
   openGraph: {
     type: "website",
     url: "/veteran-jobs",
-    title: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
+    title: "Veteran Jobs & Resettlement Portal",
     description:
-      "Explore verified post-retirement employment, DGR sponsorship, ESM reservation quotas, and resettlement training programmes.",
+      "Explore verified government portals, Ex-Servicemen reservation norms, DGR & AWPO jobs, private placements, and resettlement training programmes.",
     images: [
       {
-        url: "/banners/veteran-jobs.jpg",
-        width: 1280,
-        height: 720,
-        alt: "Veteran Employment & Resettlement Portal",
+        url: "/banners/veteran-jobs.webp",
+        width: 1600,
+        height: 900,
+        alt: "Veteran Jobs and Resettlement Portal",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
+    title: "Veteran Jobs & Resettlement Portal",
     description:
-      "Explore verified post-retirement employment, DGR sponsorship, ESM reservation quotas, and resettlement training programmes.",
-    images: ["/banners/veteran-jobs.jpg"],
+      "Explore verified government portals, Ex-Servicemen reservation norms, DGR & AWPO jobs, private placements, and resettlement training programmes.",
+    images: ["/banners/veteran-jobs.webp"],
   },
 };
 
@@ -50,7 +50,7 @@ export default function VeteranJobsPage() {
         eyebrow="Employment & Resettlement"
         title="Veteran Employment & Resettlement Portal"
         description="Verified government job channels, statutory Ex-Servicemen reservation rules, DGR & AWPO employment avenues, security placements, and resettlement skill programmes."
-        image="/banners/veteran-jobs.jpg"
+        image="/banners/veteran-jobs.webp"
         imageAlt="Indian Armed Forces veteran leader in civilian professional attire inside a modern workplace"
         imagePosition="62% 20%"
         overlayStrength="strong"
@@ -83,7 +83,7 @@ export default function VeteranJobsPage() {
             { name: "Veteran Jobs & Resettlement", path: "/veteran-jobs" },
           ]),
           webPageLd({
-            name: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
+            name: "Veteran Employment & Resettlement Portal | ESM Network",
             description:
               "Verified employment, reservation, DGR, security, skill development, and self-employment portal for Indian Ex-Servicemen.",
             path: "/veteran-jobs",

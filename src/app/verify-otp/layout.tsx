@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Verify OTP | ESM Helpline Polur",
-  description: "Complete one-time passcode verification for your ESM Helpline Polur account.",
+  title: "Verify OTP",
+  description: "Complete one-time passcode verification for your ESM Network account.",
   robots: { index: false, follow: false },
 };
 

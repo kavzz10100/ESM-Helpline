@@ -36,33 +36,33 @@ function getEmailContent(payload: CustomerNotificationPayload) {
     case "request_submitted":
       return {
         subject: `Request received: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nWe have received your request for ${service}.\nRequest ID: ${payload.requestId}\nStatus: Received\n\nYou can check its progress at ${trackingUrl} using your Request ID and registered mobile number.\n\nESM Helpline Polur`,
+        text: `Dear ${payload.customerName},\n\nWe have received your request for ${service}.\nRequest ID: ${payload.requestId}\nStatus: Received\n\nYou can check its progress at ${trackingUrl} using your Request ID and registered mobile number.\n\nESM Network`,
       };
     case "request_assigned":
       return {
         subject: `Coordinator assigned: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nA coordinator has been assigned to your ${service} request (${payload.requestId}).\nStatus: ${payload.status}\n\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
+        text: `Dear ${payload.customerName},\n\nA coordinator has been assigned to your ${service} request (${payload.requestId}).\nStatus: ${payload.status}\n\nTrack progress at ${trackingUrl}.\n\nESM Network`,
       };
     case "info_required":
     case "follow_up_required":
       return {
         subject: `Follow-up required: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) needs follow-up.\n${note ? `Guidance: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) needs follow-up.\n${note ? `Guidance: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Network`,
       };
     case "request_completed":
       return {
         subject: `Request completed: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been marked complete.\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been marked complete.\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Network`,
       };
     case "enquiry_received":
       return {
         subject: `Enquiry received: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nWe have received your enquiry (${payload.requestId}). Our team will review it.\n\nESM Helpline Polur`,
+        text: `Dear ${payload.customerName},\n\nWe have received your enquiry (${payload.requestId}). Our team will review it.\n\nESM Network`,
       };
     case "status_updated":
       return {
         subject: `Request update: ${payload.requestId}`,
-        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been updated.\nStatus: ${payload.status}\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Helpline Polur`,
+        text: `Dear ${payload.customerName},\n\nYour ${service} request (${payload.requestId}) has been updated.\nStatus: ${payload.status}\n${note ? `Update: ${note}\n` : ""}\nTrack progress at ${trackingUrl}.\n\nESM Network`,
       };
   }
 }
@@ -128,7 +128,7 @@ export async function sendCustomerNotification(
   ) {
     const staffContent = {
       subject: `New ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"}: ${payload.requestId}`,
-      text: `A new ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"} was received.\nReference: ${payload.requestId}\nService: ${payload.serviceTitle}\n\nReview it in the ESM Helpline Polur admin console.`,
+      text: `A new ${payload.type === "request_submitted" ? "assistance request" : "contact enquiry"} was received.\nReference: ${payload.requestId}\nService: ${payload.serviceTitle}\n\nReview it in the ESM Network admin console.`,
     };
     if (await sendEmail(adminEmail, staffContent, payload)) {
       deliveredTo.push("admin");

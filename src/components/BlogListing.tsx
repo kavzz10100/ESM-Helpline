@@ -240,12 +240,11 @@ export default function BlogListing({ initialArticles }: BlogListingProps) {
                   src={featuredArticle.image}
                   alt={featuredArticle.altText || featuredArticle.title}
                   fill
-                  priority
                   sizes="(min-width: 1024px) 66vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute left-4 top-4 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-brass-600 px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#D5B66A]/60 bg-[#183D2B] px-3 py-1 text-xs font-bold text-[#E6CB84] shadow-sm">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     Featured Guide
                   </span>

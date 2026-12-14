@@ -1,147 +1,246 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
-  HelpCircle,
+  ArrowLeft,
+  Calendar,
+  ExternalLink,
+  FileDown,
   ShieldCheck,
-  Phone,
-  MessageCircle,
-  FileText,
-  Clock,
-  ArrowRight,
-  Info,
 } from "lucide-react";
-import TrackForm from "@/components/TrackForm";
 import PageHero from "@/components/PageHero";
-import { ORDERED_STAGES, getStageDetails } from "@/lib/requestStages";
-import { site } from "@/lib/site";
+import { CtaBand, JsonLd } from "@/components/ui";
+import { getAllWelfareUpdates, getWelfareUpdateBySlug } from "@/lib/updatesStore";
+import { formatCalendarDate } from "@/lib/dateUtils";
+import { articleLd, breadcrumbLd, webPageLd } from "@/lib/jsonld";
+import { SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Track Your Request | Live Assistance Timeline",
-  description:
-    "Check the real-time progress and live stage of your veteran assistance request securely using your Request ID and mobile verification.",
-  robots: { index: false, follow: false },
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export default function Track() {
-  const stageList = ORDERED_STAGES.map((key) => getStageDetails(key));
+export const revalidate = 60;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const upd = getWelfareUpdateBySlug(slug);
+  if (!upd) return {};
+
+  const shortTitle = upd.title.length > 56 ? `${upd.title.slice(0, 53)}...` : upd.title;
+  const desc = upd.shortDescription.slice(0, 159);
+
+  return {
+    title: shortTitle,
+    description: desc,
+    alternates: { canonical: `/updates/${upd.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/updates/${upd.slug}`,
+      publishedTime: upd.publishedDate,
+      modifiedTime: upd.lastVerifiedDate ?? upd.publishedDate,
+      title: `${shortTitle} | ${SITE_NAME}`,
+      description: desc,
+      images: [
+        {
+          url: "/banners/updates.webp",
+          width: 1920,
+          height: 800,
+          alt: upd.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${shortTitle} | ${SITE_NAME}`,
+      description: desc,
+      images: ["/banners/updates.webp"],
+    },
+  };
+}
+
+export default async function WelfareUpdateDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const upd = getWelfareUpdateBySlug(slug);
+  if (!upd) notFound();
+
+  const recent = getAllWelfareUpdates()
+    .filter((u) => u.slug !== upd.slug)
+    .slice(0, 3);
 
   return (
     <>
       <PageHero
-        eyebrow="Live Case Status"
-        title="Track Your Request"
-        description="Check the live status and 7-stage progress roadmap of your assistance request."
-        image="/banners/track-status.jpg"
-        imageAlt="Open defence service pension register, brass fountain pen, and olive folder on a desk mat"
-        imagePosition="68% 50%"
-        overlayStrength="light"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Track Request" }]}
+        height="compact"
+        eyebrow={upd.category}
+        title={upd.title}
+        description={upd.shortDescription}
+        image="/banners/updates.webp"
+        imageAlt={`${upd.title} — ${upd.issuingAuthority}`}
+        imagePosition="62% 45%"
+        overlayStrength="strong"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Updates", href: "/updates" },
+          { label: upd.category },
+        ]}
+        meta={
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 backdrop-blur-md">
+              <Calendar className="h-3.5 w-3.5 text-[#E6CB84]" aria-hidden="true" />
+              Published {formatCalendarDate(upd.publishedDate)}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 backdrop-blur-md">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E6CB84]" aria-hidden="true" />
+              Last updated: {formatCalendarDate(upd.lastVerifiedDate)}
+            </span>
+          </div>
+        }
       />
 
-      <div className="container-x pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-24">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          {/* Main Track Form & Result Section (7 columns) */}
-          <div className="lg:col-span-7 space-y-6">
-            <TrackForm />
+      <div className="container-x section space-y-10">
+        <div>
+          <Link
+            href="/updates"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#183D2B] no-underline hover:text-[#7A5D1E] hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to all welfare updates</span>
+          </Link>
+        </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-white p-5 text-sm sm:text-base text-muted shadow-card">
-              <div className="flex items-center gap-3">
-                <HelpCircle className="h-5 w-5 text-brand-700 shrink-0" />
-                <span>Cannot find your Request ID? Check the SMS or WhatsApp acknowledgement sent upon submission.</span>
-              </div>
-              <Link href="/contact" className="btn btn-outline btn-sm shrink-0 no-underline font-semibold">
-                Contact Desk
-              </Link>
-            </div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-8">
+            <section className="card space-y-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#7A5D1E]">
+                Official Authority Notice ({upd.issuingAuthority})
+              </p>
+              {upd.circularReference && (
+                <p className="text-sm font-semibold text-[#183D2B]">
+                  Reference: {upd.circularReference}
+                </p>
+              )}
+              <h2 className="font-heading text-2xl font-bold text-[#202A24]">
+                Official Circular Summary
+              </h2>
+              <p className="text-base leading-relaxed text-[#202A24]">
+                {upd.officialCircularText}
+              </p>
+            </section>
+
+            <section className="card border-l-4 border-l-[#183D2B] space-y-4">
+              <h2 className="font-heading text-2xl font-bold text-[#183D2B]">
+                {SITE_NAME} Plain-Language Guidance
+              </h2>
+              <p className="text-base leading-relaxed text-[#202A24]">
+                {upd.esmHelplineSummary}
+              </p>
+
+              {upd.actionSteps && upd.actionSteps.length > 0 && (
+                <div className="pt-2">
+                  <h3 className="font-heading text-lg font-bold text-[#202A24]">
+                    Recommended Steps for Pensioners &amp; Families
+                  </h3>
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-relaxed text-[#202A24]">
+                    {upd.actionSteps.map((step, i) => (
+                      <li key={i}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </section>
           </div>
 
-          {/* Right Column: 7 Official Request Stages Guide & Support (5 columns) */}
-          <aside aria-labelledby="help" className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-brand-100 bg-white p-6 sm:p-8 shadow-card">
-              <div className="flex items-center gap-3 mb-5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brass-50 text-brass-700">
-                  <HelpCircle className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-brass-700">Transparency</span>
-                  <h2 id="help" className="font-serif text-xl sm:text-2xl font-bold text-ink">
-                    The 7 Request Stages Explained
-                  </h2>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
-                Every request submitted to ESM Helpline Polur passes through a structured workflow to ensure thoroughness and confidentiality.
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="card space-y-4">
+              <h2 className="font-heading text-xl font-bold text-[#202A24]">
+                Verify Official Source
+              </h2>
+              <p className="text-sm text-[#4B574E]">
+                Always verify final statutory eligibility and application forms on the official government portal below.
               </p>
-
-              <dl className="divide-y divide-brand-100 text-sm">
-                {stageList.map((st) => (
-                  <div key={st.key} className="py-3.5 first:pt-0 last:pb-0">
-                    <dt className="flex items-center gap-2 font-bold text-ink">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-800 text-[11px] font-bold text-white font-mono">
-                        {st.step}
-                      </span>
-                      <span>{st.label}</span>
-                    </dt>
-                    <dd className="mt-1 pl-7 text-xs sm:text-sm text-muted leading-relaxed">
-                      {st.description}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* Privacy & Authorization Notice */}
-            <div className="rounded-2xl border border-brand-200 bg-brand-50/70 p-5 text-xs sm:text-sm text-brand-900 space-y-2">
-              <div className="flex items-center gap-2 font-bold">
-                <ShieldCheck className="h-4 w-4 text-brand-700 shrink-0" />
-                <span>Strict Applicant Privacy Policy</span>
-              </div>
-              <p className="text-muted leading-relaxed">
-                • Request lookup requires exact match of both the Request ID and registered Mobile Number.<br />
-                • Internal volunteer notes, case audit logs, and other applicants&apos; requests are strictly protected and never displayed publicly.<br />
-                • Registered users can also sign in to their personal <Link href="/dashboard" className="font-bold underline text-brand-900">Veteran Dashboard</Link> to view all historical requests simultaneously.
-              </p>
-            </div>
-
-            {/* Helpline Emergency Contact Box */}
-            <div className="rounded-2xl border border-brand-100 bg-paper p-5 sm:p-6 shadow-sm">
-              <h3 className="font-bold text-ink text-base mb-2">Need Immediate Welfare Assistance?</h3>
-              <p className="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
-                Our retired military volunteer coordinators are available to answer queries regarding pension, life certificates, and ECHS.
-              </p>
-              <div className="flex flex-col gap-2.5">
-                {site.contact.phone && (
-                  <a
-                    href={`tel:${site.contact.phone.replace(/\D/g, "")}`}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand-800 px-4 py-2 text-sm font-bold text-white hover:bg-brand-900 transition-colors no-underline"
-                  >
-                    <Phone className="h-4 w-4" />
-                    <span>Call {site.contact.phone}</span>
-                  </a>
-                )}
-                {site.contact.whatsapp && (
-                  <a
-                    href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-brand-300 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-brand-50 transition-colors no-underline"
-                  >
-                    <MessageCircle className="h-4 w-4 text-emerald-600" />
-                    <span>WhatsApp Helpdesk</span>
-                  </a>
-                )}
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-brand-300 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-brand-50 transition-colors no-underline"
+              <a
+                href={upd.officialSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn w-full justify-center text-sm font-bold"
+              >
+                <span>Open Official Source</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+              {upd.pdfUrl && (
+                <a
+                  href={upd.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-bold no-underline"
                 >
-                  <ArrowRight className="h-4 w-4 text-brand-700" />
-                  <span>Send Welfare Enquiry</span>
-                </Link>
-              </div>
+                  <FileDown className="h-4 w-4" aria-hidden="true" />
+                  <span>Related Official Portal / PDF</span>
+                </a>
+              )}
             </div>
+
+            {recent.length > 0 && (
+              <div className="card space-y-4">
+                <h2 className="font-heading text-lg font-bold text-[#202A24]">
+                  Recent Welfare Updates
+                </h2>
+                <ul className="divide-y divide-[#E5E9E1]">
+                  {recent.map((item) => (
+                    <li key={item.id} className="py-3 first:pt-0 last:pb-0">
+                      <span className="text-xs font-semibold text-[#7A5D1E]">
+                        {item.category}
+                      </span>
+                      <Link
+                        href={`/updates/${item.slug}`}
+                        className="mt-1 block text-sm font-bold text-[#202A24] no-underline hover:text-[#183D2B] hover:underline"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </aside>
         </div>
       </div>
+
+      <CtaBand
+        title="Need Personal Help Interpreting This Circular?"
+        text="Our independent guidance desk helps veterans and Veer Naris prepare supporting records before submitting on official portals."
+      >
+        <Link href="/request" className="btn-brass">
+          Request Assistance
+        </Link>
+        <Link href="/document-checklist" className="btn-ghost">
+          Document Checklist
+        </Link>
+      </CtaBand>
+
+      <JsonLd
+        data={[
+          articleLd(
+            {
+              slug: upd.slug,
+              title: upd.title,
+              description: upd.shortDescription,
+              published: upd.publishedDate,
+              updated: upd.lastVerifiedDate,
+            },
+            "/banners/updates.webp",
+            "/updates"
+          ),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Welfare Updates", path: "/updates" },
+            { name: upd.title, path: `/updates/${upd.slug}` },
+          ]),
+          webPageLd({
+            name: upd.title,
+            description: upd.shortDescription,
+            path: `/updates/${upd.slug}`,
+          }),
+        ]}
+      />
     </>
   );
 }

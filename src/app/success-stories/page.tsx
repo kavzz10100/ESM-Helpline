@@ -9,14 +9,14 @@ import PageFAQs from "@/components/PageFAQs";
 export const metadata: Metadata = {
   title: "Ex-Servicemen Welfare Success Stories",
   description:
-    "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Helpline Polur.",
+    "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Network.",
   alternates: { canonical: "/success-stories" },
   openGraph: {
     type: "website",
     url: "/success-stories",
-    title: "Ex-Servicemen Welfare Success Stories | ESM Helpline Polur",
+    title: "Ex-Servicemen Welfare Success Stories | ESM Network",
     description:
-      "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Helpline Polur.",
+      "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Network.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ex-Servicemen Welfare Success Stories" }],
   },
   ...(testimonials.length === 0
@@ -31,8 +31,8 @@ export default function Stories() {
       <PageHero
         eyebrow="Community Voices"
         title="Ex-Servicemen Welfare Success Stories"
-        description="Verified experiences shared with explicit permission by veterans, Veer Naris, and families supported by ESM Helpline Polur."
-        image="/banners/about-veterans.jpg"
+        description="Verified experiences shared with explicit permission by veterans, Veer Naris, and families supported by ESM Network."
+        image="/banners/about-veterans.webp"
         imageAlt="Senior Indian Armed Forces veterans and family conversing warmly at a welfare centre"
         imagePosition="72% 28%"
         overlayStrength="strong"
@@ -63,7 +63,7 @@ export default function Stories() {
           title="FAQs about ex-servicemen welfare stories"
           items={[
             { q: "How are stories selected for this page?", a: "Stories are published only after they are verified and the people featured have agreed to share them." },
-            { q: "Can I share my experience with ESM Helpline Polur?", a: "Contact us through the Contact page to ask about sharing a story. We will seek permission before publishing personal details." },
+            { q: "Can I share my experience with ESM Network?", a: "Contact us through the Contact page to ask about sharing a story. We will seek permission before publishing personal details." },
           ]}
         />
       </div>
@@ -73,7 +73,7 @@ export default function Stories() {
           webPageLd({
             name: "Ex-Servicemen Welfare Success Stories",
             description:
-              "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Helpline Polur.",
+              "Read verified ex-servicemen and family welfare stories shared with permission by veterans and Veer Naris supported by ESM Network.",
             path: "/success-stories",
             breadcrumbs: crumbs.map((c) => ({ name: c.name, path: c.href ?? "/success-stories" })),
           }),

@@ -277,7 +277,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ఆంధ్రప్రదేశ్",
     "category": "State",
     "capital": "Amaravati",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Andhra Pradesh.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Andhra Pradesh",
@@ -837,7 +837,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "अरुणाचल प्रदेश",
     "category": "State",
     "capital": "Itanagar",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Arunachal Pradesh.",
     "rsb": {
       "boardName": "Rajya Sainik Board Arunachal Pradesh",
@@ -1316,7 +1316,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "অসম",
     "category": "State",
     "capital": "Dispur",
-    "image": "/AirForce.png",
+    "image": "/AirForce.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Assam.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Assam",
@@ -1993,7 +1993,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "बिहार",
     "category": "State",
     "capital": "Patna",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Bihar.",
     "rsb": {
       "boardName": "Directorate of Sainik Kalyan Bihar",
@@ -2690,7 +2690,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "छत्तीसगढ़",
     "category": "State",
     "capital": "Raipur",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Chhattisgarh.",
     "rsb": {
       "boardName": "Directorate of Sainik Kalyan Chhattisgarh",
@@ -3266,7 +3266,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "गोवा",
     "category": "State",
     "capital": "Panaji",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Goa.",
     "rsb": {
       "boardName": "Department of Sainik Welfare Goa",
@@ -3388,7 +3388,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ગુજરાત",
     "category": "State",
     "capital": "Gandhinagar",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Gujarat.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Gujarat",
@@ -4007,7 +4007,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "हरियाणा",
     "category": "State",
     "capital": "Chandigarh",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Haryana.",
     "rsb": {
       "boardName": "Sainik & Ardh Sainik Welfare Department Haryana",
@@ -4500,7 +4500,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "हिमाचल प्रदेश",
     "category": "State",
     "capital": "Shimla",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Himachal Pradesh.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Himachal Pradesh",
@@ -4835,7 +4835,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "झारखंड",
     "category": "State",
     "capital": "Ranchi",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Jharkhand.",
     "rsb": {
       "boardName": "Rajya Sainik Board Jharkhand",
@@ -5283,7 +5283,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ಕರ್ನಾಟಕ",
     "category": "State",
     "capital": "Bengaluru",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Karnataka.",
     "rsb": {
       "boardName": "Department of Sainik Welfare and Resettlement Karnataka",
@@ -5896,7 +5896,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "കേരളം",
     "category": "State",
     "capital": "Thiruvananthapuram",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Kerala.",
     "rsb": {
       "boardName": "Sainik Welfare Department Kerala",
@@ -6239,7 +6239,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "मध्य प्रदेश",
     "category": "State",
     "capital": "Bhopal",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Madhya Pradesh.",
     "rsb": {
       "boardName": "Directorate of Sainik Kalyan Madhya Pradesh",
@@ -7209,7 +7209,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "महाराष्ट्र",
     "category": "State",
     "capital": "Mumbai",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Maharashtra.",
     "rsb": {
       "boardName": "Department of Sainik Welfare Maharashtra",
@@ -7900,7 +7900,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "मणिपुर",
     "category": "State",
     "capital": "Imphal",
-    "image": "/AirForce.png",
+    "image": "/AirForce.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Manipur.",
     "rsb": {
       "boardName": "Rajya Sainik Board Manipur",
@@ -8219,7 +8219,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "Meghalaya",
     "category": "State",
     "capital": "Shillong",
-    "image": "/AirForce.png",
+    "image": "/AirForce.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Meghalaya.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Meghalaya",
@@ -8474,7 +8474,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "Mizoram",
     "category": "State",
     "capital": "Aizawl",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Mizoram.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare & Resettlement Mizoram",
@@ -8714,7 +8714,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "Nagaland",
     "category": "State",
     "capital": "Kohima",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Nagaland.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Nagaland",
@@ -9033,7 +9033,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ଓଡ଼ିଶା",
     "category": "State",
     "capital": "Bhubaneswar",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Odisha.",
     "rsb": {
       "boardName": "Rajya Sainik Board Odisha",
@@ -9603,7 +9603,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ਪੰਜਾਬ",
     "category": "State",
     "capital": "Chandigarh",
-    "image": "/Armed_Forces.png",
+    "image": "/Armed_Forces.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Punjab.",
     "rsb": {
       "boardName": "Directorate of Defence Services Welfare Punjab",
@@ -10114,7 +10114,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "राजस्थान",
     "category": "State",
     "capital": "Jaipur",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Rajasthan.",
     "rsb": {
       "boardName": "Sainik Kalyan Vibhag Rajasthan",
@@ -10756,7 +10756,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "Sikkim",
     "category": "State",
     "capital": "Gangtok",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Sikkim.",
     "rsb": {
       "boardName": "Rajya Sainik Board Sikkim",
@@ -10915,7 +10915,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "தமிழ்நாடு",
     "category": "State",
     "capital": "Chennai",
-    "image": "/AirForce.png",
+    "image": "/AirForce.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Tamil Nadu.",
     "rsb": {
       "boardName": "Directorate of Ex-Servicemen's Welfare Tamil Nadu",
@@ -11673,7 +11673,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "తెలంగాణ",
     "category": "State",
     "capital": "Hyderabad",
-    "image": "/AirForce.png",
+    "image": "/AirForce.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Telangana.",
     "rsb": {
       "boardName": "Directorate of Sainik Welfare Telangana",
@@ -12291,7 +12291,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ত্রিপুরা",
     "category": "State",
     "capital": "Agartala",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Tripura.",
     "rsb": {
       "boardName": "Rajya Sainik Board Tripura",
@@ -12482,7 +12482,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "उत्तर प्रदेश",
     "category": "State",
     "capital": "Lucknow",
-    "image": "/Armed_Forces.png",
+    "image": "/Armed_Forces.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Uttar Pradesh.",
     "rsb": {
       "boardName": "Sainik Kalyan Nideshalaya Uttar Pradesh",
@@ -13799,7 +13799,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "उत्तराखंड",
     "category": "State",
     "capital": "Dehradun",
-    "image": "/Armed_Forces.png",
+    "image": "/Armed_Forces.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Uttarakhand.",
     "rsb": {
       "boardName": "Directorate of Sainik Kalyan Uttarakhand",
@@ -14124,7 +14124,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "পশ্চিমবঙ্গ",
     "category": "State",
     "capital": "Kolkata",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in West Bengal.",
     "rsb": {
       "boardName": "Rajya Sainik Board West Bengal",
@@ -14583,7 +14583,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "अंडमान और निकोबार द्वीप समूह",
     "category": "Union Territory",
     "capital": "Port Blair",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Andaman and Nicobar Islands.",
     "rsb": {
       "boardName": "Rajya Sainik Board Andaman & Nicobar Islands",
@@ -14695,7 +14695,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ਚੰਡੀਗੜ੍ਹ",
     "category": "Union Territory",
     "capital": "Chandigarh",
-    "image": "/Armed_Forces.png",
+    "image": "/Armed_Forces.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Chandigarh.",
     "rsb": {
       "boardName": "Zila Sainik Welfare Office UT Chandigarh",
@@ -14774,7 +14774,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "दादरा और नगर हवेली और दमन और दीव",
     "category": "Union Territory",
     "capital": "Daman",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Dadra and Nagar Haveli and Daman and Diu.",
     "rsb": {
       "boardName": "Zila Sainik Welfare Office DNH & Daman & Diu",
@@ -14885,7 +14885,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "दिल्ली",
     "category": "Union Territory",
     "capital": "New Delhi",
-    "image": "/Armed_Forces.png",
+    "image": "/Armed_Forces.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Delhi.",
     "rsb": {
       "boardName": "Rajya Sainik Board Delhi",
@@ -15152,7 +15152,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "جموں و کشمیر / जम्मू और कश्मीर",
     "category": "Union Territory",
     "capital": "Srinagar / Jammu",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Jammu and Kashmir.",
     "rsb": {
       "boardName": "Rajya Sainik Board Jammu and Kashmir",
@@ -15590,7 +15590,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ལ་དྭགས / लद्दाख़",
     "category": "Union Territory",
     "capital": "Leh",
-    "image": "/army.png",
+    "image": "/army.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Ladakh.",
     "rsb": {
       "boardName": "Rajya Sainik Board Ladakh",
@@ -15685,7 +15685,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "ലക്ഷദ്വീപ്",
     "category": "Union Territory",
     "capital": "Kavaratti",
-    "image": "/navy.png",
+    "image": "/navy.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Lakshadweep.",
     "rsb": {
       "boardName": "UT Administration of Lakshadweep (Sainik Welfare Cell)",
@@ -15764,7 +15764,7 @@ export const allStatesWelfareData: StateWelfareRecord[] = [
     "nativeName": "புதுச்சேரி",
     "category": "Union Territory",
     "capital": "Puducherry",
-    "image": "/AirForce.png",
+    "image": "/AirForce.webp",
     "description": "Official Rajya Sainik Board information, verified Zila Sainik Welfare Offices (ZSWOs), state grants, and defence resettlement support for Ex-Servicemen, Veer Naris, and military families in Puducherry.",
     "rsb": {
       "boardName": "Department of Sainik Welfare Puducherry",

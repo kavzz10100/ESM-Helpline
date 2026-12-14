@@ -24,6 +24,8 @@ export type Service = {
   summary: string;
   /** Header/card photo path in /public */
   image: string;
+  lastUpdated?: string;
+  relatedArticle?: { slug: string; label: string };
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -46,17 +48,185 @@ export const SPARSH = "https://sparsh.defencepension.gov.in/";
 
 export const services: Service[] = [
   {
+    slug: "sparsh-ppo-guidance",
+    image: "/banners/sparsh-ppo-guidance.webp",
+    title: "SPARSH & PPO Pension Assistance",
+    shortTitle: "SPARSH & PPO Guidance",
+    icon: "file",
+    category: "Pension",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "sparsh-pension-migration-login-guide",
+      label: "How SPARSH Migration & First-Time Portal Login Work (Step-by-Step)",
+    },
+    summary:
+      "Procedural support for SPARSH portal activation, 12-digit PPO verification, monthly pension slip & Form 16 downloads, and pension grievance documentation.",
+    metaTitle: "SPARSH Pension Help & PPO Guidance for Veterans",
+    metaDescription:
+      "Get ex-servicemen pension help with SPARSH portal login, PPO verification, Form 16 downloads, and PCDA grievance records for Indian defence pensioners.",
+    keywords: [
+      "SPARSH pension help",
+      "ex-servicemen pension help",
+      "SPARSH PPO guidance",
+      "PCDA Prayagraj pension",
+      "SPARSH login recovery",
+    ],
+    introduction: [
+      "The System for Pension Administration (Raksha) — SPARSH — is the Ministry of Defence and PCDA (Pensions) Prayagraj unified platform for sanctioning and disbursing defence pensions across the Army, Navy, Air Force, and Defence Civilians.",
+      "After migration from a legacy pension paying bank (CPPC) to SPARSH, pensioners receive a 12-digit SPARSH PPO number and portal login credentials via SMS or email. Understanding how to verify your PDV (Pensioner Data Verification), inspect pension slips, download Form 16, and check Corrigendum PPOs prevents delays and unflagged discrepancies.",
+      "ESM Network helps ex-servicemen, Veer Naris, and families organize service records, trace migration status on SPARSH, and prepare clean grievances for CPGRAMS or SPARSH Service Centres without ever asking for passwords or OTPs.",
+    ],
+    overview: [
+      "On sparsh.defencepension.gov.in, migrated pensioners can check 'Know Your SPARSH PPO' using their legacy bank PPO number, Army/IC service number, or bank account number.",
+      "All official data modifications, disability arrears, OROP revisions, and bank account updates must be submitted directly through your authenticated SPARSH profile or an authorized SPARSH Service Centre.",
+    ],
+    whoFor: [
+      "Retired Indian Army, Navy, Air Force, and Defence Civilian service pensioners",
+      "Veer Naris and family pensioners migrated from legacy bank disbursement to SPARSH",
+      "Veterans seeking copies of e-PPOs, Corrigendum PPOs, or annual Form 16 statements",
+      "Pensioners checking OROP revision arrears or unresolved pension deductions",
+    ],
+    whenRequired: [
+      "Upon receiving migration SMS/email alerts from PCDA (P) / SPARSH with your new 12-digit SPARSH PPO.",
+      "When you cannot locate your migrated SPARSH PPO number or first-time login credentials.",
+      "Before filing an income tax return requiring Form 16 and monthly pension breakup statements.",
+      "When discrepancies in qualifying service, rank, OROP table rate, or Next of Kin require formal Record Office / PCDA grievance tracking.",
+    ],
+    eligibility: [
+      "Hold a sanctioned defence service, disability, or family pension under PCDA (Pensions) Prayagraj / Navy / Air Force.",
+      "Possess your legacy PPO number, service number, or pension bank account record.",
+      "Have an active mobile number seeded (or ready for Aadhaar/bank-level update at your SPARSH Service Centre).",
+    ],
+    documents: [
+      {
+        name: "Original Legacy PPO / e-PPO & Corrigendum PPOs",
+        note: "Used to trace your legacy 12-digit / alphanumeric PPO to your new SPARSH PPO.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "Discharge Book / Service Particular Sheet",
+        note: "Essential to verify rank, qualifying service years, group classification, and NOK details.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "Pension Bank Account Passbook & PAN / Aadhaar Copy",
+        note: "Needed for cross-checking bank IFSC, TDS Form 16, and mobile seeding verification.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "SPARSH Service Request ID / CPGRAMS Reference Number",
+        note: "Conditional: Helpful if you already submitted a ticket or grievance that requires escalation guidance.",
+        category: "additional",
+        requirement: "conditional",
+        source: "official",
+      },
+      {
+        name: "Summary of Migration SMS or Portal Error Message",
+        note: "Enables helpline volunteers to identify whether the blocker is mobile seeding, PDV pending, or PPO mismatch.",
+        category: "helpline",
+        requirement: "conditional",
+        source: "helpline",
+      },
+    ],
+    steps: [
+      {
+        title: "1. Check SPARSH Migration & PPO Mapping",
+        text: "Visit sparsh.defencepension.gov.in and open 'Services -> Know Your SPARSH PPO' using your old PPO, service number, or bank account number.",
+      },
+      {
+        title: "2. Activate Login & Complete PDV",
+        text: "Log in with the SPARSH username sent via SMS/email, reset your password securely yourself, and verify your Pensioner Data Verification (PDV) fields carefully.",
+      },
+      {
+        title: "3. Inspect Monthly Pension Slips & Corrigendum PPOs",
+        text: "Download your latest e-PPO and pension slip under 'My Documents' to check Basic Pension, Dearness Relief, OROP revision, and Commutation end date.",
+      },
+      {
+        title: "4. Track Grievances on SPARSH or CPGRAMS",
+        text: "For incorrect pension rates, missing arrears, or wrong NOK data, raise a formal SPARSH grievance and link supporting Discharge Book / PPO copies or escalate via pgportal.gov.in.",
+      },
+    ],
+    commonProblems: [
+      {
+        issue: "Registered Mobile Number Not Linked to SPARSH Profile",
+        explanation:
+          "Pensioners who changed SIM cards after retirement do not receive SPARSH OTPs or first-time login credentials.",
+        solution:
+          "Use the 'Update Mobile Number' request path on the SPARSH public portal with Aadhaar/PPO verification or visit the nearest SPARSH Service Centre (bank/CSC/DPDO) with Aadhaar and PPO copy.",
+      },
+      {
+        issue: "Pensioner Data Verification (PDV) Shows Spelling or NOK Errors",
+        explanation:
+          "Legacy bank data occasionally carried abbreviated names or older bank account formats into SPARSH.",
+        solution:
+          "Flag the specific discrepancy during PDV or submit an authenticated Part II Order / Discharge Extract to your Record Office for formal Corrigendum PPO correction.",
+      },
+    ],
+    helplineHelp: [
+      "Guide veterans in checking whether their pension has migrated from bank CPPC to SPARSH.",
+      "Explain how to read SPARSH e-PPO tables, commutation dates, and OROP revision entries.",
+      "Assist in drafting clear grievance summaries with proper enclosures for SPARSH Service Centres or CPGRAMS.",
+    ],
+    officialLinks: [
+      {
+        label: "Official SPARSH Defence Pension Portal",
+        url: "https://sparsh.defencepension.gov.in/",
+        note: "Main Ministry of Defence portal for PPO lookup, pension slips, PDV, and DLC tracking",
+      },
+      {
+        label: "PCDA (Pensions) Prayagraj Official Portal",
+        url: "https://pcdapension.nic.in/",
+        note: "Official OROP tables, defence pension circulars, and PPO status resources",
+      },
+      {
+        label: "CPGRAMS Central Grievance Portal",
+        url: "https://pgportal.gov.in/",
+        note: "Government grievance portal for unresolved Ministry of Defence / DESW pension issues",
+      },
+    ],
+    faqs: [
+      {
+        q: "How can I find my 12-digit SPARSH PPO number if I never received an SMS?",
+        a: "Open sparsh.defencepension.gov.in, go to 'Services' -> 'Know Your SPARSH PPO', and enter your old legacy PPO number, Army/Navy/Air Force service number, or bank account number to check if migration is complete.",
+      },
+      {
+        q: "Who handles mobile number updates if I cannot log into SPARSH?",
+        a: "Official SPARSH Service Centres (CSC centres, designated pension banks, DPDOs, and Record Office helpdesks) and the SPARSH public mobile-update module process mobile updates against your Aadhaar and PPO.",
+      },
+      {
+        q: "Does ESM Network ever ask for my SPARSH password or Aadhaar OTP?",
+        a: "Never. ESM Network never asks for passwords, banking PINs, or Aadhaar/SPARSH OTPs. Perform all authenticated logins directly on official government portals.",
+      },
+      {
+        q: "Where do I download Form 16 for income tax filing after SPARSH migration?",
+        a: "Inside your authenticated SPARSH portal dashboard, open 'My Documents -> Income Tax / Form 16' to download official financial-year statements.",
+      },
+    ],
+    related: ["life-certificate", "initiate-family-pension", "echs-card"],
+  },
+  {
     slug: "life-certificate",
-    image: "/banners/eligibility-checker.jpg",
-    title: "Life Certificate Assistance",
+    image: "/banners/life-certificate.webp",
+    title: "Life Certificate Assistance for Defence Pensioners",
     shortTitle: "Life Certificate",
     icon: "badge",
     category: "Pension",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "life-certificate-assistance",
+      label: "How to Submit Digital Life Certificate via Jeevan Pramaan: Step-by-Step",
+    },
     summary:
-      "Complete your annual life certificate (Jeevan Pramaan / Digital Life Certificate) accurately on SPARSH or bank portals so your defence pension continues without interruption.",
-    metaTitle: "Life Certificate for Defence Pensioners: SPARSH & DLC Guide",
+      "Request procedural help for annual Digital Life Certificate submission on SPARSH and bank portals so your defence pension continues without disruption.",
+    metaTitle: "Life Certificate Assistance for Defence Pensioners",
     metaDescription:
-      "Step-by-step guidance on submitting Jeevan Pramaan digital life certificate (DLC) and SPARSH annual identification for Indian Armed Forces pensioners and Veer Naris.",
+      "Request procedural help with annual digital life certificates on SPARSH and banks so your defence pension continues smoothly without payment delays.",
     keywords: [
       "life certificate defence pensioner",
       "Jeevan Pramaan defence",
@@ -258,24 +428,29 @@ export const services: Service[] = [
         a: "Log in to your SPARSH profile at sparsh.defencepension.gov.in and check the 'Identification' section for the current status and next due date. If the status is unclear, follow the current SPARSH support instructions and retain your Jeevan Pramaan acknowledgement.",
       },
       {
-        q: "Does ESM Helpline Polur charge any fee for life certificate assistance?",
-        a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government service charges with the relevant official provider. Never share passwords, PINs, or OTPs.",
+        q: "Does ESM Network charge any fee for life certificate assistance?",
+        a: "ESM Network's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government service charges with the relevant official provider. Never share passwords, PINs, or OTPs.",
       },
     ],
     related: ["initiate-family-pension", "echs-card", "death-report"],
   },
   {
     slug: "death-report",
-    image: "/banners/welfare-updates.jpg",
-    title: "Death Report Assistance",
+    image: "/banners/death-report.webp",
+    title: "Death Report Assistance for Defence Families",
     shortTitle: "Death Report",
     icon: "file",
     category: "Family & records",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "death-report-assistance",
+      label: "How to Report a Defence Pensioner's Death on SPARSH: Complete Walkthrough",
+    },
     summary:
-      "Timely and respectful guidance for families to intimate a defence pensioner's demise on SPARSH and Record Offices, halting overpayments and paving the way for family pension.",
-    metaTitle: "Report Death of Defence Pensioner: SPARSH Guide & Steps",
+      "Compassionate, structured assistance for Next of Kin to report a defence pensioner's demise on SPARSH and Record Offices, halting excess credits cleanly.",
+    metaTitle: "Defence Pensioner Death Report Assistance & Support",
     metaDescription:
-      "Guide for Next of Kin to report the demise of an Indian Army, Navy, or Air Force pensioner on SPARSH without login, avoiding pension recovery and initiating family pension.",
+      "Get compassionate help reporting a defence pensioner's demise on SPARSH and to Record Offices, preventing overpayments and preparing family pension.",
     keywords: [
       "report death defence pensioner",
       "SPARSH report death",
@@ -482,7 +657,7 @@ export const services: Service[] = [
         a: "Military hospital death certificates (Form AFMSF-8) are officially recognized. Deaths abroad require a certified local death certificate authenticated by the Indian Embassy or Consulate.",
       },
       {
-        q: "How does ESM Helpline Polur support bereaved families?",
+        q: "How does ESM Network support bereaved families?",
         a: "Our volunteers provide respectful, clear, step-by-step guidance on organizing documents, submitting the online death report on SPARSH, contacting the Record Office, and preparing for the family pension claim.",
       },
     ],
@@ -490,16 +665,21 @@ export const services: Service[] = [
   },
   {
     slug: "initiate-family-pension",
-    image: "/banners/login-veteran.jpg",
-    title: "Initiate Family Pension",
+    image: "/banners/family-pension.webp",
+    title: "Family Pension Assistance for Veer Naris & Families",
     shortTitle: "Family Pension",
     icon: "users",
     category: "Pension",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "initiate-family-pension",
+      label: "How Defence Family Pension Works for Veer Naris and Eligible Next of Kin",
+    },
     summary:
-      "Comprehensive, empathetic guidance for Veer Naris and eligible dependents to claim defence family pension under SPARSH and PCDA regulations smoothly.",
-    metaTitle: "Defence Family Pension Guide: SPARSH Application & Steps",
+      "Dedicated procedural assistance for Veer Naris and eligible dependents to assemble documents and initiate defence family pension under SPARSH and PCDA.",
+    metaTitle: "Family Pension Assistance for Veer Naris & Families",
     metaDescription:
-      "Complete guide for widows and dependents of Indian Armed Forces veterans on applying for defence family pension on SPARSH, eligibility, documents, and first identification.",
+      "Guided Veer Nari family pension assistance under SPARSH and PCDA. Review mandatory documents, bank requirements, and first identification support.",
     keywords: [
       "defence family pension",
       "initiate family pension SPARSH",
@@ -510,7 +690,7 @@ export const services: Service[] = [
     introduction: [
       "Defence Family Pension provides lifelong financial security to the surviving spouse, dependent children, or dependent parents of a deceased Indian Armed Forces pensioner. It is a statutory right sanctioned under the Pension Regulations for the Army, Navy, and Air Force.",
       "In the modern SPARSH ecosystem, the transition from service pension to family pension is initiated digitally under the 'Initiate Family Pension' service. Once the pensioner's demise is verified by the Record Office, PCDA issues an amended or fresh Family Pension Payment Order (e-PPO).",
-      "Navigating single bank account requirements, joint endorsement verifications, and first digital identification can be daunting for elderly widows and grieving families. ESM Helpline Polur assists beneficiaries in assembling clean, compliant document sets.",
+      "Navigating single bank account requirements, joint endorsement verifications, and first digital identification can be daunting for elderly widows and grieving families. ESM Network assists beneficiaries in assembling clean, compliant document sets.",
     ],
     overview: [
       "Family pension is sanctioned under two main categories: Ordinary Family Pension (for demise occurring in non-service-attributable circumstances) and Special / Liberalized Family Pension (for war casualty or service-attributable casualties).",
@@ -701,31 +881,36 @@ export const services: Service[] = [
       },
       {
         q: "How long does it take for a Family PPO to be issued?",
-        a: "Processing depends on the claimant's records and the checks required by the competent authority. ESM Helpline Polur cannot estimate an issue date; check the current status with SPARSH or the relevant Record Office.",
+        a: "Processing depends on the claimant's records and the checks required by the competent authority. ESM Network cannot estimate an issue date; check the current status with SPARSH or the relevant Record Office.",
       },
       {
         q: "Does the family pensioner also get ECHS healthcare cards?",
         a: "Yes. Family pensioners and eligible dependents are fully entitled to ECHS benefits. Once the Family PPO is issued, the family pensioner should update their 64KB smart card category at the Station HQ.",
       },
       {
-        q: "Does ESM Helpline Polur process or approve the pension?",
-        a: "No. ESM Helpline Polur is an independent volunteer initiative. We guide families on organizing correct documentation and submitting through official channels. Sanction and payments are made solely by PCDA and Record Offices.",
+        q: "Does ESM Network process or approve the pension?",
+        a: "No. ESM Network is an independent volunteer initiative. We guide families on organizing correct documentation and submitting through official channels. Sanction and payments are made solely by PCDA and Record Offices.",
       },
     ],
     related: ["death-report", "name-dob-correction-nok", "echs-card"],
   },
   {
     slug: "name-dob-correction-nok",
-    image: "/banners/document-checklist.jpg",
-    title: "NOK Name / DOB Correction",
+    image: "/banners/nok-correction.webp",
+    title: "NOK Name / DOB Correction Assistance",
     shortTitle: "NOK Name / DOB Correction",
     icon: "pen",
     category: "Family & records",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "nok-name-dob-correction",
+      label: "NOK Name and Date of Birth Correction: Documents & Process",
+    },
     summary:
-      "Guidance for ex-servicemen to rectify spelling mistakes, expanded initials, and date-of-birth discrepancies of Next of Kin across service records, PPOs, and SPARSH.",
-    metaTitle: "NOK Name & Date of Birth Correction in Defence Records",
+      "Guidance for ex-servicemen to rectify spelling mistakes, expanded initials, and date-of-birth discrepancies of Next of Kin across service records and PPOs.",
+    metaTitle: "NOK Name & Date of Birth Correction Assistance",
     metaDescription:
-      "Learn how to correct Next of Kin (spouse/children) name and DOB errors in military service records, PPO, and SPARSH, securing a Corrigendum PPO without delay.",
+      "Help correcting Next of Kin name spelling and DOB errors in military service records, Part II Orders, PPOs, and SPARSH for defence veterans.",
     keywords: [
       "NOK name correction defence",
       "date of birth correction PPO",
@@ -923,27 +1108,32 @@ export const services: Service[] = [
       },
       {
         q: "How long does the entire correction process typically take?",
-        a: "The time depends on the documents and verification required by the relevant Record Office and PCDA. ESM Helpline Polur cannot estimate an issue date; follow up with the authority handling the correction.",
+        a: "The time depends on the documents and verification required by the relevant Record Office and PCDA. ESM Network cannot estimate an issue date; follow up with the authority handling the correction.",
       },
       {
-        q: "How can ESM Helpline Polur assist me with my NOK correction?",
-        a: "The website provides information about documents and Record Office channels. Confirm the current procedure with the relevant Record Office; ESM Helpline Polur's fee arrangements have not been independently confirmed.",
+        q: "How can ESM Network assist me with my NOK correction?",
+        a: "The website provides information about documents and Record Office channels. Confirm the current procedure with the relevant Record Office; ESM Network's fee arrangements have not been independently confirmed.",
       },
     ],
     related: ["initiate-family-pension", "echs-card", "death-report"],
   },
   {
     slug: "echs-card",
-    image: "/banners/echs-locator.jpg",
-    title: "New ECHS Card Application Assistance",
+    image: "/banners/echs-card.webp",
+    title: "ECHS Smart Card Application Assistance",
     shortTitle: "New ECHS Card",
     icon: "heart",
     category: "Health",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "new-echs-card-application",
+      label: "New ECHS Smart Card Application: Documents & Process",
+    },
     summary:
-      "Comprehensive guidance for ex-servicemen, Veer Naris, and eligible dependents to apply online for the 64KB ECHS Smart Card for cashless medical care.",
-    metaTitle: "New ECHS 64KB Smart Card Application: Eligibility & Steps",
+      "Procedural guidance for ex-servicemen, Veer Naris, and eligible dependents applying online for the 64KB ECHS Smart Card and polyclinic verification.",
+    metaTitle: "ECHS Smart Card Application Help for Veterans",
     metaDescription:
-      "Step-by-step guidance on applying for the 64KB ECHS Smart Card online, document checklists, beneficiary eligibility, temporary slip, and polyclinic benefits.",
+      "Guided ECHS smart card application help for ex-servicemen, Veer Naris, and dependents. Prepare records, verify fees, and locate nearby polyclinics.",
     keywords: [
       "new ECHS card apply",
       "64KB ECHS smart card application",
@@ -977,7 +1167,7 @@ export const services: Service[] = [
       },
       {
         title: "2. Apply through the official card portal",
-        text: "Use the ECHS-linked 64-KB smart-card portal and follow its current instructions. Do not send sensitive documents to ESM Helpline Polur.",
+        text: "Use the ECHS-linked 64-KB smart-card portal and follow its current instructions. Do not send sensitive documents to ESM Network.",
       },
       {
         title: "3. Follow up with ECHS",
@@ -1036,8 +1226,8 @@ export const services: Service[] = [
         a: "Check the current ECHS card portal and policy circulars for validity and renewal requirements for each beneficiary category.",
       },
       {
-        q: "Does ESM Helpline Polur charge any fees for helping with ECHS applications?",
-        a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify current ECHS requirements with the official authority.",
+        q: "Does ESM Network charge any fees for helping with ECHS applications?",
+        a: "ESM Network's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify current ECHS requirements with the official authority.",
       },
     ],
     related: ["life-certificate", "initiate-family-pension", "death-report"],
@@ -1047,6 +1237,7 @@ export const services: Service[] = [
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
 const requestSlugByServiceSlug: Record<string, string> = {
+  "sparsh-ppo-guidance": "sparsh-ppo-guidance",
   "life-certificate": "life-certificate",
   "death-report": "death-report",
   "initiate-family-pension": "family-pension",

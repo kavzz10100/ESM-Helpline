@@ -33,8 +33,8 @@ function renderCta(cta: HeroCta, variant: "primary" | "secondary") {
   const isAnchor = cta.href.startsWith("#");
   const className =
     variant === "primary"
-      ? "btn btn-brass px-6 py-3 text-sm font-bold shadow-md shadow-black/20 sm:text-base"
-      : "btn border border-white/40 bg-[#10291D]/45 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:border-[#D5B66A] hover:bg-[#10291D]/70 sm:text-base";
+      ? "btn btn-brass px-5 py-2.5 text-sm font-bold shadow-md shadow-black/20"
+      : "nav-link-glass inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-white/25 bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/25 hover:text-[#E6CB84]";
 
   if (isAnchor) {
     return (
@@ -70,45 +70,45 @@ export default function PageHero({
   const isCompact = height === "compact";
 
   const heightClasses = isCompact
-    ? "min-h-[45svh] sm:min-h-[45vh]"
-    : "min-h-[60svh] sm:min-h-[55vh] lg:min-h-[min(70vh,720px)]";
+    ? "min-h-[36svh] sm:min-h-[36vh] lg:min-h-[360px]"
+    : "min-h-[46svh] sm:min-h-[44vh] lg:min-h-[460px]";
 
   const overlayClass =
     overlayStrength === "strong"
-      ? "page-hero-overlay--strong"
+      ? "hero-glass-gradient hero-glass-gradient--strong"
       : overlayStrength === "medium"
-        ? "page-hero-overlay--medium"
-        : "page-hero-overlay";
+        ? "hero-glass-gradient hero-glass-gradient--medium"
+        : "hero-glass-gradient";
 
   return (
     <section
       aria-labelledby={headingId}
-      className={`relative isolate flex w-full items-center overflow-hidden border-b border-[#D5B66A]/25 bg-[#183D2B] text-white ${heightClasses}`}
+      className={`relative isolate flex w-full items-center overflow-hidden border-b border-[#D5B66A]/35 bg-[#183D2B] text-white ${heightClasses}`}
     >
-      {/* Full-bleed edge-to-edge hero image */}
+      {/* Full-bleed edge-to-edge hero image — sharp and vivid */}
       <Image
         src={image}
         alt={imageAlt}
         fill
         priority
         fetchPriority="high"
-        quality={75}
+        quality={82}
         sizes="100vw"
         className="-z-20 object-cover"
         style={{ objectPosition: imagePosition }}
       />
 
-      {/* Single directional gradient overlay (vertical on mobile, light left-to-right on md+) */}
+      {/* Smooth dark-green gradient scrim (no card box around hero text) */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 -z-10 ${overlayClass}`}
       />
 
-      {/* Aligned left-column content container matching page layout width */}
-      <div className="container-x w-full py-9 sm:py-11 lg:py-12">
-        <div className="max-w-2xl text-left">
+      {/* Left-aligned editorial content directly on gradient background */}
+      <div className="container-x w-full py-8 sm:py-10 lg:py-12">
+        <div className="max-w-xl text-left">
           {/* Breadcrumbs directly above eyebrow */}
-          <nav aria-label="Breadcrumb" className="text-sm text-white/90 page-hero-text-shadow">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/90 sm:text-sm page-hero-text-shadow">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
               {breadcrumbs.map((crumb, index) => {
                 const isLast = index === breadcrumbs.length - 1;
@@ -117,21 +117,21 @@ export default function PageHero({
                     {crumb.href && !isLast ? (
                       <Link
                         href={crumb.href}
-                        className="text-white/90 no-underline transition-colors hover:text-[#D5B66A] hover:underline"
+                        className="nav-link-glass text-white/90 transition-colors hover:text-[#E6CB84]"
                       >
                         {crumb.label}
                       </Link>
                     ) : (
                       <span
                         aria-current={isLast ? "page" : undefined}
-                        className="font-semibold text-[#D5B66A]"
+                        className="font-bold text-[#E6CB84]"
                       >
                         {crumb.label}
                       </span>
                     )}
                     {!isLast && (
                       <ChevronRight
-                        className="h-4 w-4 shrink-0 text-white/75"
+                        className="h-3.5 w-3.5 shrink-0 text-white/75"
                         aria-hidden="true"
                       />
                     )}
@@ -142,8 +142,8 @@ export default function PageHero({
           </nav>
 
           {eyebrow && (
-            <div className="mt-3.5">
-              <span className="inline-flex items-center rounded-full border border-[#D5B66A]/70 bg-[#10291D]/45 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D5B66A] backdrop-blur-xs">
+            <div className="mt-2.5">
+              <span className="inline-flex items-center rounded-full border border-[#D5B66A]/50 bg-[#10291D]/60 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6CB84]">
                 {eyebrow}
               </span>
             </div>
@@ -151,23 +151,23 @@ export default function PageHero({
 
           <h1
             id={headingId}
-            className={`${eyebrow ? "mt-3.5" : "mt-4"} page-hero-title ${
+            className={`${eyebrow ? "mt-2.5" : "mt-3"} page-hero-title ${
               isCompact ? "page-hero-title--compact" : ""
             } page-hero-text-shadow`}
           >
             {title}
           </h1>
 
-          {meta && <div className="mt-3.5">{meta}</div>}
+          {meta && <div className="mt-2.5">{meta}</div>}
 
           {description && (
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg page-hero-text-shadow">
+            <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-white/95 sm:text-base page-hero-text-shadow">
               {description}
             </p>
           )}
 
           {(primaryCta || secondaryCta || children) && (
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               {primaryCta && renderCta(primaryCta, "primary")}
               {secondaryCta && renderCta(secondaryCta, "secondary")}
               {children}

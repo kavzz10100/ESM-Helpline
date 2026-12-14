@@ -75,7 +75,7 @@ function ResetPasswordContent() {
   return (
     <AuthSplitShell
       title="Set New Password"
-      subtitle="Create a new password for your ESM Helpline Polur account."
+      subtitle="Create a new password for your ESM Network account."
       topLink={{ label: "Back to Sign In", href: "/login" }}
     >
       {error && (

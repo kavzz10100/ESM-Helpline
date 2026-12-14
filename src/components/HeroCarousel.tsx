@@ -6,28 +6,28 @@ import { useEffect, useState } from "react";
 const slides = [
   {
     branch: "Indian Army",
-    src: "/army.png",
+    src: "/army.webp",
     alt: "Indian Army personnel in uniform",
     title: "Honouring Every Soldier, Supporting Every Family",
     text: "Guidance for pensions, healthcare benefits, and essential services for veterans and their families.",
   },
   {
     branch: "Indian Navy",
-    src: "/navy.png",
+    src: "/navy.webp",
     alt: "Indian Navy warship at sea",
     title: "Steady Support for Those Who Guarded Our Seas",
     text: "Step-by-step guidance on family pension endorsements, next-of-kin documentation, and naval records assistance.",
   },
   {
     branch: "Indian Air Force",
-    src: "/AirForce.png",
+    src: "/AirForce.webp",
     alt: "Indian Air Force aircraft in flight",
-    title: "Your Welfare, Our Mission",
+    title: "We Support Our Veterans",
     text: "Direct assistance for air veterans and widows navigating pension claims, smart health cards, and welfare boards.",
   },
   {
     branch: "Indian Armed Forces",
-    src: "/Armed_Forces.png",
+    src: "/Armed_Forces.webp",
     alt: "Indian Armed Forces and Coast Guard personnel",
     title: "Protecting the Protectors of Our Shores",
     text: "Comprehensive welfare guidance, transition support, and post-service benefits for armed forces personnel and dependents.",
@@ -38,42 +38,42 @@ const featuredServices = [
   {
     title: "SPARSH Pension Portal",
     desc: "Digital life certificates, migration status & monthly pension slips.",
-    icon: "ðŸ“œ",
+    icon: "01",
     href: "/services/life-certificate",
     tag: "Pension",
   },
   {
     title: "ECHS Healthcare & Cards",
     desc: "64KB Smart Card applications, empanelled hospitals & claims.",
-    icon: "ðŸ¥",
+    icon: "02",
     href: "/services/echs-card",
     tag: "Medical",
   },
   {
     title: "State Welfare & Grants",
     desc: "State grant processing, gallantry awards allowance & RSB benefits.",
-    icon: "ðŸŽ–ï¸",
+    icon: "03",
     href: "/state-wise-welfare",
     tag: "Grants",
   },
   {
     title: "Children Education Grant",
     desc: "KSB education scholarships & financial assistance for wards.",
-    icon: "ðŸŽ“",
+    icon: "04",
     href: "/state-wise-welfare",
     tag: "Welfare",
   },
   {
     title: "Family Pension Claim",
     desc: "Step-by-step guidance for widows, dependents & first DLC submission.",
-    icon: "ðŸ›¡ï¸",
+    icon: "05",
     href: "/services/initiate-family-pension",
     tag: "Family",
   },
   {
     title: "NOK Record Correction",
     desc: "Spelling, DOB & Part II order correction for service records & PPO.",
-    icon: "ðŸ“",
+    icon: "06",
     href: "/services/name-dob-correction-nok",
     tag: "Records",
   },
@@ -147,7 +147,7 @@ export default function HeroCarousel() {
           {/* Left Column (8 cols): Title, Supporting Text, CTAs & Search */}
           <div className="lg:col-span-8 flex flex-col items-start justify-start text-left">
             <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider shadow-md bg-[#D49B28] text-black">
-              <span>ESM Helpline Polur</span>
+              <span>ESM Network</span>
               <span className="text-black/50" aria-hidden="true">•</span>
               <span>We Support Our Veterans</span>
             </div>
@@ -157,7 +157,7 @@ export default function HeroCarousel() {
             </h1>
 
             <p className="mt-2 text-sm sm:text-base font-semibold text-brass-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              Your Welfare, Our Mission — Standing by Every Veteran, Veer Nari &amp; Defence Family
+              We Support Our Veterans — Standing by Every Veteran, Veer Nari &amp; Defence Family
             </p>
 
             <p className="mt-2 max-w-xl text-sm sm:text-base text-gray-200 font-normal leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
@@ -184,81 +184,81 @@ export default function HeroCarousel() {
               >
                 <span>Track Request</span>
               </Link>
+            </div>
+
+            {/* Integrated Service Search Bar */}
+            <form action="/services" method="get" role="search" className="mt-6 w-full max-w-lg">
+              <label htmlFor="hero-search" className="sr-only">Search welfare services or pension guidance</label>
+              <div className="flex flex-col gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-1.5 shadow-2xl sm:flex-row sm:items-center border border-white/40">
+                <div className="relative flex-1">
+                  <input
+                    id="hero-search"
+                    name="q"
+                    type="search"
+                    placeholder="Search: life certificate, ECHS, family pension, SPARSH…"
+                    className="w-full rounded-xl bg-transparent py-2.5 px-4 text-sm sm:text-base text-gray-900 placeholder:text-gray-500 font-medium focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn-glossy w-full px-6 py-2.5 text-sm font-bold sm:w-auto sm:text-base"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+
+
           </div>
 
-          {/* Integrated Service Search Bar */}
-          <form action="/services" method="get" role="search" className="mt-6 w-full max-w-lg">
-            <label htmlFor="hero-search" className="sr-only">Search welfare services or pension guidance</label>
-            <div className="flex flex-col gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-1.5 shadow-2xl sm:flex-row sm:items-center border border-white/40">
-              <div className="relative flex-1">
-                <input
-                  id="hero-search"
-                  name="q"
-                  type="search"
-                  placeholder="Search: life certificate, ECHS, family pension, SPARSH…"
-                  className="w-full rounded-xl bg-transparent py-2.5 px-4 text-sm sm:text-base text-gray-900 placeholder:text-gray-500 font-medium focus:outline-none"
-                />
+          {/* Right Column (4 cols): Sleeker Auto-scrolling Services */}
+          <div className="lg:col-span-4 w-full flex flex-col max-w-xs sm:max-w-sm lg:ml-auto">
+            <div className="flex items-center justify-between mb-2.5 px-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md shadow-md">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)] animate-pulse" />
+                <span className="text-sm font-bold uppercase tracking-wider text-white">
+                  Featured Services
+                </span>
               </div>
-              <button
-                type="submit"
-                className="btn-glossy w-full px-6 py-2.5 text-sm font-bold sm:w-auto sm:text-base"
-              >
-                Search
-              </button>
-            </div>
-          </form>
-
-
-        </div>
-
-        {/* Right Column (4 cols): Sleeker Auto-scrolling Services */}
-        <div className="lg:col-span-4 w-full flex flex-col max-w-xs sm:max-w-sm lg:ml-auto">
-          <div className="flex items-center justify-between mb-2.5 px-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md shadow-md">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)] animate-pulse" />
-              <span className="text-sm font-bold uppercase tracking-wider text-white">
-                Featured Services
+              <span className="text-sm font-medium text-white/80 px-2 py-1 rounded bg-black/40">
+                Hover to pause
               </span>
             </div>
-            <span className="text-sm font-medium text-white/80 px-2 py-1 rounded bg-black/40">
-              Hover to pause
-            </span>
-          </div>
 
-          <div className="relative h-[250px] sm:h-[280px] overflow-hidden rounded-xl bg-black/35 backdrop-blur-md border border-white/15 p-2 shadow-xl [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]">
-            <div className="animate-scroll-vertical flex flex-col gap-2">
-              {[...featuredServices, ...featuredServices].map((service, index) => (
-                <Link
-                  key={`${service.title}-${index}`}
-                  href={service.href}
-                  className="group block p-2.5 rounded-lg bg-black/55 hover:bg-black/75 border border-white/15 hover:border-[#F5C253] transition-all duration-200 shadow-sm backdrop-blur-sm"
-                >
-                  <div className="flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-md bg-[#C28E26]/25 border border-[#C28E26]/50 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
-                      {service.icon}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-1.5">
-                        <span className="text-xs font-bold text-white group-hover:text-[#F5C253] transition-colors truncate">
-                          {service.title}
-                        </span>
-                        <span className="text-sm font-semibold px-1.5 py-0.5 rounded bg-black/60 text-[#F5C253] border border-[#F5C253]/30 shrink-0">
-                          {service.tag}
-                        </span>
+            <div className="relative h-[250px] sm:h-[280px] overflow-hidden rounded-xl bg-black/35 backdrop-blur-md border border-white/15 p-2 shadow-xl [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]">
+              <div className="animate-scroll-vertical flex flex-col gap-2">
+                {[...featuredServices, ...featuredServices].map((service, index) => (
+                  <Link
+                    key={`${service.title}-${index}`}
+                    href={service.href}
+                    className="group block p-2.5 rounded-lg bg-black/55 hover:bg-black/75 border border-white/15 hover:border-[#F5C253] transition-all duration-200 shadow-sm backdrop-blur-sm"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-8 h-8 rounded-md bg-[#C28E26]/25 border border-[#C28E26]/50 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition-transform">
+                        {service.icon}
                       </div>
-                      <p className="text-sm text-gray-200 mt-0.5 line-clamp-2 leading-snug font-normal">
-                        {service.desc}
-                      </p>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="text-xs font-bold text-white group-hover:text-[#F5C253] transition-colors truncate">
+                            {service.title}
+                          </span>
+                          <span className="text-sm font-semibold px-1.5 py-0.5 rounded bg-black/60 text-[#F5C253] border border-[#F5C253]/30 shrink-0">
+                            {service.tag}
+                          </span>
+                        </div>
+                        <p className="text-sm text-gray-200 mt-0.5 line-clamp-2 leading-snug font-normal">
+                          {service.desc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              ))}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
+        </div>
       </div>
-    </div>
     </section >
   );
 }

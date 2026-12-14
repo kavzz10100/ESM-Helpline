@@ -46,7 +46,7 @@ const createUpdateSchema = z.object({
   pdfUrl: optionalUrlSchema,
   lastVerifiedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD format"),
   officialCircularText: z.string().trim().min(10, "Official circular details are required").max(4000),
-  esmHelplineSummary: z.string().trim().min(10, "ESM Helpline Polur summary is required").max(4000),
+  esmHelplineSummary: z.string().trim().min(10, "ESM Network summary is required").max(4000),
   actionSteps: z.array(z.string().trim().max(400)).optional(),
   featured: z.boolean().optional(),
   status: z.enum(["published", "draft", "archived"]).optional(),

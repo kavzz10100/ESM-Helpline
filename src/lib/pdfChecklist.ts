@@ -119,7 +119,7 @@ export function generateChecklistPdfBlob(
       pagesOps.push([]);
       y = PAGE_H - 46;
       drawText(
-        `ESM Helpline Polur - ${checklist.shortTitle} Document Checklist (continued)`,
+        `ESM Network - ${checklist.shortTitle} Document Checklist (continued)`,
         MARGIN_X,
         y,
         9,
@@ -135,9 +135,9 @@ export function generateChecklistPdfBlob(
   // --- HEADER BANNER ON PAGE 1 ---
   drawRect(MARGIN_X, PAGE_H - 92, CONTENT_W, 56, [0.086, 0.157, 0.086]);
   drawRect(MARGIN_X, PAGE_H - 95, CONTENT_W, 3, [0.761, 0.557, 0.149]);
-  drawText("ESM HELPLINE POLUR | DOCUMENT CHECKLIST", MARGIN_X + 16, PAGE_H - 60, 14, "F2", [1, 1, 1]);
+  drawText("ESM NETWORK | DOCUMENT CHECKLIST", MARGIN_X + 16, PAGE_H - 60, 14, "F2", [1, 1, 1]);
   drawText(
-    "We Support Our Veterans  -  Your Welfare, Our Mission",
+    "We Support Our Veterans  -  We Support Our Veterans",
     MARGIN_X + 16,
     PAGE_H - 78,
     9.5,
@@ -248,7 +248,7 @@ export function generateChecklistPdfBlob(
   // Add page footers
   const totalPages = pagesOps.length;
   pagesOps.forEach((ops, idx) => {
-    const footer = `ESM Helpline Polur (esm-helpline-portal.vercel.app)  |  Official guidance only - No document upload required  |  Page ${
+    const footer = `ESM Network (esm-helpline-portal.vercel.app)  |  Official guidance only - No document upload required  |  Page ${
       idx + 1
     } of ${totalPages}`;
     ops.push(

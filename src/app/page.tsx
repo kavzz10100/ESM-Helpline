@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight, Briefcase, Calendar, MapPin, Newspaper } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
+import WhoWeSupportSection from "@/components/home/WhoWeSupportSection";
 import {
   FounderSection,
   HowItWorksTimeline,
@@ -13,6 +14,7 @@ import {
 import StateDirectorySection, {
   type HomeStateSummary,
 } from "@/components/home/StateDirectorySection";
+import MediaShowcaseSection from "@/components/MediaShowcaseSection";
 import ArticleCard, { fmtDate } from "@/components/ArticleCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import {
@@ -21,71 +23,76 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { CtaBand, independentNotice, JsonLd } from "@/components/ui";
-import { articles } from "@/lib/articles";
+import { getManagedArticles } from "@/lib/contentStore";
 import { getAllWelfareUpdates } from "@/lib/updatesStore";
 import { getAllVeteranJobs } from "@/lib/jobsStore";
 import { isJobExpired } from "@/lib/jobsData";
-import { getAllStates } from "@/lib/welfareData";
+import { getAllWelfareStates } from "@/lib/welfareStore";
+import { mapStateToDistrictDirectory } from "@/data/stateDistrictWelfare";
+import { getAllMediaVideos } from "@/lib/mediaStore";
+import { getAllGalleryItems } from "@/lib/galleryStore";
+import {
+  FacebookBrandIcon,
+  InstagramBrandIcon,
+  WhatsAppBrandIcon,
+  YouTubeBrandIcon,
+} from "@/components/SocialBrandIcons";
 import { faqs as allFaqs } from "@/lib/faqs";
-import { faqLd, webPageLd } from "@/lib/jsonld";
-import { verifiedStats, testimonials, gallery } from "@/lib/content";
-import { site } from "@/lib/site";
+import { faqLd, localBusinessLd, orgLd, webPageLd, websiteLd } from "@/lib/jsonld";
+import { verifiedStats, testimonials } from "@/lib/content";
+import { DESCRIPTION, SITE_NAME, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
-  description: site.description,
+  title: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    title: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
-    description: site.description,
+    title: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+    description: DESCRIPTION,
     images: [
       {
-        url: "/herobanner.png",
-        width: 1600,
-        height: 900,
-        alt: "ESM Helpline Polur — Indian Ex-Servicemen Welfare & Assistance Portal",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
-    description: site.description,
-    images: ["/herobanner.png"],
+    title: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default function HomePage() {
+  const articles = getManagedArticles();
+  const gallery = getAllGalleryItems();
   const faqs = allFaqs.slice(0, 4);
   const socials = Object.entries(site.social).filter(([, v]) => v) as [string, string][];
   const updates = getAllWelfareUpdates().slice(0, 3);
   const jobs = getAllVeteranJobs()
     .filter((job) => !isJobExpired(job) && job.category !== "Ex-servicemen reservation information")
     .slice(0, 3);
+  const mediaVideos = getAllMediaVideos();
 
-  const stateSummaries: HomeStateSummary[] = getAllStates().map((s) => ({
-    slug: s.slug,
-    name: s.name,
-    nativeName: s.nativeName,
-    category: s.category,
-    rsbName: s.rsb.boardName,
-    rsbWebsite: s.rsb.officialWebsite,
-    districtCount: s.districts.length,
-    schemeCount: s.schemes.length,
-    description: s.description,
-  }));
+  const stateSummaries: HomeStateSummary[] = getAllWelfareStates().map(mapStateToDistrictDirectory);
 
   return (
     <>
       <JsonLd
         data={[
+          orgLd,
+          localBusinessLd,
+          websiteLd,
           webPageLd({
-            name: `${site.name} — Ex-Servicemen Welfare & Assistance Portal`,
-            description: site.description,
+            name: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+            description: DESCRIPTION,
             path: "/",
           }),
           faqLd(faqs),
@@ -98,7 +105,10 @@ export default function HomePage() {
       {/* 2. CORE ASSISTANCE SERVICES GRID */}
       <ServicesGridSection />
 
-      {/* 3. WELFARE SCHEMES & SELF-SERVICE TOOLS */}
+      {/* 3. WHO WE SUPPORT (4 BRANCHES + EMBLEMS + ELIGIBILITY DISTINCTION) */}
+      <WhoWeSupportSection />
+
+      {/* 4. WELFARE SCHEMES & SELF-SERVICE TOOLS */}
       <WelfareSchemesSection />
 
       {/* 4. FOUR-STEP TIMELINE */}
@@ -140,7 +150,7 @@ export default function HomePage() {
           <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {articles.slice(0, 3).map((a) => (
               <StaggerItem key={a.slug}>
-                <ArticleCard a={a} />
+                <ArticleCard a={a} as="div" />
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -309,7 +319,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. COMMUNITY OUTREACH GALLERY */}
+      {/* 10. MEDIA CONTENT: WALKTHROUGHS, VETERAN REVIEWS & PROMOS */}
+      <MediaShowcaseSection videos={mediaVideos} />
+
+      {/* 11. COMMUNITY OUTREACH GALLERY */}
       {gallery.length > 0 && (
         <section
           aria-labelledby="community-gallery-heading"
@@ -397,7 +410,7 @@ export default function HomePage() {
           {socials.length > 0 && (
             <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-[#E5E9E1] bg-[#FFFFFF] px-5 py-4 text-xs text-[#4B574E]">
               <span className="font-semibold uppercase tracking-wider text-[#202A24]">
-                Follow official helpline channels:
+                Connect with {SITE_NAME}:
               </span>
               {socials.map(([label, url]) => (
                 <a
@@ -405,9 +418,18 @@ export default function HomePage() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#183D2B] hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E9E1] bg-[#F7F8F2] px-3 py-1.5 font-semibold text-[#183D2B] transition-colors hover:border-[#D5B66A] hover:bg-white"
                 >
-                  {label}
+                  {label === "Facebook" ? (
+                    <FacebookBrandIcon className="h-4 w-4 shrink-0" />
+                  ) : label === "Instagram" ? (
+                    <InstagramBrandIcon className="h-4 w-4 shrink-0" />
+                  ) : label === "YouTube" ? (
+                    <YouTubeBrandIcon className="h-4 w-4 shrink-0" />
+                  ) : (
+                    <WhatsAppBrandIcon className="h-4 w-4 shrink-0" />
+                  )}
+                  <span>{label === "WhatsApp Group" ? "Join ESM Network Connect" : label}</span>
                 </a>
               ))}
             </div>

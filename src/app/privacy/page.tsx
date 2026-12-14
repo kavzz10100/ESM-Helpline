@@ -7,22 +7,22 @@ import PageFAQs from "@/components/PageFAQs";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how ESM Helpline Polur collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
+    "Read how ESM Network collects, stores, and protects personal contact details shared for independent ex-servicemen pension and welfare guidance.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     type: "website",
     url: "/privacy",
-    title: "Privacy Policy | ESM Helpline Polur",
+    title: "Privacy Policy | ESM Network",
     description:
-      "Learn how ESM Helpline Polur collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ESM Helpline Polur Privacy Policy" }],
+      "Read how ESM Network collects, stores, and protects personal contact details shared for independent ex-servicemen pension and welfare guidance.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ESM Network Privacy Policy" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy | ESM Helpline Polur",
+    title: "Privacy Policy | ESM Network",
     description:
-      "Learn how ESM Helpline Polur collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
-    images: ["/opengraph-image"],
+      "Read how ESM Network collects, stores, and protects personal contact details shared for independent ex-servicemen pension and welfare guidance.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -60,7 +60,7 @@ export default function Privacy() {
         <PageFAQs
           title="Privacy policy FAQs"
           items={[
-            { q: "What personal information does ESM Helpline Polur collect?", a: "An assistance request may include your name, contact details, service selected and the message you provide. The form warns you not to submit Aadhaar, PAN, PPO or bank account numbers." },
+            { q: "What personal information does ESM Network collect?", a: "An assistance request may include your name, contact details, service selected and the message you provide. The form warns you not to submit Aadhaar, PAN, PPO or bank account numbers." },
             { q: "How can I ask about information I submitted?", a: "Use the Contact page. A formal data-rights request process and retention schedule have not been published." },
           ]}
         />
@@ -70,7 +70,7 @@ export default function Privacy() {
           breadcrumbLd(crumbs.map((c) => ({ name: c.name, path: c.href ?? "/privacy" }))),
           webPageLd({
             name: "Privacy Policy",
-            description: "Learn how ESM Helpline Polur collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
+            description: "Learn how ESM Network collects, protects, and stores personal data submitted for ex-servicemen welfare assistance requests.",
             path: "/privacy",
             breadcrumbs: crumbs.map((c) => ({ name: c.name, path: c.href ?? "/privacy" })),
           }),

@@ -28,7 +28,7 @@ export default function ServiceImage({
           alt={alt ?? s.title}
           fill
           priority={priority}
-          sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
         />
       </div>

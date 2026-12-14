@@ -31,7 +31,7 @@ export default function Track() {
         eyebrow="Live Case Status"
         title="Track Your Request"
         description="Check the live status and 7-stage progress roadmap of your assistance request."
-        image="/banners/track-status.jpg"
+        image="/banners/track-status.webp"
         imageAlt="Open defence service pension register, brass fountain pen, and olive folder on a desk mat"
         imagePosition="68% 50%"
         overlayStrength="light"
@@ -70,7 +70,7 @@ export default function Track() {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
-                Every request submitted to ESM Helpline Polur passes through a structured workflow to ensure thoroughness and confidentiality.
+                Every request submitted to ESM Network passes through a structured workflow to ensure thoroughness and confidentiality.
               </p>
 
               <dl className="divide-y divide-brand-100 text-sm">

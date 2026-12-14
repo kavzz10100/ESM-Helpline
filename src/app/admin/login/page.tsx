@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
           </div>
         </div>
         <h1 className="mt-4 text-center font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#202938]">
-          ESM Helpline Polur
+          ESM Network
         </h1>
         <p className="mt-1 text-center text-sm font-semibold tracking-wider uppercase text-[#B8892D]">
           Admin & Welfare Operations Portal
@@ -161,13 +161,13 @@ export default function AdminLoginPage() {
             href="/login"
             className="text-xs font-semibold text-[#B8892D] hover:text-[#946A20] transition-colors inline-flex items-center gap-1"
           >
-            Looking for Veteran / Pensioner Portal? Sign in here â†’
+            Looking for Veteran / Pensioner Portal? Sign in here &#8599;
           </Link>
           <Link
             href="/"
             className="text-xs text-[#64748B] hover:text-[#B8892D] transition-colors inline-flex items-center gap-1"
           >
-            â† Return to ESM Helpline Polur Public Website
+            â† Return to ESM Network Public Website
           </Link>
         </div>
       </div>

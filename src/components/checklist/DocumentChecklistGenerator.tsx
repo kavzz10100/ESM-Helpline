@@ -37,6 +37,7 @@ interface DocumentChecklistGeneratorProps {
 const STORAGE_KEY = "esm_helpline_doc_checklist_v1";
 
 const serviceIcons: Record<ChecklistServiceKey, typeof BadgeCheck> = {
+  "sparsh-ppo-guidance": FileText,
   "life-certificate": BadgeCheck,
   "death-report": FileText,
   "family-pension": Users,
@@ -617,7 +618,7 @@ export function DocumentChecklistGenerator({
               Ready to submit or need help verifying a document?
             </p>
             <p className="text-xs text-muted">
-              ESM Helpline Polur volunteers can clarify discrepancies before you submit to official portals.
+              ESM Network volunteers can clarify discrepancies before you submit to official portals.
             </p>
           </div>
 

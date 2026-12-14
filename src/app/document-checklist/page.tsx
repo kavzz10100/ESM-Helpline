@@ -7,24 +7,24 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Document Checklist Generator for Ex-Servicemen | ESM Helpline Polur",
+  title: "Document Checklist for Ex-Servicemen",
   description:
-    "Interactive document checklist generator for Life Certificate, Death Report, Family Pension, NOK Name/DOB Correction, New ECHS Card, and Defence Welfare Grants. Print or download as PDF.",
+    "Interactive checklist builder for SPARSH PPO, Jeevan Pramaan DLC, death report, family pension, NOK corrections, and ECHS cards with PDF export.",
   alternates: { canonical: "/document-checklist" },
   openGraph: {
     type: "website",
     url: "/document-checklist",
-    title: "Document Checklist Generator | ESM Helpline Polur",
+    title: "Document Checklist for Ex-Servicemen",
     description:
-      "Prepare your defence pension, ECHS, and Record Office documents cleanly with mandatory/conditional tags, completion tracker, print view, and PDF export.",
-    images: [{ url: "/banners/document-checklist.jpg", width: 1280, height: 720, alt: "ESM Helpline Polur Document Checklist Generator" }],
+      "Interactive checklist builder for SPARSH PPO, Jeevan Pramaan DLC, death report, family pension, NOK corrections, and ECHS cards with PDF export.",
+    images: [{ url: "/banners/document-checklist.webp", width: 1600, height: 900, alt: "Document Checklist Builder" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Document Checklist Generator | ESM Helpline Polur",
+    title: "Document Checklist for Ex-Servicemen",
     description:
-      "Prepare your defence pension, ECHS, and Record Office documents cleanly with mandatory/conditional tags, completion tracker, print view, and PDF export.",
-    images: ["/banners/document-checklist.jpg"],
+      "Interactive checklist builder for SPARSH PPO, Jeevan Pramaan DLC, death report, family pension, NOK corrections, and ECHS cards with PDF export.",
+    images: ["/banners/document-checklist.webp"],
   },
 };
 
@@ -68,7 +68,7 @@ export default async function DocumentChecklistPage({ searchParams }: Props) {
           eyebrow="Printable & PDF Tool"
           title="Dynamic Document Checklist Generator"
           description="Select your defence welfare service, track which documents are ready, verify mandatory vs. conditional rules, and print or download your customized PDF checklist."
-          image="/banners/document-checklist.jpg"
+          image="/banners/document-checklist.webp"
           imageAlt="Service discharge book, organized checklist folder, and reading glasses on a wooden desk"
           imagePosition="60% 50%"
           overlayStrength="strong"
@@ -104,7 +104,7 @@ export default async function DocumentChecklistPage({ searchParams }: Props) {
             { name: "Document Checklist Generator", path: "/document-checklist" },
           ]),
           webPageLd({
-            name: "Dynamic Document Checklist Generator | ESM Helpline Polur",
+            name: "Dynamic Document Checklist Generator | ESM Network",
             description:
               "Interactive document checklist generator for Life Certificate, Death Report, Family Pension, NOK Correction, New ECHS Card, and Welfare Assistance.",
             path: "/document-checklist",

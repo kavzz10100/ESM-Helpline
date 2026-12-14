@@ -29,7 +29,7 @@ import { site } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       type: "article",
       publishedTime: a.published,
       modifiedTime: a.updated ?? a.published,
-      title: `${title} | ESM Helpline Polur`,
+      title: `${title} | ESM Network`,
       description: a.description,
       url: `/blog/${a.slug}`,
       images: [
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ESM Helpline Polur`,
+      title: `${title} | ESM Network`,
       description: a.description,
       images: [a.image || "/logo.png"],
     },
@@ -102,14 +102,7 @@ export default async function ArticlePage({ params }: P) {
 
   const articleFullUrl = `${site.url}/blog/${a.slug}`;
 
-  const rawHero = a.image;
-  const heroImage =
-    !rawHero ||
-    rawHero === "/banners/welfare-updates.jpg" ||
-    rawHero === "/map.png" ||
-    rawHero === "/banners/login-veteran.jpg"
-      ? "/banners/track-status.jpg"
-      : rawHero;
+  const heroImage = a.image || "/banners/track-status.webp";
 
   return (
     <>
@@ -128,19 +121,17 @@ export default async function ArticlePage({ params }: P) {
           { label: a.title },
         ]}
         meta={
-          <div className="flex flex-wrap items-center gap-3 text-xs text-white/90">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10291D]/60 px-3 py-1">
-              <Calendar className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 backdrop-blur-md">
+              <Calendar className="h-3.5 w-3.5 text-[#E6CB84]" aria-hidden="true" />
               Published {fmtDate(a.published)}
             </span>
-            {a.updated && a.updated !== a.published && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10291D]/60 px-3 py-1">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
-                Reviewed {fmtDate(a.updated)}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#10291D]/60 px-3 py-1">
-              <Clock3 className="h-3.5 w-3.5 text-[#D5B66A]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 backdrop-blur-md">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E6CB84]" aria-hidden="true" />
+              Last updated: {fmtDate(a.updated ?? a.published)}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-3 py-1 backdrop-blur-md">
+              <Clock3 className="h-3.5 w-3.5 text-[#E6CB84]" aria-hidden="true" />
               {readingTime(a)} min read
             </span>
           </div>
@@ -165,6 +156,17 @@ export default async function ArticlePage({ params }: P) {
                   {intro}
                 </p>
               ))}
+              {svc && (
+                <p className="text-sm font-medium text-[#202A24] sm:text-base">
+                  <strong>Looking for direct assistance?</strong>{" "}
+                  <Link
+                    href={`/services/${svc.slug}`}
+                    className="font-bold text-[#183D2B] underline hover:text-[#7A5D1E]"
+                  >
+                    Open our {svc.title} page &amp; document checklist
+                  </Link>
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -358,7 +360,7 @@ export default async function ArticlePage({ params }: P) {
                     This article provides general informational and procedural guidance for Indian Armed Forces veterans, Veer Naris, and their families. It is not an official government notification. Rules, portal features, and document lists are governed by the Ministry of Defence, PCDA (P) Prayagraj, SPARSH, and ECHS Central Organisation.
                   </p>
                   <p className="text-sm leading-relaxed text-brand-900 sm:text-base">
-                    ESM Helpline Polur is an independent welfare initiative. We do not approve applications, disburse pensions, or represent ourselves as a government body. All official determinations are made solely by competent defence authorities.
+                    ESM Network is an independent welfare initiative. We do not approve applications, disburse pensions, or represent ourselves as a government body. All official determinations are made solely by competent defence authorities.
                   </p>
                 </div>
               </div>
@@ -435,8 +437,9 @@ export default async function ArticlePage({ params }: P) {
                   <h2 id="related-articles-heading" className="font-serif text-2xl font-bold text-brand-950 sm:text-3xl">
                     Related Welfare Guides
                   </h2>
-                  <Link href="/blog" className="text-sm font-semibold text-brand-800 hover:underline">
-                    View all guides &rarr;
+                  <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-800 hover:underline">
+                    <span>View all guides</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
                 <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

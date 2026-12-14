@@ -39,6 +39,7 @@ import type {
 } from "@/lib/welfareData";
 import { universalCentralSchemes } from "@/lib/welfareData";
 import { site } from "@/lib/site";
+import { WhatsAppBrandIcon } from "@/components/SocialBrandIcons";
 
 interface StateDetailViewProps {
   state: StateWelfareRecord;
@@ -114,7 +115,7 @@ export function StateDetailView({
   ).length;
 
   const whatsappInquiryUrl = encodeURIComponent(
-    `Hello ESM Helpline Polur, I need assistance regarding Ex-Servicemen Welfare Schemes and District Sainik Welfare Office in ${state.name}. Please guide me.`
+    `Hello ESM Network, I need assistance regarding Ex-Servicemen Welfare Schemes and District Sainik Welfare Office in ${state.name}. Please guide me.`
   );
 
   return (
@@ -649,9 +650,15 @@ export function StateDetailView({
                         <span>{d.phone}</span>
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-500">
-                        Phone: Information not yet verified
-                      </span>
+                      <a
+                        href={state.rsb.officialWebsite || d.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-white px-3 py-1.5 text-xs font-bold text-brand-900 hover:border-brass-600"
+                      >
+                        <Building2 className="h-3.5 w-3.5 text-brass-700" />
+                        <span>Via {state.name} RSB Portal</span>
+                      </a>
                     )}
 
                     {isVerified && d.email && d.email !== "Information not yet verified" ? (
@@ -663,9 +670,17 @@ export function StateDetailView({
                         <span>{d.email}</span>
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-500">
-                        Email: Information not yet verified
-                      </span>
+                      <a
+                        href={`https://wa.me/${(site.contact.whatsapp ?? "").replace(/\D/g, "")}?text=${encodeURIComponent(
+                          `Hello ESM Network, I need ZSWO / welfare support for ${d.district} district in ${state.name}.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 hover:text-brass-700 hover:underline"
+                      >
+                        <WhatsAppBrandIcon className="h-4 w-4 shrink-0" />
+                        <span>WhatsApp ESM Network ({site.contact.whatsappDisplay})</span>
+                      </a>
                     )}
 
                     <Link
@@ -785,7 +800,7 @@ export function StateDetailView({
             Need Guidance Applying for Welfare in {state.name}?
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-            Navigating state government rules, eligibility certificates, and local Zila Sainik Board paperwork can be overwhelming. ESM Helpline Polur provides independent procedural information for veterans, Veer Naris, and their families.
+            Navigating state government rules, eligibility certificates, and local Zila Sainik Board paperwork can be overwhelming. ESM Network provides independent procedural information for veterans, Veer Naris, and their families.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -811,7 +826,7 @@ export function StateDetailView({
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              <span>Call Helpline: {site.contact.phone}</span>
+              <span>Call Helpline: {site.contact.phoneDisplay ?? site.contact.phone}</span>
             </a>
           </div>
         </div>

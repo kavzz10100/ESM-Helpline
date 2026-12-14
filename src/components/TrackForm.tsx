@@ -202,8 +202,8 @@ export default function TrackForm() {
             {site.contact.phone ? (
               <p className="mt-2 text-xs text-red-700">
                 Need assistance? Call our veteran desk directly at{" "}
-                <a href={`tel:${site.contact.phone.replace(/\D/g, "")}`} className="font-semibold underline">
-                  {site.contact.phone}
+                <a href={`tel:${site.contact.phone}`} className="font-semibold underline">
+                  {site.contact.phoneDisplay ?? site.contact.phone}
                 </a>{" "}
                 or message us on WhatsApp.
               </p>
@@ -454,17 +454,17 @@ export default function TrackForm() {
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 {site.contact.phone && (
                   <a
-                    href={`tel:${site.contact.phone.replace(/\D/g, "")}`}
+                    href={`tel:${site.contact.phone}`}
                     className="btn-glossy inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-bold shadow-md no-underline"
                   >
                     <Phone className="h-4 w-4" />
-                    <span>Call {site.contact.phone}</span>
+                    <span>Call {site.contact.phoneDisplay ?? site.contact.phone}</span>
                   </a>
                 )}
 
                 {site.contact.whatsapp && (
                   <a
-                    href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=Hello%20ESM%20Helpline,%20I%20am%20inquiring%20about%20my%20request%20${result.request_id}`}
+                    href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=Hello%20ESM%20Network,%20I%20am%20inquiring%20about%20my%20request%20${result.request_id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-[#183D2B] px-6 py-3 text-sm sm:text-base font-semibold text-white transition-all hover:bg-[#10291D] no-underline"

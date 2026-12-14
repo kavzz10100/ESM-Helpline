@@ -7,24 +7,24 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
+  title: "Veteran Welfare Eligibility Checker",
   description:
-    "Answer 5 quick questions to discover potentially relevant Central (KSB, SPARSH, ECHS, DGR) and State Rajya Sainik Board welfare schemes, documents required, and official links.",
+    "Discover relevant Central (KSB, SPARSH, ECHS, DGR) and State Sainik Board welfare schemes, documents, and official links in five simple steps.",
   alternates: { canonical: "/eligibility-checker" },
   openGraph: {
     type: "website",
     url: "/eligibility-checker",
-    title: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
+    title: "Veteran Welfare Eligibility Checker",
     description:
-      "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and military families across all 36 States & UTs.",
-    images: [{ url: "/banners/eligibility-checker.jpg", width: 1280, height: 720, alt: "Veteran Welfare Eligibility Checker" }],
+      "Discover relevant Central (KSB, SPARSH, ECHS, DGR) and State Sainik Board welfare schemes, documents, and official links in five simple steps.",
+    images: [{ url: "/banners/eligibility-checker.webp", width: 1600, height: 900, alt: "Veteran Welfare Eligibility Checker" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
+    title: "Veteran Welfare Eligibility Checker",
     description:
-      "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and military families across all 36 States & UTs.",
-    images: ["/banners/eligibility-checker.jpg"],
+      "Discover relevant Central (KSB, SPARSH, ECHS, DGR) and State Sainik Board welfare schemes, documents, and official links in five simple steps.",
+    images: ["/banners/eligibility-checker.webp"],
   },
 };
 
@@ -43,7 +43,7 @@ const checkerFaqs = [
   },
   {
     q: "What if I am unsure about my pension or SPARSH status?",
-    a: "Choose 'Not sure' in Step 4. The checker will surface options marked for verification. Confirm your PPO status and all eligibility details with the relevant official authority; you can also submit a request to ESM Helpline Polur, though response times are not guaranteed.",
+    a: "Choose 'Not sure' in Step 4. The checker will surface options marked for verification. Confirm your PPO status and all eligibility details with the relevant official authority; you can also submit a request to ESM Network, though response times are not guaranteed.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function EligibilityCheckerPage() {
         eyebrow="5-Step Scheme Discovery"
         title="Veteran Welfare Eligibility Checker"
         description="Discover potentially relevant Central and State Ex-Servicemen welfare schemes, required document checklists, and official application links in five simple steps."
-        image="/banners/eligibility-checker.jpg"
+        image="/banners/eligibility-checker.webp"
         imageAlt="Indian Armed Forces veteran and spouse reviewing welfare scheme guides and tablet together"
         imagePosition="62% 24%"
         overlayStrength="medium"
@@ -94,7 +94,7 @@ export default function EligibilityCheckerPage() {
             { name: "Eligibility Checker", path: "/eligibility-checker" },
           ]),
           webPageLd({
-            name: "Veteran Welfare Eligibility Checker | ESM Helpline Polur",
+            name: "Veteran Welfare Eligibility Checker | ESM Network",
             description:
               "Preliminary scheme discovery tool for Indian Ex-Servicemen, Veer Naris, dependents, and families across all 36 States & UTs.",
             path: "/eligibility-checker",

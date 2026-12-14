@@ -34,7 +34,7 @@ export default function AuthCallbackStatus() {
         });
         const payload = await exchange.json();
         if (!exchange.ok || !payload.success) {
-          throw new Error(payload.error || "Could not create your ESM Helpline Polur session.");
+          throw new Error(payload.error || "Could not create your ESM Network session.");
         }
 
         if (!active) return;

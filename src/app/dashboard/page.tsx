@@ -6,7 +6,7 @@ import { getService } from "@/lib/services";
 import { UserDashboardClient } from "@/components/dashboard/UserDashboardClient";
 
 export const metadata: Metadata = {
-  title: "Veteran Welfare Dashboard | ESM Helpline Polur",
+  title: "Veteran Welfare Dashboard",
   description: "View and track your pension assistance, SPARSH updates, and welfare requests in real time.",
   robots: { index: false, follow: false },
 };

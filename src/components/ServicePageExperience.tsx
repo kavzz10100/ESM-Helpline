@@ -60,7 +60,7 @@ export default function ServicePageExperience({
         {/* Background Image with a very light tint so the banner image stands out */}
         <div className="absolute inset-0 z-0 bg-[#1E2E14]">
           <Image
-            src="/service.png"
+            src="/service.webp"
             alt=""
             fill
             priority
@@ -92,7 +92,7 @@ export default function ServicePageExperience({
               value: "300+", 
               desc: "Veterans supported through our guidance channels.", 
               tag: "Impact",
-              icon: "ðŸ›¡ï¸",
+              icon: "01",
               showAvatars: true 
             },
             { 
@@ -100,7 +100,7 @@ export default function ServicePageExperience({
               value: "100%", 
               desc: "Commitment to accurate, verified documentation.", 
               tag: "Quality",
-              icon: "âœ¨",
+              icon: "01",
               showAvatars: false 
             },
             { 
@@ -108,7 +108,7 @@ export default function ServicePageExperience({
               value: "24 hours", 
               desc: "Average initial response and review turnaround.", 
               tag: "Speed",
-              icon: "âš¡",
+              icon: "01",
               showAvatars: false 
             },
           ].map((stat) => (
@@ -137,7 +137,7 @@ export default function ServicePageExperience({
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-800 text-[10px] font-bold text-brass-300 ring-2 ring-white">
                       IA
                     </span>
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brass-600 text-[10px] font-bold text-white ring-2 ring-white">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#D5B66A] text-[10px] font-bold text-[#10291D] ring-2 ring-white">
                       IN
                     </span>
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white ring-2 ring-white">
@@ -246,7 +246,7 @@ export default function ServicePageExperience({
             <p className="mt-3 text-base leading-7 text-muted">Complete the form to create a reference ID on this device.</p>
           </div>
           <div className="mt-5 rounded-2xl bg-[#E8ECE4] p-5 text-sm leading-6 text-[#273818]" role="note">
-            This page currently creates a local reference only. Your details and selected files are not sent to ESM Helpline Polur or saved, and this ID cannot be used on the Track Request page. Do not enter a full PPO, Aadhaar, bank-account number, or other sensitive information here.
+            This page currently creates a local reference only. Your details and selected files are not sent to ESM Network or saved, and this ID cannot be used on the Track Request page. Do not enter a full PPO, Aadhaar, bank-account number, or other sensitive information here.
           </div>
           {requestId ? (
             <div role="status" className="mt-5 rounded-2xl border-2 border-[#273818] bg-white p-6">

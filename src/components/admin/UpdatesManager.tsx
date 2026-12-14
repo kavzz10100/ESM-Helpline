@@ -274,7 +274,7 @@ export function UpdatesManager() {
           </h2>
           <p className="text-xs text-[#64748B]">
             Add, edit, publish, and archive verified circulars. Never publish unverified claims;
-            always separate issuing authority facts from ESM Helpline Polur summaries.
+            always separate issuing authority facts from ESM Network summaries.
           </p>
         </div>
 
@@ -714,7 +714,7 @@ export function UpdatesManager() {
 
             <div className="sm:col-span-2">
               <label htmlFor="upd-esm-summary" className="block font-semibold text-[#64748B] mb-1">
-                ESM Helpline Polur Summary (Plain-Language Guidance) *
+                ESM Network Summary (Plain-Language Guidance) *
               </label>
               <textarea
                 id="upd-esm-summary"

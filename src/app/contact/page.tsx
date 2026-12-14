@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Instagram, Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import {
+  FacebookBrandIcon,
+  InstagramBrandIcon,
+  WhatsAppBrandIcon,
+} from "@/components/SocialBrandIcons";
 import PageHero from "@/components/PageHero";
 import { independentNotice, JsonLd } from "@/components/ui";
-import { site } from "@/lib/site";
+import { CONTACT, SITE_NAME, site } from "@/lib/site";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 import PageFAQs from "@/components/PageFAQs";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Ex-Servicemen Welfare & Support Desk",
-  description: "Contact ESM Helpline Polur via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
+  title: "Contact Us | Veteran Support & Enquiry Desk",
+  description:
+    `Contact ${SITE_NAME} in Polur, Tiruvannamalai, Tamil Nadu or online for ex-servicemen pension help, SPARSH DLC guidance, and ECHS documentation support.`,
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     url: "/contact",
-    title: "Contact Us | Ex-Servicemen Welfare & Support Desk | ESM Helpline Polur",
-    description: "Contact ESM Helpline Polur via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
-    images: [{ url: "/banners/contact-desk.jpg", width: 1600, height: 900, alt: "Contact ESM Helpline Polur Veteran Support Desk" }],
+    title: `Contact Us | Veteran Support & Enquiry Desk | ${SITE_NAME}`,
+    description:
+      `Contact ${SITE_NAME} in Polur, Tiruvannamalai, Tamil Nadu or online for ex-servicemen pension help, SPARSH DLC guidance, and ECHS documentation support.`,
+    images: [{ url: "/banners/contact-desk.webp", width: 1600, height: 900, alt: `Contact ${SITE_NAME} Support Desk` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | Ex-Servicemen Welfare & Support Desk | ESM Helpline Polur",
-    description: "Contact ESM Helpline Polur via phone, WhatsApp, email, or online assistance form for guidance on defence pensions, SPARSH life certificates, and ECHS healthcare.",
-    images: ["/banners/contact-desk.jpg"],
+    title: `Contact Us | Veteran Support & Enquiry Desk | ${SITE_NAME}`,
+    description:
+      `Contact ${SITE_NAME} in Polur, Tiruvannamalai, Tamil Nadu or online for ex-servicemen pension help, SPARSH DLC guidance, and ECHS documentation support.`,
+    images: ["/banners/contact-desk.webp"],
   },
 };
 
@@ -34,15 +42,15 @@ export default function Contact() {
     c.phone && {
       tag: "Direct Call",
       label: "Helpline Line",
-      value: c.phone,
-      sub: "Telephone enquiries",
+      value: c.phoneDisplay ?? c.phone,
+      sub: "Telephone guidance enquiries",
       href: `tel:${c.phone}`,
       actionLabel: "Call Desk",
     },
     c.whatsapp && {
       tag: "Quick Support",
-      label: "WhatsApp",
-      value: c.whatsapp,
+      label: "WhatsApp Direct",
+      value: c.whatsappDisplay,
       sub: "Text assistance & document guidance",
       href: `https://wa.me/${c.whatsapp.replace(/\D/g, "")}`,
       actionLabel: "Chat on WhatsApp",
@@ -55,21 +63,29 @@ export default function Contact() {
       href: `mailto:${c.email}`,
       actionLabel: "Send Email",
     },
+    site.social?.["WhatsApp Group"] && {
+      tag: "Veteran Network",
+      label: "Join ESM Network Connect",
+      value: "Official WhatsApp Group",
+      sub: "Daily pension, SPARSH & welfare announcements",
+      href: site.social["WhatsApp Group"],
+      actionLabel: "Join ESM Network Connect",
+    },
+    site.social?.Facebook && {
+      tag: "Community",
+      label: "Facebook Page",
+      value: `${SITE_NAME} on Facebook`,
+      sub: "Community updates & veteran outreach",
+      href: site.social.Facebook,
+      actionLabel: "Visit Facebook",
+    },
     site.social?.Instagram && {
       tag: "Community",
       label: "Instagram Updates",
-      value: "ESM Helpline Polur on Instagram",
+      value: `${SITE_NAME} on Instagram`,
       sub: "Public circulars & awareness posts",
       href: site.social.Instagram,
-      actionLabel: "Follow",
-    },
-    site.social?.["WhatsApp Group"] && {
-      tag: "Veteran Network",
-      label: "ESM Community Group",
-      value: "Join WhatsApp Network",
-      sub: "Daily pension & welfare announcements",
-      href: site.social["WhatsApp Group"],
-      actionLabel: "Join Group",
+      actionLabel: "Follow on Instagram",
     },
   ].filter(Boolean) as {
     tag: string;
@@ -86,7 +102,7 @@ export default function Contact() {
         eyebrow="Helpdesk & Support Channels"
         title="Contact & Support Directory"
         description="Direct touchpoints for ex-servicemen, widows, and dependents seeking pension clarity and welfare assistance."
-        image="/banners/contact-desk.jpg"
+        image="/banners/contact-desk.webp"
         imageAlt="Indian veteran welfare helpdesk advisor assisting a senior veteran with pension documents"
         imagePosition="70% 25%"
         overlayStrength="strong"
@@ -120,30 +136,35 @@ export default function Contact() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-white ${
-                            m.label.includes("Instagram")
-                              ? "bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
-                              : m.label.includes("WhatsApp")
-                                ? "bg-[#25D366]"
-                                : m.label.includes("Email")
-                                  ? "bg-[#3976C5]"
-                                  : "bg-[#526847]"
-                          }`}>
-                            {m.label.includes("Instagram") ? <Instagram className="h-5 w-5" aria-hidden="true" /> :
-                              m.label.includes("WhatsApp") ? <MessageCircle className="h-5 w-5" aria-hidden="true" /> :
-                                m.label.includes("Email") ? <Mail className="h-5 w-5" aria-hidden="true" /> :
-                                  <Phone className="h-5 w-5" aria-hidden="true" />}
-                          </span>
+                          {m.label.includes("Instagram") ? (
+                            <InstagramBrandIcon className="h-11 w-11 shrink-0" />
+                          ) : m.label.includes("Facebook") ? (
+                            <FacebookBrandIcon className="h-11 w-11 shrink-0" />
+                          ) : m.label.includes("WhatsApp") || m.label.includes("Connect") ? (
+                            <WhatsAppBrandIcon className="h-11 w-11 shrink-0" />
+                          ) : (
+                            <span
+                              className={`flex h-11 w-11 items-center justify-center rounded-xl text-white ${
+                                m.label.includes("Email") ? "bg-[#3976C5]" : "bg-[#183D2B]"
+                              }`}
+                            >
+                              {m.label.includes("Email") ? (
+                                <Mail className="h-5 w-5" aria-hidden="true" />
+                              ) : (
+                                <Phone className="h-5 w-5" aria-hidden="true" />
+                              )}
+                            </span>
+                          )}
                           <span className="rounded-full bg-white px-2.5 py-1 text-sm font-bold tracking-wide uppercase text-[#8C6215] border border-[#E4DEC9]">
                             {m.tag}
                           </span>
                         </div>
-                        <dt className="mt-3 text-xs font-semibold text-muted uppercase tracking-wider">
+                        <p className="mt-3 text-xs font-semibold text-muted uppercase tracking-wider">
                           {m.label}
-                        </dt>
-                        <dd className="mt-1 break-words font-heading text-lg font-bold text-[#202A24]">
+                        </p>
+                        <p className="mt-1 break-words font-heading text-lg font-bold text-[#202A24]">
                           {m.value}
-                        </dd>
+                        </p>
                         <p className="mt-1 text-xs text-muted leading-relaxed">
                           {m.sub}
                         </p>
@@ -186,21 +207,25 @@ export default function Contact() {
                 <ContactEnquiryForm />
               </div>
 
-              {/* Physical Office / Address block if present */}
-              {c.address && (
-                <div className="mt-6 rounded-2xl border border-[#E5E9E1] bg-[#F7F8F2] p-5 sm:p-6">
-                  <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#8C6215]">
-                    Liaison Center
-                  </span>
-                  <h3 className="mt-1 text-lg font-bold text-[#202A24]">Visit Our Desk</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#2B3B2B]">{c.address}</p>
-                  {c.hours && (
-                    <p className="mt-2 text-xs font-semibold text-muted">
-                      Visiting Timings: <span className="text-[#202A24]">{c.hours}</span>
-                    </p>
-                  )}
-                </div>
-              )}
+              {/* Local Desk Information */}
+              <div className="mt-6 rounded-2xl border border-[#E5E9E1] bg-[#F7F8F2] p-5 sm:p-6">
+                <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#8C6215]">
+                  Local Guidance Desk
+                </span>
+                <h3 className="mt-1 text-lg font-bold text-[#202A24]">
+                  Polur &amp; Tiruvannamalai Veteran Assistance
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#2B3B2B]">
+                  Originating in {CONTACT.address}, {SITE_NAME} assists ex-servicemen and
+                  Veer Naris across Tiruvannamalai district, neighbouring Tamil Nadu districts,
+                  and across India with Zila Sainik Welfare Office, SPARSH, and ECHS queries.
+                </p>
+                {c.hours && (
+                  <p className="mt-2 text-xs font-semibold text-muted">
+                    Hours: <span className="text-[#202A24]">{c.hours}</span>
+                  </p>
+                )}
+              </div>
             </div>
           </section>
 
@@ -242,18 +267,18 @@ export default function Contact() {
             <div className="rounded-3xl border border-[#E5E9E1] bg-[#F7F8F2] p-6 shadow-sm">
               <h3 className="font-heading text-lg font-bold text-[#202A24]">Important Notice</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                ESM Helpline Polur is independent and is not a government department. Official applications and decisions are handled by the relevant authorities. Confirm any applicable charges with the responsible provider.
+                ESM Network is independent and is not a government department. Official applications and decisions are handled by the relevant authorities. Confirm any applicable charges with the responsible provider.
               </p>
             </div>
           </aside>
         </div>
 
         <PageFAQs
-          title="FAQs about contacting ESM Helpline Polur"
+          title="FAQs about contacting ESM Network"
           items={[
-            { q: "How can I contact ESM Helpline Polur?", a: "Use a contact method listed above when available, or submit an assistance request through the website." },
+            { q: "How can I contact ESM Network?", a: "Use a contact method listed above when available, or submit an assistance request through the website." },
             { q: "Can I request help with an ex-servicemen welfare service?", a: "Yes. Select the relevant service on the Request Assistance page and provide your contact details so we can respond." },
-            { q: "Does ESM Helpline Polur provide emergency response?", a: "No. For emergencies, contact local emergency services. This helpline provides guidance on the welfare services listed on this website." },
+            { q: "Does ESM Network provide emergency response?", a: "No. For emergencies, contact local emergency services. This helpline provides guidance on the welfare services listed on this website." },
           ]}
         />
         <div className="mt-10">{independentNotice}</div>
@@ -266,7 +291,7 @@ export default function Contact() {
             { name: "Contact", path: "/contact" },
           ]),
           webPageLd({
-            name: "Contact ESM Helpline Polur",
+            name: "Contact ESM Network",
             description:
               "Direct touchpoints for ex-servicemen, widows, and dependents seeking pension clarity and welfare assistance.",
             path: "/contact",

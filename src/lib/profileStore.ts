@@ -23,8 +23,23 @@ export interface UserProfileData {
   serviceCategory: string;
   rankServiceNo: string;
   echsPolyclinic: string;
+  notifyEmail: boolean;
+  notifySms: boolean;
+  createdAt?: string;
   authProvider: "email" | "google";
   hasPassword: boolean;
+}
+
+export interface SavedDocumentItem {
+  id: string;
+  userId: string;
+  userEmail: string;
+  fileName: string;
+  docType: string;
+  mimeType: string;
+  sizeBytes: number;
+  dataUrl: string;
+  uploadedAt: string;
 }
 
 export interface SavedChecklistItem {
@@ -47,6 +62,7 @@ const LOCAL_PROFILES_FILE = path.join(process.cwd(), "data", "user-profiles.json
 interface LocalStoreFile {
   profiles: Record<string, UserProfileData>;
   checklists: SavedChecklistItem[];
+  documents: SavedDocumentItem[];
 }
 
 const globalStore = globalThis as unknown as {
@@ -63,13 +79,14 @@ function loadLocalStore(): LocalStoreFile {
       globalStore.__esm_profile_store__ = {
         profiles: parsed?.profiles && typeof parsed.profiles === "object" ? parsed.profiles : {},
         checklists: Array.isArray(parsed?.checklists) ? parsed.checklists : [],
+        documents: Array.isArray(parsed?.documents) ? parsed.documents : [],
       };
       return globalStore.__esm_profile_store__;
     }
   } catch {
     // ignore read errors on read-only environments
   }
-  globalStore.__esm_profile_store__ = { profiles: {}, checklists: [] };
+  globalStore.__esm_profile_store__ = { profiles: {}, checklists: [], documents: [] };
   return globalStore.__esm_profile_store__;
 }
 
@@ -101,6 +118,9 @@ export function buildProfileFromUserRecord(user: UserRecord): UserProfileData {
     serviceCategory: user.serviceCategory || "Ex-Serviceman",
     rankServiceNo: user.rankServiceNo || "",
     echsPolyclinic: user.echsPolyclinic || "",
+    notifyEmail: true,
+    notifySms: true,
+    createdAt: user.createdAt,
     authProvider: user.authProvider || "email",
     hasPassword: user.hasPassword ?? true,
   };
@@ -187,6 +207,9 @@ export async function getUserProfile(session: UserSessionPayload): Promise<UserP
           serviceCategory: data.service_category || "Ex-Serviceman",
           rankServiceNo: data.rank_service_no || "",
           echsPolyclinic: data.echs_polyclinic || "",
+          notifyEmail: data.notify_email !== undefined ? Boolean(data.notify_email) : true,
+          notifySms: data.notify_sms !== undefined ? Boolean(data.notify_sms) : true,
+          createdAt: data.created_at || new Date(session.iat * 1000).toISOString(),
           authProvider: data.auth_provider === "google" ? "google" : "email",
           hasPassword: Boolean(data.has_password),
         };
@@ -202,7 +225,13 @@ export async function getUserProfile(session: UserSessionPayload): Promise<UserP
   }
 
   if (key && store.profiles[key]) {
-    return store.profiles[key];
+    const existing = store.profiles[key];
+    return {
+      ...existing,
+      notifyEmail: existing.notifyEmail ?? true,
+      notifySms: existing.notifySms ?? true,
+      createdAt: existing.createdAt ?? new Date(session.iat * 1000).toISOString(),
+    };
   }
 
   if (memUser) {
@@ -221,6 +250,9 @@ export async function getUserProfile(session: UserSessionPayload): Promise<UserP
     serviceCategory: "Ex-Serviceman",
     rankServiceNo: "",
     echsPolyclinic: "",
+    notifyEmail: true,
+    notifySms: true,
+    createdAt: new Date(session.iat * 1000).toISOString(),
     authProvider: session.authProvider || "email",
     hasPassword: session.authProvider !== "google",
   };
@@ -241,6 +273,8 @@ export async function updateUserProfile(
       | "serviceCategory"
       | "rankServiceNo"
       | "echsPolyclinic"
+      | "notifyEmail"
+      | "notifySms"
     >
   >
 ): Promise<UserProfileData> {
@@ -257,6 +291,8 @@ export async function updateUserProfile(
     serviceCategory: patch.serviceCategory !== undefined ? patch.serviceCategory.trim() : current.serviceCategory,
     rankServiceNo: patch.rankServiceNo !== undefined ? patch.rankServiceNo.trim() : current.rankServiceNo,
     echsPolyclinic: patch.echsPolyclinic !== undefined ? patch.echsPolyclinic.trim() : current.echsPolyclinic,
+    notifyEmail: patch.notifyEmail !== undefined ? Boolean(patch.notifyEmail) : current.notifyEmail ?? true,
+    notifySms: patch.notifySms !== undefined ? Boolean(patch.notifySms) : current.notifySms ?? true,
   };
 
   // Sync in-memory auth map
@@ -301,6 +337,8 @@ export async function updateUserProfile(
           service_category: updated.serviceCategory,
           rank_service_no: updated.rankServiceNo,
           echs_polyclinic: updated.echsPolyclinic,
+          notify_email: updated.notifyEmail,
+          notify_sms: updated.notifySms,
           auth_provider: updated.authProvider,
           has_password: updated.hasPassword,
         },
@@ -505,6 +543,116 @@ export async function deleteSavedChecklist(session: UserSessionPayload, checklis
         .from("saved_checklists")
         .delete()
         .eq("id", checklistId)
+        .eq("user_email", emailKey);
+    } catch {
+      // ignore fallback
+    }
+  }
+  return true;
+}
+
+export async function getUserDocuments(session: UserSessionPayload): Promise<SavedDocumentItem[]> {
+  const emailKey = (session.email || session.id).trim().toLowerCase();
+  const db = getDb();
+  if (db) {
+    try {
+      const { data } = await db
+        .from("user_documents")
+        .select("*")
+        .eq("user_email", emailKey)
+        .order("uploaded_at", { ascending: false });
+
+      if (Array.isArray(data)) {
+        return data.map((row) => ({
+          id: row.id,
+          userId: row.user_id,
+          userEmail: row.user_email,
+          fileName: row.file_name,
+          docType: row.doc_type,
+          mimeType: row.mime_type || "application/octet-stream",
+          sizeBytes: row.size_bytes || 0,
+          dataUrl: row.data_url,
+          uploadedAt: row.uploaded_at,
+        }));
+      }
+    } catch {
+      // fallback to local store
+    }
+  }
+
+  const store = loadLocalStore();
+  return store.documents
+    .filter((d) => d.userEmail === emailKey || d.userId === session.id)
+    .sort((a, b) => (b.uploadedAt > a.uploadedAt ? 1 : -1));
+}
+
+export async function addUserDocument(
+  session: UserSessionPayload,
+  input: {
+    fileName: string;
+    docType: string;
+    mimeType: string;
+    sizeBytes: number;
+    dataUrl: string;
+  }
+): Promise<SavedDocumentItem> {
+  const emailKey = (session.email || session.id).trim().toLowerCase();
+  const now = new Date().toISOString();
+  const id = `doc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+  const item: SavedDocumentItem = {
+    id,
+    userId: session.id,
+    userEmail: emailKey,
+    fileName: input.fileName.trim().slice(0, 120),
+    docType: input.docType.trim().slice(0, 60),
+    mimeType: input.mimeType || "application/octet-stream",
+    sizeBytes: input.sizeBytes,
+    dataUrl: input.dataUrl,
+    uploadedAt: now,
+  };
+
+  const store = loadLocalStore();
+  store.documents.unshift(item);
+  saveLocalStore(store);
+
+  const db = getDb();
+  if (db) {
+    try {
+      await db.from("user_documents").insert({
+        id,
+        user_id: session.id,
+        user_email: emailKey,
+        file_name: item.fileName,
+        doc_type: item.docType,
+        mime_type: item.mimeType,
+        size_bytes: item.sizeBytes,
+        data_url: item.dataUrl,
+        uploaded_at: now,
+      });
+    } catch {
+      // ignore if table not migrated
+    }
+  }
+
+  return item;
+}
+
+export async function deleteUserDocument(session: UserSessionPayload, docId: string): Promise<boolean> {
+  const emailKey = (session.email || session.id).trim().toLowerCase();
+  const store = loadLocalStore();
+  store.documents = store.documents.filter(
+    (d) => !(d.id === docId && (d.userEmail === emailKey || d.userId === session.id))
+  );
+  saveLocalStore(store);
+
+  const db = getDb();
+  if (db) {
+    try {
+      await db
+        .from("user_documents")
+        .delete()
+        .eq("id", docId)
         .eq("user_email", emailKey);
     } catch {
       // ignore fallback

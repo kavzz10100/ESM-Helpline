@@ -85,7 +85,7 @@ const states: WelfareState[] = [
     slug: "tamil-nadu",
     name: "Tamil Nadu",
     nativeName: "தமிழ்நாடு",
-    image: "/AirForce.png",
+    image: "/AirForce.webp",
     stats: { schemeCount: 6, zsbCount: 38 },
     schemes: [
       ...centralSchemes,
@@ -104,7 +104,7 @@ const states: WelfareState[] = [
     slug: "karnataka",
     name: "Karnataka",
     nativeName: "ಕರ್ನಾಟಕ",
-    image: "/banners/login-veteran.jpg",
+    image: "/banners/login-veteran.webp",
     stats: { schemeCount: 6, zsbCount: 31 },
     schemes: [
       ...centralSchemes,
@@ -123,7 +123,7 @@ const states: WelfareState[] = [
     slug: "punjab",
     name: "Punjab",
     nativeName: "ਪੰਜਾਬ",
-    image: "/banners/welfare-updates.jpg",
+    image: "/banners/welfare-updates.webp",
     stats: { schemeCount: 6, zsbCount: 23 },
     schemes: [
       ...centralSchemes,
@@ -142,7 +142,7 @@ const states: WelfareState[] = [
     slug: "rajasthan",
     name: "Rajasthan",
     nativeName: "राजस्थान",
-    image: "/banners/login-veteran.jpg",
+    image: "/banners/login-veteran.webp",
     stats: { schemeCount: 6, zsbCount: 33 },
     schemes: [
       ...centralSchemes,
@@ -161,7 +161,7 @@ const states: WelfareState[] = [
     slug: "maharashtra",
     name: "Maharashtra",
     nativeName: "महाराष्ट्र",
-    image: "/navy.png",
+    image: "/navy.webp",
     stats: { schemeCount: 6, zsbCount: 36 },
     schemes: [
       ...centralSchemes,
@@ -180,7 +180,7 @@ const states: WelfareState[] = [
     slug: "kerala",
     name: "Kerala",
     nativeName: "കേരളം",
-    image: "/navy.png",
+    image: "/navy.webp",
     stats: { schemeCount: 6, zsbCount: 14 },
     schemes: [
       ...centralSchemes,
@@ -199,7 +199,7 @@ const states: WelfareState[] = [
     slug: "haryana",
     name: "Haryana",
     nativeName: "हरियाणा",
-    image: "/banners/login-veteran.jpg",
+    image: "/banners/login-veteran.webp",
     stats: { schemeCount: 6, zsbCount: 22 },
     schemes: [
       ...centralSchemes,
@@ -218,7 +218,7 @@ const states: WelfareState[] = [
     slug: "uttar-pradesh",
     name: "Uttar Pradesh",
     nativeName: "उत्तर प्रदेश",
-    image: "/banners/welfare-updates.jpg",
+    image: "/banners/welfare-updates.webp",
     stats: { schemeCount: 6, zsbCount: 75 },
     schemes: [
       ...centralSchemes,
@@ -237,7 +237,7 @@ const states: WelfareState[] = [
     slug: "himachal-pradesh",
     name: "Himachal Pradesh",
     nativeName: "हिमाचल प्रदेश",
-    image: "/banners/login-veteran.jpg",
+    image: "/banners/login-veteran.webp",
     stats: { schemeCount: 6, zsbCount: 12 },
     schemes: [
       ...centralSchemes,
@@ -256,7 +256,7 @@ const states: WelfareState[] = [
     slug: "uttarakhand",
     name: "Uttarakhand",
     nativeName: "उत्तराखंड",
-    image: "/banners/welfare-updates.jpg",
+    image: "/banners/welfare-updates.webp",
     stats: { schemeCount: 6, zsbCount: 13 },
     schemes: [
       ...centralSchemes,
@@ -296,7 +296,7 @@ export function getWelfareState(slug: string): WelfareState | undefined {
     slug,
     name,
     nativeName: "",
-    image: "/banners/welfare-updates.jpg",
+    image: "/banners/welfare-updates.webp",
     stats: { schemeCount: centralSchemes.length + stateGuidance.length, zsbCount: null },
     schemes: [...centralSchemes, ...stateGuidance],
     fallback: true,

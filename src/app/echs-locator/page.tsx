@@ -7,27 +7,27 @@ import { getAllWelfareStates } from "@/lib/welfareStore";
 import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "ECHS Facility Locator | ESM Helpline Polur",
+  title: "ECHS Polyclinic & Hospital Locator",
   description:
-    "Search published ECHS Polyclinic, Station Headquarters, Regional Centre, and empanelled hospital records by State, District, City, and Facility Type.",
+    "Search published ECHS Polyclinics, Station Headquarters, Regional Centres, and empanelled hospitals by State, District, City, and Facility Type.",
   alternates: { canonical: "/echs-locator" },
   openGraph: {
     type: "website",
     url: "/echs-locator",
-    title: "ECHS Facility Locator | ESM Helpline Polur",
+    title: "ECHS Polyclinic & Hospital Locator",
     description:
-      "Search published ECHS facility records with location details, available contacts, source links, and review dates.",
-    images: [{ url: "/banners/echs-locator.jpg", width: 1280, height: 720, alt: "ECHS Polyclinic and Hospital Locator" }],
+      "Search published ECHS Polyclinics, Station Headquarters, Regional Centres, and empanelled hospitals by State, District, City, and Facility Type.",
+    images: [{ url: "/banners/echs-locator.webp", width: 1600, height: 900, alt: "ECHS Polyclinic and Hospital Locator" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ECHS Facility Locator | ESM Helpline Polur",
+    title: "ECHS Polyclinic & Hospital Locator",
     description:
-      "Search published ECHS facility records with location details, available contacts, source links, and review dates.",
-    images: ["/banners/echs-locator.jpg"],
+      "Search published ECHS Polyclinics, Station Headquarters, Regional Centres, and empanelled hospitals by State, District, City, and Facility Type.",
+    images: ["/banners/echs-locator.webp"],
   },
 };
 
@@ -69,7 +69,7 @@ export default function EchsLocatorPage() {
         eyebrow="ECHS Healthcare Network"
         title="ECHS Polyclinic & Empanelled Hospital Locator"
         description="Search officially published ECHS Polyclinics, Station Headquarters, Regional Centres, and empanelled hospital records by State, District, City, and Facility Type."
-        image="/banners/echs-locator.jpg"
+        image="/banners/echs-locator.webp"
         imageAlt="Doctor consulting respectfully with a senior Indian veteran couple at a modern healthcare clinic"
         imagePosition="65% 24%"
         overlayStrength="medium"
@@ -101,7 +101,7 @@ export default function EchsLocatorPage() {
             { name: "ECHS Locator", path: "/echs-locator" },
           ]),
           webPageLd({
-            name: "ECHS Polyclinic & Empanelled Hospital Locator | ESM Helpline Polur",
+            name: "ECHS Polyclinic & Empanelled Hospital Locator | ESM Network",
             description:
                     "Search published ECHS Polyclinic, Regional Centre, and empanelled hospital records by location.",
             path: "/echs-locator",

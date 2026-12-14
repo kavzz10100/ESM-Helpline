@@ -7,7 +7,7 @@ export default function HelpCard() {
     <li className="flex flex-col overflow-hidden rounded-2xl border border-[#D5B66A]/60 bg-[#FAF6EB]">
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
         <Image
-          src="/banners/login-veteran.jpg"
+          src="/banners/login-veteran.webp"
           alt="Indian Armed Forces veteran and family reviewing welfare guidance documents with a volunteer"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

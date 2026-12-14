@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Reset Password | ESM Helpline Polur",
-  description: "Set a new password for your ESM Helpline Polur veteran portal account.",
+  title: "Reset Password",
+  description: "Set a new password for your ESM Network veteran portal account.",
   robots: { index: false, follow: false },
 };
 

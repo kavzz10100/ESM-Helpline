@@ -75,7 +75,7 @@ export default function SchemeDetailModal({
   const isVerified = scheme.status === "Verified";
 
   const whatsappMessage = encodeURIComponent(
-    `Hello ESM Helpline Polur, I need guidance regarding ${scheme.name} for ${stateName}. Please help me with eligibility and application documents.`
+    `Hello ESM Network, I need guidance regarding ${scheme.name} for ${stateName}. Please help me with eligibility and application documents.`
   );
   const whatsappNumber = (site.contact.whatsapp ?? "").replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
@@ -160,7 +160,7 @@ export default function SchemeDetailModal({
                   </p>
                 )}
               </div>
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brass-600 text-white shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#183D2B] text-[#E6CB84] shadow-sm">
                 <BadgeIndianRupee className="h-6 w-6" aria-hidden="true" />
               </div>
             </div>
@@ -274,13 +274,13 @@ export default function SchemeDetailModal({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-brass-400">
-                  ESM Helpline Polur Guidance
+                  ESM Network Guidance
                 </span>
                 <h4 className="mt-1 font-serif text-xl font-bold text-white">
                   Need Help Applying for this Scheme?
                 </h4>
                 <p className="mt-1 text-xs leading-relaxed text-white/80 sm:text-sm">
-                  ESM Helpline Polur can provide procedural information. Confirm eligibility and application requirements with the relevant official authority.
+                  ESM Network can provide procedural information. Confirm eligibility and application requirements with the relevant official authority.
                 </p>
               </div>
 
@@ -296,7 +296,7 @@ export default function SchemeDetailModal({
                 </a>
                 <Link
                   href={`/contact?state=${stateSlug}&scheme=${scheme.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brass-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brass-500"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#D5B66A] px-4 py-2 text-xs font-bold text-[#10291D] shadow-sm transition-colors hover:bg-[#C6A24C]"
                 >
                   <span>Request Assistance</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

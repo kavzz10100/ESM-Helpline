@@ -37,7 +37,7 @@ export interface WelfareUpdateRecord {
  * Verified baseline welfare updates & official circulars grounded strictly in
  * official Indian Defence / Ex-Servicemen welfare authorities.
  * Never scrape or publish unverified claims; always separate official authority
- * facts from ESM Helpline Polur's plain-language guidance.
+ * facts from ESM Network's plain-language guidance.
  */
 export const defaultWelfareUpdates: WelfareUpdateRecord[] = [
   {
@@ -200,7 +200,7 @@ export const defaultWelfareUpdates: WelfareUpdateRecord[] = [
     officialCircularText:
       "State-level welfare benefits—including World War II veteran pensions, gallantry award cash grants, state education incentives, housing/stamp duty concessions, and Group B/C/D reservation rules—are governed individually by each State/UT Government through its Department of Sainik Welfare / Rajya Sainik Board.",
     esmHelplineSummary:
-      "State welfare rules and grant amounts vary significantly across states (e.g., Tamil Nadu, Punjab, Maharashtra, Kerala, Haryana, Karnataka, UP). Use ESM Helpline Polur's State Welfare Directory to locate your state's official RSB website and district ZSB contacts before submitting claims.",
+      "State welfare rules and grant amounts vary significantly across states (e.g., Tamil Nadu, Punjab, Maharashtra, Kerala, Haryana, Karnataka, UP). Use ESM Network's State Welfare Directory to locate your state's official RSB website and district ZSB contacts before submitting claims.",
     status: "published",
     updatedAt: "2026-11-22T14:00:00.000Z",
   },

@@ -178,8 +178,8 @@ export function upsertManagedArticle(input: {
     published: input.published || today,
     updated: today,
     category: input.category,
-    image: input.image || "/navy.png",
-    altText: input.altText?.trim() || `${input.title.trim()} — ESM Helpline Polur guide`,
+    image: input.image || "/navy.webp",
+    altText: input.altText?.trim() || `${input.title.trim()} — ESM Network guide`,
     introduction:
       input.introduction && input.introduction.length > 0
         ? input.introduction

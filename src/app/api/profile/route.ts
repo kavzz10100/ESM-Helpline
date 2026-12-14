@@ -55,6 +55,8 @@ export async function PATCH(req: Request) {
       serviceCategory: typeof body.serviceCategory === "string" ? body.serviceCategory : undefined,
       rankServiceNo: typeof body.rankServiceNo === "string" ? body.rankServiceNo : undefined,
       echsPolyclinic: typeof body.echsPolyclinic === "string" ? body.echsPolyclinic : undefined,
+      notifyEmail: typeof body.notifyEmail === "boolean" ? body.notifyEmail : undefined,
+      notifySms: typeof body.notifySms === "boolean" ? body.notifySms : undefined,
     });
 
     const token = createUserToken({

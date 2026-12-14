@@ -7,24 +7,24 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "State-wise Ex-Servicemen Welfare Directory | ESM Helpline Polur",
+  title: "State-wise Sainik Welfare Directory",
   description:
-    "Search welfare resources across all 28 Indian States and 8 Union Territories. Review official portals, district office records, scheme information, and verification notes.",
+    "Browse Rajya Sainik Boards, Zila Sainik Welfare Offices, and state schemes across all 28 Indian States and 8 Union Territories with official links.",
   alternates: { canonical: "/welfare" },
   openGraph: {
     type: "website",
     url: "/welfare",
-    title: "State-wise Ex-Servicemen Welfare Directory",
+    title: "State-wise Sainik Welfare Directory",
     description:
-      "Explore state and district welfare resources with official source links and verification notes.",
-    images: [{ url: "/state.png", width: 1600, height: 900, alt: "State-wise Ex-Servicemen Welfare Directory" }],
+      "Browse Rajya Sainik Boards, Zila Sainik Welfare Offices, and state schemes across all 28 Indian States and 8 Union Territories with official links.",
+    images: [{ url: "/state.webp", width: 1600, height: 900, alt: "State-wise Sainik Welfare Directory" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "State-wise Ex-Servicemen Welfare Directory",
+    title: "State-wise Sainik Welfare Directory",
     description:
-      "Search welfare resources across all 28 Indian States and 8 Union Territories with official source links.",
-    images: ["/state.png"],
+      "Browse Rajya Sainik Boards, Zila Sainik Welfare Offices, and state schemes across all 28 Indian States and 8 Union Territories with official links.",
+    images: ["/state.webp"],
   },
 };
 
@@ -46,8 +46,8 @@ const directoryFaqs = [
     a: "We have not confirmed that record against a current, specific official source. Do not rely on an unverified address, contact, scheme amount, or eligibility detail; follow the linked official portal instead.",
   },
   {
-    q: "Does ESM Helpline Polur charge any fees for welfare guidance?",
-    a: "ESM Helpline Polur's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government charges with the relevant official provider.",
+    q: "Does ESM Network charge any fees for welfare guidance?",
+    a: "ESM Network's fee arrangements have not been independently confirmed. Ask for clarification before proceeding, and verify any government charges with the relevant official provider.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function WelfareDirectoryPage() {
         eyebrow="28 States & 8 Union Territories"
         title="State & District Ex-Servicemen Welfare Directory"
         description="Search welfare resources across all 28 Indian States and 8 Union Territories. Official portals, district records, and scheme details include source and verification notes; unconfirmed information is clearly identified."
-        image="/state.png"
+        image="/state.webp"
         imageAlt="Map of India, brass compass, and olive welfare register on a desk mat"
         imagePosition="64% 55%"
         overlayStrength="medium"
@@ -92,7 +92,7 @@ export default function WelfareDirectoryPage() {
             { name: "State & District Welfare Directory", path: "/welfare" },
           ]),
           webPageLd({
-            name: "State & District Ex-Servicemen Welfare Directory | ESM Helpline Polur",
+            name: "State & District Ex-Servicemen Welfare Directory | ESM Network",
             description:
               "Explore official Rajya Sainik Board contacts, Zila Sainik Welfare Offices, state welfare grants, education stipends, and horizontal civil job quotas across India.",
             path: "/welfare",

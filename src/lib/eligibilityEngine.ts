@@ -766,7 +766,7 @@ export function buildChecklistText(
 ): string {
   const lines: string[] = [
     "====================================================================",
-    "ESM HELPLINE — PRELIMINARY WELFARE ELIGIBILITY & DOCUMENT CHECKLIST",
+    "ESM NETWORK — PRELIMINARY WELFARE ELIGIBILITY & DOCUMENT CHECKLIST",
     "====================================================================",
     "",
     "IMPORTANT PRELIMINARY DISCLAIMER:",

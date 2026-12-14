@@ -272,7 +272,7 @@ export default function StateWelfare({ initialSlug = "tamil-nadu" }: { initialSl
   const centralSchemesList = filteredSchemes.filter((s) => s.scope === "Central");
 
   const whatsappInquiryUrl = encodeURIComponent(
-    `Hello ESM Helpline Polur, I am inquiring about Ex-Servicemen Welfare Schemes in ${profile.name}. Can you please assist me?`
+    `Hello ESM Network, I am inquiring about Ex-Servicemen Welfare Schemes in ${profile.name}. Can you please assist me?`
   );
 
   return (

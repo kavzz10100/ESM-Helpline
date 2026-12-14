@@ -1,5 +1,5 @@
 -- ============================================================================
--- ESM HELPLINE - DATABASE SCHEMA
+-- ESM NETWORK - DATABASE SCHEMA
 -- Run this in the Supabase SQL Editor to configure all tables and security.
 -- ============================================================================
 
@@ -115,7 +115,7 @@ begin
     request_id, previous_status, new_status, changed_by, note
   ) values (
     created_request.request_id, null, 'received', 'System / Online Submission',
-    'New service request submitted via ESM Helpline Polur website.'
+    'New service request submitted via ESM Network website.'
   );
 
   return next created_request;
@@ -256,6 +256,8 @@ create table if not exists public.user_profiles (
   service_category text default '',
   rank_service_no text default '',
   echs_polyclinic text default '',
+  notify_email boolean not null default true,
+  notify_sms boolean not null default true,
   auth_provider text not null default 'email'
     check (auth_provider in ('email', 'google')),
   has_password boolean not null default true,
@@ -264,6 +266,10 @@ create table if not exists public.user_profiles (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.user_profiles
+  add column if not exists notify_email boolean not null default true,
+  add column if not exists notify_sms boolean not null default true;
 
 drop trigger if exists user_profiles_touch on public.user_profiles;
 create trigger user_profiles_touch before update on public.user_profiles
@@ -291,11 +297,29 @@ drop trigger if exists saved_checklists_touch on public.saved_checklists;
 create trigger saved_checklists_touch before update on public.saved_checklists
 for each row execute function public.touch_updated_at();
 
+-- 7. Personal Documents Vault per User Profile
+create table if not exists public.user_documents (
+  id text primary key,
+  user_id text not null,
+  user_email text not null,
+  file_name text not null,
+  doc_type text not null,
+  mime_type text not null default 'application/octet-stream',
+  size_bytes integer not null default 0,
+  data_url text not null,
+  uploaded_at timestamptz not null default now()
+);
+
+create index if not exists user_documents_user_idx on public.user_documents (user_email, uploaded_at desc);
+
 alter table public.user_profiles enable row level security;
 alter table public.saved_checklists enable row level security;
+alter table public.user_documents enable row level security;
 
 revoke all on table public.user_profiles from public, anon, authenticated;
 revoke all on table public.saved_checklists from public, anon, authenticated;
+revoke all on table public.user_documents from public, anon, authenticated;
 
 grant select, insert, update, delete on table public.user_profiles to service_role;
 grant select, insert, update, delete on table public.saved_checklists to service_role;
+grant select, insert, update, delete on table public.user_documents to service_role;

@@ -234,7 +234,62 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
         </div>
       </div>
 
-      {/* 2. Interactive Vector Map Component */}
+      {/* 2. Quick State -> District Drill-Down Explorer */}
+      {(() => {
+        const activeDrillState = states.find((s) => s.slug === selectedStateSlug) ?? states[0];
+        if (!activeDrillState) return null;
+        return (
+          <div className="rounded-3xl border border-brand-200/80 bg-white p-6 shadow-card sm:p-8">
+            <div className="flex flex-col gap-3 border-b border-brand-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-brass-800">
+                  Interactive District Drill-Down
+                </span>
+                <h3 className="mt-1 font-serif text-xl font-bold text-brand-950 sm:text-2xl">
+                  All {activeDrillState.districts.length} Districts in {activeDrillState.name}
+                </h3>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <label htmlFor="welfare-drill-state" className="sr-only">
+                  Select State or UT
+                </label>
+                <select
+                  id="welfare-drill-state"
+                  value={activeDrillState.slug}
+                  onChange={(e) => setSelectedStateSlug(e.target.value)}
+                  className="min-h-[42px] rounded-xl border border-brand-200 bg-brand-50/60 px-3 py-1.5 text-xs font-bold text-brand-950 focus:border-brand-600 focus:outline-none sm:text-sm"
+                >
+                  {states.map((s) => (
+                    <option key={s.slug} value={s.slug}>
+                      {s.name} ({s.districts.length} districts)
+                    </option>
+                  ))}
+                </select>
+                <Link
+                  href={`/welfare/${activeDrillState.slug}`}
+                  className="btn btn-primary btn-sm text-xs"
+                >
+                  Open {activeDrillState.name} Page &rarr;
+                </Link>
+              </div>
+            </div>
+            <div className="mt-4 grid max-h-56 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              {activeDrillState.districts.map((d) => (
+                <Link
+                  key={d.id}
+                  href={`/welfare/${activeDrillState.slug}?district=${encodeURIComponent(d.district)}`}
+                  className="truncate rounded-xl border border-brand-100 bg-brand-50/50 px-3 py-2 text-xs font-semibold text-brand-950 transition-colors hover:border-brass-500 hover:bg-white hover:text-brass-800"
+                  title={`${d.district} — ${d.officeDesignation}`}
+                >
+                  {d.district}
+                </Link>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* 3. Interactive Vector Map Component */}
       <div>
         <IndiaMap
           states={states}

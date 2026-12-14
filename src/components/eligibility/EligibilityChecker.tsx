@@ -1199,7 +1199,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                       href={buildAssistanceHref(scheme)}
                       className="btn-glossy min-h-[46px] px-5 py-2 text-xs sm:text-sm font-bold sm:ml-auto"
                     >
-                      <span>Request Assistance from ESM Helpline Polur</span>
+                      <span>Request Assistance from ESM Network</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -1218,7 +1218,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                 Unsure Which Documents Apply to Your Service Record?
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-                ESM Helpline Polur can provide procedural information and help you locate official sources. Confirm requirements with your Zila Sainik Welfare Office or the relevant KSB / SPARSH authority. Do not share PINs or OTPs.
+                ESM Network can provide procedural information and help you locate official sources. Confirm requirements with your Zila Sainik Welfare Office or the relevant KSB / SPARSH authority. Do not share PINs or OTPs.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -1240,7 +1240,7 @@ export function EligibilityChecker({ states }: EligibilityCheckerProps) {
                 {whatsappNum && (
                   <a
                     href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent(
-                      `Hello ESM Helpline Polur, I used the Welfare Eligibility Checker (${evaluation.applicantLabel}, ${evaluation.branchLabel}, ${evaluation.selectedState?.name}, ${evaluation.pensionLabel}, looking for ${evaluation.supportLabel}). Please guide me.`
+                      `Hello ESM Network, I used the Welfare Eligibility Checker (${evaluation.applicantLabel}, ${evaluation.branchLabel}, ${evaluation.selectedState?.name}, ${evaluation.pensionLabel}, looking for ${evaluation.supportLabel}). Please guide me.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

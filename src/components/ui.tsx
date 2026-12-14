@@ -53,7 +53,7 @@ export function Notice({ children, title }: { children: React.ReactNode; title: 
 
 export const independentNotice = (
   <Notice title="Independent helpline – not a government office">
-    ESM Helpline Polur offers guidance and support to ex-servicemen and families of the Army, Navy, Air Force, and CAPF/CRPF. We do not process, approve or guarantee any government application, and we are not
+    ESM Network offers guidance and support to ex-servicemen and families of the Army, Navy, Air Force, and CAPF/CRPF. We do not process, approve or guarantee any government application, and we are not
     affiliated with the Ministry of Defence, ECHS or any government body unless stated. Applications are decided only by the official authorities.
   </Notice>
 );

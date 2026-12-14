@@ -11,6 +11,7 @@
 export type ChecklistRequirementType = "mandatory" | "conditional";
 
 export type ChecklistServiceKey =
+  | "sparsh-ppo-guidance"
   | "life-certificate"
   | "death-report"
   | "family-pension"
@@ -42,6 +43,47 @@ export interface ServiceChecklistConfig {
 }
 
 export const defaultServiceChecklists: ServiceChecklistConfig[] = [
+  {
+    key: "sparsh-ppo-guidance",
+    title: "SPARSH Portal Login & PPO Verification",
+    shortTitle: "SPARSH & PPO",
+    summary:
+      "Core military and banking records required to verify SPARSH migration status, inspect e-PPOs, download Form 16, or prepare a pension grievance.",
+    officialAuthority: "PCDA (Pensions) Prayagraj & SPARSH Defence Pension Portal",
+    officialPortalLabel: "SPARSH Defence Pension Portal",
+    officialPortalUrl: "https://sparsh.defencepension.gov.in/",
+    relatedServicePath: "/services/sparsh-ppo-guidance",
+    lastUpdatedDate: "December 2026",
+    documents: [
+      {
+        id: "sp-ppo",
+        name: "Original Legacy PPO / 12-Digit SPARSH PPO & Corrigendum PPOs",
+        description: "Identifies qualifying service, rank, OROP group, and pension sanction history.",
+        requirement: "mandatory",
+        instructions: "Keep both your legacy PPO number and migrated 12-digit SPARSH PPO handy for 'Know Your SPARSH PPO' lookup.",
+        sourceLabel: "SPARSH Portal",
+        sourceUrl: "https://sparsh.defencepension.gov.in/",
+      },
+      {
+        id: "sp-discharge",
+        name: "Discharge Book / Service Particular Sheet",
+        description: "Official record of enrolment date, discharge date, service number, and NOK details.",
+        requirement: "mandatory",
+        instructions: "Cross-check spelling and date of birth in the Discharge Book against Aadhaar and PAN before PDV confirmation.",
+        sourceLabel: "PCDA (P) Prayagraj",
+        sourceUrl: "https://pcdapension.nic.in/",
+      },
+      {
+        id: "sp-bank",
+        name: "Pension Bank Account Passbook & Aadhaar-Linked Mobile",
+        description: "Confirms active pension credit account IFSC and OTP reachability for SPARSH login.",
+        requirement: "mandatory",
+        instructions: "Visit a SPARSH Service Centre if your mobile number changed after retirement.",
+        sourceLabel: "SPARSH Service Centre",
+        sourceUrl: "https://sparsh.defencepension.gov.in/",
+      },
+    ],
+  },
   {
     key: "life-certificate",
     title: "Life Certificate (Jeevan Pramaan / SPARSH DLC)",

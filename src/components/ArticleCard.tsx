@@ -31,16 +31,23 @@ export function readingTime(article: Article) {
   return Math.max(1, Math.ceil(totalWords / 200));
 }
 
-export default function ArticleCard({ a }: { a: Article }) {
+export default function ArticleCard({
+  a,
+  as = "li",
+}: {
+  a: Article;
+  as?: "li" | "div";
+}) {
+  const Wrapper = as;
   return (
-    <li className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E9E1] bg-white shadow-card transition-all duration-300 focus-within:-translate-y-1 focus-within:shadow-lift hover:-translate-y-1 hover:border-[#D5B66A]/80 hover:shadow-lift">
+    <Wrapper className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E9E1] bg-white shadow-card transition-all duration-300 focus-within:-translate-y-1 focus-within:shadow-lift hover:-translate-y-1 hover:border-[#D5B66A]/80 hover:shadow-lift">
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
         {a.image ? (
           <Image
             src={a.image}
             alt={a.altText || `${a.title} guide cover`}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -95,6 +102,6 @@ export default function ArticleCard({ a }: { a: Article }) {
           </span>
         </div>
       </div>
-    </li>
+    </Wrapper>
   );
 }

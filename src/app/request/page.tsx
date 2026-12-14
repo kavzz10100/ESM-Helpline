@@ -7,19 +7,19 @@ import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Request Assistance | Ex-Servicemen Welfare Support",
+  title: "Request Ex-Servicemen Assistance",
   description:
-    "Select an ex-servicemen welfare service—Life Certificate, Death Report, Family Pension, NOK Correction, or ECHS Card—and submit an assistance request to ESM Helpline Polur.",
+    "Request independent guidance for SPARSH PPO issues, Digital Life Certificate submission, death reporting, Veer Nari family pension, or ECHS cards.",
   alternates: { canonical: "/request" },
   openGraph: {
     type: "website",
     url: "/request",
-    title: "Request Assistance | ESM Helpline Polur",
+    title: "Request Ex-Servicemen Assistance",
     description:
-      "Select an ex-servicemen welfare service and submit an assistance request to ESM Helpline Polur.",
+      "Request independent guidance for SPARSH PPO issues, Digital Life Certificate submission, death reporting, Veer Nari family pension, or ECHS cards.",
     images: [
       {
-        url: "/banners/contact-desk.jpg",
+        url: "/banners/contact-desk.webp",
         width: 1600,
         height: 900,
         alt: "Request Ex-Servicemen Welfare Assistance",
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Request Assistance | ESM Helpline Polur",
+    title: "Request Ex-Servicemen Assistance",
     description:
-      "Select an ex-servicemen welfare service and submit an assistance request to ESM Helpline Polur.",
-    images: ["/banners/contact-desk.jpg"],
+      "Request independent guidance for SPARSH PPO issues, Digital Life Certificate submission, death reporting, Veer Nari family pension, or ECHS cards.",
+    images: ["/banners/contact-desk.webp"],
   },
 };
 
@@ -42,7 +42,7 @@ export default function RequestIndex() {
         eyebrow="Guided Assistance"
         title="Request Assistance"
         description="Select an ex-servicemen welfare service below to submit an assistance request."
-        image="/banners/contact-desk.jpg"
+        image="/banners/contact-desk.webp"
         imageAlt="Indian veteran welfare helpdesk advisor assisting a senior veteran with documentation requests"
         imagePosition="70% 25%"
         overlayStrength="strong"
@@ -72,9 +72,9 @@ export default function RequestIndex() {
             { name: "Request Assistance", path: "/request" },
           ]),
           webPageLd({
-            name: "Request Assistance | ESM Helpline Polur",
+            name: "Request Assistance | ESM Network",
             description:
-              "Select an ex-servicemen welfare service and submit an assistance request to ESM Helpline Polur.",
+              "Select an ex-servicemen welfare service and submit an assistance request to ESM Network.",
             path: "/request",
             breadcrumbs: [
               { name: "Home", path: "/" },

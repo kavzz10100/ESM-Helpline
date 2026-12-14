@@ -62,7 +62,7 @@ function LoginContent() {
   return (
     <AuthSplitShell
       title="Welcome Back"
-      subtitle="Sign in to access your ESM Helpline Polur profile and saved checklists."
+      subtitle="Sign in to access your ESM Network profile and saved checklists."
       footer={
         <div className="space-y-2">
           <p>

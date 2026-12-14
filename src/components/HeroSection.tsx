@@ -1,21 +1,13 @@
 import { useId } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, LockKeyhole, ShieldCheck } from "lucide-react";
+import ServicesMarquee from "@/components/ServicesMarquee";
+import { SITE_NAME } from "@/lib/site";
 
 const TRUST_HIGHLIGHTS = [
-  {
-    icon: ShieldCheck,
-    text: "Independent Veteran Guidance",
-  },
-  {
-    icon: LockKeyhole,
-    text: "Zero Bank / OTP Details Requested",
-  },
-  {
-    icon: Compass,
-    text: "36 States & UTs Directory",
-  },
+  "Independent Veteran Guidance",
+  "Zero Bank / OTP Details Requested",
+  "36 States & UTs Directory",
 ];
 
 export default function HeroSection() {
@@ -24,75 +16,90 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby={headingId}
-      className="relative isolate flex min-h-[calc(100dvh-4.5rem)] w-full items-end overflow-hidden border-b border-[#D5B66A]/25 bg-[#183D2B] text-white sm:min-h-[calc(100dvh-5rem)] sm:items-center"
+      className="relative isolate flex min-h-[calc(100svh-92px)] w-full flex-col justify-between overflow-hidden border-b border-[#D5B66A]/35 bg-[#183D2B] text-white sm:min-h-[calc(100svh-108px)]"
     >
-      {/* Full-bleed edge-to-edge photography */}
+      {/* Full-bleed edge-to-edge photography — crisp and unblurred */}
       <Image
-        src="/herobanner.png"
-        alt="Indian Armed Forces personnel and veterans supported by ESM Helpline Polur guidance and welfare services"
+        src="/herobanner.webp"
+        alt={`Indian Armed Forces personnel and veterans supported by ${SITE_NAME} pension and welfare guidance`}
         fill
         priority
         fetchPriority="high"
-        quality={75}
+        quality={82}
         sizes="100vw"
-        className="-z-20 object-cover object-[68%_15%] sm:object-[72%_18%]"
+        className="-z-20 object-cover object-[74%_15%] sm:object-[76%_16%]"
       />
 
-      {/* Single directional light forest-green gradient overlay matching PageHero */}
+      {/* Smooth dark-green gradient scrim (no card box around hero text) */}
       <div
         aria-hidden="true"
-        className="page-hero-overlay page-hero-overlay--home pointer-events-none absolute inset-0 -z-10"
+        className="hero-glass-gradient page-hero-overlay--home pointer-events-none absolute inset-0 -z-10"
       />
 
-      <div className="container-x w-full pb-8 pt-10 sm:py-12 lg:py-16">
-        <div className="max-w-2xl text-left">
-          <span className="inline-flex items-center rounded-full border border-[#D5B66A]/70 bg-[#10291D]/55 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D5B66A] backdrop-blur-xs sm:text-[11px] sm:tracking-[0.16em]">
-            Indian Ex-Servicemen Welfare &amp; Documentation Portal
+      <div className="container-x flex flex-1 items-center py-4 sm:py-6">
+        <div className="max-w-xl text-left">
+          <span className="inline-flex items-center rounded-full border border-[#D5B66A]/50 bg-[#10291D]/60 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6CB84]">
+            Indian Veteran Welfare Portal
           </span>
 
           <h1
             id={headingId}
-            className="mt-4 hero-title font-heading font-extrabold leading-[1.08] tracking-tight text-white page-hero-text-shadow"
+            className="mt-3 hero-title font-heading font-extrabold leading-[1.12] tracking-tight text-white page-hero-text-shadow"
           >
-            Your Service Deserves{" "}
-            <span className="text-[#D5B66A]">a Lifetime of Support.</span>
+            Ex-Servicemen Pension &amp; Welfare Guidance, Backed by a Veteran
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/90 sm:text-lg page-hero-text-shadow">
-            Clear pension guidance, central and state welfare scheme navigation, record-office
-            documentation checklists, and dedicated support for Army, Navy, Air Force, and CAPF
-            veterans, Veer Naris, and families.
+          <p className="mt-2 font-heading text-base font-bold text-[#E6CB84] sm:text-lg page-hero-text-shadow">
+            Your Service Deserves a Lifetime of Support.
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/95 sm:text-[15px] page-hero-text-shadow">
+            SPARSH pension help, Digital Life Certificates, Veer Nari family
+            pension, ECHS cards, and State Sainik Board directories.
+          </p>
+
+          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href="/request"
-              className="btn btn-brass w-full px-6 py-3.5 text-sm font-bold shadow-md shadow-black/20 sm:w-auto sm:text-base"
+              className="btn btn-brass w-full px-5 py-2.5 text-sm font-bold shadow-md shadow-black/20 sm:w-auto"
             >
               Request Assistance
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/services"
-              className="btn w-full border border-white/40 bg-[#10291D]/50 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs hover:border-[#D5B66A] hover:bg-[#10291D]/75 sm:w-auto sm:text-base"
+              className="nav-link-glass inline-flex min-h-[44px] w-full items-center justify-center rounded-[10px] border border-white/30 bg-[#10291D]/45 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 hover:text-[#E6CB84] sm:w-auto"
             >
               Explore Services
             </Link>
           </div>
 
-          <ul className="mt-6 inline-flex w-full max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-white/15 bg-[#10291D]/60 px-4 py-3 text-xs font-medium text-white/95 backdrop-blur-xs sm:w-auto sm:gap-x-5">
-            {TRUST_HIGHLIGHTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.text} className="inline-flex items-center gap-1.5">
-                  <Icon className="h-4 w-4 shrink-0 text-[#D5B66A]" aria-hidden="true" />
-                  <span>{item.text}</span>
-                </li>
-              );
-            })}
+          {/* Compact Service Identity Strip */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-white/25 pt-3 text-xs font-semibold text-white/95 page-hero-text-shadow">
+            <a href="#who-we-support" className="text-[#E6CB84] no-underline hover:underline">
+              Supporting:
+            </a>
+            <span>Indian Army</span>
+            <span aria-hidden="true" className="text-[#E6CB84]">&bull;</span>
+            <span>Indian Navy</span>
+            <span aria-hidden="true" className="text-[#E6CB84]">&bull;</span>
+            <span>Indian Air Force</span>
+            <span aria-hidden="true" className="text-[#E6CB84]">&bull;</span>
+            <span>CAPF / CRPF</span>
+          </div>
+
+          <ul className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-white/85 page-hero-text-shadow">
+            {TRUST_HIGHLIGHTS.map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-[#E6CB84]">&bull;</span>
+                <span>{item}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
+
+      {/* Bottom Edge Services Marquee — always visible on the first screen */}
+      <ServicesMarquee />
     </section>
   );
 }

@@ -3,10 +3,9 @@ import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileStickyCta from "@/components/MobileStickyCta";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
-import { JsonLd } from "@/components/ui";
-import { orgLd, websiteLd } from "@/lib/jsonld";
-import { site } from "@/lib/site";
+import { DESCRIPTION, SITE_NAME, SITE_URL, site } from "@/lib/site";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -21,10 +20,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Veteran Pension & Welfare Support`, template: `%s | ${site.name}` },
-  description: site.description,
-  applicationName: site.name,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
   alternates: { canonical: "/" },
   icons: {
     icon: "/favicon.ico",
@@ -32,25 +34,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: site.name,
+    siteName: SITE_NAME,
     locale: "en_IN",
     url: "/",
-    title: `${site.name} | Veteran Pension & Welfare Support`,
-    description: site.description,
+    title: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+    description: DESCRIPTION,
     images: [
       {
-        url: "/opengraph-image",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: `${site.name} - Ex-Servicemen Welfare & Pension Assistance in India`,
+        alt: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Veteran Pension & Welfare Support`,
-    description: site.description,
-    images: ["/opengraph-image"],
+    title: `${SITE_NAME} – Ex-Servicemen Pension, ECHS & SPARSH Help`,
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -70,18 +72,18 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased bg-paper text-ink" suppressHydrationWarning>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-[#183D2B]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-[#183D2B]"
         >
           Skip to main content
         </a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <JsonLd data={[orgLd, websiteLd]} />
+        <MobileStickyCta />
         <AnalyticsScripts />
       </body>
     </html>

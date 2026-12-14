@@ -14,7 +14,9 @@ import {
   ExternalLink,
   FileCheck2,
   FileClock,
+  Film,
   HeartPulse,
+  Image as ImageIcon,
   Inbox,
   Landmark,
   LayoutDashboard,
@@ -61,6 +63,8 @@ const navigation = [
   { id: "updates", label: "Welfare Updates", icon: Activity, section: "Welfare" },
   { id: "jobs", label: "Veteran Jobs", icon: BriefcaseBusiness, section: "Welfare" },
   { id: "blog", label: "Blog Management", icon: BookOpen, section: "Content" },
+  { id: "media", label: "Media & Videos", icon: Film, section: "Content" },
+  { id: "gallery", label: "Gallery Photos", icon: ImageIcon, section: "Content" },
   { id: "faq", label: "FAQ Management", icon: CircleHelp, section: "Content" },
   { id: "enquiries", label: "Contact Enquiries", icon: MessageSquare, section: "Operations" },
   { id: "users", label: "Users & Volunteers", icon: UsersRound, section: "Administration" },
@@ -124,7 +128,7 @@ export function AdminNav({
           <Shield className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#202938]">ESM Helpline Polur</p>
+          <p className="truncate text-sm font-bold text-[#202938]">ESM Network</p>
           <p className="text-xs text-[#64748B]">Admin operations</p>
         </div>
       </div>

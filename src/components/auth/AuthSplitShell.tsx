@@ -113,7 +113,7 @@ export default function AuthSplitShell({
       {/* Mobile Compact Brand Header (< md) */}
       <div className="border-b border-[#D5B66A]/25 bg-[#183D2B] px-5 py-4 text-white md:hidden">
         <p className="font-heading text-lg font-extrabold tracking-tight text-white">
-          ESM Helpline Polur
+          ESM Network
         </p>
         <p className="mt-0.5 text-xs text-[#F7F8F2]/85">
           Pension, ECHS &amp; welfare support for Army, Navy, Air Force &amp; CAPF families.
@@ -123,8 +123,8 @@ export default function AuthSplitShell({
       {/* Fixed 45–50% Desktop Left Panel: Same image + dark military green overlay */}
       <div className="relative hidden shrink-0 overflow-hidden bg-[#10291D] md:flex md:w-[46%] lg:w-[45%] flex-col justify-between p-10 lg:p-12">
         <Image
-          src="/banners/login-veteran.jpg"
-          alt="Indian Armed Forces veteran and family receiving welfare documentation support at ESM Helpline Polur"
+          src="/banners/login-veteran.webp"
+          alt="Indian Armed Forces veteran and family receiving welfare documentation support at ESM Network"
           fill
           priority
           sizes="(min-width: 768px) 46vw, 0px"
@@ -140,7 +140,7 @@ export default function AuthSplitShell({
             Veteran &amp; Family Access Portal
           </span>
           <h2 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-white lg:text-4xl page-hero-text-shadow">
-            ESM Helpline Polur
+            ESM Network
           </h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-[#F7F8F2]/90 lg:text-base page-hero-text-shadow">
             Dedicated independent guidance for Army, Navy, Air Force, and CAPF/CRPF veterans,

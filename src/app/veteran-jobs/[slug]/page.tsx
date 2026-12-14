@@ -25,7 +25,7 @@ import SocialShare from "@/components/SocialShare";
 import ShareButton from "@/components/ShareButton";
 import { site } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,18 +34,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const job = getVeteranJobBySlug(slug);
   if (!job) return {};
 
+  const shortTitle =
+    job.jobTitle.length > 56 ? `${job.jobTitle.slice(0, 53)}...` : job.jobTitle;
+  const rawDesc = `${job.jobTitle} with ${job.organization} (${job.location}). ${job.eligibilityConditions}`;
+  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155)}...` : rawDesc.padEnd(140, " — Ex-servicemen opportunity & portal details.");
+
   return {
-    title: job.jobTitle,
-    description: `${job.jobTitle} — ${job.organization}. Location: ${job.location}.`,
+    title: shortTitle,
+    description: description.slice(0, 159),
     alternates: { canonical: `/veteran-jobs/${job.slug}` },
     openGraph: {
       type: "article",
-      title: `${job.jobTitle} | ESM Helpline Polur`,
-      description: `${job.organization} — ${job.eligibilityConditions.slice(0, 140)}`,
+      title: `${shortTitle} | ${site.name}`,
+      description: description.slice(0, 159),
       url: `/veteran-jobs/${job.slug}`,
       images: [
         {
-          url: "/banners/veteran-jobs.jpg",
+          url: "/banners/veteran-jobs.webp",
           width: 1600,
           height: 900,
           alt: `${job.jobTitle} — ${job.organization}`,
@@ -54,9 +59,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${job.jobTitle} | ESM Helpline Polur`,
-      description: `${job.organization} — ${job.location}`,
-      images: ["/banners/veteran-jobs.jpg"],
+      title: `${shortTitle} | ${site.name}`,
+      description: description.slice(0, 159),
+      images: ["/banners/veteran-jobs.webp"],
     },
   };
 }
@@ -290,7 +295,7 @@ export default async function VeteranJobDetailPage({ params }: Props) {
                   aria-hidden="true"
                 />
                 <p>
-                  <strong>Important:</strong> ESM Helpline Polur never charges placement fees and does
+                  <strong>Important:</strong> ESM Network never charges placement fees and does
                   not guarantee selection. Always verify current vacancies, pay scales, and
                   closing dates directly on the official employer or government portal before
                   applying.
@@ -387,7 +392,7 @@ export default async function VeteranJobDetailPage({ params }: Props) {
             { name: job.jobTitle, path: `/veteran-jobs/${job.slug}` },
           ]),
           webPageLd({
-            name: `${job.jobTitle} | ESM Helpline Polur`,
+            name: `${job.jobTitle} | ESM Network`,
             description: job.eligibilityConditions,
             path: `/veteran-jobs/${job.slug}`,
           }),

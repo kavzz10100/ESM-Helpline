@@ -45,6 +45,7 @@ export default function ServiceFinder() {
           ? <>No service matches your search. <Link href="/contact" className="font-semibold text-ink underline">Contact us</Link> and we will point you in the right direction.</>
           : `Showing ${results.length} of ${services.length} services`}
       </p>
+      <h2 className="sr-only">Available Ex-Servicemen Welfare Services</h2>
       <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {results.map((s) => <ServiceCard key={s.slug} s={s} />)}
         <HelpCard />

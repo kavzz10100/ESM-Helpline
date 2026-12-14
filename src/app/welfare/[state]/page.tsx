@@ -1,92 +1,96 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import VeteranJobsPortal from "@/components/jobs/VeteranJobsPortal";
-import { CtaBand, JsonLd } from "@/components/ui";
-import { getAllVeteranJobs } from "@/lib/jobsStore";
+import { StateDetailView } from "@/components/welfare/StateDetailView";
+import { getAllWelfareStates, getStateWelfare } from "@/lib/welfareStore";
+import { JsonLd } from "@/components/ui";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
+import { SITE_NAME } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ state: string }> };
 
-export const metadata: Metadata = {
-  title: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
-  description:
-    "Verified government job portals, Ex-Servicemen horizontal reservation norms, DGR employment, private-sector placements, security/admin roles, and skill development schemes.",
-  alternates: { canonical: "/veteran-jobs" },
-  openGraph: {
-    type: "website",
-    url: "/veteran-jobs",
-    title: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
-    description:
-      "Explore verified post-retirement employment, DGR sponsorship, ESM reservation quotas, and resettlement training programmes.",
-    images: [
-      {
-        url: "/banners/veteran-jobs.jpg",
-        width: 1280,
-        height: 720,
-        alt: "Veteran Employment & Resettlement Portal",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
-    description:
-      "Explore verified post-retirement employment, DGR sponsorship, ESM reservation quotas, and resettlement training programmes.",
-    images: ["/banners/veteran-jobs.jpg"],
-  },
-};
+export const revalidate = 60;
 
-export default function VeteranJobsPage() {
-  const jobs = getAllVeteranJobs();
-  const crumbs = [
-    { name: "Home", href: "/" },
-    { name: "Veteran Jobs & Resettlement" },
-  ];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { state } = await params;
+  const st = getStateWelfare(state);
+  if (!st) return {};
+
+  const title = `${st.name} Sainik Welfare & ZSB Directory`;
+  const description = `Official Rajya Sainik Board, Zila Sainik Welfare Offices, and state welfare schemes for ex-servicemen and families in ${st.name}.`;
+
+  return {
+    title: title.slice(0, 58),
+    description: description.slice(0, 159),
+    alternates: { canonical: `/welfare/${st.slug}` },
+    openGraph: {
+      type: "website",
+      url: `/welfare/${st.slug}`,
+      title: `${title.slice(0, 58)} | ${SITE_NAME}`,
+      description: description.slice(0, 159),
+      images: [
+        {
+          url: "/state.webp",
+          width: 1600,
+          height: 900,
+          alt: `${st.name} Ex-Servicemen Welfare Directory`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title.slice(0, 58)} | ${SITE_NAME}`,
+      description: description.slice(0, 159),
+      images: ["/state.webp"],
+    },
+  };
+}
+
+export default async function StateWelfareDetailPage({ params }: Props) {
+  const { state } = await params;
+  const st = getStateWelfare(state);
+  if (!st) notFound();
+
+  const allStates = getAllWelfareStates().map((s) => ({
+    slug: s.slug,
+    name: s.name,
+  }));
 
   return (
     <>
       <PageHero
-        eyebrow="Employment & Resettlement"
-        title="Veteran Employment & Resettlement Portal"
-        description="Verified government job channels, statutory Ex-Servicemen reservation rules, DGR & AWPO employment avenues, security placements, and resettlement skill programmes."
-        image="/banners/veteran-jobs.jpg"
-        imageAlt="Indian Armed Forces veteran leader in civilian professional attire inside a modern workplace"
-        imagePosition="62% 20%"
-        overlayStrength="strong"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Veteran Jobs" }]}
+        height="compact"
+        eyebrow={`${st.category} · ${st.districts.length} ZSB / District Records`}
+        title={`${st.name} Ex-Servicemen Welfare`}
+        description={`Official Rajya Sainik Board contacts, Zila Sainik Welfare Offices, and state schemes for ${st.name}.`}
+        image="/state.webp"
+        imageAlt={`Map of India and official ${st.name} Sainik Welfare directory records`}
+        imagePosition="64% 55%"
+        overlayStrength="medium"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Welfare Directory", href: "/welfare" },
+          { label: st.name },
+        ]}
       />
 
-      <div className="container-x section">
-        <VeteranJobsPortal initialJobs={jobs} />
-      </div>
-
-      <CtaBand
-        title="Need Help With DGR Registration or Equivalence Certificates?"
-        text="Our veteran volunteer coordinators can guide you on ZSB registration, educational equivalence certificates, and official resettlement portals."
-      >
-        <Link href="/request" className="btn-glossy">
-          Request Assistance
-        </Link>
-        <Link
-          href="/updates"
-          className="inline-flex min-h-[48px] items-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-base font-semibold text-white no-underline hover:bg-white/20"
-        >
-          Welfare Updates &amp; Circulars
-        </Link>
-      </CtaBand>
+      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
+        <div className="container-x">
+          <StateDetailView state={st} allStates={allStates} />
+        </div>
+      </main>
 
       <JsonLd
         data={[
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Veteran Jobs & Resettlement", path: "/veteran-jobs" },
+            { name: "State Welfare Directory", path: "/welfare" },
+            { name: st.name, path: `/welfare/${st.slug}` },
           ]),
           webPageLd({
-            name: "Veteran Employment & Resettlement Portal | ESM Helpline Polur",
-            description:
-              "Verified employment, reservation, DGR, security, skill development, and self-employment portal for Indian Ex-Servicemen.",
-            path: "/veteran-jobs",
+            name: `${st.name} Sainik Welfare Directory`,
+            description: `Official Rajya Sainik Board and district Zila Sainik Welfare Offices in ${st.name}.`,
+            path: `/welfare/${st.slug}`,
           }),
         ]}
       />

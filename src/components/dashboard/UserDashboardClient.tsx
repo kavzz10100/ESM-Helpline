@@ -28,6 +28,7 @@ import {
   User,
 } from "lucide-react";
 import type { ServiceRequestRecord } from "@/lib/adminStore";
+import { CONTACT } from "@/lib/site";
 
 export interface EnrichedServiceRequest extends ServiceRequestRecord {
   serviceTitle: string;
@@ -595,18 +596,27 @@ export function UserDashboardClient({ user, initialRequests }: UserDashboardClie
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href="tel:18002002026"
+              {CONTACT.phone && (
+                <a
+                  href={`tel:${CONTACT.phone}`}
+                  className="btn-glossy inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold no-underline"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>Call {CONTACT.phone}</span>
+                </a>
+              )}
+              <Link
+                href="/request"
                 className="btn-glossy inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold no-underline"
               >
-                <Phone className="h-4 w-4" />
-                <span>Call 1800-200-2026</span>
-              </a>
+                <PlusCircle className="h-4 w-4" />
+                <span>Submit New Request</span>
+              </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-black/40 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-white/20 no-underline"
               >
-                <span>Contact Officer</span>
+                <span>Contact Desk</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

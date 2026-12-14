@@ -6,24 +6,27 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { getManagedFaqs } from "@/lib/contentStore";
 import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Ex-Servicemen Welfare FAQs | SPARSH Pension & ECHS Questions",
-  description: "Clear answers to frequently asked questions on SPARSH pensions, Jeevan Pramaan life certificates, family pension claims, and ECHS healthcare for Indian veterans.",
+  title: "Ex-Servicemen Welfare & SPARSH FAQs",
+  description:
+    "Read answers to 26 common questions on SPARSH pension help, Jeevan Pramaan digital life certificates, family pension claims, and ECHS procedures.",
   alternates: { canonical: "/faqs" },
   openGraph: {
     type: "website",
     url: "/faqs",
-    title: "Ex-Servicemen Welfare FAQs | SPARSH Pension & ECHS Questions",
-    description: "Clear answers to frequently asked questions on SPARSH pensions, Jeevan Pramaan life certificates, family pension claims, and ECHS healthcare for Indian veterans.",
-    images: [{ url: "/FAQ.jpg", width: 1600, height: 900, alt: "Ex-Servicemen Welfare FAQs" }],
+    title: "Ex-Servicemen Welfare & SPARSH FAQs",
+    description:
+      "Read answers to 26 common questions on SPARSH pension help, Jeevan Pramaan digital life certificates, family pension claims, and ECHS procedures.",
+    images: [{ url: "/FAQ.webp", width: 1600, height: 900, alt: "Ex-Servicemen Welfare FAQs" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ex-Servicemen Welfare FAQs | SPARSH Pension & ECHS Questions",
-    description: "Clear answers to frequently asked questions on SPARSH pensions, Jeevan Pramaan life certificates, family pension claims, and ECHS healthcare for Indian veterans.",
-    images: ["/FAQ.jpg"],
+    title: "Ex-Servicemen Welfare & SPARSH FAQs",
+    description:
+      "Read answers to 26 common questions on SPARSH pension help, Jeevan Pramaan digital life certificates, family pension claims, and ECHS procedures.",
+    images: ["/FAQ.webp"],
   },
 };
 
@@ -35,7 +38,7 @@ export default function FAQsPage() {
         eyebrow="Knowledge Base"
         title="Ex-Servicemen Welfare FAQs"
         description="Direct and practical guidance on SPARSH pensions, ECHS cards, next-of-kin documentation, and welfare claims."
-        image="/banners/contact-desk.jpg"
+        image="/banners/contact-desk.webp"
         imageAlt="Indian veteran welfare helpdesk advisor assisting a senior veteran with questions and documentation"
         imagePosition="70% 25%"
         overlayStrength="strong"
@@ -82,7 +85,7 @@ export default function FAQsPage() {
             <section className="card" aria-labelledby="disclaimer-heading">
               <h3 id="disclaimer-heading">Official disclaimer</h3>
               <p className="mt-2 text-base leading-relaxed text-muted">
-                ESM Helpline Polur provides guidance only. Specific orders and applications are decided by the relevant Record Office, Pay Accounts Office, or other official authority.
+                ESM Network provides guidance only. Specific orders and applications are decided by the relevant Record Office, Pay Accounts Office, or other official authority.
               </p>
             </section>
           </aside>

@@ -14,6 +14,8 @@ import { UpdatesManager } from "./UpdatesManager";
 import { JobsManager } from "./JobsManager";
 import { ReportsPanel } from "./ReportsPanel";
 import { AuditLogsPanel } from "./AuditLogsPanel";
+import { MediaManager } from "./MediaManager";
+import { GalleryManager } from "./GalleryManager";
 import type {
   AdminStats,
   ServiceRequestRecord,
@@ -271,6 +273,10 @@ export function AdminDashboardClient({
 
         {activeTab === "jobs" && <JobsManager />}
 
+        {activeTab === "media" && <MediaManager />}
+
+        {activeTab === "gallery" && <GalleryManager />}
+
         {(activeTab === "welfare-schemes" || activeTab === "directory") && (
           <WelfareDirectoryManager initialSubTab={activeTab === "directory" ? "districts" : "schemes"} />
         )}
@@ -304,7 +310,7 @@ export function AdminDashboardClient({
         )}
 
           <footer className="border-t border-[#E5E7EB] pt-5 text-center text-xs text-[#64748B]">
-            ESM Helpline Polur Operations Console · Restricted Access
+            ESM Network Operations Console · Restricted Access
           </footer>
         </div>
       </main>

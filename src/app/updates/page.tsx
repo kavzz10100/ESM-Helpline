@@ -6,27 +6,27 @@ import { CtaBand, JsonLd } from "@/components/ui";
 import { getAllWelfareUpdates } from "@/lib/updatesStore";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Welfare Updates & Official Sources | ESM Helpline Polur",
+  title: "Welfare Updates & Official Circulars",
   description:
-    "Browse source-linked SPARSH, ECHS, KSB, grants, financial assistance, DGR, and state welfare updates with dates and official source links.",
+    "Browse verified SPARSH pension, ECHS healthcare, Kendriya Sainik Board grant, DGR, and state welfare circulars with dates and official portal links.",
   alternates: { canonical: "/updates" },
   openGraph: {
     type: "website",
     url: "/updates",
-    title: "Welfare Updates & Official Sources | ESM Helpline Polur",
+    title: "Welfare Updates & Official Circulars",
     description:
-      "Search SPARSH, ECHS, KSB, grant, financial assistance, DGR, and state welfare entries with official source links and plain-language summaries.",
-    images: [{ url: "/banners/welfare-updates.jpg", width: 1280, height: 720, alt: "Welfare Updates and Official Sources" }],
+      "Browse verified SPARSH pension, ECHS healthcare, Kendriya Sainik Board grant, DGR, and state welfare circulars with dates and official portal links.",
+    images: [{ url: "/banners/updates.webp", width: 1920, height: 800, alt: "Welfare Updates and Official Circulars" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Welfare Updates & Official Sources | ESM Helpline Polur",
+    title: "Welfare Updates & Official Circulars",
     description:
-      "Search SPARSH, ECHS, KSB, grant, financial assistance, DGR, and state welfare entries with official source links and plain-language summaries.",
-    images: ["/banners/welfare-updates.jpg"],
+      "Browse verified SPARSH pension, ECHS healthcare, Kendriya Sainik Board grant, DGR, and state welfare circulars with dates and official portal links.",
+    images: ["/banners/updates.webp"],
   },
 };
 
@@ -43,7 +43,7 @@ export default function WelfareUpdatesPage() {
         eyebrow="Official Welfare Circulars"
         title="Welfare Updates & Official Sources"
         description="Browse source-linked updates across SPARSH, ECHS, KSB, grants, financial assistance, DGR, and state welfare. Each entry is an independent summary with direct links to official circulars."
-        image="/banners/updates.jpg"
+        image="/banners/updates.webp"
         imageAlt="Official ex-servicemen welfare notice board and policy circulars"
         imagePosition="62% 45%"
         overlayStrength="medium"
@@ -76,7 +76,7 @@ export default function WelfareUpdatesPage() {
             { name: "Welfare Updates", path: "/updates" },
           ]),
           webPageLd({
-            name: "Welfare Updates & Official Sources | ESM Helpline Polur",
+            name: "Welfare Updates & Official Sources | ESM Network",
             description:
               "Source-linked defence pension, ECHS, KSB, grant, DGR, and state welfare updates.",
             path: "/updates",

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileQuestion, Home, Phone, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Page Not Found (404) | ESM Helpline Polur",
+  title: "Page Not Found (404)",
   description: "The page you are looking for could not be found. Explore our ex-servicemen welfare services, state schemes directory, or contact our helpline.",
   robots: { index: false, follow: true },
 };
@@ -42,33 +42,33 @@ export default function NotFound() {
           <p className="text-xs font-bold uppercase tracking-wider text-muted mb-3">Popular Welfare Services:</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             <li>
+              <Link href="/services/sparsh-ppo-guidance" className="font-semibold text-brand-800 hover:underline">
+                &bull; SPARSH &amp; PPO Guidance
+              </Link>
+            </li>
+            <li>
               <Link href="/services/life-certificate" className="font-semibold text-brand-800 hover:underline">
-                • SPARSH Life Certificate Guide
+                &bull; SPARSH Life Certificate Guide
               </Link>
             </li>
             <li>
               <Link href="/services/initiate-family-pension" className="font-semibold text-brand-800 hover:underline">
-                • Defence Family Pension Initiation
+                &bull; Defence Family Pension Initiation
               </Link>
             </li>
             <li>
               <Link href="/services/echs-card" className="font-semibold text-brand-800 hover:underline">
-                • 64KB ECHS Smart Card Guide
+                &bull; 64KB ECHS Smart Card Guide
               </Link>
             </li>
             <li>
               <Link href="/services/death-report" className="font-semibold text-brand-800 hover:underline">
-                • Report Pensioner Demise on SPARSH
+                &bull; Report Pensioner Demise on SPARSH
               </Link>
             </li>
             <li>
-              <Link href="/services/name-dob-correction-nok" className="font-semibold text-brand-800 hover:underline">
-                • Next of Kin Name &amp; DOB Correction
-              </Link>
-            </li>
-            <li>
-              <Link href="/state-wise-welfare" className="font-semibold text-brand-800 hover:underline">
-                • State-Wise Welfare Directory (36 States)
+              <Link href="/welfare" className="font-semibold text-brand-800 hover:underline">
+                &bull; State-Wise Welfare Directory (36 States)
               </Link>
             </li>
           </ul>
