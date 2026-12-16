@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: P) {
       />
 
       {/* Main Content Area */}
-      <main className="container-x py-10 sm:py-14">
+      <div className="container-x py-10 sm:py-14">
         <div className="mb-8 space-y-5">
           <Link
             href="/blog"
@@ -546,7 +546,7 @@ export default async function ArticlePage({ params }: P) {
             </div>
           </aside>
         </div>
-      </main>
+      </div>
 
       {/* Structured Data */}
       <JsonLd

@@ -35,8 +35,20 @@ const FEATURED_SLUGS = [
 
 export default function StateDirectorySection({ states }: { states: HomeStateSummary[] }) {
   const [selectedSlug, setSelectedSlug] = useState<string>("tamil-nadu");
+  const [stateSearch, setStateSearch] = useState<string>("");
   const [districtSearch, setDistrictSearch] = useState<string>("");
   const [selectedDistrictSlug, setSelectedDistrictSlug] = useState<string>("tiruvannamalai");
+
+  const filteredStates = useMemo(() => {
+    const q = stateSearch.trim().toLowerCase();
+    if (!q) return states;
+    return states.filter(
+      (s) =>
+        s.name.toLowerCase().includes(q) ||
+        (s.nativeName?.toLowerCase().includes(q) ?? false) ||
+        s.rsbName.toLowerCase().includes(q)
+    );
+  }, [states, stateSearch]);
 
   const activeState = useMemo(
     () => states.find((s) => s.slug === selectedSlug) ?? states[0],
@@ -91,22 +103,22 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
   return (
     <section
       aria-labelledby="state-directory-home-heading"
-      className="border-b border-[#E5E9E1] bg-[#F7F8F2] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#DDE3DB] bg-[#F5F4EC] py-12 sm:py-16"
     >
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full border border-[#183D2B]/15 bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B] shadow-sm backdrop-blur-md">
+            <span className="inline-flex items-center rounded-full border border-[#DDE3DB] bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B] shadow-sm">
               State &amp; District Directory
             </span>
             <h2
               id="state-directory-home-heading"
-              className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#202A24] sm:text-4xl"
+              className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#183D2B] sm:text-4xl"
             >
               Rajya &amp; Zila Sainik Welfare Directory Across All 36 States &amp; UTs
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
-              Select any State or Union Territory on the map or list to browse all its official
+            <p className="mt-3 text-base leading-relaxed text-[#303A34]">
+              Select any State or Union Territory on the map or search below to browse official
               districts, Zila Sainik Welfare Offices (ZSWO), State RSB portals, and ESM Network
               WhatsApp guidance.
             </p>
@@ -114,7 +126,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
           <Reveal delay={0.08}>
             <Link
               href="/welfare"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#183D2B] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#10291D]"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[#183D2B] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#294C38]"
             >
               Full 36-State Directory
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -122,7 +134,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
           </Reveal>
         </div>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-12">
           <Reveal className="min-w-0 lg:col-span-6">
             <IndiaMap
               states={states}
@@ -132,27 +144,58 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
           </Reveal>
 
           <Reveal delay={0.1} className="min-w-0 space-y-5 lg:col-span-6">
-            {/* State/UT Selector + Quick Pills */}
-            <div className="rounded-2xl border border-[#183D2B]/15 bg-white/85 p-5 shadow-lg backdrop-blur-md">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <label
-                  htmlFor="home-state-select"
-                  className="text-xs font-bold uppercase tracking-wider text-[#4B574E]"
-                >
-                  Select State or Union Territory ({states.length})
-                </label>
-                <select
-                  id="home-state-select"
-                  value={selectedSlug}
-                  onChange={(e) => setSelectedSlug(e.target.value)}
-                  className="min-h-[42px] rounded-xl border border-[#183D2B]/20 bg-white px-3 py-1.5 text-sm font-semibold text-[#183D2B] focus:border-[#183D2B] focus:outline-none focus:ring-2 focus:ring-[#D5B66A]/40"
-                >
-                  {states.map((st) => (
-                    <option key={st.slug} value={st.slug}>
-                      {st.name} ({st.districtCount} districts)
-                    </option>
-                  ))}
-                </select>
+            {/* State/UT Search + Selector + Quick Pills */}
+            <div className="rounded-[14px] border border-[#DDE3DB] bg-white p-5 shadow-card">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="home-state-search"
+                    className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4B574E]"
+                  >
+                    Search State / UT
+                  </label>
+                  <div className="relative">
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B574E]"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="home-state-search"
+                      type="search"
+                      value={stateSearch}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setStateSearch(val);
+                        const match = states.find((st) =>
+                          st.name.toLowerCase().includes(val.trim().toLowerCase())
+                        );
+                        if (val.trim() && match) setSelectedSlug(match.slug);
+                      }}
+                      placeholder="Type e.g. Tamil Nadu, Punjab..."
+                      className="min-h-[42px] w-full rounded-[10px] border border-[#DDE3DB] bg-[#F5F4EC] py-1.5 pl-9 pr-3 text-sm font-medium text-[#303A34] placeholder:text-[#4B574E] focus:border-[#183D2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D8BC72]/40"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="home-state-select"
+                    className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4B574E]"
+                  >
+                    Select State or UT ({filteredStates.length})
+                  </label>
+                  <select
+                    id="home-state-select"
+                    value={selectedSlug}
+                    onChange={(e) => setSelectedSlug(e.target.value)}
+                    className="min-h-[42px] w-full rounded-[10px] border border-[#DDE3DB] bg-white px-3 py-1.5 text-sm font-semibold text-[#183D2B] focus:border-[#183D2B] focus:outline-none focus:ring-2 focus:ring-[#D8BC72]/40"
+                  >
+                    {(filteredStates.length > 0 ? filteredStates : states).map((st) => (
+                      <option key={st.slug} value={st.slug}>
+                        {st.name} ({st.districtCount} districts)
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {quickStates.map((st) => {
@@ -165,7 +208,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                       className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
                         active
                           ? "bg-[#183D2B] text-[#FFFFFF] shadow-sm"
-                          : "border border-[#E5E9E1] bg-[#F7F8F2] text-[#202A24] hover:border-[#D5B66A] hover:text-[#183D2B]"
+                          : "border border-[#DDE3DB] bg-[#F5F4EC] text-[#303A34] hover:border-[#D8BC72] hover:text-[#183D2B]"
                       }`}
                     >
                       {st.name}
@@ -184,7 +227,7 @@ export default function StateDirectorySection({ states }: { states: HomeStateSum
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.22, ease: EASE_PREMIUM }}
-                  className="rounded-2xl border border-[#183D2B]/15 bg-white/85 p-6 shadow-lg backdrop-blur-md"
+                  className="rounded-[14px] border border-[#DDE3DB] bg-white p-6 shadow-card"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>

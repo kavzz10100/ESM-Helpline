@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import BlogListing from "@/components/BlogListing";
 import PageFAQs from "@/components/PageFAQs";
 import { CtaBand, JsonLd } from "@/components/ui";
-import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
+import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
 export const revalidate = 60;
 
@@ -108,7 +108,6 @@ export default function Blog() {
               { name: "Blog", path: "/blog" },
             ],
           }),
-          faqLd(blogFaqs),
         ]}
       />
     </>

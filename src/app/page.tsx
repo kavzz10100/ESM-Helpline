@@ -117,21 +117,21 @@ export default function HomePage() {
       {/* 5. STEP-BY-STEP GUIDES */}
       <section
         aria-labelledby="step-guides-heading"
-        className="border-b border-[#E5E9E1] bg-[#FFFFFF] py-16 sm:py-20 lg:py-24"
+        className="border-b border-[#DDE3DB] bg-[#FFFFFF] py-12 sm:py-16"
       >
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal className="max-w-2xl">
-              <span className="inline-flex items-center rounded-full border border-[#D5B66A]/60 bg-[#F7F8F2] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B]">
+              <span className="inline-flex items-center rounded-full border border-[#D8BC72]/70 bg-[#F5F4EC] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B]">
                 Step-by-Step Guides
               </span>
               <h2
                 id="step-guides-heading"
-                className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#202A24] sm:text-4xl"
+                className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#183D2B] sm:text-4xl"
               >
                 Practical Reading for Pensioners &amp; Next of Kin
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
+              <p className="mt-3 text-base leading-relaxed text-[#303A34]">
                 Clear, plain-language handbooks on SPARSH logins, Digital Life Certificates, family
                 pension documentation, and ECHS procedures.
               </p>
@@ -139,7 +139,7 @@ export default function HomePage() {
             <Reveal delay={0.08}>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#183D2B]/25 bg-[#F7F8F2] px-4 py-2.5 text-sm font-semibold text-[#183D2B] transition-all duration-200 hover:border-[#183D2B] hover:bg-[#183D2B] hover:text-[#FFFFFF]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#DDE3DB] bg-[#F5F4EC] px-4 py-2.5 text-sm font-semibold text-[#183D2B] transition-colors hover:border-[#183D2B] hover:bg-[#183D2B] hover:text-[#FFFFFF]"
               >
                 All {articles.length} guides
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -147,7 +147,7 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {articles.slice(0, 3).map((a) => (
               <StaggerItem key={a.slug}>
                 <ArticleCard a={a} as="div" />
@@ -205,30 +205,30 @@ export default function HomePage() {
       {/* 9. LATEST WELFARE UPDATES & VETERAN JOBS */}
       <section
         aria-labelledby="updates-jobs-heading"
-        className="border-b border-[#E5E9E1] bg-[#F7F8F2] py-16 sm:py-20 lg:py-24"
+        className="border-b border-[#DDE3DB] bg-[#F5F4EC] py-12 sm:py-16"
       >
         <div className="container-x">
           <Reveal className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full border border-[#D5B66A]/60 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B]">
+            <span className="inline-flex items-center rounded-full border border-[#D8BC72]/70 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B]">
               Briefings &amp; Resettlement
             </span>
             <h2
               id="updates-jobs-heading"
-              className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#202A24] sm:text-4xl"
+              className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#183D2B] sm:text-4xl"
             >
               Latest Welfare Updates &amp; Veteran Opportunities
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
             {/* Updates column */}
-            <Reveal className="min-w-0 flex flex-col rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-5 shadow-sm sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E9E1] pb-4">
+            <Reveal className="min-w-0 flex flex-col rounded-[14px] border border-[#DDE3DB] bg-[#FFFFFF] p-5 shadow-card sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDE3DB] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F7F8F2] text-[#183D2B]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F5F4EC] text-[#183D2B]">
                     <Newspaper className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="font-heading text-lg font-bold text-[#202A24]">
+                  <h3 className="font-heading text-lg font-bold text-[#183D2B]">
                     Defence Welfare Circulars
                   </h3>
                 </div>
@@ -240,7 +240,7 @@ export default function HomePage() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <div className="mt-4 divide-y divide-[#E5E9E1]">
+              <div className="mt-4 divide-y divide-[#DDE3DB]">
                 {updates.map((upd) => (
                   <Link
                     key={upd.id}
@@ -248,7 +248,7 @@ export default function HomePage() {
                     className="group block py-4 transition-colors first:pt-2 last:pb-0"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#4B574E]">
-                      <span className="rounded-full bg-[#F7F8F2] px-2.5 py-0.5 text-[#183D2B]">
+                      <span className="rounded-full bg-[#F5F4EC] px-2.5 py-0.5 text-[#183D2B]">
                         {upd.category}
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -256,10 +256,10 @@ export default function HomePage() {
                         {fmtDate(upd.publishedDate)}
                       </span>
                     </div>
-                    <h4 className="mt-1.5 font-heading text-base font-bold text-[#202A24] transition-colors group-hover:text-[#183D2B]">
+                    <h4 className="mt-1.5 font-heading text-base font-bold text-[#183D2B] transition-colors group-hover:text-[#7A5D1E]">
                       {upd.title}
                     </h4>
-                    <p className="mt-1 line-clamp-2 text-sm text-[#4B574E]">
+                    <p className="mt-1 line-clamp-2 text-sm text-[#303A34]">
                       {upd.shortDescription}
                     </p>
                   </Link>
@@ -270,14 +270,14 @@ export default function HomePage() {
             {/* Jobs column */}
             <Reveal
               delay={0.08}
-              className="min-w-0 flex flex-col rounded-2xl border border-[#E5E9E1] bg-[#FFFFFF] p-5 shadow-sm sm:p-7"
+              className="min-w-0 flex flex-col rounded-[14px] border border-[#DDE3DB] bg-[#FFFFFF] p-5 shadow-card sm:p-7"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E9E1] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDE3DB] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F7F8F2] text-[#183D2B]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F5F4EC] text-[#183D2B]">
                     <Briefcase className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="font-heading text-lg font-bold text-[#202A24]">
+                  <h3 className="font-heading text-lg font-bold text-[#183D2B]">
                     Veteran Career Openings
                   </h3>
                 </div>
@@ -289,7 +289,7 @@ export default function HomePage() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <div className="mt-4 divide-y divide-[#E5E9E1]">
+              <div className="mt-4 divide-y divide-[#DDE3DB]">
                 {jobs.map((job) => (
                   <Link
                     key={job.id}
@@ -297,7 +297,7 @@ export default function HomePage() {
                     className="group block py-4 transition-colors first:pt-2 last:pb-0"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#4B574E]">
-                      <span className="rounded-full bg-[#F7F8F2] px-2.5 py-0.5 text-[#183D2B]">
+                      <span className="rounded-full bg-[#F5F4EC] px-2.5 py-0.5 text-[#183D2B]">
                         {job.category}
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -305,10 +305,10 @@ export default function HomePage() {
                         {job.location}
                       </span>
                     </div>
-                    <h4 className="mt-1.5 font-heading text-base font-bold text-[#202A24] transition-colors group-hover:text-[#183D2B]">
+                    <h4 className="mt-1.5 font-heading text-base font-bold text-[#183D2B] transition-colors group-hover:text-[#7A5D1E]">
                       {job.jobTitle}
                     </h4>
-                    <p className="mt-1 text-sm text-[#4B574E]">
+                    <p className="mt-1 text-sm text-[#303A34]">
                       {job.organization} &bull; Verified {fmtDate(job.lastVerifiedDate)}
                     </p>
                   </Link>
@@ -377,17 +377,17 @@ export default function HomePage() {
       {/* 11. FREQUENTLY ASKED QUESTIONS */}
       <section
         aria-labelledby="home-faq-heading"
-        className="border-b border-[#E5E9E1] bg-[#F7F8F2] py-16 sm:py-20"
+        className="border-b border-[#DDE3DB] bg-[#F5F4EC] py-12 sm:py-16"
       >
         <div className="container-x max-w-4xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
-              <span className="inline-flex items-center rounded-full border border-[#D5B66A]/60 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B]">
+              <span className="inline-flex items-center rounded-full border border-[#D8BC72]/70 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183D2B]">
                 Common Questions
               </span>
               <h2
                 id="home-faq-heading"
-                className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#202A24]"
+                className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#183D2B]"
               >
                 Frequently Asked Questions
               </h2>
@@ -408,8 +408,8 @@ export default function HomePage() {
           </div>
 
           {socials.length > 0 && (
-            <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-[#E5E9E1] bg-[#FFFFFF] px-5 py-4 text-xs text-[#4B574E]">
-              <span className="font-semibold uppercase tracking-wider text-[#202A24]">
+            <div className="mt-8 flex flex-wrap items-center gap-3 rounded-[14px] border border-[#DDE3DB] bg-[#FFFFFF] px-5 py-4 text-xs text-[#303A34]">
+              <span className="font-semibold uppercase tracking-wider text-[#183D2B]">
                 Connect with {SITE_NAME}:
               </span>
               {socials.map(([label, url]) => (
@@ -418,7 +418,7 @@ export default function HomePage() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E9E1] bg-[#F7F8F2] px-3 py-1.5 font-semibold text-[#183D2B] transition-colors hover:border-[#D5B66A] hover:bg-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE3DB] bg-[#F5F4EC] px-3 py-1.5 font-semibold text-[#183D2B] transition-colors hover:border-[#D8BC72] hover:bg-white"
                 >
                   {label === "Facebook" ? (
                     <FacebookBrandIcon className="h-4 w-4 shrink-0" />

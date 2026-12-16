@@ -40,7 +40,7 @@ export default function ArticleCard({
 }) {
   const Wrapper = as;
   return (
-    <Wrapper className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E9E1] bg-white shadow-card transition-all duration-300 focus-within:-translate-y-1 focus-within:shadow-lift hover:-translate-y-1 hover:border-[#D5B66A]/80 hover:shadow-lift">
+    <Wrapper className="group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-[#DDE3DB] bg-white shadow-card transition-all duration-200 focus-within:-translate-y-0.5 focus-within:shadow-lift hover:-translate-y-0.5 hover:border-[#D8BC72] hover:shadow-lift">
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
         {a.image ? (
           <Image
@@ -61,7 +61,7 @@ export default function ArticleCard({
           </div>
         )}
         <div className="absolute left-3 top-3">
-          <span className="inline-block rounded-full border border-[#D5B66A]/40 bg-[#10291D]/90 px-3 py-1 text-xs font-semibold text-white">
+          <span className="inline-block rounded-full border border-[#D8BC72]/50 bg-[#10291D]/90 px-3 py-1 text-xs font-semibold text-white">
             {a.category}
           </span>
         </div>
@@ -79,20 +79,20 @@ export default function ArticleCard({
           </span>
         </div>
 
-        <h3 className="mt-3.5 font-heading text-xl font-bold leading-snug text-[#202A24]">
+        <h3 className="mt-3.5 font-heading text-xl font-bold leading-snug text-[#183D2B]">
           <Link
             href={`/blog/${a.slug}`}
-            className="no-underline transition-colors after:absolute after:inset-0 group-hover:text-[#183D2B]"
+            className="no-underline transition-colors after:absolute after:inset-0 group-hover:text-[#294C38]"
           >
             {a.title}
           </Link>
         </h3>
 
-        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#4B574E] line-clamp-3">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#303A34] line-clamp-3">
           {a.description}
         </p>
 
-        <div className="mt-5 border-t border-[#E5E9E1] pt-4">
+        <div className="mt-5 border-t border-[#DDE3DB] pt-4">
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#183D2B] group-hover:text-[#7A5D1E]">
             Read Guide
             <ArrowRight

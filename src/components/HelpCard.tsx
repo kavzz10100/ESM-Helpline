@@ -4,7 +4,7 @@ import Link from "next/link";
 /** Last tile in the service grid. Same structure as ServiceCard so rows line up. */
 export default function HelpCard() {
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-[#D5B66A]/60 bg-[#FAF6EB]">
+    <li className="flex h-full flex-col overflow-hidden rounded-[14px] border border-[#D8BC72]/70 bg-[#FAF6EB] shadow-card">
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
         <Image
           src="/banners/login-veteran.webp"
@@ -16,14 +16,17 @@ export default function HelpCard() {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-heading text-xl font-bold text-[#202A24]">
+        <h3 className="font-heading text-xl font-bold text-[#183D2B]">
           Not sure where to start?
         </h3>
-        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#4B574E]">
+        <p className="mt-2.5 flex-1 text-sm sm:text-base leading-relaxed text-[#303A34]">
           Tell us what guidance you need. Response times are not guaranteed, and official authorities make all application decisions.
         </p>
-        <div className="mt-6 border-t border-[#D5B66A]/40 pt-4">
-          <Link href="/contact" className="btn btn-brass btn-sm inline-flex">
+        <div className="mt-6 flex flex-wrap gap-3 border-t border-[#D8BC72]/40 pt-4">
+          <Link href="/request" className="btn btn-brass btn-sm inline-flex font-bold">
+            Request Assistance
+          </Link>
+          <Link href="/contact" className="btn btn-outline btn-sm inline-flex font-bold">
             Contact Us
           </Link>
         </div>

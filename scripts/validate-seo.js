@@ -10,7 +10,18 @@ const blogArticles = [
   'nok-name-dob-correction',
   'sparsh-pension-migration-login-guide',
   'central-state-ex-servicemen-welfare-schemes',
-  'defence-pension-grievance-redressal-guide'
+  'defence-pension-grievance-redressal-guide',
+  'defence-pension-documentation-checklist'
+];
+
+const servicePages = [
+  'sparsh-ppo-guidance',
+  'life-certificate',
+  'death-report',
+  'initiate-family-pension',
+  'name-dob-correction-nok',
+  'echs-card',
+  'veteran-support'
 ];
 
 const statePages = [
@@ -23,19 +34,27 @@ const statePages = [
 ];
 
 const htmlFiles = [
-  'state-wise-welfare.html',
-  ...statePages.map(s => path.join('state-wise-welfare', `${s}.html`)),
-  'blog.html',
-  ...blogArticles.map(slug => path.join('blog', `${slug}.html`)),
   'index.html',
-  'services.html',
   'about.html',
+  'services.html',
+  ...servicePages.map(slug => path.join('services', `${slug}.html`)),
+  'welfare.html',
+  'blog.html',
   'contact.html',
-  'faqs.html'
+  'faqs.html',
+  'request.html',
+  'eligibility-checker.html',
+  'echs-locator.html',
+  'updates.html',
+  'veteran-jobs.html',
+  'privacy.html',
+  'terms.html'
 ];
 
 let totalErrors = 0;
 let checkedCount = 0;
+const seenTitles = new Map();
+const seenDescs = new Map();
 
 console.log('====================================================');
 console.log('   ESM HELPLINE FULL TECHNICAL & STATE SEO AUDIT');
@@ -111,6 +130,20 @@ for (const rel of htmlFiles) {
   if (title === 'MISSING') {
     console.error('  ERROR: Missing title');
     totalErrors++;
+  } else if (seenTitles.has(title)) {
+    console.error(`  ERROR: Duplicate title "${title}" also used on ${seenTitles.get(title)}`);
+    totalErrors++;
+  } else {
+    seenTitles.set(title, rel);
+  }
+  if (desc === 'MISSING') {
+    console.error('  ERROR: Missing meta description');
+    totalErrors++;
+  } else if (seenDescs.has(desc)) {
+    console.error(`  ERROR: Duplicate description also used on ${seenDescs.get(desc)}`);
+    totalErrors++;
+  } else {
+    seenDescs.set(desc, rel);
   }
   if (canonical === 'MISSING') {
     console.error('  ERROR: Missing canonical URL');
@@ -118,6 +151,11 @@ for (const rel of htmlFiles) {
   }
   if (h1Count !== 1) {
     console.error(`  ERROR: Expected exactly 1 H1, found ${h1Count}`);
+    totalErrors++;
+  }
+  const mainCount = [...html.matchAll(/<main[\s>]/gi)].length;
+  if (mainCount !== 1) {
+    console.error(`  ERROR: Expected exactly 1 <main>, found ${mainCount}`);
     totalErrors++;
   }
   checkedCount++;

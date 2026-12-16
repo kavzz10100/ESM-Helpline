@@ -32,6 +32,41 @@ const nextConfig: NextConfig = {
         destination: "/blog/new-echs-card-application",
         permanent: true,
       },
+      {
+        source: "/services/sparsh-pension-guidance",
+        destination: "/services/sparsh-ppo-guidance",
+        permanent: true,
+      },
+      {
+        source: "/services/digital-life-certificate",
+        destination: "/services/life-certificate",
+        permanent: true,
+      },
+      {
+        source: "/services/family-pension",
+        destination: "/services/initiate-family-pension",
+        permanent: true,
+      },
+      {
+        source: "/services/echs-card-assistance",
+        destination: "/services/echs-card",
+        permanent: true,
+      },
+      {
+        source: "/services/records-correction",
+        destination: "/services/name-dob-correction-nok",
+        permanent: true,
+      },
+      {
+        source: "/state-wise-welfare",
+        destination: "/welfare",
+        permanent: true,
+      },
+      {
+        source: "/state-wise-welfare/:state",
+        destination: "/welfare/:state",
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -80,7 +80,7 @@ export default async function DocumentChecklistPage({ searchParams }: Props) {
         />
       </div>
 
-      <main className="bg-[#FAF9F6] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <div className="bg-[#F5F4EC] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x">
           <DocumentChecklistGenerator
             checklists={checklists}
@@ -94,7 +94,7 @@ export default async function DocumentChecklistPage({ searchParams }: Props) {
             items={checklistFaqs}
           />
         </div>
-      </main>
+      </div>
 
       <JsonLd
         data={[

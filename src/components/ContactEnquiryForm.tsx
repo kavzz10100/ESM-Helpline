@@ -4,6 +4,15 @@ import { useState, useEffect } from "react";
 import { Send, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
 import { contactSchema } from "@/lib/validation";
 
+const QUICK_TOPICS = [
+  "SPARSH Pension & PPO",
+  "Digital Life Certificate",
+  "Veer Nari Family Pension",
+  "ECHS 64KB Smart Card",
+  "NOK Name / DOB Correction",
+  "State Sainik Board / ZSWO",
+];
+
 export function ContactEnquiryForm() {
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
@@ -50,7 +59,7 @@ export function ContactEnquiryForm() {
     e.preventDefault();
     setError(null);
 
-    if (honeypot) return; // bot
+    if (honeypot) return;
 
     const parsed = contactSchema.safeParse({
       fullName,
@@ -91,19 +100,19 @@ export function ContactEnquiryForm() {
 
   if (submittedId) {
     return (
-      <div className="rounded-2xl border border-emerald-300 bg-emerald-50/80 p-6 text-emerald-950 text-center space-y-3">
-        <div className="mx-auto h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
-          <CheckCircle2 className="h-6 w-6" />
+      <div className="space-y-3 rounded-[14px] border border-emerald-300 bg-emerald-50/80 p-6 text-center text-emerald-950">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h3 className="font-serif text-xl font-bold text-emerald-900">Enquiry Received</h3>
+        <h3 className="font-heading text-xl font-bold text-emerald-900">Enquiry Received</h3>
         <p className="text-sm leading-relaxed text-emerald-800">
           Thank you. Your message has been received and assigned Reference ID:
         </p>
-        <div className="inline-block px-4 py-1.5 rounded-lg bg-emerald-200/80 font-mono font-bold text-base text-emerald-950">
+        <div className="inline-block rounded-[10px] bg-emerald-200/80 px-4 py-1.5 font-mono text-base font-bold text-emerald-950">
           {submittedId}
         </div>
-        <p className="text-xs text-emerald-700">
-          Response times are not guaranteed. Keep this reference ID if you contact us about your enquiry.
+        <p className="text-xs text-emerald-800">
+          Response times are not guaranteed. Keep this reference ID if you follow up on your enquiry.
         </p>
         <button
           type="button"
@@ -124,15 +133,44 @@ export function ContactEnquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Quick Topic Chips to help veterans pick a subject in one click */}
+      <div>
+        <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#7A5D1E]">
+          Quick Topic Shortcuts (Optional)
+        </span>
+        <div className="flex flex-wrap gap-2">
+          {QUICK_TOPICS.map((topic) => {
+            const active = subject === topic;
+            return (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => setSubject(topic)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "bg-[#183D2B] text-white"
+                    : "border border-[#DDE3DB] bg-[#F5F4EC] text-[#183D2B] hover:border-[#D8BC72]"
+                }`}
+              >
+                {topic}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {error && (
-        <div className="p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs flex items-start gap-2.5">
-          <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-[10px] border border-red-300 bg-red-50 p-3.5 text-xs text-red-900"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Honeypot anti-spam field */}
+      {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <input
           type="text"
@@ -144,9 +182,9 @@ export function ContactEnquiryForm() {
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-name" className="label">
             Your Full Name *
           </label>
           <input
@@ -156,43 +194,44 @@ export function ContactEnquiryForm() {
             placeholder="e.g. Havildar K. Ramanathan"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
+            className="input"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-mobile" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-mobile" className="label">
             10-Digit Mobile Number *
           </label>
           <input
             id="contact-mobile"
             type="tel"
+            inputMode="numeric"
             required
             placeholder="e.g. 9840123456"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
-            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
+            className="input"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-email" className="label">
             Email Address (Optional)
           </label>
           <input
             id="contact-email"
             type="email"
-            placeholder="e.g. raman@example.com"
+            placeholder="e.g. name@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
+            className="input"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-subject" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
+          <label htmlFor="contact-subject" className="label">
             Subject / Query Category *
           </label>
           <input
@@ -202,39 +241,39 @@ export function ContactEnquiryForm() {
             placeholder="e.g. SPARSH migration or OROP inquiry"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full rounded-xl border border-[#E5E9E1] bg-white px-3.5 py-2.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
+            className="input"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-bold text-[#202A24] uppercase tracking-wider mb-1">
-          Message & Query Details *
+        <label htmlFor="contact-message" className="label">
+          Message &amp; Query Details *
         </label>
         <textarea
           id="contact-message"
           rows={4}
           required
-          placeholder="Please explain how our volunteer team can assist you with your pension, welfare scheme, or defence record enquiry..."
+          placeholder="Briefly explain your query. Do not include full Aadhaar, PAN, PPO, bank numbers, or OTPs."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-xl border border-[#E5E9E1] bg-white p-3.5 text-sm text-[#202A24] placeholder-stone-400 focus:border-[#D5B66A] focus:outline-none focus:ring-1 focus:ring-[#D5B66A]"
+          className="input"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+        className="btn btn-brass w-full px-6 py-3 text-sm font-bold sm:w-auto disabled:opacity-50"
       >
         {loading ? (
           <>
-            <RefreshCw className="h-4 w-4 animate-spin" />
+            <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
             <span>Submitting Enquiry...</span>
           </>
         ) : (
           <>
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4" aria-hidden="true" />
             <span>Send Enquiry to Helpline Desk</span>
           </>
         )}

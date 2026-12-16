@@ -5,7 +5,7 @@ import { EchsLocator } from "@/components/echs/EchsLocator";
 import { getAllEchsFacilities } from "@/lib/echsStore";
 import { getAllWelfareStates } from "@/lib/welfareStore";
 import { JsonLd } from "@/components/ui";
-import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
+import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
 export const revalidate = 60;
 
@@ -80,7 +80,7 @@ export default function EchsLocatorPage() {
         ]}
       />
 
-      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <div className="bg-[#F5F4EC] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x">
           <EchsLocator facilities={facilities} allStates={allStates} />
         </div>
@@ -91,7 +91,7 @@ export default function EchsLocatorPage() {
             items={echsLocatorFaqs}
           />
         </div>
-      </main>
+      </div>
 
       <JsonLd
         data={[
@@ -111,7 +111,6 @@ export default function EchsLocatorPage() {
               { name: "ECHS Locator", path: "/echs-locator" },
             ],
           }),
-          faqLd(echsLocatorFaqs),
         ]}
       />
     </>

@@ -4,7 +4,7 @@ import PageFAQs from "@/components/PageFAQs";
 import { EligibilityChecker } from "@/components/eligibility/EligibilityChecker";
 import { getAllWelfareStates } from "@/lib/welfareStore";
 import { JsonLd } from "@/components/ui";
-import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
+import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Veteran Welfare Eligibility Checker",
@@ -73,7 +73,7 @@ export default function EligibilityCheckerPage() {
         ]}
       />
 
-      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <div className="bg-[#F5F4EC] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x max-w-5xl">
           <EligibilityChecker states={states} />
         </div>
@@ -84,7 +84,7 @@ export default function EligibilityCheckerPage() {
             items={checkerFaqs}
           />
         </div>
-      </main>
+      </div>
 
       <JsonLd
         data={[
@@ -104,7 +104,6 @@ export default function EligibilityCheckerPage() {
               { name: "Eligibility Checker", path: "/eligibility-checker" },
             ],
           }),
-          faqLd(checkerFaqs),
         ]}
       />
     </>

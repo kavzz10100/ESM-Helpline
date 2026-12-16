@@ -69,7 +69,7 @@ export default function ServiceHero({
   return (
     <section
       aria-labelledby={headingId}
-      className="relative isolate flex min-h-[44svh] w-full items-center overflow-hidden border-b border-[#D5B66A]/35 bg-[#183D2B] text-white sm:min-h-[42vh] lg:min-h-[440px]"
+      className="relative isolate flex min-h-[calc(100svh-84px)] w-full items-center overflow-hidden border-b border-[#D8BC72]/40 bg-[#183D2B] text-white sm:min-h-[calc(100svh-96px)]"
     >
       <Image
         src={backgroundImage}
@@ -89,8 +89,8 @@ export default function ServiceHero({
         className="hero-glass-gradient hero-glass-gradient--medium pointer-events-none absolute inset-0 -z-10"
       />
 
-      <div className="container-x w-full py-8 sm:py-10 lg:py-12">
-        <div className="max-w-xl text-left">
+      <div className="container-x w-full py-10 sm:py-14 lg:py-16">
+        <div className="max-w-3xl text-left">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/90 sm:text-sm page-hero-text-shadow">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
               {breadcrumb.map((crumb, index) => {

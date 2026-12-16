@@ -74,11 +74,11 @@ export default async function StateWelfareDetailPage({ params }: Props) {
         ]}
       />
 
-      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <div className="bg-[#F5F4EC] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x">
           <StateDetailView state={st} allStates={allStates} />
         </div>
-      </main>
+      </div>
 
       <JsonLd
         data={[
@@ -91,6 +91,11 @@ export default async function StateWelfareDetailPage({ params }: Props) {
             name: `${st.name} Sainik Welfare Directory`,
             description: `Official Rajya Sainik Board and district Zila Sainik Welfare Offices in ${st.name}.`,
             path: `/welfare/${st.slug}`,
+            breadcrumbs: [
+              { name: "Home", path: "/" },
+              { name: "State Welfare Directory", path: "/welfare" },
+              { name: st.name, path: `/welfare/${st.slug}` },
+            ],
           }),
         ]}
       />

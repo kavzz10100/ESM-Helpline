@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -61,6 +61,13 @@ export default function TrackForm() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<TrackedRequest | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const idParam = new URLSearchParams(window.location.search).get("id");
+    if (idParam) {
+      setRequestId(idParam.trim().toUpperCase());
+    }
+  }, []);
 
   async function handleTrack(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, JsonLd, Notice } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { JsonLd, Notice } from "@/components/ui";
 import { CONSENT_VERSION } from "@/lib/validation";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 import PageFAQs from "@/components/PageFAQs";
@@ -30,9 +31,17 @@ export default function Privacy() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Privacy Policy" }];
   return (
     <>
-      <Breadcrumbs items={crumbs} />
-      <div className="container-x narrow section !pt-6 space-y-4">
-        <h1>Privacy Policy</h1>
+      <PageHero
+        eyebrow="Data Privacy & Protection"
+        title="Privacy Policy"
+        description="How ESM Network handles and protects basic contact details submitted through assistance requests."
+        image="/banners/contact-desk.webp"
+        imageAlt="ESM Network privacy and veteran data protection notice"
+        imagePosition="68% 30%"
+        overlayStrength="strong"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
+      />
+      <div className="container-x narrow section space-y-4">
         <p className="text-base text-muted">Version {CONSENT_VERSION}</p>
         <Notice title="Draft for owner and legal review">
           Do not submit passwords, PINs, Aadhaar OTPs, or unnecessary identity, pension, or bank details through this website. The site has not published a data-retention schedule or a formal data-rights request process.

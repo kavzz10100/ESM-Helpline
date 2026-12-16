@@ -3,10 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { services } from "@/lib/services";
 import { SITE_NAME, TAGLINE } from "@/lib/site";
+import { useLanguage } from "@/context/LanguageContext";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 
 type NavDropdownItem = {
   href: string;
@@ -14,14 +16,17 @@ type NavDropdownItem = {
   group?: "Tools" | "Updates, Jobs & More";
 };
 
+type NavKey = "home" | "about" | "services" | "welfare" | "blog" | "contact" | "more";
+
 const nav: Array<
-  | { type: "link"; href: string; label: string }
-  | { type: "dropdown"; id: "services" | "more"; label: string; items: NavDropdownItem[] }
+  | { type: "link"; key: NavKey; href: string; label: string }
+  | { type: "dropdown"; key: NavKey; id: "services" | "more"; label: string; items: NavDropdownItem[] }
 > = [
-    { type: "link", href: "/", label: "Home" },
-    { type: "link", href: "/about", label: "About" },
+    { type: "link", key: "home", href: "/", label: "Home" },
+    { type: "link", key: "about", href: "/about", label: "About" },
     {
       type: "dropdown",
+      key: "services",
       id: "services",
       label: "Services",
       items: [
@@ -32,11 +37,12 @@ const nav: Array<
         })),
       ],
     },
-    { type: "link", href: "/welfare", label: "State-wise Welfare" },
-    { type: "link", href: "/blog", label: "Blog" },
-    { type: "link", href: "/contact", label: "Contact" },
+    { type: "link", key: "welfare", href: "/welfare", label: "State-wise Welfare" },
+    { type: "link", key: "blog", href: "/blog", label: "Blog" },
+    { type: "link", key: "contact", href: "/contact", label: "Contact" },
     {
       type: "dropdown",
+      key: "more",
       id: "more",
       label: "More",
       items: [
@@ -53,11 +59,13 @@ const nav: Array<
   ];
 
 export default function Header() {
+  const { lang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [collapsedAtWidth, setCollapsedAtWidth] = useState<number | null>(null);
   const [userSession, setUserSession] = useState<{
     name: string;
     role: string;
@@ -65,6 +73,7 @@ export default function Header() {
   } | null>(null);
 
   const path = usePathname() || "/";
+  const headerRowRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
@@ -131,6 +140,43 @@ export default function Header() {
     return () => window.removeEventListener("esm-auth-changed", loadSession);
   }, [path]);
 
+  // Reset overflow fallback when language or session changes so wider screens re-check fit
+  useEffect(() => {
+    setCollapsedAtWidth(null);
+  }, [lang, userSession?.name]);
+
+  // Collapse desktop nav into mobile drawer before any horizontal clipping can occur
+  useLayoutEffect(() => {
+    const row = headerRowRef.current;
+    if (!row) return;
+
+    const checkFit = () => {
+      if (window.innerWidth < 1280) {
+        return;
+      }
+      if (collapsedAtWidth !== null) {
+        if (window.innerWidth > collapsedAtWidth + 40) {
+          setCollapsedAtWidth(null);
+        }
+        return;
+      }
+      if (row.scrollWidth > row.clientWidth + 2) {
+        setCollapsedAtWidth(window.innerWidth);
+      }
+    };
+
+    checkFit();
+    const ro = new ResizeObserver(checkFit);
+    ro.observe(row);
+    window.addEventListener("resize", checkFit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", checkFit);
+    };
+  }, [lang, collapsedAtWidth, userSession]);
+
+  const forceCompactDrawer = collapsedAtWidth !== null;
+
   useEffect(() => {
     const dialog = drawerRef.current;
     if (!dialog) return;
@@ -145,11 +191,11 @@ export default function Header() {
     }
 
     const onResize = () => {
-      if (window.innerWidth >= 1280) setOpen(false);
+      if (window.innerWidth >= 1280 && !forceCompactDrawer) setOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [open]);
+  }, [open, forceCompactDrawer]);
 
   const getInitials = (fullName: string) => {
     const parts = fullName.trim().split(/\s+/).filter(Boolean);
@@ -172,11 +218,12 @@ export default function Header() {
     window.location.href = "/";
   };
 
-  const pillActive = "bg-white/[0.12] text-[#E6CB84]";
-  const pillIdle = "text-white hover:bg-white/[0.12] hover:text-[#E6CB84]";
+  const pillActive = "bg-[#294C38] text-[#D8BC72] ring-1 ring-[#D8BC72]/45";
+  const pillIdle = "text-white/95 hover:bg-[#294C38]/80 hover:text-[#D8BC72]";
 
   const renderDesktopNav = () =>
     nav.map((item) => {
+      const labelText = t.nav[item.key] ?? item.label;
       if (item.type === "dropdown") {
         const active = item.items.some((entry) => isActive(entry.href));
         const expanded = openDropdown === item.id;
@@ -187,13 +234,13 @@ export default function Header() {
               aria-expanded={expanded}
               aria-controls={`desktop-${item.id}-menu`}
               onClick={() => setOpenDropdown(expanded ? null : item.id)}
-              className={`nav-link-glass inline-flex min-h-[46px] items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors duration-150 ${active || expanded ? pillActive : pillIdle
+              className={`nav-link-glass inline-flex min-h-[42px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold leading-normal transition-colors duration-150 min-[1440px]:px-2.5 min-[1440px]:text-[15px] ${active || expanded ? pillActive : pillIdle
                 }`}
             >
-              <span>{item.label}</span>
+              <span data-no-translate>{labelText}</span>
               <ChevronDown
                 aria-hidden="true"
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${expanded ? "rotate-180 text-[#E6CB84]" : ""
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${expanded ? "rotate-180 text-[#D8BC72]" : ""
                   }`}
               />
             </button>
@@ -201,7 +248,7 @@ export default function Header() {
             {expanded && (
               <div
                 id={`desktop-${item.id}-menu`}
-                className={`glass-green-strong absolute top-full z-50 mt-2 rounded-xl p-3 ${item.id === "more"
+                className={`absolute top-full z-50 mt-2 rounded-[12px] border border-[#294C38] bg-[#183D2B] p-3 shadow-xl ${item.id === "more"
                     ? "right-0 w-[29rem]"
                     : "left-0 w-[26rem]"
                   }`}
@@ -210,8 +257,11 @@ export default function Header() {
                   <div className="grid grid-cols-2 gap-4">
                     {(["Tools", "Updates, Jobs & More"] as const).map((groupName) => (
                       <div key={groupName}>
-                        <p className="mb-2 border-b border-white/15 px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6CB84]">
-                          {groupName}
+                        <p
+                          data-no-translate
+                          className="mb-2 border-b border-[#294C38] px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#D8BC72]"
+                        >
+                          {groupName === "Tools" ? t.nav.tools : t.nav.updatesJobsMore}
                         </p>
                         <div className="space-y-1">
                           {item.items
@@ -224,7 +274,7 @@ export default function Header() {
                                   href={entry.href}
                                   aria-current={entryActive ? "page" : undefined}
                                   onClick={() => setOpenDropdown(null)}
-                                  className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${entryActive ? pillActive : pillIdle
+                                  className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold leading-normal transition-colors ${entryActive ? pillActive : pillIdle
                                     }`}
                                 >
                                   {entry.label}
@@ -237,8 +287,11 @@ export default function Header() {
                   </div>
                 ) : (
                   <>
-                    <p className="mb-2 border-b border-white/15 px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6CB84]">
-                      Service Guides
+                    <p
+                      data-no-translate
+                      className="mb-2 border-b border-[#294C38] px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#D8BC72]"
+                    >
+                      {t.nav.serviceGuides}
                     </p>
                     <div className="grid grid-cols-2 gap-1">
                       {item.items.map((entry) => {
@@ -252,10 +305,14 @@ export default function Header() {
                             href={entry.href}
                             aria-current={entryActive ? "page" : undefined}
                             onClick={() => setOpenDropdown(null)}
-                            className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${entryActive ? pillActive : pillIdle
+                            className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold leading-normal transition-colors ${entryActive ? pillActive : pillIdle
                               }`}
                           >
-                            {entry.label}
+                            {entry.href === "/services" ? (
+                              <span data-no-translate>{t.nav.allServices}</span>
+                            ) : (
+                              entry.label
+                            )}
                           </Link>
                         );
                       })}
@@ -274,16 +331,17 @@ export default function Header() {
           key={item.href}
           href={item.href}
           aria-current={active ? "page" : undefined}
-          className={`nav-link-glass inline-flex min-h-[46px] shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors duration-150 ${active ? pillActive : pillIdle
+          className={`nav-link-glass inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold leading-normal transition-colors duration-150 min-[1440px]:px-2.5 min-[1440px]:text-[15px] ${active ? pillActive : pillIdle
             }`}
         >
-          {item.label}
+          <span data-no-translate>{labelText}</span>
         </Link>
       );
     });
 
   const renderMobileNav = () =>
     nav.map((item) => {
+      const labelText = t.nav[item.key] ?? item.label;
       if (item.type === "dropdown") {
         const expanded = openDropdown === item.id;
         const active = item.items.some((entry) => isActive(entry.href));
@@ -297,7 +355,7 @@ export default function Header() {
               className={`nav-link-glass flex min-h-[46px] w-full items-center justify-between rounded-lg px-4 py-2.5 text-left text-base font-semibold transition-colors ${active || expanded ? pillActive : pillIdle
                 }`}
             >
-              <span>{item.label}</span>
+              <span data-no-translate>{labelText}</span>
               <ChevronDown
                 aria-hidden="true"
                 className={`h-5 w-5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
@@ -311,8 +369,11 @@ export default function Header() {
                 {item.id === "more"
                   ? (["Tools", "Updates, Jobs & More"] as const).map((groupName) => (
                     <div key={groupName} className="pt-1">
-                      <p className="px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6CB84]">
-                        {groupName}
+                      <p
+                        data-no-translate
+                        className="px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6CB84]"
+                      >
+                        {groupName === "Tools" ? t.nav.tools : t.nav.updatesJobsMore}
                       </p>
                       {item.items
                         .filter((entry) => entry.group === groupName)
@@ -324,7 +385,7 @@ export default function Header() {
                               href={entry.href}
                               aria-current={entryActive ? "page" : undefined}
                               onClick={() => setOpen(false)}
-                              className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${entryActive ? pillActive : pillIdle
+                              className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold leading-normal transition-colors ${entryActive ? pillActive : pillIdle
                                 }`}
                             >
                               {entry.label}
@@ -344,10 +405,14 @@ export default function Header() {
                         href={entry.href}
                         aria-current={entryActive ? "page" : undefined}
                         onClick={() => setOpen(false)}
-                        className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${entryActive ? pillActive : pillIdle
+                        className={`nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold leading-normal transition-colors ${entryActive ? pillActive : pillIdle
                           }`}
                       >
-                        {entry.label}
+                        {entry.href === "/services" ? (
+                          <span data-no-translate>{t.nav.allServices}</span>
+                        ) : (
+                          entry.label
+                        )}
                       </Link>
                     );
                   })}
@@ -367,7 +432,7 @@ export default function Header() {
           className={`nav-link-glass flex min-h-[46px] items-center rounded-lg px-4 py-2.5 text-base font-semibold transition-colors ${active ? pillActive : pillIdle
             }`}
         >
-          {item.label}
+          <span data-no-translate>{labelText}</span>
         </Link>
       );
     });
@@ -375,37 +440,60 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 h-[92px] w-full transition-colors duration-300 sm:h-[108px] glass-green-strong border-x-0 border-t-0 ${scrolled ? "shadow-lg shadow-black/20" : ""
+        className={`sticky top-0 z-40 flex min-h-[78px] w-full items-center border-b border-[#294C38] bg-[#183D2B] py-2.5 transition-shadow duration-200 sm:min-h-[88px] sm:py-3 ${scrolled ? "shadow-lg shadow-black/20" : ""
           }`}
       >
-        <div className="container-x flex h-full items-center justify-between gap-3 xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-4">
+        <div
+          ref={headerRowRef}
+          className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-14"
+        >
           <Link
             href="/"
-            className="nav-link-glass group flex shrink-0 items-center gap-3.5 transition-opacity hover:opacity-95"
+            className="nav-link-glass group flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-95 sm:shrink-0 sm:gap-3"
           >
             <Image
               src="/logo.png"
               alt={`${SITE_NAME} emblem`}
               width={84}
               height={84}
-              sizes="76px"
-              className="h-14 w-auto max-w-[72px] object-contain sm:h-16 sm:max-w-[84px]"
+              sizes="72px"
+              className="h-9 w-auto shrink-0 object-contain sm:h-12"
             />
-            <div className="flex flex-col justify-center">
-              <span className="whitespace-nowrap font-heading text-xl font-extrabold leading-none tracking-tight text-white sm:text-2xl">
-                {SITE_NAME}
+            <div className="flex min-w-0 flex-col justify-center sm:shrink-0">
+              <span
+                data-no-translate
+                className="font-heading text-base font-extrabold leading-normal tracking-tight text-white sm:whitespace-nowrap sm:text-xl 2xl:text-[22px]"
+              >
+                {t.siteName ?? SITE_NAME}
               </span>
-              <span className="mt-1.5 whitespace-nowrap text-xs font-semibold tracking-wide text-[#E6CB84]">
-                {TAGLINE}
+              <span
+                data-no-translate
+                className="text-[11px] font-semibold leading-normal text-[#D8BC72] sm:whitespace-nowrap sm:text-xs"
+              >
+                {t.tagline ?? TAGLINE}
               </span>
             </div>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center justify-center gap-1 xl:flex">
+          <nav
+            aria-label="Main"
+            className={
+              forceCompactDrawer
+                ? "hidden"
+                : "hidden shrink-0 items-center justify-center gap-1 xl:flex xl:gap-2 min-[1440px]:gap-3.5 2xl:gap-5"
+            }
+          >
             {renderDesktopNav()}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-2 justify-self-end xl:flex">
+          <div
+            className={
+              forceCompactDrawer
+                ? "hidden"
+                : "hidden shrink-0 items-center gap-2 xl:flex min-[1440px]:gap-3"
+            }
+          >
+            <LanguageSwitcher variant="desktop" />
             {mounted && userSession ? (
               <div className="relative" data-user-menu>
                 <button
@@ -413,9 +501,9 @@ export default function Header() {
                   aria-expanded={userMenuOpen}
                   aria-haspopup="menu"
                   onClick={() => setUserMenuOpen((prev) => !prev)}
-                  className="glass-green-light inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1.5 pr-3 text-sm font-bold text-white transition-colors hover:bg-white/[0.18] hover:text-[#E6CB84]"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[#294C38] bg-[#294C38]/60 py-1 pl-1.5 pr-3 text-sm font-bold text-white transition-colors hover:bg-[#294C38] hover:text-[#D8BC72]"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D5B66A]/65 bg-[#D5B66A] text-xs font-extrabold text-[#10291D]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D8BC72]/65 bg-[#D8BC72] text-xs font-extrabold text-[#10291D]">
                     {userSession.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -438,32 +526,32 @@ export default function Header() {
                 {userMenuOpen && (
                   <div
                     role="menu"
-                    className="glass-green-strong absolute right-0 top-full z-50 mt-2 w-48 rounded-xl p-1.5"
+                    className="absolute right-0 top-full z-50 mt-2 w-48 rounded-[12px] border border-[#294C38] bg-[#183D2B] p-1.5 shadow-xl"
                   >
                     <Link
                       role="menuitem"
                       href="/profile"
                       onClick={() => setUserMenuOpen(false)}
-                      className="nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/[0.12] hover:text-[#E6CB84]"
+                      className="nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#294C38] hover:text-[#D8BC72]"
                     >
-                      Profile
+                      <span data-no-translate>{t.nav.profile}</span>
                     </Link>
                     <Link
                       role="menuitem"
                       href="/dashboard"
                       onClick={() => setUserMenuOpen(false)}
-                      className="nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/[0.12] hover:text-[#E6CB84]"
+                      className="nav-link-glass flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#294C38] hover:text-[#D8BC72]"
                     >
-                      My Requests
+                      <span data-no-translate>{t.nav.myRequests}</span>
                     </Link>
-                    <div className="my-1 border-t border-white/15" />
+                    <div className="my-1 border-t border-[#294C38]" />
                     <button
                       role="menuitem"
                       type="button"
                       onClick={handleHeaderSignOut}
                       className="flex min-h-[44px] w-full items-center rounded-lg px-3.5 py-2 text-left text-sm font-semibold text-[#FECACA] transition-colors hover:bg-red-950/60"
                     >
-                      Logout
+                      <span data-no-translate>{t.nav.logout}</span>
                     </button>
                   </div>
                 )}
@@ -472,32 +560,35 @@ export default function Header() {
               <Link
                 href="/login"
                 aria-current={isActive("/login") ? "page" : undefined}
-                className={`nav-link-glass glass-green-light inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[10px] px-3.5 py-2 text-sm font-semibold transition-colors ${isActive("/login") ? "text-[#E6CB84]" : "text-white hover:bg-white/[0.18] hover:text-[#E6CB84]"
+                className={`nav-link-glass inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#294C38] bg-[#294C38]/55 px-3 py-2 text-xs font-semibold leading-normal transition-colors min-[1440px]:px-3.5 min-[1440px]:text-[13px] ${isActive("/login") ? "text-[#D8BC72]" : "text-white hover:bg-[#294C38] hover:text-[#D8BC72]"
                   }`}
               >
-                <User className="h-4 w-4 text-[#E6CB84]" aria-hidden="true" />
-                <span>Login / Sign up</span>
+                <User className="h-3.5 w-3.5 shrink-0 text-[#D8BC72]" aria-hidden="true" />
+                <span data-no-translate>{t.nav.loginSignup}</span>
               </Link>
             )}
             <Link
               href="/request"
-              className="btn-brass inline-flex min-h-[44px] items-center whitespace-nowrap px-4 py-2 text-sm font-bold shadow-md shadow-black/20"
+              className="btn-brass inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap px-3.5 py-2 text-xs font-bold leading-normal shadow-md shadow-black/20 min-[1440px]:px-4 min-[1440px]:text-[13px]"
             >
-              Request Assistance
+              <span data-no-translate>{t.nav.requestAssistance}</span>
             </Link>
           </div>
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={open}
-            aria-controls="mobile-drawer"
-            className="glass-green-light flex h-11 w-11 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/[0.2] xl:hidden"
-          >
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          </button>
+          <div className={forceCompactDrawer ? "flex shrink-0 items-center gap-2" : "flex shrink-0 items-center gap-2 xl:hidden"}>
+            <LanguageSwitcher variant="desktop" />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+              aria-controls="mobile-drawer"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#294C38] bg-[#294C38]/60 text-white transition-colors hover:bg-[#294C38]"
+            >
+              <Menu className="h-6 w-6" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -512,11 +603,11 @@ export default function Header() {
         onClick={(event) => {
           if (event.target === drawerRef.current) setOpen(false);
         }}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0 text-white xl:hidden"
+        className={`fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0 text-white ${forceCompactDrawer ? "" : "xl:hidden"}`}
       >
         <div className="flex h-full w-full justify-end">
-          <div className="glass-green-strong flex h-full w-[88%] max-w-sm flex-col rounded-none border-y-0 border-r-0">
-            <div className="flex items-center justify-between border-b border-white/15 px-5 py-4">
+          <div className="flex h-full w-[88%] max-w-sm flex-col border-l border-[#294C38] bg-[#183D2B] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#294C38] px-5 py-4">
               <div className="flex items-center gap-3">
                 <Image
                   src="/logo.png"
@@ -527,11 +618,11 @@ export default function Header() {
                   className="h-10 w-auto object-contain"
                 />
                 <div className="flex flex-col">
-                  <span className="font-heading text-lg font-extrabold text-white">
-                    {SITE_NAME}
+                  <span data-no-translate className="font-heading text-lg font-extrabold leading-normal text-white">
+                    {t.siteName ?? SITE_NAME}
                   </span>
-                  <span className="text-xs font-semibold text-[#E6CB84]">
-                    {TAGLINE}
+                  <span data-no-translate className="text-xs font-semibold text-[#E6CB84]">
+                    {t.tagline ?? TAGLINE}
                   </span>
                 </div>
               </div>
@@ -551,6 +642,7 @@ export default function Header() {
             </nav>
 
             <div className="space-y-2.5 border-t border-white/15 p-5">
+              <LanguageSwitcher variant="mobile" />
               {mounted && userSession ? (
                 <div className="space-y-2">
                   <div className="glass-green-light flex items-center gap-2.5 rounded-full px-3 py-2">
@@ -576,14 +668,14 @@ export default function Header() {
                       onClick={() => setOpen(false)}
                       className="glass-green-light nav-link-glass flex min-h-[44px] items-center justify-center rounded-lg px-3 text-sm font-semibold text-white hover:text-[#E6CB84]"
                     >
-                      Profile
+                      <span data-no-translate>{t.nav.profile}</span>
                     </Link>
                     <Link
                       href="/dashboard"
                       onClick={() => setOpen(false)}
                       className="glass-green-light nav-link-glass flex min-h-[44px] items-center justify-center rounded-lg px-3 text-sm font-semibold text-white hover:text-[#E6CB84]"
                     >
-                      My Requests
+                      <span data-no-translate>{t.nav.myRequests}</span>
                     </Link>
                   </div>
                   <button
@@ -591,7 +683,7 @@ export default function Header() {
                     onClick={handleHeaderSignOut}
                     className="flex min-h-[44px] w-full items-center justify-center rounded-lg border border-red-300/30 bg-red-950/50 px-4 text-sm font-bold text-[#FECACA] hover:bg-red-950/80"
                   >
-                    Logout
+                    <span data-no-translate>{t.nav.logout}</span>
                   </button>
                 </div>
               ) : (
@@ -601,7 +693,7 @@ export default function Header() {
                   className="glass-green-light nav-link-glass flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] px-4 text-base font-bold text-white transition-colors hover:text-[#E6CB84]"
                 >
                   <User className="h-4 w-4 text-[#E6CB84]" aria-hidden="true" />
-                  <span>Login / Sign up</span>
+                  <span data-no-translate>{t.nav.loginSignup}</span>
                 </Link>
               )}
               <Link
@@ -609,7 +701,7 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="btn-brass flex min-h-[48px] w-full items-center justify-center text-base font-bold"
               >
-                Request Assistance
+                <span data-no-translate>{t.nav.requestAssistance}</span>
               </Link>
             </div>
           </div>

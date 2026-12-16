@@ -7,6 +7,7 @@ const tints: Record<Service["category"], string> = {
   Pension: "from-brand-800 to-brand-600",
   "Family & records": "from-brass-700 to-brass-500",
   Health: "from-[#244A47] to-[#4C7C76]",
+  "Veteran Support": "from-brand-900 to-brand-700",
 };
 
 export default function ServiceImage({

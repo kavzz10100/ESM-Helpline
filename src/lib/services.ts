@@ -19,8 +19,8 @@ export type Service = {
   slug: string;
   title: string;
   shortTitle: string;
-  icon: "badge" | "file" | "users" | "pen" | "heart";
-  category: "Pension" | "Family & records" | "Health";
+  icon: "badge" | "file" | "users" | "pen" | "heart" | "shield";
+  category: "Pension" | "Family & records" | "Health" | "Veteran Support";
   summary: string;
   /** Header/card photo path in /public */
   image: string;
@@ -50,8 +50,8 @@ export const services: Service[] = [
   {
     slug: "sparsh-ppo-guidance",
     image: "/banners/sparsh-ppo-guidance.webp",
-    title: "SPARSH & PPO Pension Assistance",
-    shortTitle: "SPARSH & PPO Guidance",
+    title: "Pension & SPARSH Guidance",
+    shortTitle: "Pension & SPARSH",
     icon: "file",
     category: "Pension",
     lastUpdated: "December 2026",
@@ -213,8 +213,8 @@ export const services: Service[] = [
   {
     slug: "life-certificate",
     image: "/banners/life-certificate.webp",
-    title: "Life Certificate Assistance for Defence Pensioners",
-    shortTitle: "Life Certificate",
+    title: "Digital Life Certificate for Defence Pensioners",
+    shortTitle: "Digital Life Certificate",
     icon: "badge",
     category: "Pension",
     lastUpdated: "December 2026",
@@ -897,8 +897,8 @@ export const services: Service[] = [
   {
     slug: "name-dob-correction-nok",
     image: "/banners/nok-correction.webp",
-    title: "NOK Name / DOB Correction Assistance",
-    shortTitle: "NOK Name / DOB Correction",
+    title: "Records & NOK Name / DOB Correction",
+    shortTitle: "Records Correction",
     icon: "pen",
     category: "Family & records",
     lastUpdated: "December 2026",
@@ -1120,8 +1120,8 @@ export const services: Service[] = [
   {
     slug: "echs-card",
     image: "/banners/echs-card.webp",
-    title: "ECHS Smart Card Application Assistance",
-    shortTitle: "New ECHS Card",
+    title: "ECHS Smart Card & Healthcare Assistance",
+    shortTitle: "ECHS Assistance",
     icon: "heart",
     category: "Health",
     lastUpdated: "December 2026",
@@ -1130,54 +1130,126 @@ export const services: Service[] = [
       label: "New ECHS Smart Card Application: Documents & Process",
     },
     summary:
-      "Procedural guidance for ex-servicemen, Veer Naris, and eligible dependents applying online for the 64KB ECHS Smart Card and polyclinic verification.",
-    metaTitle: "ECHS Smart Card Application Help for Veterans",
+      "Procedural guidance for ex-servicemen, Veer Naris, and eligible dependents applying online for the 64KB ECHS Smart Card, dependent additions, and polyclinic verification.",
+    metaTitle: "ECHS Card Assistance & 64KB Smart Card Guidance",
     metaDescription:
-      "Guided ECHS smart card application help for ex-servicemen, Veer Naris, and dependents. Prepare records, verify fees, and locate nearby polyclinics.",
+      "Guided ECHS smart card application help for ex-servicemen, Veer Naris, and dependents. Prepare records, check official rates, and locate polyclinics.",
     keywords: [
       "new ECHS card apply",
-      "64KB ECHS smart card application",
+      "ECHS card assistance",
+      "64KB ECHS smart card guidance",
       "ECHS eligibility defence",
       "ex-servicemen healthcare card",
       "ECHS online temporary slip",
     ],
     introduction: [
-      "The official ECHS website describes the scheme as healthcare for Armed Forces veterans and eligible dependents, delivered through ECHS polyclinics, service hospitals, and empanelled facilities.",
-      "Card eligibility, dependent rules, application documents, and fees can change. Confirm the current instructions on the official ECHS website and smart-card portal before applying.",
+      "The Ex-Servicemen Contributory Health Scheme (ECHS) delivers cashless outpatient and referral healthcare to Armed Forces veterans, Veer Naris, and eligible dependents through ECHS polyclinics, service hospitals, and empanelled facilities across India.",
+      "Applicants apply online via the official 64KB Smart Card portal (echs.sourceinfosys.com), attach verified service and dependent records, complete OIC / Station Headquarters verification, and collect smart cards through their parent polyclinic.",
+      "Card eligibility, dependent income limits, application documents, and printing rates are governed by Central Organisation ECHS policy. Always confirm the latest instructions on echs.gov.in before applying or remitting fees.",
     ],
     overview: [
       "The official ECHS website links to the 64-KB smart-card application portal at echs.sourceinfosys.com.",
-      "ECHS circular B/49711/AG/ECHS/Policy/2026/04, dated 16 October 2026, lists smart-card printing rates. These are separate from any applicable membership contribution; check the current circular before payment.",
+      "ECHS circular B/49711/AG/ECHS/Policy/2026/04, dated 16 October 2026, lists smart-card printing rates (separate from any applicable one-time membership contribution); check the current circular before payment.",
     ],
     whoFor: [
-      "Armed Forces veterans and dependents who meet the current ECHS eligibility rules.",
+      "Retired Indian Army, Navy, Air Force, and Coast Guard pensioners eligible under ECHS rules",
+      "Veer Naris and family pensioners transitioning from a deceased veteran's primary card",
+      "Eligible dependents (spouse, dependent children, or dependent parents) meeting ECHS income and age norms",
+      "Existing ECHS members seeking replacement for lost, damaged, or older 16KB/32KB cards",
     ],
     whenRequired: [
-      "When applying for a new ECHS smart card or seeking a replacement or correction, confirm the applicable process in the official portal.",
+      "Upon retirement or discharge when enrolling for initial 64KB ECHS smart cards for self and dependents.",
+      "After a pensioner's demise when transitioning the primary card category to Veer Nari / Family Pensioner.",
+      "When upgrading legacy 16KB/32KB cards or replacing a lost or damaged ECHS smart card.",
+      "When adding a newly married spouse or newborn child to existing ECHS family records.",
     ],
     eligibility: [
-      "Current beneficiary categories, dependent conditions, exclusions, and contributions are set by ECHS policy and have not been independently confirmed here.",
-      "Check the latest ECHS circulars and smart-card portal before deciding eligibility or paying a fee.",
+      "Hold Ex-Servicemen / Defence Pensioner / Family Pensioner status governed by Central Organisation ECHS policy.",
+      "Dependents must meet current ECHS dependency, age, marital status, and monthly income criteria (verify latest circulars on echs.gov.in).",
+      "Non-pensioner ESM and pre-2003 retirees should confirm applicable one-time contribution and exemption rules directly on the official ECHS portal.",
     ],
-    documents: [],
+    documents: [
+      {
+        name: "Original PPO / e-PPO & Discharge Book Copy",
+        note: "Primary proof of military service, pension status, and family particulars recorded by the Record Office.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "PAN Card & Aadhaar Card of Primary Applicant & Dependents",
+        note: "Used for online identity verification and exact name/DOB matching across the 64KB card database.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "Passport-Size Photographs & Scanned Signatures",
+        note: "Clear digital photos and signatures uploaded individually for the primary veteran and each eligible dependent.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "MRO / Online Contribution Receipt or Card Printing Fee Receipt",
+        note: "Conditional: Applicable contribution or card printing payment receipt as specified on the ECHS portal.",
+        category: "additional",
+        requirement: "conditional",
+        source: "official",
+      },
+      {
+        name: "FIR / Police Loss Report & Old Card Copy (if Replacement)",
+        note: "Conditional: Required when applying for replacement of a lost or damaged ECHS smart card.",
+        category: "additional",
+        requirement: "conditional",
+        source: "official",
+      },
+      {
+        name: "Income Certificate / Dependency Affidavit for Parents or Adult Dependents",
+        note: "Conditional: Required where ECHS policy mandates income ceiling verification for dependent parents or eligible daughters.",
+        category: "additional",
+        requirement: "conditional",
+        source: "official",
+      },
+    ],
     steps: [
       {
-        title: "1. Check current ECHS instructions",
-        text: "Review current eligibility, dependent rules, required documents, and fees on the official ECHS website and card portal.",
+        title: "1. Check Current ECHS Instructions & Eligibility",
+        text: "Review current eligibility, dependent income rules, required documents, and printing rates on echs.gov.in and echs.sourceinfosys.com.",
       },
       {
-        title: "2. Apply through the official card portal",
-        text: "Use the ECHS-linked 64-KB smart-card portal and follow its current instructions. Do not send sensitive documents to ESM Network.",
+        title: "2. Register & Fill Service Particulars Online",
+        text: "Create your applicant account on the 64KB Smart Card portal, enter service number, PPO details, and select your Station Headquarters and Parent Polyclinic.",
       },
       {
-        title: "3. Follow up with ECHS",
-        text: "Use the portal or contact the relevant ECHS authority for application status, card collection, and any interim treatment instructions.",
+        title: "3. Add Dependents & Upload Clear Scans",
+        text: "Ensure names and dates of birth match your PPO and Aadhaar exactly, then upload photos, signatures, and supporting records.",
+      },
+      {
+        title: "4. Remit Applicable Fees & Track Verification",
+        text: "Complete payment only through the official portal, download the Temporary Slip if eligible, and monitor Record Office / OIC approval for card collection.",
       },
     ],
-    commonProblems: [],
+    commonProblems: [
+      {
+        issue: "Application Rejected Due to PPO vs Aadhaar Name Mismatch",
+        explanation:
+          "Record Office / OIC verification flags applications when dependent names or dates of birth differ from military service sheets.",
+        solution:
+          "Cross-check Discharge Book, PPO, and Aadhaar character-by-character before submitting; resolve NOK mismatches with your Record Office first.",
+      },
+      {
+        issue: "Need Medical Treatment Before Physical Smart Card Arrives",
+        explanation:
+          "Smart card printing and dispatch to the Parent Polyclinic can take time after OIC verification.",
+        solution:
+          "Check the ECHS portal for your Temporary Slip download and confirm interim OPD acceptance rules with your selected Parent Polyclinic.",
+      },
+    ],
     helplineHelp: [
-      "Help locate and understand current ECHS instructions and source links.",
-      "Explain that application decisions, eligibility, and card processing remain with ECHS.",
+      "Explain how to verify ECHS document alignment against your PPO and Discharge Book before uploading.",
+      "Help locate your nearest Parent Polyclinic, Regional Centre, or empanelled facility using our ECHS Locator.",
+      "Guide bereaved Veer Naris on transitioning existing ECHS cards to Family Pensioner status.",
     ],
     officialLinks: [
       {
@@ -1232,6 +1304,157 @@ export const services: Service[] = [
     ],
     related: ["life-certificate", "initiate-family-pension", "death-report"],
   },
+  {
+    slug: "veteran-support",
+    image: "/banners/welfare-schemes.webp",
+    title: "Veteran Support, State Welfare & Resettlement Guidance",
+    shortTitle: "Veteran Support",
+    icon: "shield",
+    category: "Veteran Support",
+    lastUpdated: "December 2026",
+    relatedArticle: {
+      slug: "central-state-ex-servicemen-welfare-schemes",
+      label: "Kendriya Sainik Board (KSB) Welfare Schemes: Education, Marriage & Ex-Gratia Grants",
+    },
+    summary:
+      "Holistic procedural guidance for Indian Ex-Servicemen, Veer Naris, and eligible CAPF veterans on KSB grants, Rajya & Zila Sainik Board registration, and resettlement pathways.",
+    metaTitle: "Veteran Support Services, KSB Grants & Sainik Welfare Help",
+    metaDescription:
+      "Access veteran support across India for Kendriya Sainik Board (KSB) grants, State Sainik Board registration, CAPF welfare distinctions, and resettlement.",
+    keywords: [
+      "ex-servicemen welfare services India",
+      "veteran support India",
+      "Kendriya Sainik Board grants",
+      "Rajya Sainik Board registration",
+      "CAPF veteran welfare guidance",
+    ],
+    introduction: [
+      "Beyond monthly pension and healthcare, Indian Ex-Servicemen, Veer Naris, and eligible uniformed service families can access a wide network of Central and State welfare grants, educational scholarships, daughter marriage assistance, and second-career resettlement support.",
+      "Navigating multiple authorities — including the Kendriya Sainik Board (KSB), State Rajya Sainik Boards (RSBs), District Zila Sainik Welfare Offices (ZSWOs), Directorate General Resettlement (DGR), and CAPF Welfare & Rehabilitation Board (WARB) — can feel complex when rules differ across branches and states.",
+      "ESM Network brings these pathways together in one plain-language portal so veterans and families can identify their applicable authority, prepare verified paperwork, and connect directly with official channels.",
+    ],
+    overview: [
+      "MoD Armed Forces Ex-Servicemen (Army, Navy, Air Force) register with their jurisdictional Zila Sainik Welfare Office (ZSWO) and apply for Central schemes via ksb.gov.in.",
+      "CAPF and Assam Rifles retired personnel (CRPF, BSF, CISF, ITBP, SSB) are governed by Ministry of Home Affairs (MHA) / WARB portals and respective state Ex-CAPF notifications rather than MoD Sainik Boards.",
+    ],
+    whoFor: [
+      "Retired Indian Army, Navy, and Air Force personnel registering with Zila Sainik Welfare Offices",
+      "Veer Naris and dependent families seeking KSB penury, education (PMSS), or marriage grants",
+      "Eligible CAPF / CRPF veterans checking MHA / WARB and state-specific welfare distinctions",
+      "Transitioning veterans exploring DGR, AWPO, PSU, or state horizontal job reservations",
+    ],
+    whenRequired: [
+      "Immediately after discharge when obtaining an ESM Identity Card from the local ZSWO.",
+      "When applying for annual PMSS scholarships, daughter marriage grants, or KSB financial assistance.",
+      "When relocating to a new district or state and transferring Sainik Board registration.",
+      "When seeking post-retirement employment through DGR or state ex-servicemen corporations.",
+    ],
+    eligibility: [
+      "Hold an honourable discharge or valid ESM / Veer Nari status as defined by MoD (DESW / KSB) or respective MHA / CAPF rules.",
+      "Each KSB or State RSB scheme carries specific rank, pensioner/non-pensioner, and income criteria — verify current notifications before applying.",
+    ],
+    documents: [
+      {
+        name: "Discharge Book / Service Release Certificate",
+        note: "Core proof of service, character at discharge, and entitlement category.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "Zila Sainik Board ESM Identity Card / Widow Identity Card",
+        note: "Required for nearly all KSB online portal registrations and state welfare applications.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "PPO / Family Pension Order & Aadhaar-Seeded Bank Passbook",
+        note: "Used to verify pension status and Direct Benefit Transfer (DBT) bank details.",
+        category: "authority",
+        requirement: "mandatory",
+        source: "official",
+      },
+      {
+        name: "Bonafide Student Certificate / Marriage Proof / Medical Bills",
+        note: "Conditional: Supporting proof specific to PMSS education, marriage, or medical assistance claims.",
+        category: "additional",
+        requirement: "conditional",
+        source: "official",
+      },
+    ],
+    steps: [
+      {
+        title: "1. Confirm Your Applicable Welfare Authority",
+        text: "Verify whether your branch falls under MoD (DESW / KSB / Sainik Boards) or MHA (CAPF WARB) using our Eligibility Checker.",
+      },
+      {
+        title: "2. Register at Your Jurisdictional Zila Sainik Board",
+        text: "Keep your Discharge Book, PPO, and Aadhaar ready to obtain or update your ESM / Widow Identity Card via our 36-State Welfare Directory.",
+      },
+      {
+        title: "3. Prepare Scheme-Specific Supporting Records",
+        text: "Generate a tailored document checklist and verify current grant rules on ksb.gov.in or your State RSB portal.",
+      },
+      {
+        title: "4. Submit via Official Portal & Retain Acknowledgement",
+        text: "Apply directly on official portals (ksb.gov.in, dgrindia.gov.in, or state portals) and follow ZSWO verification steps.",
+      },
+    ],
+    commonProblems: [
+      {
+        issue: "Confusion Between Defence ESM and CAPF Ex-Servicemen Schemes",
+        explanation:
+          "Many state and central portals enforce distinct rules for MoD Armed Forces ESM versus MHA CAPF / CRPF retirees.",
+        solution:
+          "Check the specific scheme notification on our Eligibility Checker or State Welfare Directory before assembling applications.",
+      },
+      {
+        issue: "ZSB Registration Not Updated After Relocating",
+        explanation:
+          "KSB applications route digitally to the Zila Sainik Board listed on the veteran's ESM Identity Card.",
+        solution:
+          "Apply for ZSB transfer/re-registration at your current district office using our State & District Welfare Directory.",
+      },
+    ],
+    helplineHelp: [
+      "Help veterans and Veer Naris identify relevant Central (KSB/DGR) and State RSB schemes.",
+      "Direct readers to verified Zila Sainik Welfare Offices across all 36 States & Union Territories.",
+      "Provide plain-language guidance on death intimation, resettlement portals, and grievance redressal.",
+    ],
+    officialLinks: [
+      {
+        label: "Kendriya Sainik Board (KSB) Portal",
+        url: "https://ksb.gov.in/",
+        note: "Official Ministry of Defence portal for PMSS scholarships, marriage, and penury grants",
+      },
+      {
+        label: "Department of Ex-Servicemen Welfare (DESW)",
+        url: "https://desw.gov.in/",
+        note: "Official policy circulars, welfare schemes directory, and state RSB links",
+      },
+      {
+        label: "Directorate General Resettlement (DGR)",
+        url: "https://dgrindia.gov.in/",
+        note: "Official second-career training, security agency sponsorship, and resettlement portal",
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I apply for Kendriya Sainik Board (KSB) welfare grants?",
+        a: "Register on ksb.gov.in using your Zila Sainik Board ESM Identity Card details, select the scheme, upload required certificates, and track ZSB/RSB verification online.",
+      },
+      {
+        q: "Are CAPF and CRPF veterans covered by State Sainik Boards?",
+        a: "Central MoD KSB schemes apply to Armed Forces ESM. CAPF personnel are governed by MHA / WARB and specific state Ex-CAPF notifications where notified.",
+      },
+      {
+        q: "How do I find my district Zila Sainik Welfare Office?",
+        a: "Open the ESM Network State-Wise Welfare Directory, select your State or Union Territory, and search for your district office details and official state portal.",
+      },
+    ],
+    related: ["sparsh-ppo-guidance", "initiate-family-pension", "echs-card"],
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
@@ -1243,6 +1466,7 @@ const requestSlugByServiceSlug: Record<string, string> = {
   "initiate-family-pension": "family-pension",
   "name-dob-correction-nok": "nok-correction",
   "echs-card": "echs-card",
+  "veteran-support": "veteran-support",
 };
 
 export function getServiceRequestPath(serviceSlug: string): string {

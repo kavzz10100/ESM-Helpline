@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { BadgeCheck, FileText, Users, PenLine, HeartPulse, ChevronRight, Info } from "lucide-react";
+import { BadgeCheck, FileText, Users, PenLine, HeartPulse, ShieldCheck, ChevronRight, Info } from "lucide-react";
 import type { Service } from "@/lib/services";
 
 export function JsonLd({ data }: { data: object | object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-const icons = { badge: BadgeCheck, file: FileText, users: Users, pen: PenLine, heart: HeartPulse };
+const icons = { badge: BadgeCheck, file: FileText, users: Users, pen: PenLine, heart: HeartPulse, shield: ShieldCheck };
 export function ServiceIcon({ name, className = "h-7 w-7" }: { name: Service["icon"]; className?: string }) {
   const I = icons[name];
   return <I className={className} aria-hidden="true" />;
@@ -41,11 +41,11 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; h
 
 export function Notice({ children, title }: { children: React.ReactNode; title: string }) {
   return (
-    <aside className="flex gap-4 rounded-r-xl border border-[#E5E9E1] border-l-4 border-l-[#183D2B] bg-white p-5 shadow-sm sm:p-6" role="note">
+    <aside className="flex gap-4 rounded-r-[12px] border border-[#DDE3DB] border-l-4 border-l-[#183D2B] bg-white p-5 shadow-sm sm:p-6" role="note">
       <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#183D2B]" aria-hidden="true" />
       <div>
         <p className="font-heading text-base font-bold text-[#183D2B] sm:text-lg">{title}</p>
-        <div className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#4B574E]">{children}</div>
+        <div className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#303A34]">{children}</div>
       </div>
     </aside>
   );
@@ -88,17 +88,17 @@ export function SectionHeading({
   );
 }
 
-/** Closing call-to-action panel. Deep military-green with antique gold accent. */
+/** Closing call-to-action panel. Deep army-green with accent gold. */
 export function CtaBand({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
     <section className="container-x pb-12 sm:pb-16 lg:pb-20" aria-label="Get help">
-      <div className="flex flex-col gap-6 rounded-2xl border border-[#294B38] bg-[#183D2B] p-8 text-white shadow-card sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+      <div className="flex flex-col gap-6 rounded-[14px] border border-[#294C38] bg-[#183D2B] p-8 text-white shadow-card sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D5B66A]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D8BC72]">
             Dedicated Support Desk
           </p>
           <h2 className="mt-2 font-heading text-white">{title}</h2>
-          <p className="mt-3 text-base sm:text-lg text-[#F7F8F2]/85">{text}</p>
+          <p className="mt-3 text-base sm:text-lg text-[#F5F4EC]/90">{text}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">{children}</div>
       </div>

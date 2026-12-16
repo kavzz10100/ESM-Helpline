@@ -74,13 +74,13 @@ export default function WhoWeSupportSection() {
     <section
       id="who-we-support"
       aria-labelledby="who-we-support-heading"
-      className="border-b border-[#183D2B]/15 bg-[#FFFFFF] py-14 sm:py-16 lg:py-20"
+      className="border-b border-[#DDE3DB] bg-[#FFFFFF] py-12 sm:py-16"
     >
       <div className="container-x">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <Reveal className="max-w-3xl">
-            <span className="inline-flex items-center rounded-full border border-[#183D2B]/20 bg-[#F7F8F2] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#183D2B]">
+            <span className="inline-flex items-center rounded-full border border-[#DDE3DB] bg-[#F5F4EC] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#183D2B]">
               Service Branches &amp; Community Scope
             </span>
             <h2
@@ -89,7 +89,7 @@ export default function WhoWeSupportSection() {
             >
               Who We Support
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#4B574E]">
+            <p className="mt-3 text-base leading-relaxed text-[#303A34]">
               {SITE_NAME} assists retired personnel, serving veterans transitioning out, Veer
               Naris, and Next of Kin across India&apos;s defence forces and central paramilitary
               services with plain-language documentation clarity.
@@ -99,7 +99,7 @@ export default function WhoWeSupportSection() {
           <Reveal delay={0.08}>
             <Link
               href="/eligibility-checker"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#183D2B] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#10291D]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#183D2B] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#294C38]"
             >
               <span>Check Branch Eligibility</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -108,12 +108,12 @@ export default function WhoWeSupportSection() {
         </div>
 
         {/* 4 Equal-Height Responsive Cards */}
-        <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SUPPORT_CATEGORIES.map((cat) => {
             const isCapf = cat.id === "capf";
             return (
               <StaggerItem key={cat.id}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#183D2B]/15 bg-[#F7F8F2] shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D5B66A] hover:bg-white hover:shadow-card">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-[#DDE3DB] bg-[#F5F4EC] shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D8BC72] hover:bg-white hover:shadow-lift">
                   {/* Photo Header with Gentle Hover Zoom */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#10291D]">
                     <Image
@@ -129,10 +129,10 @@ export default function WhoWeSupportSection() {
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10291D]/75 via-transparent to-transparent"
                     />
                     <span
-                      className={`absolute right-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm backdrop-blur-md ${
+                      className={`absolute right-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm ${
                         isCapf
-                          ? "border-[#E6CB84]/60 bg-[#183D2B]/90 text-[#E6CB84]"
-                          : "border-white/25 bg-[#10291D]/85 text-white"
+                          ? "border-[#D8BC72]/60 bg-[#183D2B]/95 text-[#D8BC72]"
+                          : "border-white/25 bg-[#10291D]/90 text-white"
                       }`}
                     >
                       {cat.authorityBadge}
@@ -141,7 +141,7 @@ export default function WhoWeSupportSection() {
 
                   {/* Overlapping Service Emblem Badge */}
                   <div className="relative flex flex-1 flex-col px-5 pb-5 pt-9">
-                    <div className="absolute -top-7 left-5 h-14 w-14 overflow-hidden rounded-full bg-white p-1 shadow-md ring-2 ring-[#D5B66A]/65">
+                    <div className="absolute -top-7 left-5 h-14 w-14 overflow-hidden rounded-full bg-white p-1 shadow-md ring-2 ring-[#D8BC72]/75">
                       <Image
                         src={cat.emblemImage}
                         alt={`${cat.title} emblem`}
@@ -156,15 +156,15 @@ export default function WhoWeSupportSection() {
                       {cat.title}
                     </h3>
 
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#4B574E]">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#303A34]">
                       {cat.description}
                     </p>
 
                     <div
-                      className={`mt-4 rounded-xl border p-3 text-xs leading-relaxed ${
+                      className={`mt-4 rounded-[10px] border p-3 text-xs leading-relaxed ${
                         isCapf
-                          ? "border-[#D5B66A]/65 bg-[#FAF6EB] text-[#5C4514]"
-                          : "border-[#183D2B]/15 bg-white text-[#202A24]"
+                          ? "border-[#D8BC72]/65 bg-[#FAF6EB] text-[#5C4514]"
+                          : "border-[#DDE3DB] bg-white text-[#303A34]"
                       }`}
                     >
                       {cat.eligibilityScope}
@@ -178,11 +178,11 @@ export default function WhoWeSupportSection() {
 
         {/* Explicit Distinction Notice: MoD ESM vs MHA CAPF */}
         <Reveal delay={0.14}>
-          <div className="mt-8 rounded-2xl border border-[#D5B66A]/60 bg-[#F7F8F2] p-5 sm:p-6">
+          <div className="mt-8 rounded-[14px] border border-[#D8BC72]/60 bg-[#F5F4EC] p-5 sm:p-6">
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#7A5D1E]">
               Important Eligibility Distinction
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#202A24]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#303A34]">
               <strong>Indian Army, Navy, and Air Force Ex-Servicemen (ESM)</strong> come under the{" "}
               <span className="font-semibold text-[#183D2B]">Ministry of Defence (DESW / KSB)</span>{" "}
               and are governed by SPARSH, PCDA pensions, ECHS healthcare, and Rajya/Zila Sainik

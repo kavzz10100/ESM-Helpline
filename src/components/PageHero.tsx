@@ -69,9 +69,8 @@ export default function PageHero({
   const headingId = useId();
   const isCompact = height === "compact";
 
-  const heightClasses = isCompact
-    ? "min-h-[36svh] sm:min-h-[36vh] lg:min-h-[360px]"
-    : "min-h-[46svh] sm:min-h-[44vh] lg:min-h-[460px]";
+  const heightClasses =
+    "min-h-[calc(100svh-84px)] sm:min-h-[calc(100svh-96px)]";
 
   const overlayClass =
     overlayStrength === "strong"
@@ -105,8 +104,8 @@ export default function PageHero({
       />
 
       {/* Left-aligned editorial content directly on gradient background */}
-      <div className="container-x w-full py-8 sm:py-10 lg:py-12">
-        <div className="max-w-xl text-left">
+      <div className="container-x w-full py-10 sm:py-14 lg:py-16">
+        <div className="max-w-3xl text-left">
           {/* Breadcrumbs directly above eyebrow */}
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/90 sm:text-sm page-hero-text-shadow">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">

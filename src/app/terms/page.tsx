@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd, Notice } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { JsonLd, Notice } from "@/components/ui";
 import { site } from "@/lib/site";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
@@ -29,11 +30,17 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <Breadcrumbs
-        items={[{ name: "Home", href: "/" }, { name: "Terms of Service" }]}
+      <PageHero
+        eyebrow="Independent Service Scope"
+        title="Terms of Service"
+        description="Scope of independent veteran guidance, non-government disclaimer, and user credential safety."
+        image="/banners/about-veterans.webp"
+        imageAlt="ESM Network terms of service and veteran support standards"
+        imagePosition="70% 28%"
+        overlayStrength="strong"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]}
       />
-      <div className="container-x narrow section !pt-6 space-y-6">
-        <h1>Terms of Service</h1>
+      <div className="container-x narrow section space-y-6">
         <Notice title="Independent Welfare Assistance Initiative">
           ESM Network is an independent, non-governmental volunteer initiative
           dedicated to providing educational guidance, procedural clarity, and

@@ -7,11 +7,11 @@ const config: Config = {
       colors: {
         brand: {
           50: "#EEF2EA",
-          100: "#E5E9E1",
+          100: "#DDE3DB",
           200: "#CFD8C9",
           300: "#B3C2AB",
           600: "#4A6655",
-          700: "#294B38",
+          700: "#294C38",
           800: "#183D2B",
           900: "#10291D",
           950: "#0B1E15",
@@ -21,7 +21,7 @@ const config: Config = {
           100: "#F2E9CF",
           200: "#E7D5A4",
           300: "#DFC888",
-          400: "#D5B66A",
+          400: "#D8BC72",
           500: "#C7A34F",
           600: "#A88332",
           700: "#7A5D1E",
@@ -31,8 +31,8 @@ const config: Config = {
           50: "#FDF3F1",
           700: "#BA2D2D",
         },
-        paper: "#F7F8F2",
-        ink: "#202A24",
+        paper: "#F5F4EC",
+        ink: "#303A34",
         muted: "#4B574E",
       },
       fontFamily: {

@@ -4,7 +4,7 @@ import { services } from "./services";
 export const CONSENT_VERSION = "2026-10-v1";
 const slugs = services.map((s) => s.slug) as [string, ...string[]];
 
-export const requestSchema = z.object({
+export const requestBaseSchema = z.object({
   serviceSlug: z.enum(slugs),
   fullName: z.string().trim().min(2, "Please enter your full name").max(100),
   relationship: z.enum(["self", "spouse", "son-daughter", "other"], { message: "Please choose who needs help" }),
@@ -17,7 +17,9 @@ export const requestSchema = z.object({
   consent: z.boolean().refine((v) => v === true, { message: "Consent is needed so we can contact you" }),
   website: z.string().max(0).optional(), // honeypot: must stay empty
   turnstileToken: z.string().optional(),
-}).superRefine((data, ctx) => {
+});
+
+export const requestSchema = requestBaseSchema.superRefine((data, ctx) => {
   if (data.preferredContact === "email" && !data.email) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,

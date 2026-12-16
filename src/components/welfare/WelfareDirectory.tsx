@@ -112,7 +112,7 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
         </div>
         <Link
           href="/eligibility-checker"
-          className="btn btn-brass shrink-0 whitespace-nowrap text-sm font-bold"
+          className="btn btn-brass text-center text-sm font-bold sm:shrink-0 sm:whitespace-nowrap"
         >
           Launch Eligibility Checker &rarr;
         </Link>
@@ -134,16 +134,17 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
             </p>
           </div>
 
-          {/* Search Input Box */}
-          <div className="w-full lg:max-w-md">
+          {/* Search Input Box + Quick State Selector */}
+          <div className="w-full space-y-2.5 lg:max-w-md">
             <div className="relative">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search state, district, or welfare scheme"
                 placeholder="Search state or district (e.g. Coimbatore, Punjab, Hamirpur)..."
-                className="w-full rounded-2xl border border-brand-200 bg-brand-50/50 py-3.5 pl-12 pr-11 text-sm font-semibold text-brand-950 placeholder:text-muted focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                className="w-full rounded-[10px] border border-[#DDE3DB] bg-[#F5F4EC] py-3 pl-12 pr-11 text-sm font-semibold text-[#183D2B] placeholder:text-muted focus:border-[#183D2B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D8BC72]/40"
               />
               {searchQuery && (
                 <button
@@ -155,6 +156,27 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <label htmlFor="quick-state-jump" className="shrink-0 text-xs font-bold uppercase tracking-wider text-muted">
+                Jump to State:
+              </label>
+              <select
+                id="quick-state-jump"
+                value=""
+                onChange={(e) => {
+                  if (e.target.value) router.push(`/welfare/${e.target.value}`);
+                }}
+                className="min-h-[40px] w-full rounded-[10px] border border-[#DDE3DB] bg-white px-3 py-1.5 text-xs font-semibold text-[#183D2B] focus:border-[#183D2B] focus:outline-none focus:ring-2 focus:ring-[#D8BC72]/40"
+              >
+                <option value="">Select any of {states.length} States / UTs...</option>
+                {states.map((st) => (
+                  <option key={st.slug} value={st.slug}>
+                    {st.name} ({st.category})
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Direct District Quick Results Dropdown */}
@@ -330,7 +352,7 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
             return (
               <div
                 key={st.slug}
-                className="group flex flex-col justify-between rounded-3xl border border-brand-200/90 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brass-600 hover:shadow-lift"
+                className="group flex flex-col justify-between rounded-[14px] border border-[#DDE3DB] bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D8BC72] hover:shadow-lift"
               >
                 <div>
                   {/* Top Badges */}
@@ -470,16 +492,16 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
       </div>
 
       {/* 4. National Coverage & Trust Assurance Bar */}
-      <div className="rounded-3xl border border-brand-200 bg-white p-6 shadow-sm">
+      <div className="rounded-[14px] border border-[#DDE3DB] bg-white p-6 shadow-card">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <CheckCircle2 className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h5 className="font-serif text-sm font-bold text-brand-950">
+              <h3 className="font-heading text-sm font-bold text-[#183D2B]">
                 Source &amp; Verification Labels
-              </h5>
+              </h3>
               <p className="mt-1 text-xs text-muted leading-relaxed">
                 Check each record’s verification status and source before relying on contact details, scheme rules, or benefit information.
               </p>
@@ -487,13 +509,13 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
-              <Building2 className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-blue-50 text-blue-700 border border-blue-200">
+              <Building2 className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h5 className="font-serif text-sm font-bold text-brand-950">
+              <h3 className="font-heading text-sm font-bold text-[#183D2B]">
                 RSB &amp; ZSWO Directory
-              </h5>
+              </h3>
               <p className="mt-1 text-xs text-muted leading-relaxed">
                 Search all 28 states and 8 Union Territories; district office details are shown only when their records are verified.
               </p>
@@ -501,13 +523,13 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
-              <BadgeIndianRupee className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-amber-50 text-amber-700 border border-amber-200">
+              <BadgeIndianRupee className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h5 className="font-serif text-sm font-bold text-brand-950">
+              <h3 className="font-heading text-sm font-bold text-[#183D2B]">
                 Categorized State Grants
-              </h5>
+              </h3>
               <p className="mt-1 text-xs text-muted leading-relaxed">
                 Browse state and central scheme records by welfare category, and confirm current terms through the linked official source.
               </p>
@@ -515,13 +537,13 @@ export function WelfareDirectory({ states }: WelfareDirectoryProps) {
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700 border border-purple-200">
-              <Users className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-purple-50 text-purple-700 border border-purple-200">
+              <Users className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h5 className="font-serif text-sm font-bold text-brand-950">
+              <h3 className="font-heading text-sm font-bold text-[#183D2B]">
                 Independent Assistance
-              </h5>
+              </h3>
               <p className="mt-1 text-xs text-muted leading-relaxed">
                 Our helpline guides veterans and Veer Naris through official application dossiers and ZSB documentation without administrative red tape.
               </p>

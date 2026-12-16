@@ -413,39 +413,43 @@ export function StateDetailView({
                   <div
                     key={scheme.id}
                     onClick={() => setActiveModalScheme(scheme)}
-                    className="group flex cursor-pointer flex-col justify-between rounded-3xl border border-brand-200 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brass-600 hover:shadow-lift"
+                    className="group flex cursor-pointer flex-col justify-between rounded-[14px] border border-[#DDE3DB] bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D8BC72] hover:shadow-lift"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brass-50 border border-brass-200 text-brass-800">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-[#FAF6EB] border border-[#D8BC72]/40 text-[#7A5D1E]">
                           <Icon className="h-5 w-5" />
                         </span>
-                        <span className="rounded-full border border-brass-300 bg-brass-50 px-2.5 py-0.5 text-[11px] font-bold text-brass-800">
+                        <span className="rounded-full border border-[#D8BC72]/60 bg-[#FAF6EB] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5D1E]">
                           State Scheme
                         </span>
                       </div>
 
-                      <h4 className="mt-4 font-serif text-lg font-bold text-brand-950 transition-colors group-hover:text-brass-800">
+                      <h4 className="mt-4 font-heading text-lg font-bold text-[#183D2B] transition-colors group-hover:text-[#7A5D1E]">
                         {scheme.name}
                       </h4>
 
-                      <p className="mt-2 text-xs leading-relaxed text-muted line-clamp-3">
+                      <p className="mt-2 text-xs leading-relaxed text-[#303A34] line-clamp-3">
                         {scheme.status === "Verified"
                           ? scheme.summary
                           : "Scheme details have not been verified against a current official notification. Use the source link to confirm current terms."}
                       </p>
 
-                      <div className="mt-4 rounded-xl bg-brand-50/70 p-3 text-xs">
-                        <span className="font-bold text-brand-900">Grant / Benefit: </span>
-                        <span className="font-semibold text-brass-800">
+                      <div className="mt-4 rounded-[10px] bg-[#F5F4EC] p-3 text-xs">
+                        <span className="font-bold text-[#183D2B]">Grant / Benefit: </span>
+                        <span className="font-semibold text-[#7A5D1E]">
                           {scheme.status === "Verified" ? scheme.amount : "Information not yet verified"}
                         </span>
                       </div>
+
+                      <p className="mt-3 text-[11px] text-[#4B574E]">
+                        Source: <strong className="text-[#183D2B]">{scheme.sourcePublisher}</strong> &bull; Checked {scheme.verifiedDate}
+                      </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-brand-100 pt-3 text-xs font-bold text-brand-800">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#DDE3DB] pt-3 text-xs font-bold text-[#183D2B]">
                       <span>{categoryLabels[scheme.category]}</span>
-                      <span className="inline-flex items-center gap-1 text-brass-700 transition-transform group-hover:translate-x-1">
+                      <span className="inline-flex items-center gap-1 text-[#7A5D1E] transition-transform group-hover:translate-x-1">
                         View Checklist &amp; Apply <ChevronRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -475,11 +479,11 @@ export function StateDetailView({
                   <div
                     key={scheme.id}
                     onClick={() => setActiveModalScheme(scheme)}
-                    className="group flex cursor-pointer flex-col justify-between rounded-3xl border border-brand-200 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brass-600 hover:shadow-lift"
+                    className="group flex cursor-pointer flex-col justify-between rounded-[14px] border border-[#DDE3DB] bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D8BC72] hover:shadow-lift"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 border border-blue-200 text-blue-800">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-blue-50 border border-blue-200 text-blue-800">
                           <Icon className="h-5 w-5" />
                         </span>
                         <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
@@ -487,23 +491,27 @@ export function StateDetailView({
                         </span>
                       </div>
 
-                      <h4 className="mt-4 font-serif text-lg font-bold text-brand-950 transition-colors group-hover:text-brass-800">
+                      <h4 className="mt-4 font-heading text-lg font-bold text-[#183D2B] transition-colors group-hover:text-[#7A5D1E]">
                         {scheme.name}
                       </h4>
 
-                      <p className="mt-2 text-xs leading-relaxed text-muted line-clamp-3">
+                      <p className="mt-2 text-xs leading-relaxed text-[#303A34] line-clamp-3">
                         {scheme.summary}
                       </p>
 
-                      <div className="mt-4 rounded-xl bg-brand-50/70 p-3 text-xs">
-                        <span className="font-bold text-brand-900">Entitlement: </span>
-                        <span className="font-semibold text-brass-800">{scheme.amount}</span>
+                      <div className="mt-4 rounded-[10px] bg-[#F5F4EC] p-3 text-xs">
+                        <span className="font-bold text-[#183D2B]">Entitlement: </span>
+                        <span className="font-semibold text-[#7A5D1E]">{scheme.amount}</span>
                       </div>
+
+                      <p className="mt-3 text-[11px] text-[#4B574E]">
+                        Source: <strong className="text-[#183D2B]">{scheme.sourcePublisher}</strong> &bull; Checked {scheme.verifiedDate}
+                      </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-brand-100 pt-3 text-xs font-bold text-brand-800">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#DDE3DB] pt-3 text-xs font-bold text-[#183D2B]">
                       <span>{categoryLabels[scheme.category]}</span>
-                      <span className="inline-flex items-center gap-1 text-brass-700 transition-transform group-hover:translate-x-1">
+                      <span className="inline-flex items-center gap-1 text-[#7A5D1E] transition-transform group-hover:translate-x-1">
                         View Checklist &amp; Process <ChevronRight className="h-3.5 w-3.5" />
                       </span>
                     </div>

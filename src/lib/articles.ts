@@ -1149,6 +1149,139 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "defence-pension-documentation-checklist",
+    title: "Defence Pension Documentation Checklist & Common SPARSH Issues",
+    seoTitle: "Defence Pension Documentation Checklist & SPARSH Guide",
+    description:
+      "Complete defence pension documentation checklist for Indian Armed Forces veterans, Veer Naris, and families, plus solutions for common SPARSH issues.",
+    published: "2026-12-01",
+    updated: "2026-12-12",
+    category: "Pension & SPARSH",
+    image: "/banners/document-checklist.webp",
+    altText: "Organised Indian Armed Forces Discharge Book, PPO file, and pension documentation checklist",
+    relatedService: "sparsh-ppo-guidance",
+    relatedArticles: [
+      "sparsh-pension-migration-login-guide",
+      "life-certificate-assistance",
+      "initiate-family-pension",
+    ],
+    introduction: [
+      "Keeping an organised, error-free set of service and pension documents is the single best safeguard for Indian Ex-Servicemen, Defence Pensioners, and Veer Naris. Most delays in SPARSH PDV, Digital Life Certificate validation, or family pension claims happen because names, dates of birth, or bank details diverge across records.",
+      "This checklist brings together the essential military, identity, and banking documents every defence pensioner household should maintain, alongside practical ways to resolve common SPARSH hurdles.",
+    ],
+    body: [
+      {
+        id: "core-service-documents",
+        h: "Essential Military Service & Pension Records to Preserve",
+        p: [
+          "Keep both clean digital PDF scans and neatly indexed physical photocopies of these core records so neither the veteran nor family members ever face urgent document hunts:",
+        ],
+        list: [
+          "Original Pension Payment Order (Legacy Bank PPO) and the 12-digit SPARSH e-PPO / Corrigendum PPOs.",
+          "Discharge Book (Sena Seva Pustika) / Release Certificate showing service number, rank, qualifying service, and family composition.",
+          "Published Part II Orders for marriage, childbirth, spouse name/DOB endorsement, and disability assessments.",
+          "Zila Sainik Board (ZSB) Ex-Servicemen Identity Card or Widow Identity Card.",
+        ],
+      },
+      {
+        id: "civil-and-banking-records",
+        h: "Civil Identity & Banking Alignment",
+        p: [
+          "Modern portals such as SPARSH, Jeevan Pramaan, and ECHS cross-verify civil identity databases against defence records:",
+        ],
+        list: [
+          "Aadhaar Card and PAN Card of the pensioner and Next of Kin (with exact spelling matching the PPO).",
+          "Active pension savings bank passbook displaying IFSC code and Aadhaar seeding status.",
+          "Active mobile number linked with both Aadhaar (UIDAI) and your SPARSH pensioner profile.",
+          "Annual Form 16 and monthly pension slips downloaded from SPARSH My Documents.",
+        ],
+        callout: {
+          title: "Proactive Family Readiness Tip",
+          text: "Verify that your spouse's full name and date of birth in Aadhaar match your PPO and Part II Order while you are active. Resolving mismatches early prevents family pension hold-ups later.",
+          type: "tip",
+        },
+      },
+      {
+        id: "common-sparsh-issues",
+        h: "Common SPARSH Issues and Practical Next Steps",
+        subsections: [
+          {
+            h3: "1. First-Time Login or Mobile Number Not Receiving OTP",
+            p: [
+              "If your old SIM card is inactive, use the 'Update Mobile Number' option on the public SPARSH portal with Aadhaar/PPO verification or visit your nearest designated SPARSH Service Centre (CSC, bank branch, or DPDO).",
+            ],
+          },
+          {
+            h3: "2. Identification Overdue Despite Submitting Jeevan Pramaan",
+            p: [
+              "Ensure 'SPARSH-PCDA (P)' was selected as the Disbursing Agency rather than your former pension bank. Retain your 10-digit Pramaan ID receipt and verify the updated due date inside SPARSH.",
+            ],
+          },
+          {
+            h3: "3. Missing Arrears, Wrong Rank, or NOK Discrepancy",
+            p: [
+              "Download your latest e-PPO and Corrigendum PPO from SPARSH, compare with your Discharge Book, and lodge a documented SPARSH Grievance (or escalate via CPGRAMS if unresolved).",
+            ],
+          },
+        ],
+      },
+    ],
+    documents: [
+      {
+        name: "12-Digit SPARSH e-PPO & Legacy PPO",
+        note: "Used for SPARSH status checks, Jeevan Pramaan DLC, and family pension claims.",
+        source: "official",
+      },
+      {
+        name: "Discharge Book & Part II Orders",
+        note: "Authoritative Record Office proof of service and family endorsements.",
+        source: "official",
+      },
+      {
+        name: "Aadhaar, PAN & Pension Bank Passbook",
+        note: "Must match service records in spelling and date of birth.",
+        source: "official",
+      },
+      {
+        name: "Printout of Interactive Document Checklist",
+        note: "Generate a tailored PDF checklist on our Document Checklist tool before visiting an office.",
+        source: "helpline",
+      },
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "Audit Character-by-Character Spelling",
+        desc: "Place your PPO, Discharge Book, Aadhaar, and PAN side-by-side to spot abbreviated initials or DOB mismatches.",
+      },
+      {
+        step: "02",
+        title: "Verify SPARSH Profile & PDV",
+        desc: "Log in directly on sparsh.defencepension.gov.in and confirm your bank IFSC, mobile number, and NOK particulars.",
+      },
+      {
+        step: "03",
+        title: "Download Key Annual Statements",
+        desc: "Save copies of your latest e-PPO, Form 16, and Jeevan Pramaan Pramaan ID acknowledgement in a family folder.",
+      },
+    ],
+    sources: [
+      { label: "SPARSH Defence Pension Portal", url: "https://sparsh.defencepension.gov.in/", note: "Official MoD pension portal" },
+      { label: "PCDA (Pensions) Prayagraj", url: "https://pcdapension.nic.in/", note: "Official OROP tables & circulars" },
+      { label: "Jeevan Pramaan Portal", url: "https://jeevanpramaan.gov.in/", note: "Digital Life Certificate guidance" },
+    ],
+    faqs: [
+      {
+        q: "Where can I generate a printable checklist for my specific defence service?",
+        a: "Use the ESM Network Document Checklist Builder (/document-checklist) to select SPARSH, Life Certificate, Family Pension, NOK Correction, or ECHS and download a clean PDF.",
+      },
+      {
+        q: "Does ESM Network store my PPO or Aadhaar copies?",
+        a: "No. Keep original PPO, Aadhaar, and banking documents secure and only upload credentials on official government portals.",
+      },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);

@@ -4,7 +4,7 @@ import PageFAQs from "@/components/PageFAQs";
 import { WelfareDirectory } from "@/components/welfare/WelfareDirectory";
 import { getAllWelfareStates } from "@/lib/welfareStore";
 import { JsonLd } from "@/components/ui";
-import { breadcrumbLd, faqLd, webPageLd } from "@/lib/jsonld";
+import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "State-wise Sainik Welfare Directory",
@@ -72,7 +72,7 @@ export default function WelfareDirectoryPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "State-wise Welfare" }]}
       />
 
-      <main className="bg-[#F7F8F2] pb-20 pt-10 sm:pb-24 sm:pt-14">
+      <div className="bg-[#F5F4EC] pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-x">
           <WelfareDirectory states={states} />
         </div>
@@ -83,7 +83,7 @@ export default function WelfareDirectoryPage() {
             items={directoryFaqs}
           />
         </div>
-      </main>
+      </div>
 
       <JsonLd
         data={[
@@ -101,7 +101,6 @@ export default function WelfareDirectoryPage() {
               { name: "State & District Welfare Directory", path: "/welfare" },
             ],
           }),
-          faqLd(directoryFaqs),
         ]}
       />
     </>

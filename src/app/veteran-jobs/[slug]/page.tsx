@@ -19,7 +19,8 @@ import {
 import { isJobExpired } from "@/lib/jobsData";
 import { getAllVeteranJobs, getVeteranJobBySlug } from "@/lib/jobsStore";
 import { formatCalendarDate } from "@/lib/dateUtils";
-import { Breadcrumbs, CtaBand, JsonLd } from "@/components/ui";
+import { CtaBand, JsonLd } from "@/components/ui";
+import PageHero from "@/components/PageHero";
 import { breadcrumbLd, webPageLd } from "@/lib/jsonld";
 import SocialShare from "@/components/SocialShare";
 import ShareButton from "@/components/ShareButton";
@@ -81,16 +82,22 @@ export default async function VeteranJobDetailPage({ params }: Props) {
 
   return (
     <>
+      <PageHero
+        eyebrow={job.category}
+        title={job.jobTitle}
+        description={`${job.organization} · ${job.location} (${job.state})`}
+        image="/banners/veteran-jobs.webp"
+        imageAlt={`${job.jobTitle} — ${job.organization}`}
+        imagePosition="62% 22%"
+        overlayStrength="strong"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Veteran Jobs", href: "/veteran-jobs" },
+          { label: job.category },
+        ]}
+      />
       <div className="border-b border-brand-100 bg-white">
         <div className="container-x pb-8 pt-6 sm:pb-10 sm:pt-8">
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Veteran Jobs", href: "/veteran-jobs" },
-              { name: job.category, href: "/veteran-jobs" },
-            ]}
-          />
-
           {expired && (
             <div
               role="alert"
@@ -132,7 +139,7 @@ export default async function VeteranJobDetailPage({ params }: Props) {
               )}
             </div>
 
-            <h1 className="text-ink">{job.jobTitle}</h1>
+            <h2 className="font-heading text-2xl font-bold text-[#183D2B] sm:text-3xl">{job.jobTitle}</h2>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <p className="flex items-center gap-2 text-base font-semibold text-brand-800">

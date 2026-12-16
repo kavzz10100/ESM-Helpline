@@ -60,6 +60,10 @@ const SERVICE_HERO_IMAGES: Record<
     image: "/banners/echs-card.webp",
     position: "65% 25%",
   },
+  "veteran-support": {
+    image: "/banners/welfare-schemes.webp",
+    position: "center",
+  },
 };
 
 export const dynamicParams = false;
@@ -113,7 +117,7 @@ export default async function ServicePage({ params }: P) {
   };
 
   return (
-    <div className="bg-[#F7F8F2] pb-20 sm:pb-8">
+    <div className="bg-[#F5F4EC] pb-20 sm:pb-8">
       <ServiceHero
         badge={`${s.category} Assistance · Independent Guidance`}
         icon={s.icon}

@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileStickyCta from "@/components/MobileStickyCta";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
+import { LanguageProvider } from "@/context/LanguageContext";
+import AutoPageTranslator from "@/components/i18n/AutoPageTranslator";
 import { DESCRIPTION, SITE_NAME, SITE_URL, site } from "@/lib/site";
 
 const manrope = Manrope({
@@ -73,17 +75,27 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${manrope.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(location.pathname.indexOf('/admin')===0)return;var s=localStorage.getItem('esm_preferred_lang');if(!s){var m=document.cookie.match(/(?:^|;\\s*)esm_lang=([^;]+)/);s=m?decodeURIComponent(m[1]):'';}if(s==='ta'||s==='te'||s==='ml'||s==='kn'||s==='hi'){document.documentElement.lang=s;document.documentElement.setAttribute('data-i18n-pending','1');setTimeout(function(){document.documentElement.removeAttribute('data-i18n-pending');},320);}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="font-sans antialiased bg-paper text-ink" suppressHydrationWarning>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-[#183D2B]"
-        >
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <MobileStickyCta />
+        <LanguageProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-[#183D2B]"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileStickyCta />
+          <AutoPageTranslator />
+        </LanguageProvider>
         <AnalyticsScripts />
       </body>
     </html>
